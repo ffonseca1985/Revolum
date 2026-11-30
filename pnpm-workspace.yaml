@@ -1,0 +1,50 @@
+packages:
+  - "apps/*"
+  - "packages/*"
+
+strictPeerDependencies: true
+
+# Supply chain: install only releases that are at least 7 days old (10080 minutes).
+# An exception goes in minimumReleaseAgeExclude with the exact version, the reason and a removal date.
+minimumReleaseAge: 10080
+
+# Dependency install scripts run only when listed here as true. A new one fails the install until reviewed.
+strictDepBuilds: true
+allowBuilds:
+  # Optional prebuilt binaries; nothing needs their install scripts.
+  esbuild: false
+  sharp: false
+  "@tailwindcss/oxide": false
+  unrs-resolver: false
+
+# Shared versions. Packages reference them as "catalog:<name>".
+catalogs:
+  next:
+    next: 16.4.6
+    "@next/eslint-plugin-next": 16.4.6
+  react:
+    react: 19.3.1
+    react-dom: 19.3.1
+    "@types/react": 19.3.0
+    "@types/react-dom": 19.3.0
+  test:
+    vitest: 5.1.1
+    "@playwright/test": 1.65.1
+  zod:
+    zod: 4.6.7
+  drizzle:
+    drizzle-orm: 0.45.4
+    drizzle-kit: 0.31.11
+    pg: 8.23.1
+    "@types/pg": 8.23.1
+  tooling:
+    typescript: 7.0.2
+    eslint: 10.15.0
+    "@types/node": 24.19.2
+
+# dependency-cruiser needs the TypeScript compiler API, which TypeScript 7.0 does not ship.
+# It gets TypeScript 6 (the official @typescript/typescript6 package) for itself; everything else uses 7.
+packageExtensions:
+  dependency-cruiser@18:
+    dependencies:
+      typescript: npm:@typescript/typescript6@6.0.2

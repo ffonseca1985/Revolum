@@ -1,0 +1,9 @@
+{
+  "extends": "@evolum/typescript-config/base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
+    "types": ["node"]
+  },
+  "include": ["tests/**/*.ts"]
+}

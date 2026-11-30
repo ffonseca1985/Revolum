@@ -1,0 +1,23 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "ignoreExportsUsedInFile": { "interface": true, "type": true },
+  // Placeholder use-case layer until each domain's first use case (E2+). Remove this line then.
+  "ignore": ["packages/*/src/application/index.ts"],
+  "ignoreIssues": {
+    // drizzle-kit reads the schema files by path; their exports count whether or not a query imports them.
+    "packages/*/src/infra/schema.ts": ["exports", "types"]
+  },
+  "workspaces": {
+    ".": {
+      "entry": ["tests/**/*.test.ts"],
+      "project": ["tests/**/*.ts"]
+    },
+    "packages/content": {
+      // Content schemas (E4) are written in Zod; the dependency lands with the first schema. Remove this line then.
+      "ignoreDependencies": ["zod"]
+    },
+    "packages/eslint-config": {
+      "entry": ["*.js", "test/**/*.test.js"]
+    }
+  }
+}

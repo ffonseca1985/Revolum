@@ -159,3 +159,13 @@ vite.config.ts.timestamp-*
 # Evolum
 .claude/settings.local.json
 .DS_Store
+
+# Testes (Playwright, Vitest)
+playwright-report/
+test-results/
+blob-report/
+playwright/.cache/
+
+# Vercel
+.vercel
+next-env.d.ts

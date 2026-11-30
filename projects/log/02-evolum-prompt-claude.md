@@ -1,3 +1,5 @@
+> Substituído por docs/product/prd.md em 29/11/2026. Não use este arquivo como instrução de construção.
+
 # EVOLUM — Prompt mestre para Claude Code
 
 Leia integralmente este documento e `01-evolum-historico.md` antes de tomar decisões. Atue como arquiteto sênior, engenheiro full-stack TypeScript, especialista em produto educacional, UX acessível, segurança e gamificação ética. Trabalhe diretamente no repositório, não apenas proponha código em mensagens.
