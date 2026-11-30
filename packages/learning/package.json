@@ -1,0 +1,29 @@
+{
+  "name": "@evolum/learning",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Learning bounded context: attempts, mastery and review schedule (E8). Owns the PostgreSQL schema `learning`.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./domain": "./src/domain/index.ts",
+    "./ports": "./src/ports/index.ts",
+    "./composition": "./src/composition.ts"
+  },
+  "scripts": {
+    "lint": "eslint . --max-warnings 0",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@evolum/db": "workspace:*",
+    "drizzle-orm": "catalog:drizzle"
+  },
+  "devDependencies": {
+    "@evolum/eslint-config": "workspace:*",
+    "@evolum/typescript-config": "workspace:*",
+    "eslint": "catalog:tooling",
+    "typescript": "catalog:tooling",
+    "vitest": "catalog:test"
+  }
+}

@@ -1,0 +1,129 @@
+# Stack
+
+## Contexto
+
+A especificação (§8.1) fixa a stack e manda registrar aqui as versões estáveis vigentes no dia da etapa E1. O fundador acrescentou três decisões que prevalecem sobre §8.1 e §8.2: o monorepo segue o padrão oficial do Turborepo (o que `create-turbo -m pnpm` gera), cada domínio é um pacote próprio ([Fronteiras de domínio](fronteiras-de-dominio.md), [Persistência](persistencia.md)) e o repositório adota as regras de cadeia de suprimentos do backoffice da empresa.
+
+## Decisão
+
+### Monorepo
+
+Turborepo + pnpm workspaces, no formato do starter oficial do Turborepo:
+
+- `apps/web`: o único app (Next.js App Router, TypeScript strict, Tailwind). Sem o app `docs` nem as demos do template.
+- Pacotes internos **Just-in-Time**: o `exports` de cada `package.json` aponta para o `.ts` de `src/`; não há etapa de build nos pacotes. O Next compila os que exportam JSX por `transpilePackages`.
+- Configuração compartilhada como pacotes: `@evolum/eslint-config` (flat config) e `@evolum/typescript-config` (`base.json`, `library.json`, `react-library.json`, `nextjs.json`), consumidos por `workspace:*`.
+- Pacotes: `@evolum/identity`, `@evolum/content`, `@evolum/learning`, `@evolum/economy`, `@evolum/insights` (um schema PostgreSQL cada, camadas hexagonais), `@evolum/items` (biblioteca pura), `@evolum/db` (shared kernel), `@evolum/ui`, `@evolum/eslint-config`, `@evolum/typescript-config`. O `packages/core` de §8.2 não existe.
+
+Tarefas do `turbo.json`: `build` (saída `.next/**`, sem `.next/cache/**`), `lint`, `typecheck`, `test` (unidade), `test:integration` (Postgres real, sem cache, entra em E2), `test:e2e` (depende de `build`), `dev` (persistente, sem cache) e três tarefas da raiz: `//#test:architecture` (I33, RN-84 e dependências proibidas), `//#lint:deps` (dependency-cruiser) e `//#typecheck:root`. Variáveis declaradas em `globalEnv`, `env` e `passThroughEnv` para o cache ficar correto local e remotamente.
+
+Comandos da raiz: `pnpm dev`, `pnpm build`, `pnpm test`, `pnpm test:integration`, `pnpm test:e2e`, `pnpm lint`, `pnpm typecheck`, `pnpm knip`.
+
+### Versões instaladas (29/11/2026)
+
+| Pacote | Versão | Observação |
+|---|---|---|
+| Node | 24 (`.nvmrc`, `engines >=24 <25`) | |
+| pnpm | 10.34.7 (`packageManager`) | |
+| turbo | 2.11.13 | |
+| next / @next/eslint-plugin-next | 16.4.6 | Turbopack no build |
+| react / react-dom | 19.3.1 | |
+| @types/react / @types/react-dom | 19.3.0 / 19.3.0 | 19.3.1+ tem menos de 7 dias |
+| typescript | 7.0.2 | o mesmo do template oficial |
+| tailwindcss / @tailwindcss/postcss | 4.3.5 | |
+| zod | 4.6.7 | em `@evolum/content`; usado a partir de E4 |
+| drizzle-orm / drizzle-kit | 0.45.4 / 0.31.11 | linha estável; 1.0 ainda em RC |
+| pg / @types/pg | 8.23.1 / 8.23.1 | driver provisório; o definitivo sai do ADR de E2 |
+| vitest | 5.1.1 | 5.1.2 tem menos de 7 dias |
+| @playwright/test | 1.65.1 | Chromium, perfil Pixel 7 |
+| eslint | 10.15.0 | 10.16.0 tem menos de 7 dias |
+| @eslint/js | 10.0.1 | |
+| @babel/core / @babel/eslint-parser | 8.1.3 / 8.1.2 | parser do ESLint |
+| eslint-plugin-react-hooks | 7.1.1 | |
+| eslint-plugin-turbo | 2.11.13 | |
+| globals | 17.14.0 | |
+| dependency-cruiser | 18.9.0 | usa TypeScript 6 (ver abaixo) |
+| knip | 6.48.0 | |
+| @types/node | 24.19.2 | linha do Node 24 |
+| gitleaks | 8.30.1 | imagem `ghcr.io/gitleaks/gitleaks` no CI |
+| PostgreSQL (Docker local) | 18 (`postgres:18-alpine`) | a especificação pede 16+ |
+
+Versões compartilhadas ficam em `catalogs` do `pnpm-workspace.yaml` (`next`, `react`, `test`, `zod`, `drizzle`, `tooling`) e os pacotes as referenciam como `catalog:<nome>`.
+
+### TypeScript 7 e as ferramentas que dependem da API JS
+
+O TypeScript 7.0 não expõe a API JavaScript do compilador. Duas consequências:
+
+- **ESLint** usa `@babel/eslint-parser`, como o starter oficial, em vez do `typescript-eslint` (que aceita TypeScript `<6.1`). O plugin de sintaxe `typescript` (e `jsx` só em `.tsx`) é ligado direto em `parserOpts`: no Babel 8, o `@babel/preset-typescript` passado por `babelOptions` não chega ao parser. O lint não tem regras com tipo; quem confere tipos é o `tsc`.
+- **dependency-cruiser** precisa da API para ler TypeScript. O `pnpm-workspace.yaml` dá a ele, e só a ele, o pacote oficial `@typescript/typescript6` (por `packageExtensions`). Quando o TypeScript 7.1 trouxer a API, remova essa extensão.
+
+### Excluídos e por quê
+
+| Excluído | Por quê | Como é barrado |
+|---|---|---|
+| Qualquer SDK de LLM (`openai`, `@anthropic-ai/*`, `ai`, `@ai-sdk/*`, `langchain`, `@langchain/*`, `@google/genai`, `@mistralai/*`, `ollama` e outros) | I15: IA não gera versículo, não publica, não diagnostica; o fluxo funciona sem IA | ESLint, dependency-cruiser e teste que lê todo `package.json` |
+| Vercel AI SDK | idem I15 | idem |
+| Zustand, TanStack Query | o estado local vive no IndexedDB e no pack; a sincronização é um contrato próprio (§8.4) | idem |
+| next-intl | o MVP é só pt-BR | idem |
+| Motion / Framer Motion | animação não é necessária e pesa em aparelho de entrada | idem |
+| Replay de sessão do Sentry (`replayIntegration`, `@sentry-internal/replay`, `replaysSessionSampleRate`) | §8.9: replay vazaria o que a pessoa vê e toca (I11) | ESLint (import, chamada e opção de config) e dependency-cruiser |
+| Redis, pgvector, banco de grafo | §8.1 | revisão de PR |
+
+### Offline (Serwist) e plano B
+
+O service worker (Serwist) entra em E5. O Next 16 usa Turbopack no build por padrão (o build de E1 já roda assim), e a integração clássica `@serwist/next` é um plugin de webpack. Em E5, confirmar se a versão vigente do Serwist suporta Turbopack. Se não suportar, plano B, em ordem:
+
+1. Rodar o build de produção com webpack (`next build --webpack`) só se o Serwist exigir, medindo o tempo de build.
+2. Escrever o service worker à mão (`app/sw.ts` compilado à parte), com precache do app shell e das rotas estáticas de `(learn)`. O app shell é pequeno, e o comportamento offline exigido (I10, §8.6) cabe num worker escrito à mão.
+
+### Middleware
+
+No Next 16 o arquivo `middleware.ts` foi renomeado para `proxy.ts` (o antigo nome ainda funciona, com aviso de depreciação). A regra de §8.6 item 7 vale para o arquivo que existir: o `matcher` exclui as rotas de `(learn)`, `/packs/*` e `/audio/*`. A E1 não criou nenhum dos dois, porque ainda não há sessão nem autenticação; ele entra com a autenticação (E5/E7), junto com o teste de §8.6.
+
+### Cadeia de suprimentos
+
+- `minimumReleaseAge: 10080`: o pnpm só instala versões com pelo menos 7 dias. Exceção vai em `minimumReleaseAgeExclude`, com versão exata, motivo e data de remoção.
+- `strictDepBuilds: true` com `allowBuilds` explícito: nenhum script de instalação de dependência roda sem estar listado. Hoje todos estão desligados (`esbuild`, `sharp`, `@tailwindcss/oxide`, `unrs-resolver`), porque os binários vêm pré-compilados.
+- `strictPeerDependencies: true`.
+- `catalogs` para as versões compartilhadas.
+- **gitleaks** (`.gitleaks.toml`, regras padrão + allowlist comentada) no job `secrets` do CI, sobre todo o histórico. O repositório é público: segredo que entrou no histórico está vazado, mesmo se apagado depois.
+- **knip** (`knip.jsonc`) no CI: dependências, arquivos e exports mortos. As duas exceções atuais (camada `application` ainda vazia e `zod` antes de E4) têm comentário com a condição de remoção.
+
+### CI
+
+`.github/workflows/ci.yml`, com actions fixadas por SHA:
+
+- `secrets`: gitleaks.
+- `verify`: `pnpm install --frozen-lockfile`, `lint`, `typecheck`, `test`, `build`, `knip`.
+- `e2e`: instala o Chromium do Playwright e roda `pnpm test:e2e` (smoke da página inicial).
+- Testes com Postgres real (`test:integration`) entram em E2, com serviço de Postgres no job.
+
+### Deploy na Vercel
+
+- Projeto de monorepo: **Root Directory = `apps/web`**, framework Next.js, sem `vercel.json`. A Vercel detecta o Turborepo e roda o build só do app e das suas dependências.
+- **Ignored Build Step**: `npx turbo-ignore`, para não gerar deploy quando o commit não afeta `apps/web` nem suas dependências.
+- **Remote Cache**: `npx turbo login` e `npx turbo link` na máquina do fundador; no GitHub, segredo `TURBO_TOKEN` e variável `TURBO_TEAM` (o CI já os lê; vazios, o build só roda sem cache remoto).
+- Região de funções `gru1`, plano Pro (§8.1).
+- **Deployment Protection** ligada em todos os previews (N15).
+- **Neon**: integração Neon–Vercel com branch de preview criado a partir de um branch-pai **`preview-base`** que contém só o seed determinístico, nunca o branch de produção (RF-37).
+
+## Regras e invariantes
+
+- Toda versão de dependência é exata ou vem de um catálogo; nada com menos de 7 dias sem exceção registrada.
+- `pnpm i && pnpm build && pnpm test && pnpm lint && pnpm typecheck` passa numa máquina limpa e no CI.
+- Nenhum pacote de domínio tem etapa de build; o código-fonte TypeScript é a API.
+- Pacote excluído não aparece em nenhum `package.json` (teste `tests/architecture/forbidden-dependencies.test.ts`) nem em import (ESLint e dependency-cruiser).
+- Nenhum script de instalação roda sem estar em `allowBuilds`.
+
+## Pendências do fundador (exigem credenciais)
+
+Nada disto foi configurado na E1:
+
+1. Criar o projeto na Vercel (Root Directory `apps/web`, região `gru1`, plano Pro), ligar a Deployment Protection dos previews e configurar `npx turbo-ignore` como Ignored Build Step.
+2. Ligar o Remote Cache (`npx turbo login`, `npx turbo link`) e cadastrar `TURBO_TOKEN` e `TURBO_TEAM` no GitHub.
+3. Criar o projeto no Neon (região São Paulo, se disponível), o branch-pai `preview-base` com o seed de E2 e a integração Neon–Vercel apontando os previews para ele.
+4. Conferir na Vercel que o preview abre a página "Evolum em construção" (último critério de "pronto" de E1).
+
+## Justificativa
+
+O padrão oficial do Turborepo é o que a Vercel documenta e mantém: o Remote Cache, o `turbo-ignore` e o deploy de monorepo funcionam sem configuração extra. Pacotes Just-in-Time eliminam builds intermediários sem perder a fronteira física entre domínios. As regras de cadeia de suprimentos reduzem o risco de pacote comprometido recém-publicado e de script de instalação malicioso, e o gitleaks protege um repositório público.

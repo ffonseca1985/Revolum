@@ -1,0 +1,33 @@
+{
+  "name": "@evolum/db",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Shared kernel: database connection, transaction runner, the single migration chain and roles. Holds no tables.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "lint": "eslint . --max-warnings 0",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "db:up": "docker compose -f docker-compose.yml up -d --wait",
+    "db:down": "docker compose -f docker-compose.yml down",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "node src/migrate.ts"
+  },
+  "dependencies": {
+    "drizzle-orm": "catalog:drizzle",
+    "pg": "catalog:drizzle"
+  },
+  "devDependencies": {
+    "@evolum/eslint-config": "workspace:*",
+    "@evolum/typescript-config": "workspace:*",
+    "@types/node": "catalog:tooling",
+    "@types/pg": "catalog:drizzle",
+    "drizzle-kit": "catalog:drizzle",
+    "eslint": "catalog:tooling",
+    "typescript": "catalog:tooling",
+    "vitest": "catalog:test"
+  }
+}

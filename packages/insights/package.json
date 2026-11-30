@@ -1,0 +1,29 @@
+{
+  "name": "@evolum/insights",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Insights bounded context: app events and aggregate queries (E15). Owns the PostgreSQL schema `insights`.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./domain": "./src/domain/index.ts",
+    "./ports": "./src/ports/index.ts",
+    "./composition": "./src/composition.ts"
+  },
+  "scripts": {
+    "lint": "eslint . --max-warnings 0",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@evolum/db": "workspace:*",
+    "drizzle-orm": "catalog:drizzle"
+  },
+  "devDependencies": {
+    "@evolum/eslint-config": "workspace:*",
+    "@evolum/typescript-config": "workspace:*",
+    "eslint": "catalog:tooling",
+    "typescript": "catalog:tooling",
+    "vitest": "catalog:test"
+  }
+}

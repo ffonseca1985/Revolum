@@ -1,0 +1,19 @@
+# Local PostgreSQL for development (and CI integration tests from E2). Production runs on Neon.
+services:
+  postgres:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_USER: evolum
+      POSTGRES_PASSWORD: evolum
+      POSTGRES_DB: evolum
+    ports:
+      - "5432:5432"
+    volumes:
+      - evolum-pg:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U evolum -d evolum"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+volumes:
+  evolum-pg:

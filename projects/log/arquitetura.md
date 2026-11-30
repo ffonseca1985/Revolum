@@ -1,3 +1,5 @@
+> Substituído por docs/product/prd.md em 29/11/2026. Não use este arquivo como instrução de construção.
+
 # EVOLUM — Fundação tecnológica
 
 Atue como arquiteto de software sênior, engenheiro full-stack e especialista em EdTech, gamificação, inteligência artificial e desenvolvimento de produtos digitais.

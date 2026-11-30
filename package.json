@@ -1,0 +1,33 @@
+{
+  "name": "evolum",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "test": "turbo run test test:architecture",
+    "test:integration": "turbo run test:integration",
+    "test:e2e": "turbo run test:e2e",
+    "lint": "turbo run lint lint:deps",
+    "typecheck": "turbo run typecheck typecheck:root",
+    "knip": "knip",
+    "test:architecture": "vitest run --dir tests",
+    "lint:deps": "depcruise apps packages --config .dependency-cruiser.cjs",
+    "typecheck:root": "tsc --noEmit -p tsconfig.json"
+  },
+  "devDependencies": {
+    "@evolum/eslint-config": "workspace:*",
+    "@evolum/typescript-config": "workspace:*",
+    "@types/node": "catalog:tooling",
+    "dependency-cruiser": "18.9.0",
+    "knip": "6.48.0",
+    "turbo": "2.11.13",
+    "typescript": "catalog:tooling",
+    "vitest": "catalog:test"
+  },
+  "packageManager": "pnpm@10.34.7",
+  "engines": {
+    "node": ">=24 <25",
+    "pnpm": ">=10 <11"
+  }
+}

@@ -1,0 +1,18 @@
+# Secret scan. The repository is public: a leaked key is a leaked key, even after a later commit removes it.
+# Runs in CI (.github/workflows/ci.yml, job "secrets") over the full git history.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Evolum allowlist. Every entry says why it is not a secret."
+paths = [
+  '''(^|/)node_modules/''',
+  '''(^|/)\.next/''',
+  '''(^|/)\.turbo/''',
+  '''pnpm-lock\.yaml$''',
+]
+regexTarget = "match"
+regexes = [
+  # Local-only development credentials of packages/db/docker-compose.yml; they open only a container on localhost.
+  '''postgres://evolum:evolum@localhost''',
+]
