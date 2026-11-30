@@ -64,3 +64,9 @@ Nome: ______________________________________
 Assinatura: ______________________________________
 
 Data: ____/____/________
+
+## Atualização de 29/11/2026 (noite)
+
+- **Nomes dos Revisores públicos: autorizado pelo fundador.** `content/reviewers.yaml` pode conter nome, conta do GitHub e domínio de cada Revisor. Cada Revisor deve ser informado disso e consentir ao aceitar o papel.
+- **Orçamento e data do primeiro uso real (F-12):** o fundador decide em 30/11/2026.
+- **Credo de base da declaração de fé (F-13):** em decisão; recomendação do assistente: Credo Apostólico.
