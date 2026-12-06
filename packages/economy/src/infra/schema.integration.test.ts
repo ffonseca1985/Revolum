@@ -104,7 +104,7 @@ describe("economy constraints", () => {
         for (let i = 0; i < 2; i++) {
           await tx.execute(sql`
             INSERT INTO economy.reward_grant (user_id, id, rule_code, rule_version, subject_id, period_key, source_event_id)
-            VALUES (${userId}, ${uuidv7()}, 'review_done', 1, 'troco.completar', '2026-12-01', ${uuidv7()})`);
+            VALUES (${userId}, ${uuidv7()}, 'review_done', 1, 'troco_completar', '2026-12-01', ${uuidv7()})`);
         }
       }),
     );

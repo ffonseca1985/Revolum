@@ -41,13 +41,13 @@ INSERT INTO content.path (id, code, title, created_at) VALUES
 ON CONFLICT DO NOTHING;
 
 INSERT INTO content.competency (id, code, axis, label_pt, reviewable, created_at) VALUES
-  ('01930000-0000-7000-8000-000000000211', 'troco.completar', 'M', 'Troco', true, '2026-11-01T00:00:00Z'),
-  ('01930000-0000-7000-8000-000000000212', 'desconto.dez', 'M', 'Desconto de 10%', true, '2026-11-01T00:00:00Z')
+  ('01930000-0000-7000-8000-000000000211', 'troco_completar', 'M', 'Troco', true, '2026-11-01T00:00:00Z'),
+  ('01930000-0000-7000-8000-000000000212', 'porcentagem_ancora', 'M', 'Desconto de 10%', true, '2026-11-01T00:00:00Z')
 ON CONFLICT DO NOTHING;
 
 INSERT INTO content.item_template (id, code, version, competency_id, level, generator_key, code_hash, created_at) VALUES
-  ('01930000-0000-7000-8000-000000000221', 'troco.completar', 1, '01930000-0000-7000-8000-000000000211', 'N0', 'troco.completar', 'seed-hash-troco-1', '2026-11-01T00:00:00Z'),
-  ('01930000-0000-7000-8000-000000000222', 'desconto.dez', 1, '01930000-0000-7000-8000-000000000212', 'N1', 'desconto.dez', 'seed-hash-desconto-1', '2026-11-01T00:00:00Z')
+  ('01930000-0000-7000-8000-000000000221', 'troco_completar', 1, '01930000-0000-7000-8000-000000000211', 'N0', 'troco_completar', 'seed-hash-troco-1', '2026-11-01T00:00:00Z'),
+  ('01930000-0000-7000-8000-000000000222', 'porcentagem_ancora', 1, '01930000-0000-7000-8000-000000000212', 'N1', 'porcentagem_ancora', 'seed-hash-desconto-1', '2026-11-01T00:00:00Z')
 ON CONFLICT DO NOTHING;
 
 INSERT INTO content.lesson_version (id, path_id, day_number, kind, content_hash, regime, confessional, axes, competency_ids, knowledge_item_count, short_slots, pack_url, imported_at) VALUES
@@ -58,9 +58,9 @@ INSERT INTO content.lesson_version (id, path_id, day_number, kind, content_hash,
 ON CONFLICT DO NOTHING;
 
 INSERT INTO content.lesson_slot (lesson_version_id, slot, item_type, activity_kind, competency_id, source, template_code, template_version, assessment_role) VALUES
-  ('01930000-0000-7000-8000-000000000231', 1, 'numeric', 'knowledge', '01930000-0000-7000-8000-000000000211', 'template', 'troco.completar', 1, 'pre'),
-  ('01930000-0000-7000-8000-000000000231', 2, 'numeric', 'knowledge', '01930000-0000-7000-8000-000000000211', 'template', 'troco.completar', 1, 'none'),
-  ('01930000-0000-7000-8000-000000000231', 3, 'choice', 'knowledge', '01930000-0000-7000-8000-000000000212', 'template', 'desconto.dez', 1, 'none')
+  ('01930000-0000-7000-8000-000000000231', 1, 'numeric', 'knowledge', '01930000-0000-7000-8000-000000000211', 'template', 'troco_completar', 1, 'pre'),
+  ('01930000-0000-7000-8000-000000000231', 2, 'numeric', 'knowledge', '01930000-0000-7000-8000-000000000211', 'template', 'troco_completar', 1, 'none'),
+  ('01930000-0000-7000-8000-000000000231', 3, 'choice', 'knowledge', '01930000-0000-7000-8000-000000000212', 'template', 'porcentagem_ancora', 1, 'none')
 ON CONFLICT DO NOTHING;
 
 INSERT INTO content.mission (id, code, path_id, day_number, created_at) VALUES
@@ -96,9 +96,9 @@ INSERT INTO learning.attempt (id, user_id, lesson_version_id, kind, variant, sta
 ON CONFLICT DO NOTHING;
 
 INSERT INTO learning.answer (attempt_id, slot, purpose, competency_id, item_ref, seed, response_raw, response_normalized, dont_know, is_correct, error_code, assessment_role) VALUES
-  ('01930000-0000-7000-8000-000000000321', 1, 'core', '01930000-0000-7000-8000-000000000211', 'troco.completar@1', 4294967295, 'R$ 2,50', '2.50', false, true, NULL, 'pre'),
-  ('01930000-0000-7000-8000-000000000321', 2, 'core', '01930000-0000-7000-8000-000000000211', 'troco.completar@1', 2147483648, '3', '3', false, false, 'subtraiu_em_vez_de_somar', 'none'),
-  ('01930000-0000-7000-8000-000000000321', 3, 'core', '01930000-0000-7000-8000-000000000212', 'desconto.dez@1', 12345, '', NULL, true, false, NULL, 'none')
+  ('01930000-0000-7000-8000-000000000321', 1, 'core', '01930000-0000-7000-8000-000000000211', 'troco_completar@1', 4294967295, 'R$ 2,50', '2.50', false, true, NULL, 'pre'),
+  ('01930000-0000-7000-8000-000000000321', 2, 'core', '01930000-0000-7000-8000-000000000211', 'troco_completar@1', 2147483648, '3', '3', false, false, 'subtraiu_em_vez_de_somar', 'none'),
+  ('01930000-0000-7000-8000-000000000321', 3, 'core', '01930000-0000-7000-8000-000000000212', 'porcentagem_ancora@1', 12345, '', NULL, true, false, NULL, 'none')
 ON CONFLICT DO NOTHING;
 
 INSERT INTO learning.competency_state (user_id, competency_id, correct_days, mastered_at, interval_step, next_review_on) VALUES

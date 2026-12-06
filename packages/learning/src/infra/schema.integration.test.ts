@@ -33,7 +33,7 @@ describe("learning.answer.seed (RN-24)", () => {
         slot: 99,
         purpose: "review",
         competencyId,
-        itemRef: "troco.completar@1",
+        itemRef: "troco_completar@1",
         seed: 4294967295,
         responseRaw: "R$ 2,50",
         isCorrect: true,
@@ -54,7 +54,7 @@ describe("learning.answer.seed (RN-24)", () => {
           INSERT INTO learning.attempt (id, user_id, kind, started_at, completed_at, origin) VALUES (${attemptId}, ${userId}, 'review', now(), now(), 'online')`);
         await tx.execute(sql`
           INSERT INTO learning.answer (attempt_id, slot, purpose, competency_id, item_ref, seed, response_raw, is_correct)
-          VALUES (${attemptId}, 99, 'review', ${competencyId}, 'troco.completar@1', 4294967296, '1', false)`);
+          VALUES (${attemptId}, 99, 'review', ${competencyId}, 'troco_completar@1', 4294967296, '1', false)`);
       }),
     );
     expect(state).toBe(SQLSTATE.checkViolation);
