@@ -91,9 +91,7 @@ test.describe("Check-in (RF-24)", () => {
 
 test.describe("Sair agora (RF-25)", () => {
   test("goes to a neutral screen and Back does not return to the crisis (CA1)", async ({ page }) => {
-    await page.goto("/");
-    await page.getByRole("link", { name: "Começar agora" }).click();
-    await expect(page).toHaveURL(/\/today$/);
+    await page.goto("/today");
     await page.getByRole("link", { name: "Eu" }).click();
     await expect(page).toHaveURL(/\/me$/);
     await page.getByRole("button", { name: "Estou pensando em me machucar ou não quero mais viver" }).click();

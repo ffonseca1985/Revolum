@@ -1,0 +1,67 @@
+import { expect, type Page } from "@playwright/test";
+
+/** Waits until the service worker controls the page and the packs are kept on the device (RF-30). */
+export async function waitForOfflineReady(page: Page) {
+  await page.evaluate(async () => {
+    await navigator.serviceWorker.ready;
+  });
+  await expect.poll(() => page.evaluate(() => Boolean(navigator.serviceWorker.controller)), { timeout: 20_000 }).toBe(true);
+  await expect
+    .poll(async () => page.evaluate(async () => (await (await caches.open("evolum-packs-v1")).keys()).length), { timeout: 20_000 })
+    .toBeGreaterThan(1);
+}
+
+/** Entry: 18+ declaration and onboarding screen 1 (skipped). */
+export async function declareAndSkipOnboarding(page: Page) {
+  await page.getByRole("button", { name: "Tenho 18 anos ou mais" }).click();
+  await expect(page.getByRole("heading", { name: "Como prefere aprender?" })).toBeVisible();
+  await page.getByRole("button", { name: "Pular" }).click();
+  await expect(page.getByRole("heading", { name: "Como prefere aprender?" })).toBeHidden();
+}
+
+/** Plays one step of the lesson core with "Não sei" on every knowledge item. Returns false at the end. */
+export async function playStep(page: Page): Promise<boolean> {
+  const main = page.getByRole("main");
+  const done = main.getByRole("heading", { name: "Lição concluída" });
+  const dontKnow = main.getByRole("button", { name: "Não sei" });
+  const next = main.getByRole("button", { name: "Continuar" });
+  const discernment = main.getByRole("group", { name: "Escolha uma opção" });
+  await expect(done.or(dontKnow).or(next).or(discernment).first()).toBeVisible();
+  if (await done.isVisible()) return false;
+  if (await dontKnow.isVisible()) {
+    await dontKnow.click();
+    await main.getByRole("button", { name: "Seguir" }).click();
+  } else if (await discernment.isVisible()) {
+    await discernment.getByRole("button").first().click();
+    await main.getByRole("button", { name: "Seguir" }).click();
+  } else {
+    await next.click();
+  }
+  return true;
+}
+
+export async function playUntilEnd(page: Page) {
+  for (let i = 0; i < 40 && (await playStep(page)); i++);
+  await expect(page.getByRole("heading", { name: "Lição concluída" })).toBeVisible();
+}
+
+/** Reads a whole object store of a profile database (test only). */
+export function readProfileStore(page: Page, storeName: string): Promise<unknown[]> {
+  return page.evaluate(async (name) => {
+    const open = (db: string) =>
+      new Promise<IDBDatabase>((resolve, reject) => {
+        const req = indexedDB.open(db);
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    const all = <T,>(req: IDBRequest<T>) =>
+      new Promise<T>((resolve, reject) => {
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    const meta = await open("evolum-meta");
+    const id = await all(meta.transaction("session_state").objectStore("session_state").get("active_profile_id"));
+    const db = await open(`evolum-profile-${String(id)}`);
+    return all(db.transaction(name).objectStore(name).getAll());
+  }, storeName);
+}

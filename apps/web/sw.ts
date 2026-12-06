@@ -3,13 +3,15 @@
 import { defaultCache } from "@serwist/turbopack/worker";
 import type { PrecacheEntry, SerwistGlobalConfig } from "serwist";
 import { Serwist } from "serwist";
+import { MANIFEST_URL, PACK_CACHE, packUrl } from "./lib/packs/cache-name";
 
 /*
  * Service worker (Serwist). Precaches the app shell: every static page of the shell, including the
  * help overlay that lives in its JavaScript (I10, RN-60), and the build's static assets.
  * Bundled by app/serwist/[path]/route.ts; type-checked by tsconfig.sw.json (webworker lib).
  *
- * TODO(E6): precache every published pack listed in /packs/manifest.json (RF-30); never delete opened packs.
+ * Packs (RF-30): on install, every published pack listed in /packs/manifest.json goes into its own cache, which no
+ * update ever deletes (CA3). The app keeps that cache current too (lib/packs/pack-client.ts).
  */
 
 declare global {
@@ -37,5 +39,28 @@ const serwist = new Serwist({
     ],
   },
 });
+
+/** RF-30: keeps the manifest and every published pack. Without network the app fetches them later. */
+async function keepPublishedPacks(): Promise<void> {
+  try {
+    const cache = await caches.open(PACK_CACHE);
+    const response = await fetch(MANIFEST_URL, { credentials: "omit", cache: "no-cache" });
+    if (!response.ok) return;
+    const manifest = (await response.clone().json()) as { days?: Record<string, string> };
+    await cache.put(MANIFEST_URL, response);
+    await Promise.all(
+      Object.values(manifest.days ?? {}).map(async (hash) => {
+        const url = packUrl(hash);
+        if (await cache.match(url)) return;
+        const pack = await fetch(url, { credentials: "omit" });
+        if (pack.ok) await cache.put(url, pack);
+      }),
+    );
+  } catch {
+    // Offline install: nothing to do.
+  }
+}
+
+self.addEventListener("install", (event) => event.waitUntil(keepPublishedPacks()));
 
 serwist.addEventListeners();

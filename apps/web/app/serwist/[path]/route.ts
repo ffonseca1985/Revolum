@@ -18,4 +18,6 @@ export const { dynamic, dynamicParams, revalidate, generateStaticParams, GET } =
   swSrc: "sw.ts",
   useNativeEsbuild: true,
   additionalPrecacheEntries: SHELL_PAGES.map((url) => ({ url, revision })),
+  // Packs live in their own cache (sw.ts): Serwist's precache would delete an old pack on update (RF-30 CA3).
+  globIgnores: ["public/packs/**"],
 });

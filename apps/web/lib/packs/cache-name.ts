@@ -1,0 +1,7 @@
+/**
+ * Cache Storage bucket of the packs and their manifest (RF-30), shared by the service worker and the app.
+ * Separate from Serwist's precache, so an app update never deletes a pack already kept (CA3).
+ */
+export const PACK_CACHE = "evolum-packs-v1";
+export const MANIFEST_URL = "/packs/manifest.json";
+export const packUrl = (hash: string) => `/packs/${hash}.json`;

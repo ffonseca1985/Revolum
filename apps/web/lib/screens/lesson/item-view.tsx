@@ -1,0 +1,208 @@
+"use client";
+
+import { Button } from "@evolum/ui/button";
+import { Feedback } from "@evolum/ui/feedback";
+import { Option } from "@evolum/ui/option";
+import { useId, useState, type FormEvent } from "react";
+import type { FirstAnswer } from "../../local/profile-db";
+import { answerLabel, explanationOf, firstAnswer, gradePlayable, type PlayableItem, type Verdict } from "./playable";
+
+type Gradable = Exclude<PlayableItem, { kind: "discernment" }>;
+
+type Outcome = { readonly kind: "verdict"; readonly verdict: Verdict } | { readonly kind: "dont_know" };
+
+export interface ItemViewProps {
+  readonly item: Gradable;
+  /** Receives the first answer of the slot (RN-28). Absent: nothing is recorded (História comprehension). */
+  readonly onFirstAnswer?: (answer: FirstAnswer) => void;
+  /** The slot already has its first answer (resumed): a new answer is only local. */
+  readonly answered: boolean;
+  readonly onNext: () => void;
+}
+
+/**
+ * One knowledge item (RF-11): answer, "Não sei", feedback announced politely (CA4), "Tentar de novo" with the same
+ * instance and only locally (CA2), "Seguir". No timer (I27, CA5).
+ */
+export function ItemView({ item, onFirstAnswer, answered, onNext }: ItemViewProps) {
+  const [response, setResponse] = useState("");
+  const [truth, setTruth] = useState<"true" | "false" | null>(null);
+  const [reason, setReason] = useState<number | null>(null);
+  const [sequence, setSequence] = useState<number[]>([]);
+  const [outcome, setOutcome] = useState<Outcome | null>(null);
+  const [unreadable, setUnreadable] = useState(false);
+  const [recorded, setRecorded] = useState(answered);
+  const inputId = useId();
+
+  const type = item.kind === "generated" ? item.instance.itemType : item.item.item_type;
+  const prompt = item.kind === "generated" ? item.instance.prompt : item.item.prompt;
+  const locked = outcome !== null;
+
+  const record = (raw: string | null, verdict: Verdict | null) => {
+    if (recorded) return;
+    setRecorded(true);
+    onFirstAnswer?.(firstAnswer(item, raw, verdict));
+  };
+
+  const raw = (): string | null => {
+    if (type === "true_false_reason") return truth !== null && reason !== null ? `${truth}|${reason}` : null;
+    if (type === "sequence") return sequence.length === (item.kind === "authored" ? item.order.length : 0) ? sequence.join(",") : null;
+    return response.trim() === "" ? null : response;
+  };
+
+  const submit = (event?: FormEvent) => {
+    event?.preventDefault();
+    const value = raw();
+    if (value === null || locked) return;
+    const verdict = gradePlayable(item, value);
+    if (!verdict) {
+      setUnreadable(true);
+      return;
+    }
+    setUnreadable(false);
+    record(value, verdict);
+    setOutcome({ kind: "verdict", verdict });
+  };
+
+  const dontKnow = () => {
+    if (locked) return;
+    record(null, null);
+    setOutcome({ kind: "dont_know" });
+  };
+
+  const tryAgain = () => {
+    setResponse("");
+    setTruth(null);
+    setReason(null);
+    setSequence([]);
+    setOutcome(null);
+  };
+
+  return (
+    <form className="flex flex-col gap-5" onSubmit={submit}>
+      <h2 className="text-2xl font-semibold leading-snug whitespace-pre-line">{prompt}</h2>
+
+      {type === "numeric" ? (
+        <div className="flex flex-col gap-2">
+          <label htmlFor={inputId} className="text-lg">
+            Sua resposta
+          </label>
+          <input
+            id={inputId}
+            inputMode="decimal"
+            autoComplete="off"
+            value={response}
+            disabled={locked}
+            onChange={(e) => setResponse(e.target.value)}
+            aria-describedby={unreadable ? `${inputId}-hint` : undefined}
+            className="min-h-touch rounded-xl border-2 border-line bg-surface px-4 py-3 text-xl"
+          />
+          {unreadable ? (
+            <p id={`${inputId}-hint`} className="text-lg">
+              Escreva só o número. Por exemplo: 6,50.
+            </p>
+          ) : null}
+        </div>
+      ) : null}
+
+      {type === "choice" ? (
+        <div role="group" aria-label="Escolha uma resposta" className="flex flex-col gap-2">
+          {(item.kind === "generated" ? item.instance.options : (item.item.options ?? []).map((label, index) => ({ value: String(index), label }))).map((option) => (
+            <Option key={option.value} selected={response === option.value} disabled={locked} onClick={() => setResponse(option.value)}>
+              {option.label}
+            </Option>
+          ))}
+        </div>
+      ) : null}
+
+      {type === "true_false_reason" && item.kind === "authored" ? (
+        <>
+          <div role="group" aria-label="Verdadeiro ou falso?" className="flex flex-col gap-2">
+            <Option selected={truth === "true"} disabled={locked} onClick={() => setTruth("true")}>
+              Verdadeiro
+            </Option>
+            <Option selected={truth === "false"} disabled={locked} onClick={() => setTruth("false")}>
+              Falso
+            </Option>
+          </div>
+          <p className="text-lg font-semibold">Por quê?</p>
+          <div role="group" aria-label="Por quê?" className="flex flex-col gap-2">
+            {(item.item.reasons ?? []).map((text, index) => (
+              <Option key={text} selected={reason === index} disabled={locked} onClick={() => setReason(index)}>
+                {text}
+              </Option>
+            ))}
+          </div>
+        </>
+      ) : null}
+
+      {type === "sequence" && item.kind === "authored" ? (
+        <div className="flex flex-col gap-3">
+          <p className="text-lg">Toque nos passos na ordem certa.</p>
+          {sequence.length > 0 ? (
+            <ol className="flex list-decimal flex-col gap-1 pl-6 text-lg">
+              {sequence.map((step) => (
+                <li key={step}>{item.item.steps?.[step]}</li>
+              ))}
+            </ol>
+          ) : null}
+          <div role="group" aria-label="Passos" className="flex flex-col gap-2">
+            {item.order
+              .filter((step) => !sequence.includes(step))
+              .map((step) => (
+                <Option key={step} disabled={locked} onClick={() => setSequence([...sequence, step])}>
+                  {item.item.steps?.[step]}
+                </Option>
+              ))}
+          </div>
+          {sequence.length > 0 && !locked ? (
+            <Button variant="quiet" onClick={() => setSequence([])}>
+              Recomeçar a ordem
+            </Button>
+          ) : null}
+        </div>
+      ) : null}
+
+      {!locked ? (
+        <div className="flex flex-col gap-3">
+          <Button type="submit" fullWidth disabled={raw() === null}>
+            Responder
+          </Button>
+          <Button variant="secondary" fullWidth onClick={dontKnow}>
+            Não sei
+          </Button>
+        </div>
+      ) : null}
+
+      {outcome?.kind === "verdict" && outcome.verdict.correct ? (
+        <Feedback kind="correct" title="Isso mesmo.">
+          <p>{outcome.verdict.explanation}</p>
+        </Feedback>
+      ) : null}
+      {outcome?.kind === "verdict" && !outcome.verdict.correct ? (
+        <Feedback kind="incorrect" title="Ainda não. Veja por quê:">
+          <p>{outcome.verdict.explanation}</p>
+        </Feedback>
+      ) : null}
+      {outcome?.kind === "dont_know" ? (
+        <Feedback kind="info" title="Tudo bem. Veja como se faz:">
+          <p>{explanationOf(item)}</p>
+          <p className="mt-2 font-semibold">Resposta: {answerLabel(item)}</p>
+        </Feedback>
+      ) : null}
+
+      {locked ? (
+        <div className="flex flex-col gap-3">
+          {outcome.kind === "verdict" && !outcome.verdict.correct ? (
+            <Button variant="secondary" fullWidth onClick={tryAgain}>
+              Tentar de novo
+            </Button>
+          ) : null}
+          <Button fullWidth onClick={onNext}>
+            Seguir
+          </Button>
+        </div>
+      ) : null}
+    </form>
+  );
+}

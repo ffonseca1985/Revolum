@@ -1,0 +1,62 @@
+"use client";
+
+import type { PackMission } from "@evolum/content/domain";
+import { Button } from "@evolum/ui/button";
+import { Card } from "@evolum/ui/card";
+import { Feedback } from "@evolum/ui/feedback";
+import { useState } from "react";
+import { markMission } from "../../local/attempts";
+import type { MissionStatus } from "../../local/profile-db";
+
+const REPLIES: Record<MissionStatus, string> = {
+  fiz: "Que bom que você fez.",
+  tentei: "Que bom que você tentou. Tentar já conta.",
+  nao_deu: "Tudo bem. A missão continua aqui quando quiser.",
+};
+
+/**
+ * Missão do Dia (RF-15): what, when and how long, with the no-cost variant just below and the same prominence (I21).
+ * [Fiz] [Tentei] [Não deu desta vez]: no XP ever, no loss, no guilt (CA2, CA3). The person may also mark it later.
+ */
+export function MissionView({ profileId, dayNumber, mission, onNext }: { profileId: string; dayNumber: number; mission: PackMission; onNext: () => void }) {
+  const [status, setStatus] = useState<MissionStatus | null>(null);
+  const details = [mission.when, mission.duration_minutes ? `Leva uns ${mission.duration_minutes} minutos.` : null].filter(Boolean).join(" · ");
+
+  const mark = async (choice: MissionStatus) => {
+    setStatus(choice);
+    await markMission(profileId, mission.code, dayNumber, choice);
+  };
+
+  return (
+    <div className="flex flex-col gap-5">
+      <h2 className="text-2xl font-semibold">Missão do Dia</h2>
+      <Card>
+        <p className="text-xl">{mission.main.text}</p>
+        {details ? <p className="text-lg text-muted">{details}</p> : null}
+      </Card>
+      <Card>
+        <p className="text-lg font-semibold">Sem gastar e sem sair de casa</p>
+        <p className="text-xl">{mission.variants.no_cost.text}</p>
+      </Card>
+      {status ? (
+        <Feedback kind="info" title={REPLIES[status]} />
+      ) : (
+        <div role="group" aria-label="Como foi a missão?" className="flex flex-col gap-3">
+          <p className="text-lg">Quando fizer, conte aqui. Pode ser depois.</p>
+          <Button variant="secondary" fullWidth onClick={() => void mark("fiz")}>
+            Fiz
+          </Button>
+          <Button variant="secondary" fullWidth onClick={() => void mark("tentei")}>
+            Tentei
+          </Button>
+          <Button variant="secondary" fullWidth onClick={() => void mark("nao_deu")}>
+            Não deu desta vez
+          </Button>
+        </div>
+      )}
+      <Button fullWidth onClick={onNext}>
+        {status ? "Continuar" : "Marcar depois"}
+      </Button>
+    </div>
+  );
+}

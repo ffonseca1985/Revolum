@@ -63,7 +63,10 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm --filter @evolum/web exec playwright install --with-deps chromium
+      # Preview build: Day 1 is still draft, and the E2E play it (RF-37). Production builds never include drafts.
       - run: pnpm test:e2e
+        env:
+          EVOLUM_INCLUDE_DRAFT: "1"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         if: ${{ failure() }}
         with:

@@ -1,0 +1,68 @@
+"use client";
+
+import { buttonClassName } from "@evolum/ui/button";
+import { Card } from "@evolum/ui/card";
+import Link from "next/link";
+import { useEffect, useState } from "react";
+import { learnerOverview, type LearnerOverview } from "../../local/day-states";
+import { useActiveProfile } from "../../local/use-active-profile";
+import { loadPublishedDays } from "../../packs/pack-client";
+import { dayHref } from "../../path/days";
+
+/**
+ * Hoje (RF-08): neutral greeting, one big button to the suggested Day (RN-26), the Mission in progress.
+ * Never XP, lost days, delay or countdown (CA1, CA2).
+ */
+export function TodayScreen() {
+  const active = useActiveProfile();
+  const profileId = active.status === "ready" ? (active.profile?.profile_id ?? null) : undefined;
+  const [overview, setOverview] = useState<LearnerOverview | null>(null);
+
+  useEffect(() => {
+    if (profileId === undefined) return;
+    let alive = true;
+    void (async () => {
+      const result = await learnerOverview(profileId, await loadPublishedDays());
+      if (alive) setOverview(result);
+    })();
+    return () => {
+      alive = false;
+    };
+  }, [profileId]);
+
+  const suggested = overview?.days.find((d) => d.dayNumber === overview.suggested);
+  const missions = overview?.progress ? Object.entries(overview.progress.missions) : [];
+  const pending = missions.filter(([, mark]) => mark.status === null || mark.status === "nao_deu").sort(([, a], [, b]) => b.day_number - a.day_number)[0];
+  const pendingText = pending ? overview?.days.find((d) => d.dayNumber === pending[1].day_number)?.pack?.mission.main.text : undefined;
+
+  return (
+    <>
+      <h1 className="text-3xl font-semibold">Olá!</h1>
+      {overview === null ? null : suggested ? (
+        <Link href={dayHref(suggested.dayNumber)} className={buttonClassName("primary", true)}>
+          {suggested.state === "in_progress" ? "Continuar" : "Ir para"} o Dia {suggested.dayNumber}
+          {suggested.pack ? `: ${suggested.pack.title}` : ""}
+        </Link>
+      ) : overview.days.length === 0 ? (
+        <Card title="Os Dias estão sendo preparados">
+          <p className="text-lg">Quando o primeiro Dia ficar pronto, ele aparece aqui.</p>
+        </Card>
+      ) : (
+        <Card title="Você fez todos os Dias publicados">
+          <p className="text-lg">Novos Dias aparecem aqui quando ficarem prontos. Enquanto isso, você pode praticar na sua árvore.</p>
+        </Card>
+      )}
+      {pending && pendingText ? (
+        <Card title="Missão em andamento">
+          <p className="text-lg">{pendingText}</p>
+          <Link href={dayHref(pending[1].day_number)} className="text-lg text-primary underline underline-offset-4">
+            Contar como foi
+          </Link>
+        </Card>
+      ) : null}
+      <Card title="Seu ritmo">
+        <p className="text-lg">Aqui você vai ver em quantos dias praticou nesta semana.</p>
+      </Card>
+    </>
+  );
+}

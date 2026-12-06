@@ -4,8 +4,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "next dev --port 3000",
-    "build": "next build",
+    "dev": "node scripts/build-packs.ts --preview && next dev --port 3000",
+    "build": "node scripts/build-packs.ts && next build",
     "start": "next start",
     "lint": "eslint --max-warnings 0",
     "typecheck": "next typegen && tsc --noEmit && tsc --noEmit -p tsconfig.sw.json",
@@ -13,6 +13,9 @@
     "test:e2e": "playwright test"
   },
   "dependencies": {
+    "@evolum/economy": "workspace:*",
+    "@evolum/items": "workspace:*",
+    "@evolum/learning": "workspace:*",
     "@evolum/ui": "workspace:*",
     "@sentry/nextjs": "11.20.0",
     "@serwist/turbopack": "9.6.0",
@@ -25,6 +28,7 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
+    "@evolum/content": "workspace:*",
     "@evolum/eslint-config": "workspace:*",
     "@evolum/typescript-config": "workspace:*",
     "@playwright/test": "catalog:test",

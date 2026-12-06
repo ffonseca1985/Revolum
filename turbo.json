@@ -15,10 +15,14 @@
       ],
       "inputs": [
         "$TURBO_DEFAULT$",
-        ".env*"
+        ".env*",
+        "$TURBO_ROOT$/content/**",
+        "$TURBO_ROOT$/scripts/content-*.ts"
       ],
       "env": [
-        "NEXT_PUBLIC_*"
+        "NEXT_PUBLIC_*",
+        "EVOLUM_INCLUDE_DRAFT",
+        "VERCEL_ENV"
       ],
       "outputs": [
         ".next/**",

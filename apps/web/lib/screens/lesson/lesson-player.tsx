@@ -1,0 +1,131 @@
+"use client";
+
+import type { LessonPack } from "@evolum/content/domain";
+import { recordFirstAnswer, type LessonVariant } from "@evolum/learning/domain";
+import { Button } from "@evolum/ui/button";
+import { StepBar } from "@evolum/ui/step-bar";
+import { useMemo, useState } from "react";
+import { completeLesson, startLessonAttempt, type LessonOutcome } from "../../local/attempts";
+import { writeResume, type FirstAnswer, type LessonResume } from "../../local/profile-db";
+import { Listen } from "../../speech/listen";
+import { DiscernmentView } from "./discernment-view";
+import { ItemView } from "./item-view";
+import { MicrolessonScreen } from "./microlesson-screen";
+import { lessonSteps, toPlayable, type PlayableItem } from "./playable";
+
+export interface LessonPlayerProps {
+  readonly profileId: string;
+  readonly pack: LessonPack;
+  readonly contentHash: string;
+  readonly listen: boolean;
+  /** Where the person stopped (RF-10 CA4); ignored if the pack changed since. */
+  readonly resume: LessonResume | undefined;
+  readonly onComplete: (outcome: LessonOutcome) => void;
+}
+
+/**
+ * The lesson core (RF-10): "para que serve" → Microlesson → Prática → Revisão → end. Progress in steps, never in
+ * time (I27). Every step is saved, so closing the app and coming back returns to the same item.
+ */
+export function LessonPlayer({ profileId, pack, contentHash, listen, resume: saved, onComplete }: LessonPlayerProps) {
+  const [resume, setResume] = useState<LessonResume | null>(saved && saved.content_hash === contentHash ? saved : null);
+  const [finishing, setFinishing] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const lesson = pack.lesson;
+  const steps = useMemo(() => (resume ? lessonSteps(pack, resume.variant, resume.review !== null) : []), [pack, resume]);
+
+  if (!lesson) return null;
+
+  const save = (next: LessonResume) => {
+    setResume(next);
+    void writeResume(profileId, next);
+  };
+
+  const start = async (variant: LessonVariant) => save(await startLessonAttempt(profileId, pack, contentHash, variant));
+
+  if (!resume) {
+    return (
+      <div className="flex flex-col gap-5">
+        <section className="flex flex-col gap-3 rounded-2xl bg-primary-soft p-5">
+          <h2 className="text-xl font-semibold">Para que serve isso na sua vida</h2>
+          <p className="text-xl leading-relaxed">{lesson.purpose}</p>
+          {listen ? <Listen text={lesson.purpose} /> : null}
+        </section>
+        <Button fullWidth onClick={() => void start("full")}>
+          Começar a lição
+        </Button>
+        <Button variant="secondary" fullWidth onClick={() => void start("short")}>
+          Versão de 3 minutos
+        </Button>
+      </div>
+    );
+  }
+
+  const finish = async (current: LessonResume) => {
+    setFinishing(true);
+    try {
+      onComplete(await completeLesson(profileId, pack, current));
+    } catch {
+      setFailed(true);
+      setFinishing(false);
+    }
+  };
+
+  const next = () => {
+    const step = resume.step + 1;
+    if (step >= steps.length) void finish(resume);
+    else save({ ...resume, step });
+  };
+
+  const onFirstAnswer = (answer: FirstAnswer) => save({ ...resume, answers: recordFirstAnswer(resume.answers, answer.slot, answer) });
+
+  if (failed) {
+    return (
+      <div className="flex flex-col gap-4">
+        <p className="text-lg">Não conseguimos guardar neste celular agora. Tente de novo.</p>
+        <Button fullWidth onClick={() => void finish(resume)}>
+          Tentar de novo
+        </Button>
+      </div>
+    );
+  }
+
+  const current = steps[resume.step];
+  let body = null;
+  if (current?.type === "screen") {
+    body = <MicrolessonScreen key={current.screen.id} screen={current.screen} listen={listen} onNext={next} />;
+  } else if (current) {
+    const playable: PlayableItem | null =
+      current.type === "item"
+        ? toPlayable(current.item, resume.attempt_id, current.item.slot, "core")
+        : resume.review
+          ? toPlayable({ ...resume.review.source.item, slot: 99 }, resume.attempt_id, 99, "review")
+          : null;
+    if (!playable) {
+      body = (
+        <div className="flex flex-col gap-4">
+          <p className="text-lg">Este exercício não abriu neste celular. Siga para o próximo.</p>
+          <Button fullWidth onClick={next}>
+            Seguir
+          </Button>
+        </div>
+      );
+    } else if (playable.kind === "discernment") {
+      body = <DiscernmentView key={playable.slot} item={playable.item} onNext={next} />;
+    } else {
+      body = (
+        <>
+          {playable.purpose === "review" ? <p className="text-lg font-semibold text-primary">Revisão: para não esquecer</p> : null}
+          <ItemView key={playable.slot} item={playable} answered={playable.slot in resume.answers} onFirstAnswer={onFirstAnswer} onNext={next} />
+        </>
+      );
+    }
+  }
+
+  return (
+    <div className="flex flex-col gap-5">
+      <StepBar current={resume.step + 1} total={steps.length} />
+      {finishing ? <p role="status">Guardando neste celular…</p> : body}
+    </div>
+  );
+}

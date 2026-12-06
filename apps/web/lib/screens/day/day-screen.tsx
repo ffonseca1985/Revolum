@@ -1,22 +1,216 @@
 "use client";
 
+import type { LessonPack } from "@evolum/content/domain";
+import { Button, buttonClassName } from "@evolum/ui/button";
 import { Card } from "@evolum/ui/card";
+import Link from "next/link";
+import { useEffect, useState, type ReactNode } from "react";
+import { markRestDayDone, planReview, type LessonOutcome } from "../../local/attempts";
+import { localCalendarDay, uuidv7 } from "../../local/ids";
+import { requestPersistentStorageOnce } from "../../local/meta-db";
+import { readDaysDone, readProgress, readResume, type LessonResume, type ReviewPlan } from "../../local/profile-db";
+import { useActiveProfile } from "../../local/use-active-profile";
+import { loadManifest, loadPack } from "../../packs/pack-client";
+import { LessonEnd } from "../lesson/lesson-end";
+import { LessonPlayer } from "../lesson/lesson-player";
+import { ReviewSession } from "../lesson/review-session";
+import { AgeDeclaration } from "../start/age-declaration";
+import { applyFontSize } from "../start/font-size";
+import { OnboardingAfterLesson, OnboardingStart } from "../start/onboarding";
+import { MissionView } from "./mission-view";
+import { isStory, StoryView } from "./story-view";
+
+type Loaded =
+  | { readonly kind: "loading" }
+  | { readonly kind: "soon" }
+  | { readonly kind: "pack"; readonly pack: LessonPack; readonly hash: string; readonly resume: LessonResume | undefined; readonly done: boolean };
 
 /**
- * Screen of one Day (`/day/[n]`). E5 ships the empty shell: without a pack the Day shows "Em breve"
- * (RF-09 CA2 and CA3). A Day without a pack is not blocked: it does not exist yet.
- *
- * TODO(E6): look up the Day in the pack manifest stored on the device; when a pack exists, render the
- * lesson player here instead of the "Em breve" card. Lesson states (story, faith practice, check-in,
- * close the day) stay screen states of this route: never new segments, query strings or fragments (§8.6).
+ * Phases after the core. Screen states of this route: never a segment, query string or fragment (§8.6, RF-17 CA5).
+ */
+type Phase =
+  | { readonly kind: "core" }
+  | { readonly kind: "end"; readonly outcome: LessonOutcome }
+  | { readonly kind: "rest_review"; readonly plan: ReviewPlan }
+  | { readonly kind: "mission" }
+  | { readonly kind: "optional" }
+  | { readonly kind: "onboarding" }
+  | { readonly kind: "finished" };
+
+function SoonCard() {
+  return (
+    <Card title="Em breve">
+      <p className="text-lg">Este Dia ainda está sendo preparado. Quando ficar pronto, ele aparece aqui.</p>
+    </Card>
+  );
+}
+
+/**
+ * Screen of one Day (`/day/[n]`). Looks the Day up in the manifest kept on the device; without a pack it shows
+ * "Em breve" (RF-09 CA2, CA3). With a pack: 18+ declaration (RF-04) and onboarding screen 1 (RF-03) the first time,
+ * then the lesson player (RF-10 to RF-14) or the Day of pause (RN-27), the Mission (RF-15) and the optional block.
  */
 export function DayScreen({ day }: { day: number }) {
-  return (
-    <div className="flex flex-col gap-5">
+  const active = useActiveProfile();
+  const profileId = active.status === "ready" ? (active.profile?.profile_id ?? null) : null;
+  const [loaded, setLoaded] = useState<Loaded>({ kind: "loading" });
+  const [phase, setPhase] = useState<Phase>({ kind: "core" });
+  const [again, setAgain] = useState(false);
+  const prefs = active.status === "ready" ? active.prefs : null;
+
+  useEffect(() => {
+    if (prefs) applyFontSize(prefs.font_size);
+  }, [prefs]);
+
+  useEffect(() => {
+    let alive = true;
+    void (async () => {
+      const manifest = await loadManifest();
+      const hash = manifest?.days[String(day)];
+      const pack = hash ? await loadPack(hash) : null;
+      if (!hash || !pack) {
+        if (alive) setLoaded({ kind: "soon" });
+        return;
+      }
+      let resume: LessonResume | undefined;
+      let done = false;
+      if (profileId) {
+        resume = await readResume(profileId, day);
+        done = pack.kind === "rest" ? (await readDaysDone(profileId)).includes(day) : String(day) in (await readProgress(profileId)).lessons;
+      }
+      if (alive) setLoaded({ kind: "pack", pack, hash, resume, done });
+    })();
+    return () => {
+      alive = false;
+    };
+  }, [day, profileId]);
+
+  const header = (title?: string) => (
+    <div className="flex flex-col gap-1">
       <h1 className="text-3xl font-semibold">Dia {day}</h1>
-      <Card title="Em breve">
-        <p className="text-lg">Este Dia ainda está sendo preparado. Quando ficar pronto, ele aparece aqui.</p>
-      </Card>
+      {title ? <p className="text-xl text-muted">{title}</p> : null}
     </div>
+  );
+
+  if (loaded.kind === "loading" || active.status === "loading") return header();
+  // The forgiveness Day needs the Protocolo P screens (E11): until then it is not played here.
+  if (loaded.kind === "soon" || loaded.pack.sensitive_topic || loaded.pack.lesson?.safety_gate) {
+    return (
+      <div className="flex flex-col gap-5">
+        {header()}
+        <SoonCard />
+      </div>
+    );
+  }
+
+  const { pack, hash } = loaded;
+  const wrap = (body: ReactNode) => (
+    <div className="flex flex-col gap-5">
+      {header(pack.title)}
+      {body}
+    </div>
+  );
+
+  if (!active.profile?.adult_declared_at) return wrap(<AgeDeclaration onDeclared={() => active.reload()} />);
+  const profile = active.profile;
+  const currentPrefs = prefs;
+  if (!currentPrefs) return wrap(null);
+  if (!currentPrefs.onboarding_start_seen) return wrap(<OnboardingStart profileId={profile.profile_id} prefs={currentPrefs} onDone={() => active.reload()} />);
+
+  const calm = currentPrefs.calm_mode;
+  const afterCore = () => setPhase({ kind: "mission" });
+  const afterOptional = (): Phase => (currentPrefs.onboarding_after_lesson_seen ? { kind: "finished" } : { kind: "onboarding" });
+  const afterMission = () => setPhase(isStory(pack.optional_block) ? { kind: "optional" } : afterOptional());
+
+  switch (phase.kind) {
+    case "end":
+      return wrap(<LessonEnd practiced={phase.outcome.practiced} lesson={phase.outcome.lesson} review={phase.outcome.review} calm={calm} onNext={afterCore} />);
+    case "rest_review":
+      return wrap(<ReviewSession profileId={profile.profile_id} plan={phase.plan} calm={calm} onDone={afterCore} />);
+    case "mission":
+      return wrap(<MissionView profileId={profile.profile_id} dayNumber={day} mission={pack.mission} onNext={afterMission} />);
+    case "optional":
+      return isStory(pack.optional_block) ? wrap(<StoryView story={pack.optional_block} onDone={() => setPhase(afterOptional())} />) : null;
+    case "onboarding":
+      return wrap(<OnboardingAfterLesson profileId={profile.profile_id} onDone={() => setPhase({ kind: "finished" })} />);
+    case "finished":
+      return wrap(
+        <>
+          <Card title="Dia concluído">
+            <p className="text-lg">Até a próxima. O app espera por você, sem pressa.</p>
+          </Card>
+          <Link href="/today" className={buttonClassName("primary", true)}>
+            Ir para Hoje
+          </Link>
+        </>,
+      );
+    case "core":
+      break;
+  }
+
+  if (loaded.done && !again && !loaded.resume) {
+    return wrap(
+      <>
+        <Card title="Você já concluiu este Dia">
+          <p className="text-lg">Pode rever a missão, abrir o bloco opcional ou fazer de novo.</p>
+        </Card>
+        <Button fullWidth onClick={() => setPhase({ kind: "mission" })}>
+          Ver a missão
+        </Button>
+        {isStory(pack.optional_block) ? (
+          <Button variant="secondary" fullWidth onClick={() => setPhase({ kind: "optional" })}>
+            Abrir o bloco opcional
+          </Button>
+        ) : null}
+        {pack.kind === "lesson" ? (
+          <Button variant="secondary" fullWidth onClick={() => setAgain(true)}>
+            Fazer de novo
+          </Button>
+        ) : null}
+      </>,
+    );
+  }
+
+  if (pack.kind === "rest") {
+    return wrap(
+      <RestDay
+        pack={pack}
+        onFollow={async () => {
+          await markRestDayDone(profile.profile_id, day);
+          const plan = planReview(await readProgress(profile.profile_id), localCalendarDay(), uuidv7(), []);
+          setPhase(plan ? { kind: "rest_review", plan } : { kind: "mission" });
+        }}
+      />,
+    );
+  }
+
+  return wrap(
+    <LessonPlayer
+      profileId={profile.profile_id}
+      pack={pack}
+      contentHash={hash}
+      listen={currentPrefs.learn_mode === "listen_and_read"}
+      resume={loaded.resume}
+      onComplete={(outcome) => {
+        void requestPersistentStorageOnce();
+        setPhase({ kind: "end", outcome });
+      }}
+    />,
+  );
+}
+
+/** Day of pause (RN-27): its screens and "Seguir", which marks it done on this device only. */
+function RestDay({ pack, onFollow }: { pack: LessonPack; onFollow: () => Promise<void> }) {
+  return (
+    <>
+      {(pack.rest_screens ?? []).map((screen) => (
+        <p key={screen.id} className="text-xl leading-relaxed whitespace-pre-line">
+          {screen.text}
+        </p>
+      ))}
+      <Button fullWidth onClick={() => void onFollow()}>
+        Seguir
+      </Button>
+    </>
   );
 }

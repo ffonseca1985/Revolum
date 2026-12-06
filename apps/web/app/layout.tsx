@@ -3,6 +3,7 @@ import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { CareProvider } from "../lib/care/care-provider";
 import { HelpButton } from "../lib/care/help-button";
+import { DraftBanner } from "../lib/packs/draft-banner";
 import "./globals.css";
 
 // RN-65: the tab title never mentions emotion, violence, faith or crisis; it is always "Evolum".
@@ -34,6 +35,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
                 <span className="text-xl font-bold text-primary">Evolum</span>
                 <HelpButton />
               </div>
+              <DraftBanner />
             </header>
             {children}
           </CareProvider>
