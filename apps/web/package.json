@@ -8,16 +8,23 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint --max-warnings 0",
-    "typecheck": "next typegen && tsc --noEmit",
+    "typecheck": "next typegen && tsc --noEmit && tsc --noEmit -p tsconfig.sw.json",
+    "test": "vitest run",
     "test:e2e": "playwright test"
   },
   "dependencies": {
     "@evolum/ui": "workspace:*",
+    "@sentry/nextjs": "11.20.0",
+    "@serwist/turbopack": "9.6.0",
+    "esbuild": "0.28.2",
     "next": "catalog:next",
     "react": "catalog:react",
-    "react-dom": "catalog:react"
+    "react-dom": "catalog:react",
+    "server-only": "0.0.1",
+    "serwist": "9.6.0"
   },
   "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
     "@evolum/eslint-config": "workspace:*",
     "@evolum/typescript-config": "workspace:*",
     "@playwright/test": "catalog:test",
@@ -27,7 +34,8 @@
     "@types/react-dom": "catalog:react",
     "eslint": "catalog:tooling",
     "tailwindcss": "4.3.5",
-    "typescript": "catalog:tooling"
+    "typescript": "catalog:tooling",
+    "vitest": "catalog:test"
   },
   "description": "Evolum PWA (Next.js App Router). Vercel project with Root Directory apps/web."
 }

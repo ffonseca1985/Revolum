@@ -46,6 +46,11 @@ Comandos da raiz: `pnpm dev`, `pnpm build`, `pnpm test`, `pnpm test:integration`
 | knip | 6.48.0 | |
 | @types/node | 24.19.2 | linha do Node 24 |
 | gitleaks | 8.30.1 | imagem `ghcr.io/gitleaks/gitleaks` no CI |
+| serwist / @serwist/turbopack | 9.6.0 / 9.6.0 | service worker (E5) |
+| esbuild | 0.28.2 | empacota o service worker |
+| @sentry/nextjs | 11.20.0 | desligado sem DSN ([Observabilidade](observabilidade.md)) |
+| @axe-core/playwright | 4.14.1 | axe nos E2E |
+| server-only | 0.0.1 | marca módulos de servidor (§8.5 regra 5) |
 | PostgreSQL (Docker local) | 18 (`postgres:18-alpine`) | a especificação pede 16+ |
 
 Versões compartilhadas ficam em `catalogs` do `pnpm-workspace.yaml` (`next`, `react`, `test`, `zod`, `drizzle`, `tooling`) e os pacotes as referenciam como `catalog:<nome>`.
@@ -69,16 +74,24 @@ O TypeScript 7.0 não expõe a API JavaScript do compilador. Duas consequências
 | Replay de sessão do Sentry (`replayIntegration`, `@sentry-internal/replay`, `replaysSessionSampleRate`) | §8.9: replay vazaria o que a pessoa vê e toca (I11) | ESLint (import, chamada e opção de config) e dependency-cruiser |
 | Redis, pgvector, banco de grafo | §8.1 | revisão de PR |
 
-### Offline (Serwist) e plano B
+### Offline (Serwist)
 
-O service worker (Serwist) entra em E5. O Next 16 usa Turbopack no build por padrão (o build de E1 já roda assim), e a integração clássica `@serwist/next` é um plugin de webpack. Em E5, confirmar se a versão vigente do Serwist suporta Turbopack. Se não suportar, plano B, em ordem:
+O service worker usa **`@serwist/turbopack`** (Serwist 9.6), a integração do Serwist para o Turbopack: o build continua em Turbopack, sem webpack. Arquivos:
 
-1. Rodar o build de produção com webpack (`next build --webpack`) só se o Serwist exigir, medindo o tempo de build.
-2. Escrever o service worker à mão (`app/sw.ts` compilado à parte), com precache do app shell e das rotas estáticas de `(learn)`. O app shell é pequeno, e o comportamento offline exigido (I10, §8.6) cabe num worker escrito à mão.
+- `apps/web/sw.ts`: o worker (`Serwist` com `precacheEntries`, `defaultCache` e fallback de documento para `/offline`). Fica fora do `tsconfig.json` do app e é conferido por `tsconfig.sw.json` (lib `webworker`).
+- `apps/web/app/serwist/[path]/route.ts`: rota estática que empacota o worker com esbuild no build e serve `/serwist/sw.js`. O pré-cache leva `/_next/static/**`, `public/**` e as páginas do shell (lista em [Renderização do aprendiz](renderizacao-do-aprendiz.md)), com revisão = SHA do commit.
+- `SerwistProvider` em `app/layout.tsx`, desligado fora de produção.
+- Dependências: `serwist`, `@serwist/turbopack` e `esbuild` (binário nativo). `@serwist/turbopack` depende de `@swc/core`, cujo script de instalação fica desligado em `allowBuilds` (o binário vem pré-compilado).
 
-### Middleware
+Plano B, se uma versão futura do Serwist ou do Next quebrar a integração: (1) `next build --webpack` com `@serwist/next`; (2) worker escrito à mão (`sw.ts` compilado à parte), com pré-cache do shell. O comportamento exigido (I10, §8.6) está coberto pelo E2E `apps/web/e2e/offline.spec.ts`, que vale para qualquer das opções.
 
-No Next 16 o arquivo `middleware.ts` foi renomeado para `proxy.ts` (o antigo nome ainda funciona, com aviso de depreciação). A regra de §8.6 item 7 vale para o arquivo que existir: o `matcher` exclui as rotas de `(learn)`, `/packs/*` e `/audio/*`. A E1 não criou nenhum dos dois, porque ainda não há sessão nem autenticação; ele entra com a autenticação (E5/E7), junto com o teste de §8.6.
+### Proxy (antigo middleware)
+
+No Next 16 o arquivo `middleware.ts` foi renomeado para `proxy.ts` (o antigo nome ainda funciona, com aviso de depreciação). O Evolum usa `apps/web/proxy.ts`. A regra de §8.6 item 7 vale para ele: o `matcher` exclui as rotas de `(learn)`, `/packs/*` e `/audio/*` (detalhes e teste em [Renderização do aprendiz](renderizacao-do-aprendiz.md)).
+
+### Arquivos gerados pelo Next
+
+`agentRules: false` no `next.config.ts`: o `next dev` não gera nem reescreve o `AGENTS.md`, que é escrito à mão.
 
 ### Cadeia de suprimentos
 
@@ -95,7 +108,7 @@ No Next 16 o arquivo `middleware.ts` foi renomeado para `proxy.ts` (o antigo nom
 
 - `secrets`: gitleaks.
 - `verify`: `pnpm install --frozen-lockfile`, `lint`, `typecheck`, `test`, `build`, `knip`.
-- `e2e`: instala o Chromium do Playwright e roda `pnpm test:e2e` (smoke da página inicial).
+- `e2e`: instala o Chromium do Playwright e roda `pnpm test:e2e` (a partir de E5: ajuda, offline, rotas, axe).
 - `integration`: serviço `postgres:18-alpine` (mesmas credenciais locais do `docker-compose.yml`); roda `db:migrate` duas vezes (idempotência), `db:seed`, `db:test` e confere que `drizzle-kit generate` não encontra mudança pendente.
 
 ### Deploy na Vercel

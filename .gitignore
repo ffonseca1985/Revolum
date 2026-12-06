@@ -169,3 +169,6 @@ playwright/.cache/
 # Vercel
 .vercel
 next-env.d.ts
+
+# Worktrees de agentes
+.claude/worktrees/
