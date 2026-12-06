@@ -14,3 +14,8 @@ A especificação (`projects/conselho/n-especificacao-implementacao.md`) é a fo
 - [Persistência](persistencia.md): um banco, um schema por domínio, migrations e transações entre domínios.
 - [Idioma do código](idioma-do-codigo.md): nomes em inglês, texto do usuário em português.
 - [Stack](stack.md): versões, ferramentas, cadeia de suprimentos e deploy.
+
+## Aplicação
+
+- [Renderização do aprendiz](renderizacao-do-aprendiz.md): shell estático, telas sensíveis como estado de tela, ajuda sem histórico, proxy e offline.
+- [Observabilidade](observabilidade.md): Sentry desligado sem DSN e limpeza de eventos (§8.9).

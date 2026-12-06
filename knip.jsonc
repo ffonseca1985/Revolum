@@ -12,6 +12,10 @@
       "entry": ["tests/**/*.test.ts"],
       "project": ["tests/**/*.ts"]
     },
+    "apps/web": {
+      // The service worker is bundled by app/serwist/[path]/route.ts from this path, not imported.
+      "entry": ["sw.ts"]
+    },
     "packages/content": {
       // Content schemas (E4) are written in Zod; the dependency lands with the first schema. Remove this line then.
       "ignoreDependencies": ["zod"]

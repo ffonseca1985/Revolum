@@ -1,0 +1,59 @@
+/*
+ * Evolum design tokens (Tailwind CSS v4 theme).
+ * Every text/background pair below meets WCAG 2.2 AA (4.5:1 for text, 3:1 for UI borders and focus).
+ * Functional finish only: these screens are `fase0-instavel`; the visual identity comes after phase 0.
+ */
+@theme {
+  --color-canvas: #f7f5f0;
+  --color-surface: #ffffff;
+  --color-ink: #1b1f23;
+  --color-muted: #47515b;
+  --color-line: #6b7680;
+  --color-primary: #1f5f3f;
+  --color-primary-strong: #16462e;
+  --color-primary-soft: #e3efe7;
+  --color-on-primary: #ffffff;
+  --color-help: #a3261b;
+  --color-help-strong: #7f1d15;
+  --color-on-help: #ffffff;
+  --color-success: #1e6b3a;
+  --color-success-soft: #e4f2e8;
+  --color-attention: #7a4a00;
+  --color-attention-soft: #fdf1dc;
+  --color-focus: #1a56db;
+
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", Arial, sans-serif;
+
+  /* Minimum touch target: 48 px (RF-07 CA1, RNF-04). */
+  --spacing-touch: 3rem;
+}
+
+@layer base {
+  html {
+    /* Large default text: 18 px. Zoom to 200% must not scroll sideways (RNF-04). */
+    font-size: 112.5%;
+    color-scheme: light;
+  }
+
+  body {
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    line-height: 1.5;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}

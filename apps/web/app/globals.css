@@ -1,11 +1,12 @@
 @import "tailwindcss";
+@import "../../../packages/ui/src/tokens.css";
 @source "../../../packages/ui/src";
 
-:root {
-  color-scheme: light dark;
-}
-
-body {
-  background: Canvas;
-  color: CanvasText;
+/*
+ * The header (help button) and the bottom bar are fixed. Scroll padding keeps the focused element
+ * out from under them (RF-07 CA2, WCAG 2.4.11).
+ */
+html {
+  scroll-padding-top: 5rem;
+  scroll-padding-bottom: 6rem;
 }

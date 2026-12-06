@@ -16,6 +16,8 @@ allowBuilds:
   sharp: false
   "@tailwindcss/oxide": false
   unrs-resolver: false
+  # Serwist (@serwist/turbopack) compiles the service worker with SWC; the binary comes prebuilt.
+  "@swc/core": false
 
 # Shared versions. Packages reference them as "catalog:<name>".
 catalogs:
