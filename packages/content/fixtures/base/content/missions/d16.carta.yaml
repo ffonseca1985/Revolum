@@ -1,0 +1,14 @@
+code: d16.carta
+day_number: 16
+status: draft
+review_domains: [mental_health, biblical_evangelical, plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: [perdao_violencia]
+topics: [perdao]
+main: { text: "Escreva, sem mandar a ninguém, sobre uma mágoa pequena. \"Ainda não\" também vale.", costs_money: false, leaves_home: false, requires_contact: false }
+variants:
+  no_cost: { text: "Escreva um pedido de desculpas sem \"mas\", só para você.", costs_money: false, leaves_home: false, requires_contact: false }
+unsent_only: true
+letter: { prompt: "Escreva aqui. Por padrão, nada é guardado.", input: free_text, free_text_kind: unsent_letter }
+religious_component: none

@@ -1,0 +1,8 @@
+# Fixture de teste (E4). JSON é YAML válido.
+{
+  "rule": "RN-59",
+  "description": "assinatura com block_hash diferente do bloco",
+  "stale_hash": [
+    "content/stories/abraao.yaml"
+  ]
+}

@@ -1,0 +1,13 @@
+# Fixture de teste (E4). JSON é YAML válido.
+{
+  "rule": "RN-82",
+  "description": "Lição com sefirot_link sem Bloco da tradição judaica",
+  "patches": [
+    {
+      "file": "content/days/12.yaml",
+      "unset": [
+        "optional_block"
+      ]
+    }
+  ]
+}

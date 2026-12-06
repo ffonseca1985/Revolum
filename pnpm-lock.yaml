@@ -66,6 +66,9 @@ importers:
 
   .:
     devDependencies:
+      '@evolum/content':
+        specifier: workspace:*
+        version: link:packages/content
       '@evolum/eslint-config':
         specifier: workspace:*
         version: link:packages/eslint-config
@@ -145,6 +148,9 @@ importers:
       drizzle-orm:
         specifier: catalog:drizzle
         version: 0.45.4(@types/pg@8.23.1)(pg@8.23.1)
+      yaml:
+        specifier: 2.9.1
+        version: 2.9.1
       zod:
         specifier: catalog:zod
         version: 4.6.7
@@ -155,6 +161,9 @@ importers:
       '@evolum/typescript-config':
         specifier: workspace:*
         version: link:../typescript-config
+      '@types/node':
+        specifier: catalog:tooling
+        version: 24.19.2
       eslint:
         specifier: catalog:tooling
         version: 10.15.0(jiti@2.7.0)

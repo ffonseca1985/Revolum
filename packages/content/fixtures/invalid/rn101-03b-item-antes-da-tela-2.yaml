@@ -1,0 +1,21 @@
+# Fixture de teste (E4). JSON é YAML válido.
+{
+  "rule": "RN-101.3",
+  "description": "tela de Item antes de \"O que perdão não é\"",
+  "patches": [
+    {
+      "file": "content/days/16.yaml",
+      "set": {
+        "microlesson.screens.0": {
+          "id": "d16-s5",
+          "kind": "items"
+        },
+        "microlesson.screens.3": {
+          "id": "d16-s2",
+          "kind": "forgiveness",
+          "ref": "care/forgiveness.yaml"
+        }
+      }
+    }
+  ]
+}

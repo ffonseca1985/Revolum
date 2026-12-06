@@ -1,0 +1,13 @@
+# Fixture de teste (E4). JSON é YAML válido.
+{
+  "rule": "RN-36",
+  "description": "Missão com contato sem Variante solitária",
+  "patches": [
+    {
+      "file": "content/missions/d07.descanso.yaml",
+      "unset": [
+        "variants.solo"
+      ]
+    }
+  ]
+}

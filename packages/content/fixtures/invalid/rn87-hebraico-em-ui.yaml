@@ -1,0 +1,8 @@
+# Fixture de teste (E4). JSON é YAML válido.
+{
+  "rule": "RN-87",
+  "description": "caractere hebraico em UI",
+  "ui": {
+    "packages/ui/src/badge.tsx": "export const B = () => <span aria-label=\"שלום\">x</span>;\n"
+  }
+}

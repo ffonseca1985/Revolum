@@ -1,0 +1,13 @@
+{
+  "templates": [
+    { "code": "valor_posicional", "version": 1, "hash": "fixture" },
+    { "code": "troco_completar", "version": 1, "hash": "fixture" },
+    { "code": "adicao_compensacao", "version": 1, "hash": "fixture" },
+    { "code": "mult_decomposicao", "version": 1, "hash": "fixture" },
+    { "code": "padrao_regra_dada", "version": 1, "hash": "fixture" },
+    { "code": "raciocinio_inverso", "version": 1, "hash": "fixture" },
+    { "code": "condicional_reciproca", "version": 1, "hash": "fixture" },
+    { "code": "preco_por_unidade", "version": 1, "hash": "fixture" },
+    { "code": "porcentagem_ancora", "version": 1, "hash": "fixture" }
+  ]
+}

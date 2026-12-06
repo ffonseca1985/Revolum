@@ -1,0 +1,12 @@
+code: d12.limite
+day_number: 12
+status: draft
+review_domains: [plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+topics: [relacao]
+main: { text: "Escreva uma frase para dizer não com respeito.", costs_money: false, leaves_home: false, requires_contact: false }
+variants:
+  no_cost: { text: "A mesma.", costs_money: false, leaves_home: false, requires_contact: false }
+religious_component: none

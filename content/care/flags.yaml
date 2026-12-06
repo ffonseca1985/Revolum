@@ -1,0 +1,35 @@
+# Licença: TBD (F-11).
+# RN-52: bloco de proteção gerado pelo sistema para cada sensitive_flag (I23). Ninguém digita esses blocos no conteúdo.
+# Cada linha é um contato (de contacts.yaml), um serviço (de contacts.yaml) ou um texto fixo. Revisão: psicólogo (PSI).
+id: care-flags
+status: draft
+review_domains: [mental_health, plain_language]
+reviews: []
+review_due_at: 2027-06-01
+sensitive_flags: []
+topics: []
+flags:
+  suicidio:
+    - { contact: cvv }
+    - { service: caps }
+    - { service: ubs }
+    - { contact: samu }
+  saude_mental:
+    - { contact: cvv }
+    - { service: ubs }
+  abuso_poder:
+    - { contact: ligue180 }
+    - { contact: disque100 }
+    - { text: "Em perigo agora, ligue 190." }
+    - { contact: policia }
+  perdao_violencia:
+    - { text: "Perdoar não obriga você a voltar para quem te feriu." }
+    - { contact: ligue180 }
+    - { contact: disque100 }
+    - { contact: cvv }
+    - { contact: policia }
+  luto:
+    - { text: "Perder alguém dói. Não existe jeito certo nem prazo para sentir essa falta." }
+    - { contact: cvv }
+  infertilidade:
+    - { text: "Muitas pessoas oram e não têm filhos. Isso não é falta de fé." }

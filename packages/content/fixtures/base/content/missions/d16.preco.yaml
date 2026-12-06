@@ -1,0 +1,12 @@
+code: d16.preco
+day_number: 16
+status: draft
+review_domains: [plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+topics: [dinheiro]
+main: { text: "Compare o preço por quilo de dois itens no mercado.", costs_money: false, leaves_home: true, requires_contact: false }
+variants:
+  no_cost: { text: "Compare dois itens num folheto.", costs_money: false, leaves_home: false, requires_contact: false }
+religious_component: none

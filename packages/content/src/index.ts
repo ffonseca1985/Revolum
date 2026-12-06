@@ -3,4 +3,13 @@
  * Other entry points: ./domain (pure rules), ./ports (interfaces), ./composition (wiring).
  */
 export { BOUNDED_CONTEXT } from "./domain/index.ts";
-export type { ContentRepositories } from "./ports/index.ts";
+export type { ContentImportStore, ContentRepositories } from "./ports/index.ts";
+export {
+  importContent,
+  parseContentFiles,
+  runContentBuild,
+  runContentCheck,
+  type ContentBuildResult,
+  type ContentRunInput,
+  type TextFile,
+} from "./application/index.ts";

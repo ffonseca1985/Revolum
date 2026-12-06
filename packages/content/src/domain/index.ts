@@ -1,2 +1,29 @@
 /** Pure domain of @evolum/content: no I/O, no framework, no database, no other domain. */
 export const BOUNDED_CONTEXT = "content";
+
+export { evaluateReviewApprovals, latestStates, type ChangedBlock, type PullRequestReview } from "./approvals.ts";
+export { contactsExpiringSoon, contactValidityIssues, daysBetween, expiresOn } from "./care.ts";
+export { checkContent, type CheckInput, type CheckResult } from "./check.ts";
+export { blockHash, canonicalJson, hashOf, sha256Hex } from "./hash.ts";
+export { planImport, type ImportPlan, type ImportReview, type ImportSlot, type LessonVersionImport } from "./import-plan.ts";
+export { dedupeSchemaIssues, formatIssue, hasErrors, type Issue } from "./issues.ts";
+export type { ContentModel, Located, OptionalBlock, ParsedFile, UiSourceFile } from "./model.ts";
+export {
+  buildPacks,
+  PACK_FORMAT,
+  selectDays,
+  type BuildOptions,
+  type BuiltPack,
+  type LessonPack,
+  type PackItem,
+  type PackLesson,
+  type PackManifest,
+  type PackMission,
+  type PackOptionalBlock,
+  type PackReference,
+} from "./pack.ts";
+export { displayReference } from "./references.ts";
+export type { Contacts, Flags, Reference, Reviewer, Screen } from "./schemas.ts";
+export { isPublishable, isSigned, requiredDomains } from "./signatures.ts";
+export { isUiSource } from "./terms.ts";
+export * from "./vocabulary.ts";

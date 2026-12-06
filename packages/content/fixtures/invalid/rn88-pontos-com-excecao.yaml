@@ -1,0 +1,30 @@
+# Fixture de teste (E4). JSON é YAML válido.
+{
+  "rule": "RN-88",
+  "description": "\"pontos\" é recusado mesmo com exceção assinada",
+  "patches": [
+    {
+      "file": "content/jewish/blocks/chesed-gevurah.yaml",
+      "set": {
+        "screens.0.text": "Chesed vale pontos."
+      }
+    },
+    {
+      "file": "content/lint/terms.yaml",
+      "set": {
+        "terms.10.exceptions": [
+          {
+            "path": "content/jewish/blocks/chesed-gevurah.yaml",
+            "block_hash": "@hash:content/jewish/blocks/chesed-gevurah.yaml",
+            "reason": "teste",
+            "signature": {
+              "domain": "jewish",
+              "reviewer": "rev-jud",
+              "reviewed_at": "2026-12-01"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

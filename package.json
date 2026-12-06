@@ -13,9 +13,15 @@
     "knip": "knip",
     "test:architecture": "vitest run --dir tests",
     "lint:deps": "depcruise apps packages --config .dependency-cruiser.cjs",
-    "typecheck:root": "tsc --noEmit -p tsconfig.json"
+    "typecheck:root": "tsc --noEmit -p tsconfig.json",
+    "content:check": "node scripts/content-check.ts",
+    "content:build": "node scripts/content-build.ts",
+    "content:import": "node scripts/content-import.ts",
+    "content:approvals": "node scripts/review-approvals.ts",
+    "content:contacts": "node scripts/content-contacts-expiry.ts"
   },
   "devDependencies": {
+    "@evolum/content": "workspace:*",
     "@evolum/eslint-config": "workspace:*",
     "@evolum/typescript-config": "workspace:*",
     "@types/node": "catalog:tooling",

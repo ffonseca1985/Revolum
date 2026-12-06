@@ -1,0 +1,19 @@
+# Fixture de teste (E4). JSON é YAML válido.
+{
+  "rule": "RN-101.12",
+  "description": "Lição de perdão num Dia da fatia",
+  "patches": [
+    {
+      "file": "content/days/16.yaml",
+      "set": {
+        "day_number": 2
+      }
+    },
+    {
+      "file": "content/missions/d16.carta.yaml",
+      "set": {
+        "day_number": 2
+      }
+    }
+  ]
+}

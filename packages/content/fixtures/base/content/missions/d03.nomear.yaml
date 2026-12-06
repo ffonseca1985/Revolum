@@ -1,0 +1,12 @@
+code: d03.nomear
+day_number: 3
+status: draft
+review_domains: [plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+topics: [emocao]
+main: { text: "Perceba uma emoção hoje e só dê nome a ela.", costs_money: false, leaves_home: false, requires_contact: false }
+variants:
+  no_cost: { text: "A mesma: já é sem custo e solitária.", costs_money: false, leaves_home: false, requires_contact: false }
+religious_component: none

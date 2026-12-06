@@ -1,0 +1,13 @@
+# Fixture de teste (E4). JSON é YAML válido.
+{
+  "rule": "RN-80",
+  "description": "sefirot_link com keter",
+  "patches": [
+    {
+      "file": "content/days/12.yaml",
+      "set": {
+        "sefirot_link.node": "keter"
+      }
+    }
+  ]
+}

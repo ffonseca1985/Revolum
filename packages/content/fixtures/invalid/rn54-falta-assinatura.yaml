@@ -1,0 +1,16 @@
+# Fixture de teste (E4). JSON é YAML válido.
+{
+  "rule": "RN-54",
+  "description": "bloco published sem assinatura",
+  "unsigned": [
+    "content/stories/abraao.yaml"
+  ],
+  "patches": [
+    {
+      "file": "content/stories/abraao.yaml",
+      "set": {
+        "status": "published"
+      }
+    }
+  ]
+}

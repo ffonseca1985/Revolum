@@ -3,3 +3,5 @@
  * Tables arrive in E2; each repository becomes a member here.
  */
 export type ContentRepositories = Readonly<Record<never, never>>;
+
+export type { ContentImportStore } from "./import-store.ts";

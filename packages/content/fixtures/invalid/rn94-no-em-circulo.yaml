@@ -1,0 +1,13 @@
+# Fixture de teste (E4). JSON é YAML válido.
+{
+  "rule": "RN-94",
+  "description": "nome de nó em content/circles",
+  "patches": [
+    {
+      "file": "content/circles/semana-1.yaml",
+      "set": {
+        "sections.1.text": "Chesed e Gevurah em equilíbrio."
+      }
+    }
+  ]
+}

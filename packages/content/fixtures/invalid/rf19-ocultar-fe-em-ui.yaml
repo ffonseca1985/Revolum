@@ -1,0 +1,8 @@
+# Fixture de teste (E4). JSON é YAML válido.
+{
+  "rule": "RF-19",
+  "description": "string \"Mostrar conteúdo de fé\" em JSX",
+  "ui": {
+    "apps/web/app/me/page.tsx": "export default function P() { return <button>Mostrar conteúdo de fé</button>; }\n"
+  }
+}

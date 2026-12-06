@@ -1,0 +1,13 @@
+# Fixture de teste (E4). JSON é YAML válido.
+{
+  "rule": "RN-87",
+  "description": "escrita hebraica em bloco sem o domínio jewish",
+  "patches": [
+    {
+      "file": "content/stories/abraao.yaml",
+      "set": {
+        "title": "Abraão אברהם"
+      }
+    }
+  ]
+}

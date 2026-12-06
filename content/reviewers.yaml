@@ -1,0 +1,4 @@
+# RN-59: Revisores que podem assinar, por domínio. Nome e conta do GitHub são públicos por decisão do fundador
+# (29/11/2026); cada Revisor consente ao aceitar o papel. revoked_at retira a assinatura e despublica o bloco.
+# Vazio até o fundador nomear os Revisores (F-10): todo conteúdo fica draft.
+reviewers: []

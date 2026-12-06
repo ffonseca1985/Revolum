@@ -1,0 +1,18 @@
+# Fixture de teste (E4). JSON é YAML válido.
+{
+  "rule": "RN-63",
+  "description": "campo de texto livre fora da lista permitida",
+  "patches": [
+    {
+      "file": "content/days/03.yaml",
+      "set": {
+        "microlesson.screens.2": {
+          "id": "d03-s9",
+          "text": "Conte o que aconteceu com você.",
+          "input": "free_text",
+          "free_text_kind": "close_day"
+        }
+      }
+    }
+  ]
+}

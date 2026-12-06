@@ -1,0 +1,8 @@
+# Fixture de teste (E4). JSON é YAML válido.
+{
+  "rule": "RF-19",
+  "description": "identificador show_faith em código de interface",
+  "ui": {
+    "apps/web/lib/prefs.ts": "export const show_faith = true;\n"
+  }
+}

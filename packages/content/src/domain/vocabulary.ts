@@ -1,0 +1,57 @@
+/**
+ * Closed vocabularies of the content model (spec §1, §6.7, §6.10, §7.1). Values are business data and keep
+ * the spelling of the specification (docs/adr/idioma-do-codigo.md).
+ */
+
+export const REGIMES = ["techne", "ethos", "estudo_fe", "pratica_fe"] as const;
+export const FAITH_REGIMES: readonly string[] = ["estudo_fe", "pratica_fe"];
+export const ACTIVITY_KINDS = ["knowledge", "discernment", "contemplative_practice"] as const;
+export const TRADITIONS = ["biblia", "judaica", "crista", "filosofia", "ciencia", "evolum"] as const;
+export const LAYERS = ["texto", "tradicao_judaica", "tradicao_crista", "metodo", "ciencia", "aplicacao"] as const;
+export const AXES = ["M", "$", "E", "C", "A", "D"] as const;
+export const ITEM_TYPES = ["numeric", "choice", "true_false_reason", "sequence"] as const;
+export const ASSESSMENT_ROLES = ["none", "pre", "post"] as const;
+export const CONTENT_STATUSES = ["draft", "published"] as const;
+export const TEMPLATE_LEVELS = ["N0", "N1", "N2", "N3", "N4", "N5", "N6"] as const;
+
+/** RN-54. `biblical_catholic` and `biblical_pentecostal` exist in the enum and are switched off in review-config.yaml. */
+export const REVIEW_DOMAINS = [
+  "math_education",
+  "finance",
+  "mental_health",
+  "biblical_evangelical",
+  "biblical_catholic",
+  "biblical_pentecostal",
+  "jewish",
+  "plain_language",
+] as const;
+
+/** RN-52: each flag maps to a fixed protection block in content/care/flags.yaml. */
+export const SENSITIVE_FLAGS = ["suicidio", "saude_mental", "abuso_poder", "perdao_violencia", "luto", "infertilidade"] as const;
+
+/** RN-80: closed list. No value for a lateral Sefirah alone, none for keter. */
+export const SEFIROT_NODES = ["chochmah_binah", "daat", "chesed_gevurah", "tiferet", "netzach_hod", "yesod", "malchut"] as const;
+/** RN-83: `equivale_a` does not exist. */
+export const SEFIROT_RELATIONS = ["inspira", "analogia_parcial"] as const;
+
+/** RN-63 / I12: the only free-text fields content may declare. Notebook and support map are app screens, not content. */
+export const FREE_TEXT_KINDS = ["day1_open_answer", "close_day", "unsent_letter"] as const;
+
+/** Topics whose lessons need the editorial checklist of RN-55. */
+export const CHECKLIST_TOPICS: readonly string[] = ["esforco", "disciplina", "contentamento"];
+/** Topics that make a block narrate a miracle of healing or provision (RN-50). */
+export const MIRACLE_TOPICS: readonly string[] = ["milagre_cura", "milagre_provisao"];
+export const FORGIVENESS_TOPIC = "perdao";
+
+/** The four questions of RN-55, as YAML keys of `editorial_checklist`. */
+export const EDITORIAL_CHECKLIST_KEYS = [
+  "respectful_to_poorest",
+  "acknowledges_limits",
+  "collective_path",
+  "flour_and_torah",
+] as const;
+
+export type Regime = (typeof REGIMES)[number];
+export type ReviewDomain = (typeof REVIEW_DOMAINS)[number];
+export type SensitiveFlag = (typeof SENSITIVE_FLAGS)[number];
+export type SefirotNode = (typeof SEFIROT_NODES)[number];

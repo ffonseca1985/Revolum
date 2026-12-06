@@ -1,0 +1,18 @@
+# Fixture de teste (E4). JSON é YAML válido.
+{
+  "rule": "RN-101.8",
+  "description": "referência a Mt 18:21-22",
+  "patches": [
+    {
+      "file": "content/stories/jose-irmaos.yaml",
+      "set": {
+        "references.2": {
+          "book": "MAT",
+          "chapter": 18,
+          "verse_start": 21,
+          "verse_end": 22
+        }
+      }
+    }
+  ]
+}

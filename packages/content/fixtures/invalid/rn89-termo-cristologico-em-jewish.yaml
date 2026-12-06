@@ -1,0 +1,13 @@
+# Fixture de teste (E4). JSON é YAML válido.
+{
+  "rule": "RN-89",
+  "description": "leitura cristológica em content/jewish",
+  "patches": [
+    {
+      "file": "content/jewish/blocks/chesed-gevurah.yaml",
+      "set": {
+        "screens.1.text": "Tiferet é Cristo."
+      }
+    }
+  ]
+}

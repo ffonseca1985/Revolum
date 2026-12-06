@@ -1,0 +1,13 @@
+# Fixture de teste (E4). JSON é YAML válido.
+{
+  "rule": "RN-101.13",
+  "description": "Bloco com leitura judaica sem jewish",
+  "patches": [
+    {
+      "file": "content/stories/jose-irmaos.yaml",
+      "set": {
+        "tradition": "judaica"
+      }
+    }
+  ]
+}

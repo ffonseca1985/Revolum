@@ -1,0 +1,502 @@
+import { z } from "zod";
+import {
+  ASSESSMENT_ROLES,
+  AXES,
+  CONTENT_STATUSES,
+  EDITORIAL_CHECKLIST_KEYS,
+  FREE_TEXT_KINDS,
+  ITEM_TYPES,
+  LAYERS,
+  REVIEW_DOMAINS,
+  SEFIROT_NODES,
+  SEFIROT_RELATIONS,
+  SENSITIVE_FLAGS,
+  TEMPLATE_LEVELS,
+  TRADITIONS,
+} from "./vocabulary.ts";
+
+/**
+ * Zod schemas of every file under content/ (spec §10 E4, RN-56). All objects are strict: an unknown key fails,
+ * so no lock, price or XP gate can sneak into content (I1).
+ */
+
+/** Non-empty text. No transform: the validated value stays equal to the file, so block hashes match (RN-59). */
+const text = z.string().regex(/\S/, "texto vazio");
+const isoDate = z.iso.date();
+const slug = z.string().regex(/^[a-z0-9]+([._-][a-z0-9]+)*$/, "use letras minúsculas, números, '.', '_' ou '-'");
+
+// ---------------------------------------------------------------- shared pieces
+
+/** RN-51: structured Bible reference. Display ("Romanos 12:1-2") is generated, never typed. */
+export const referenceSchema = z.strictObject({
+  book: z.string().regex(/^[1-3A-Z][A-Z]{2}$/, "código de livro de 3 caracteres (ex.: GEN, ROM, 1SA)"),
+  chapter: z.int().min(1),
+  verse_start: z.int().min(1),
+  verse_end: z.int().min(1).optional(),
+  chapter_end: z.int().min(1).optional(),
+});
+export type Reference = z.infer<typeof referenceSchema>;
+
+/** Review signature (glossary "Assinatura de revisão", RN-59). */
+export const reviewSchema = z.strictObject({
+  domain: z.enum(REVIEW_DOMAINS),
+  reviewer: text,
+  name: text,
+  registry: text.optional(),
+  reviewed_at: isoDate,
+  block_hash: z.string().regex(/^[0-9a-f]{64}$/, "hash SHA-256 em hexadecimal (64 caracteres)"),
+});
+export type Review = z.infer<typeof reviewSchema>;
+
+/** Fields every signed block has. */
+const blockBase = {
+  id: slug,
+  status: z.enum(CONTENT_STATUSES),
+  review_domains: z.array(z.enum(REVIEW_DOMAINS)).min(1),
+  reviews: z.array(reviewSchema),
+  review_due_at: isoDate,
+  sensitive_flags: z.array(z.enum(SENSITIVE_FLAGS)),
+  topics: z.array(slug),
+};
+/** Blocks identified by a code of their own (missions, templates) have no `id`. */
+const { id: _blockId, ...codedBlockBase } = blockBase;
+
+/** RN-56: fields of every block with a regime (lessons and the faith layer). */
+const regimeBlock = {
+  ...blockBase,
+  confessional: z.boolean(),
+  tradition: z.enum(TRADITIONS),
+  layer: z.enum(LAYERS),
+  references: z.array(referenceSchema),
+  evidence_level: text.optional(),
+  promise_disclaimer: z.boolean(),
+};
+
+const requireEvidenceLevel = (block: { tradition: string; evidence_level?: string | undefined }, ctx: z.RefinementCtx) => {
+  if (block.tradition === "ciencia" && !block.evidence_level) {
+    ctx.addIssue({ code: "custom", path: ["evidence_level"], message: "obrigatório quando tradition é ciencia (RN-56)" });
+  }
+};
+
+/** A screen of text. `kind: items` marks where the Prática goes; `kind: forgiveness` is the generated screen 2 (RN-100). */
+export const screenSchema = z.strictObject({
+  id: slug,
+  kind: z.enum(["text", "items", "forgiveness"]).optional(),
+  text: text.optional(),
+  /** "Explicar de outro jeito" (RF-10): alternative text written by a person. */
+  alt_text: text.optional(),
+  /** Reference to a generated screen, e.g. care/forgiveness.yaml (RN-101 rule 4). */
+  ref: text.optional(),
+  /** Human audio file name. Forbidden on a forgiveness day (RN-101 rule 14). */
+  audio: text.optional(),
+  input: z.literal("free_text").optional(),
+  free_text_kind: z.enum(FREE_TEXT_KINDS).optional(),
+});
+export type Screen = z.infer<typeof screenSchema>;
+
+/** A free-text prompt (RN-63): only kinds of the allowed list. */
+const freeTextPromptSchema = z.strictObject({
+  prompt: text,
+  input: z.literal("free_text"),
+  free_text_kind: z.enum(FREE_TEXT_KINDS),
+});
+
+// ---------------------------------------------------------------- items
+
+const itemBase = {
+  slot: z.int().min(1).max(98),
+  activity_kind: z.enum(["knowledge", "discernment"]),
+  item_type: z.enum(ITEM_TYPES),
+  competency: slug.optional(),
+  assessment_role: z.enum(ASSESSMENT_ROLES).optional(),
+};
+
+const templateItemSchema = z.strictObject({
+  ...itemBase,
+  source: z.literal("template"),
+  template: z.strictObject({ code: slug, version: z.int().min(1) }),
+});
+
+/** Discernment position: a stance with its reasons (RF-12). Never "certo" or "errado". */
+const positionSchema = z.strictObject({ text, reasons: text, consequences: text.optional() });
+
+const authoredItemSchema = z
+  .strictObject({
+    ...itemBase,
+    source: z.literal("authored"),
+    id: slug,
+    prompt: text,
+    options: z.array(text).min(2).max(4).optional(),
+    /** choice: option index; numeric: number; true_false_reason: boolean. Absent for discernment. */
+    answer: z.union([z.int().min(0), z.number(), z.boolean()]).optional(),
+    reasons: z.array(text).min(2).max(4).optional(),
+    reason_answer: z.int().min(0).optional(),
+    steps: z.array(text).min(2).max(6).optional(),
+    explanation: text.optional(),
+    option_feedback: z.array(text).optional(),
+    positions: z.array(positionSchema).min(2).max(3).optional(),
+  })
+  .superRefine((item, ctx) => {
+    const need = (key: keyof typeof item, why: string) => {
+      if (item[key] === undefined) ctx.addIssue({ code: "custom", path: [key], message: `obrigatório: ${why}` });
+    };
+    if (item.activity_kind === "discernment") {
+      if (item.item_type !== "choice") ctx.addIssue({ code: "custom", path: ["item_type"], message: "discernimento usa choice (RF-12)" });
+      if (item.answer !== undefined) ctx.addIssue({ code: "custom", path: ["answer"], message: "discernimento não tem gabarito (RF-12)" });
+      need("options", "opções do discernimento");
+      need("positions", "posições com razões (RF-12)");
+      return;
+    }
+    need("explanation", "o porquê do acerto (RF-11 CA3)");
+    if (item.item_type === "choice") {
+      need("options", "opções");
+      if (typeof item.answer !== "number" || !Number.isInteger(item.answer) || item.answer >= (item.options?.length ?? 0)) {
+        ctx.addIssue({ code: "custom", path: ["answer"], message: "índice de uma das opções" });
+      }
+    }
+    if (item.item_type === "numeric" && typeof item.answer !== "number") {
+      ctx.addIssue({ code: "custom", path: ["answer"], message: "número" });
+    }
+    if (item.item_type === "true_false_reason") {
+      if (typeof item.answer !== "boolean") ctx.addIssue({ code: "custom", path: ["answer"], message: "true ou false" });
+      need("reasons", "justificativas para escolher");
+      if (item.reason_answer === undefined || item.reason_answer >= (item.reasons?.length ?? 0)) {
+        ctx.addIssue({ code: "custom", path: ["reason_answer"], message: "índice de uma das justificativas" });
+      }
+    }
+    if (item.item_type === "sequence") need("steps", "passos na ordem certa");
+  });
+
+export const itemSchema = z.discriminatedUnion("source", [templateItemSchema, authoredItemSchema]);
+export type Item = z.infer<typeof itemSchema>;
+type AuthoredItem = z.infer<typeof authoredItemSchema>;
+
+// ---------------------------------------------------------------- day
+
+const checklistAnswer = z.strictObject({ answer: z.literal("sim"), justification: text });
+
+const optionalBlockRef = z.strictObject({
+  kind: z.enum(["story", "practice", "close_day", "jewish_block"]),
+  ref: slug,
+});
+
+const dayCommon = {
+  path: slug,
+  day_number: z.int().min(1).max(21),
+  title: text,
+  mission: slug,
+  optional_block: optionalBlockRef.optional(),
+  /** This file replaces the forgiveness lesson of the same Day when forgiveness_enabled is false (RN-105). */
+  forgiveness_substitute: z.literal(true).optional(),
+};
+
+export const lessonDaySchema = z
+  .strictObject({
+    ...regimeBlock,
+    ...dayCommon,
+    kind: z.literal("lesson"),
+    regime: z.enum(["techne", "ethos"]),
+    axes: z.array(z.enum(AXES)).min(1),
+    /** "Para que serve isso na sua vida" (RF-10). */
+    purpose: text,
+    microlesson: z.strictObject({ screens: z.array(screenSchema).min(1), short_screens: z.array(screenSchema).min(1) }),
+    items: z.array(itemSchema).min(1),
+    short_slots: z.array(z.int().min(1)),
+    sefirot_link: z.strictObject({ node: z.enum(SEFIROT_NODES), relation: z.enum(SEFIROT_RELATIONS) }).optional(),
+    content_warning: z.boolean().optional(),
+    safety_gate: z.boolean().optional(),
+    forgiveness_first_screen: slug.optional(),
+    editorial_checklist: z.strictObject(Object.fromEntries(EDITORIAL_CHECKLIST_KEYS.map((key) => [key, checklistAnswer]))).optional(),
+  })
+  .superRefine(requireEvidenceLevel);
+export type LessonDay = z.infer<typeof lessonDaySchema>;
+
+/** Day of pause (RN-27): no lesson, no regime, no XP. */
+export const restDaySchema = z.strictObject({
+  ...blockBase,
+  ...dayCommon,
+  kind: z.literal("rest"),
+  screens: z.array(screenSchema).min(1),
+  circle: slug.optional(),
+});
+export type RestDay = z.infer<typeof restDaySchema>;
+
+export const daySchema = z.union([lessonDaySchema, restDaySchema]);
+export type Day = LessonDay | RestDay;
+
+// ---------------------------------------------------------------- mission (RN-35 to RN-39, I21)
+
+const missionAction = z.strictObject({
+  text,
+  costs_money: z.boolean(),
+  leaves_home: z.boolean(),
+  requires_contact: z.boolean(),
+});
+
+export const missionSchema = z.strictObject({
+  ...codedBlockBase,
+  /** Stable code (RN-39), e.g. d01.troco. */
+  code: z.string().regex(/^d\d{2}\.[a-z0-9_]+$/, "código estável no formato dNN.nome (RN-39)"),
+  day_number: z.int().min(1).max(21),
+  /** "Quando" and "quanto tempo" (RF-15): the mission fits in two lines. */
+  when: text.optional(),
+  duration_minutes: z.int().min(1).optional(),
+  main: missionAction,
+  variants: z.strictObject({
+    no_cost: z.strictObject({
+      text,
+      costs_money: z.literal(false),
+      leaves_home: z.literal(false),
+      requires_contact: z.literal(false),
+    }),
+    solo: missionAction.optional(),
+  }),
+  unsent_only: z.boolean().optional(),
+  letter: freeTextPromptSchema.optional(),
+  religious_component: z.enum(["none", "optional"]),
+});
+export type Mission = z.infer<typeof missionSchema>;
+
+// ---------------------------------------------------------------- faith layer
+
+const keyVerseSchema = z.strictObject({
+  reference: referenceSchema,
+  text,
+  /** RN-53: true = own faithful wording shown with "(adaptado)". false needs a licensed source. */
+  adapted: z.boolean(),
+  source: slug.optional(),
+});
+
+/** História (RF-17): the "Gente que voltou" collection. */
+export const storySchema = z
+  .strictObject({
+    ...regimeBlock,
+    regime: z.literal("estudo_fe"),
+    activity_kind: z.literal("knowledge"),
+    title: text,
+    context: text,
+    retold_text: text,
+    key_verse: keyVerseSchema,
+    turn: text,
+    comprehension: z.array(authoredItemSchema).length(2),
+    reflection: z.strictObject({ question: text }),
+    bridge: text,
+  })
+  .superRefine(requireEvidenceLevel);
+export type Story = z.infer<typeof storySchema>;
+
+/** Prática de fé (RF-18): always side by side with a reflective version without invocation. */
+export const practiceSchema = z
+  .strictObject({
+    ...regimeBlock,
+    regime: z.literal("pratica_fe"),
+    activity_kind: z.literal("contemplative_practice"),
+    title: text,
+    faith_version: z.strictObject({ title: text, text }),
+    reflective_version: z.strictObject({ title: text, text }),
+    timer_minutes: z.array(z.union([z.literal(1), z.literal(2), z.literal(3), z.literal(5)])).min(1),
+  })
+  .superRefine(requireEvidenceLevel);
+export type Practice = z.infer<typeof practiceSchema>;
+
+/** Fechar o dia (RF-21): three questions and a short mode. Answers stay on the device. */
+export const closeDaySchema = z
+  .strictObject({
+    ...regimeBlock,
+    regime: z.enum(["ethos", "estudo_fe"]),
+    title: text,
+    questions: z.array(freeTextPromptSchema).length(3),
+    short_question: freeTextPromptSchema,
+  })
+  .superRefine(requireEvidenceLevel);
+export type CloseDay = z.infer<typeof closeDaySchema>;
+
+/** Bloco da tradição judaica (glossary, RN-82): 3 to 5 screens about one node or pair. */
+export const jewishBlockSchema = z.strictObject({
+  ...regimeBlock,
+  regime: z.literal("estudo_fe"),
+  tradition: z.literal("judaica"),
+  layer: z.literal("tradicao_judaica"),
+  node: z.enum(SEFIROT_NODES),
+  screens: z.array(screenSchema).min(3).max(5),
+});
+export type JewishBlock = z.infer<typeof jewishBlockSchema>;
+
+/** Roteiro do Círculo (§9.2). */
+export const circleSchema = z.strictObject({
+  ...blockBase,
+  week: z.int().min(1).max(3),
+  title: text,
+  sections: z.array(z.strictObject({ title: text, minutes: z.int().min(1), text })).min(1),
+});
+export type Circle = z.infer<typeof circleSchema>;
+
+// ---------------------------------------------------------------- catalogs and configuration
+
+export const pathSchema = z.strictObject({ code: slug, title: text, day_count: z.int().min(1) });
+
+export const booksSchema = z.strictObject({
+  versification: text,
+  books: z
+    .array(z.strictObject({ code: z.string().regex(/^[1-3A-Z][A-Z]{2}$/), name: text, abbr: text, testament: z.enum(["OT", "NT"]) }))
+    .min(1),
+});
+export type Books = z.infer<typeof booksSchema>;
+
+/** Translation or source (RN-53). Literal Bible text only with a granted license for public packs (N15). */
+export const sourceSchema = z.strictObject({
+  code: slug,
+  tradition: z.enum(TRADITIONS),
+  title: text,
+  edition: text.optional(),
+  translator: text.optional(),
+  license: z.strictObject({
+    status: z.enum(["none", "requested", "granted"]),
+    credit: text.optional(),
+    public_pack_distribution: z.boolean(),
+    notes: text.optional(),
+  }),
+});
+export type Source = z.infer<typeof sourceSchema>;
+
+export const competenciesSchema = z.strictObject({
+  competencies: z.array(z.strictObject({ code: slug, axis: z.enum(AXES), label: text })).min(1),
+});
+export type Competency = z.infer<typeof competenciesSchema>["competencies"][number];
+
+/** Template metadata (template_meta): signatures of the math educator (RN-34). Code lives in @evolum/items. */
+export const templateMetaSchema = z.strictObject({
+  ...codedBlockBase,
+  code: slug,
+  version: z.int().min(1),
+  competency: slug,
+  level: z.enum(TEMPLATE_LEVELS),
+  item_type: z.enum(ITEM_TYPES),
+});
+export const templatesMetaSchema = z.strictObject({ templates: z.array(z.unknown()) });
+export type TemplateMeta = z.infer<typeof templateMetaSchema>;
+
+export const reviewersSchema = z.strictObject({
+  reviewers: z.array(
+    z.strictObject({
+      github: text,
+      name: text,
+      domains: z.array(z.enum(REVIEW_DOMAINS)).min(1),
+      registry: text.optional(),
+      revoked_at: isoDate.optional(),
+    }),
+  ),
+});
+export type Reviewer = z.infer<typeof reviewersSchema>["reviewers"][number];
+
+export const topicsSchema = z.strictObject({ topics: z.array(z.strictObject({ code: slug, label: text })).min(1) });
+
+export const reviewConfigSchema = z.strictObject({
+  domains: z.strictObject(Object.fromEntries(REVIEW_DOMAINS.map((domain) => [domain, z.boolean()]))),
+  /** RN-105: false swaps the forgiveness lesson for its techne substitute. */
+  forgiveness_enabled: z.boolean(),
+  /** RN-93: the build turns it on in production only if every Jewish block is signed by `jewish`. */
+  sefirot_map: z.boolean(),
+  /** §9.1 item 4: Days of the 7-day slice. */
+  slice_days: z.array(z.int().min(1).max(21)).min(1),
+});
+export type ReviewConfig = z.infer<typeof reviewConfigSchema>;
+
+const termException = z.strictObject({
+  path: text,
+  block_hash: z.string().regex(/^[0-9a-f]{64}$/).optional(),
+  reason: text,
+  signature: z.strictObject({ domain: z.enum(REVIEW_DOMAINS), reviewer: text, reviewed_at: isoDate }).optional(),
+});
+
+/** content/lint/terms.yaml (RN-58a). */
+export const termsSchema = z.strictObject({
+  terms: z.array(
+    z.strictObject({
+      id: slug,
+      rule: text,
+      kind: z.enum(["phrase", "cooccurrence", "unicode_range", "identifier", "restricted_names"]),
+      scope: z.enum(["content", "ui", "both"]),
+      /** phrase: one entry per pattern; identifier: exact code identifier. */
+      patterns: z.array(text).optional(),
+      /** cooccurrence: any of `patterns` in the same sentence as any of `with`. */
+      with: z.array(text).optional(),
+      /** cooccurrence words that accept a per-block exception signed by `jewish` (RN-88). */
+      exceptable_with: z.array(text).optional(),
+      /** unicode_range: inclusive hex code points. */
+      range: z.tuple([z.string().regex(/^[0-9A-F]{4}$/), z.string().regex(/^[0-9A-F]{4}$/)]).optional(),
+      /** Only these paths are scanned (glob with **). */
+      paths: z.array(text).optional(),
+      /** These paths are allowed to use the term (restricted_names, RN-94). */
+      allowed_paths: z.array(text).optional(),
+      /** Content may use the term only in blocks that declare the `jewish` domain (RN-87). */
+      content_requires_jewish_domain: z.boolean().optional(),
+      exceptions: z.array(termException).optional(),
+      /** Exceptions accepted only with a signature of this domain. */
+      exceptions_require: z.enum(REVIEW_DOMAINS).optional(),
+      message: text,
+    }),
+  ),
+});
+export type Terms = z.infer<typeof termsSchema>;
+export type TermEntry = Terms["terms"][number];
+
+/** content/care/contacts.yaml (RF-23 CA2, RN-61). */
+export const contactsSchema = z.strictObject({
+  max_age_days: z.int().min(1),
+  contacts: z
+    .array(
+      z.strictObject({
+        code: slug,
+        number: z.string().regex(/^\d{3}$/, "número curto de 3 dígitos"),
+        name: text,
+        description: text,
+        url: z.url().optional(),
+        source_url: z.url(),
+        verified_at: isoDate,
+        verified_by: text,
+      }),
+    )
+    .min(1),
+  services: z.array(z.strictObject({ code: slug, name: text, description: text })),
+});
+export type Contacts = z.infer<typeof contactsSchema>;
+
+/** content/care/flags.yaml (RN-52): the fixed protection block of each sensitive flag. */
+export const flagsSchema = z.strictObject({
+  ...blockBase,
+  flags: z.strictObject(
+    Object.fromEntries(
+      SENSITIVE_FLAGS.map((flag) => [
+        flag,
+        z.array(z.union([z.strictObject({ contact: slug }), z.strictObject({ service: slug }), z.strictObject({ text })])).min(1),
+      ]),
+    ),
+  ),
+});
+export type Flags = z.infer<typeof flagsSchema>;
+
+/** content/care/forgiveness.yaml: screen 2 "O que perdão não é" (RN-100 item 3). */
+export const forgivenessSchema = z.strictObject({
+  ...blockBase,
+  title: text,
+  lines: z.array(text).min(1),
+  help_button: text,
+});
+
+/** content/approvals/{pr}.yaml: F-19 evidence registered by an operator (RN-59). */
+export const approvalsSchema = z.strictObject({
+  pr: z.int().min(1),
+  approvals: z.array(
+    z.strictObject({
+      block_hash: z.string().regex(/^[0-9a-f]{64}$/),
+      domain: z.enum(REVIEW_DOMAINS),
+      reviewer: text,
+      evidence: text,
+      registered_by: text,
+      registered_at: isoDate,
+    }),
+  ),
+});
+export type Approvals = z.infer<typeof approvalsSchema>;
+

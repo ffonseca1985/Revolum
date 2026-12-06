@@ -1,0 +1,15 @@
+# Licença: TBD (F-11).
+# RN-56: lista fechada de temas. Esforço, disciplina e contentamento exigem o checklist de RN-55;
+# milagre de cura ou provisão exige promise_disclaimer (RN-50); perdao ativa o Protocolo P (RN-101).
+topics:
+  - { code: esforco, label: "Esforço" }
+  - { code: disciplina, label: "Disciplina" }
+  - { code: contentamento, label: "Contentamento" }
+  - { code: milagre_cura, label: "Milagre de cura" }
+  - { code: milagre_provisao, label: "Milagre de provisão" }
+  - { code: dinheiro, label: "Dinheiro" }
+  - { code: golpe, label: "Golpe" }
+  - { code: emocao, label: "Emoção" }
+  - { code: relacao, label: "Relação" }
+  - { code: descanso, label: "Descanso" }
+  - { code: perdao, label: "Perdão" }

@@ -1,0 +1,8 @@
+# Fixture de teste (E4). JSON é YAML válido.
+{
+  "rule": "RN-94",
+  "description": "\"Sefirot\" em texto JSX de lib/screens/tree",
+  "ui": {
+    "apps/web/lib/screens/tree/view.tsx": "export const V = () => <p>As Sefirot da sua árvore</p>;\n"
+  }
+}

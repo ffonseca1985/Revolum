@@ -1,0 +1,102 @@
+import { contactValidityIssues, flagReferenceIssues } from "./care.ts";
+import { effectiveSefirotMap, jewishBlockIssues, jewishReferenceIssues, sefirotLinkIssues } from "./cabala.ts";
+import { forgivenessIssues, isForgivenessDay } from "./forgiveness.ts";
+import { dedupeSchemaIssues, type Issue } from "./issues.ts";
+import { loadModel, optionalBlockKey, type ContentModel, type ParsedFile, type UiSourceFile } from "./model.ts";
+import {
+  dayLinkIssues,
+  freeTextIssues,
+  gateIssues,
+  keyVersePresenceIssues,
+  lessonIssues,
+  missionIssues,
+  noCostVariantIssues,
+  promiseIssues,
+  referenceIssues,
+  storyIssues,
+  templateLockIssues,
+  topicIssues,
+} from "./rules.ts";
+import { domainIssues, signatureIssues, type SignableBlock } from "./signatures.ts";
+import { contentSegments, termIssues, uiSegments } from "./terms.ts";
+
+export interface CheckInput {
+  /** Parsed files under content/ (paths relative to the repository root). */
+  readonly files: readonly ParsedFile[];
+  /** Interface sources under apps/web and packages/ui, for the term lint. */
+  readonly ui: readonly UiSourceFile[];
+  /** Local date, YYYY-MM-DD. The domain never reads the clock. */
+  readonly today: string;
+  /** True when the change being checked touches content/ (RF-23 CA2). */
+  readonly contentChanged: boolean;
+}
+
+export interface CheckResult {
+  readonly model: ContentModel;
+  readonly issues: Issue[];
+  /** RN-93: value of the `sefirot_map` flag the production build may use. */
+  readonly sefirotMapEnabled: boolean;
+}
+
+/** Runs every publication rule of E4 over content/ and the interface strings. */
+export function checkContent(input: CheckInput): CheckResult {
+  const issues: Issue[] = [];
+  const model = loadModel(input.files, issues);
+  const reviewers = model.reviewers;
+  const config = model.config;
+
+  // Rules on raw files: they name the rule even when the schema also fails.
+  issues.push(
+    ...gateIssues(input.files),
+    ...sefirotLinkIssues(input.files),
+    ...noCostVariantIssues(input.files),
+    ...keyVersePresenceIssues(input.files),
+    ...freeTextIssues(input.files),
+    ...referenceIssues(input.files, model),
+    ...jewishReferenceIssues(input.files, model),
+  );
+
+  const block = (file: string, value: SignableBlock & { topics: readonly string[] }, kind: string) => {
+    issues.push(...domainIssues(file, value, kind, config), ...signatureIssues(file, value, reviewers), ...topicIssues(file, value.topics, model));
+  };
+
+  issues.push(...dayLinkIssues(model));
+  for (const day of model.days) {
+    block(day.file, day.value, "day");
+    if (day.value.kind !== "lesson") continue;
+    const lesson = { file: day.file, value: day.value };
+    issues.push(...lessonIssues(lesson, model), ...promiseIssues(day.file, day.value, day.value), ...jewishBlockIssues(lesson, model));
+    const mission = model.missions.get(day.value.mission);
+    const ref = day.value.optional_block;
+    const optional = ref ? model.optionalBlocks.get(optionalBlockKey(ref.kind, ref.ref)) : undefined;
+    if (isForgivenessDay(day.value, mission?.value, optional?.value)) {
+      issues.push(...forgivenessIssues(lesson, mission, optional, config?.slice_days ?? []));
+    }
+  }
+  for (const mission of model.missions.values()) {
+    block(mission.file, mission.value, "mission");
+    issues.push(...missionIssues(mission));
+  }
+  for (const { file, value } of model.optionalBlocks.values()) {
+    block(file, value.block, value.kind);
+    issues.push(...promiseIssues(file, value.block, value.block));
+    if (value.kind === "story") issues.push(...storyIssues(file, value.block, model));
+  }
+  for (const { file, value } of model.circles.values()) block(file, value, "circle");
+  model.templates.forEach(({ file, value }) => block(file, value, "template"));
+  if (model.flags) block(model.flags.file, model.flags.value, "care");
+  if (model.forgiveness) block(model.forgiveness.file, model.forgiveness.value, "care");
+  if (model.flags) issues.push(...flagReferenceIssues(model.flags.file, model.flags.value, model.contacts?.value));
+  if (model.contacts) issues.push(...contactValidityIssues(model.contacts.file, model.contacts.value, input.today, input.contentChanged));
+  issues.push(...templateLockIssues(model));
+
+  const sefirot = effectiveSefirotMap(model, reviewers);
+  issues.push(...sefirot.issues);
+
+  if (model.terms) {
+    const segments = [...contentSegments(input.files), ...uiSegments(input.ui)];
+    issues.push(...termIssues(model.terms.value, segments, input.ui, input.files, reviewers));
+  }
+
+  return { model, issues: dedupeSchemaIssues(issues), sefirotMapEnabled: sefirot.enabled };
+}

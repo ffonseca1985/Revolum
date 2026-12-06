@@ -1,0 +1,8 @@
+# Fixture de teste (E4). JSON é YAML válido.
+{
+  "rule": "RN-86",
+  "description": "Nome divino em string de UI",
+  "ui": {
+    "apps/web/app/today/page.tsx": "export default function P() { return <p>Adonai</p>; }\n"
+  }
+}

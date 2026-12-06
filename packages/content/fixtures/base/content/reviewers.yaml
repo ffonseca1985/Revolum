@@ -1,0 +1,8 @@
+# Revisores sintéticos de teste: um por domínio. Nunca são pessoas reais.
+reviewers:
+  - { github: rev-math, name: "Revisora Matemática (teste)", domains: [math_education] }
+  - { github: rev-finance, name: "Revisor Finanças (teste)", domains: [finance] }
+  - { github: rev-psi, name: "Revisora PSI (teste)", domains: [mental_health], registry: "CRP 00/00000 (fictício)" }
+  - { github: rev-evg, name: "Revisor Evangélico (teste)", domains: [biblical_evangelical] }
+  - { github: rev-jud, name: "Revisor Judeu (teste)", domains: [jewish] }
+  - { github: rev-ls, name: "Revisora Linguagem Simples (teste)", domains: [plain_language] }

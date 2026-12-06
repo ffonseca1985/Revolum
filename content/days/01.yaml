@@ -1,0 +1,98 @@
+# Licença: TBD (F-11).
+# Dia 1 da fatia (§9.2): "Contas de cabeça". Conteúdo de EXEMPLO em draft: sem assinatura de Revisor (F-10)
+# o build de produção não o publica; o preview (--include-draft) mostra com a faixa de revisão (RF-37).
+id: d01
+path: renovar-a-mente
+day_number: 1
+kind: lesson
+status: draft
+title: "Contas de cabeça"
+regime: techne
+axes: [M]
+confessional: false
+tradition: evolum
+layer: metodo
+references: []
+review_domains: [math_education, plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+promise_disclaimer: false
+topics: [dinheiro]
+purpose: "Conta de cabeça ajuda a conferir o troco, comparar preços e perceber quando a conta não fecha."
+microlesson:
+  screens:
+    - id: d01-s1
+      text: "Num número, o lugar de cada algarismo muda o valor dele. Em R$ 1.500, o 5 vale quinhentos. Em R$ 1.050, o mesmo 5 vale só cinquenta."
+      alt_text: "Pense em cédulas: R$ 1.500 é uma nota de mil e cinco de cem. R$ 1.050 é uma nota de mil e uma de cinquenta."
+    - id: d01-s2
+      text: "Para achar o troco, conte para cima, como os caixas antigos faziam. Comprou R$ 13,50 e pagou com R$ 20? De 13,50 até 14 faltam 50 centavos. De 14 até 20 faltam 6 reais. O troco é R$ 6,50."
+    - id: d01-s3
+      text: "Somar fica mais fácil se você arredonda e depois acerta. 48 + 29: some 30, que dá 78. Você somou 1 a mais, então tire 1. Resultado: 77."
+    - id: d01-s4
+      text: "Multiplicar preço quebrado também. Seis pacotes de R$ 4,90: pense em R$ 5 cada, que dá R$ 30. Cada pacote custa 10 centavos a menos: tire 60 centavos. Resultado: R$ 29,40."
+    - id: d01-s5
+      text: "Agora vêm algumas perguntas. Elas mostram de onde você parte. Não é prova e ninguém dá nota. Pode tocar em \"Não sei\" quando quiser."
+  short_screens:
+    - id: d01-c1
+      text: "O lugar do algarismo muda o valor: em R$ 1.500 o 5 vale quinhentos; em R$ 1.050, cinquenta."
+    - id: d01-c2
+      text: "Troco: conte para cima. De R$ 13,50 até R$ 20: 50 centavos até 14, mais 6 reais até 20. Troco de R$ 6,50."
+items:
+  - slot: 1
+    source: template
+    activity_kind: knowledge
+    item_type: choice
+    competency: numeros.valor_posicional
+    assessment_role: pre
+    template: { code: valor_posicional, version: 1 }
+  - slot: 2
+    source: template
+    activity_kind: knowledge
+    item_type: numeric
+    competency: troco.completar
+    assessment_role: pre
+    template: { code: troco_completar, version: 1 }
+  - slot: 3
+    source: template
+    activity_kind: knowledge
+    item_type: numeric
+    competency: soma.compensacao
+    assessment_role: pre
+    template: { code: adicao_compensacao, version: 1 }
+  - slot: 4
+    source: template
+    activity_kind: knowledge
+    item_type: numeric
+    competency: multiplicacao.decomposicao
+    assessment_role: pre
+    template: { code: mult_decomposicao, version: 1 }
+  - slot: 5
+    source: template
+    activity_kind: knowledge
+    item_type: numeric
+    competency: padrao.regra_dada
+    assessment_role: pre
+    template: { code: padrao_regra_dada, version: 1 }
+  - slot: 6
+    source: authored
+    id: d01.calculadora_depende
+    activity_kind: discernment
+    item_type: choice
+    assessment_role: none
+    prompt: "Na fila do mercado, vale a pena fazer a conta de cabeça ou usar a calculadora do celular?"
+    options:
+      - "De cabeça"
+      - "Na calculadora"
+      - "Depende"
+    positions:
+      - text: "De cabeça"
+        reasons: "É rápido para conferir se o valor faz sentido e não depende de bateria nem de tirar o celular da bolsa."
+      - text: "Na calculadora"
+        reasons: "Com muitos itens ou valores quebrados, a calculadora evita erro. Usar ferramenta também é saber fazer conta."
+      - text: "Depende"
+        reasons: "Muita gente estima de cabeça para saber se está perto do certo e confere na calculadora quando o valor é alto."
+        consequences: "Estimar antes ajuda a perceber quando a calculadora foi usada errado."
+short_slots: [1, 2]
+mission: d01.troco
+optional_block: { kind: story, ref: abraao }

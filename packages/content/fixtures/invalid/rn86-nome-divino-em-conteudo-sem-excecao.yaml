@@ -1,0 +1,13 @@
+# Fixture de teste (E4). JSON é YAML válido.
+{
+  "rule": "RN-86",
+  "description": "Nome divino em conteúdo sem exceção assinada",
+  "patches": [
+    {
+      "file": "content/stories/abraao.yaml",
+      "set": {
+        "context": "Javé chamou Abrão."
+      }
+    }
+  ]
+}

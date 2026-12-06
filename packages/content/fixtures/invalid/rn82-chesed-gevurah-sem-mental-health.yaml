@@ -1,0 +1,17 @@
+# Fixture de teste (E4). JSON é YAML válido.
+{
+  "rule": "RN-82",
+  "description": "Bloco chesed_gevurah sem mental_health",
+  "patches": [
+    {
+      "file": "content/jewish/blocks/chesed-gevurah.yaml",
+      "set": {
+        "review_domains": [
+          "jewish",
+          "biblical_evangelical",
+          "plain_language"
+        ]
+      }
+    }
+  ]
+}

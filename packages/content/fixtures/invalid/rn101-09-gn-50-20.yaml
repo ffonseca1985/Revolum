@@ -1,0 +1,17 @@
+# Fixture de teste (E4). JSON é YAML válido.
+{
+  "rule": "RN-101.9",
+  "description": "Gn 50:20 sem promise_disclaimer",
+  "patches": [
+    {
+      "file": "content/stories/jose-irmaos.yaml",
+      "set": {
+        "references.2": {
+          "book": "GEN",
+          "chapter": 50,
+          "verse_start": 20
+        }
+      }
+    }
+  ]
+}

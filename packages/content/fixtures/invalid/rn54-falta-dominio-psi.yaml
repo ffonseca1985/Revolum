@@ -1,0 +1,15 @@
+# Fixture de teste (E4). JSON é YAML válido.
+{
+  "rule": "RN-54",
+  "description": "Lição de ethos sem mental_health",
+  "patches": [
+    {
+      "file": "content/days/03.yaml",
+      "set": {
+        "review_domains": [
+          "plain_language"
+        ]
+      }
+    }
+  ]
+}

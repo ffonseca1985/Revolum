@@ -1,0 +1,13 @@
+# Fixture de teste (E4). JSON é YAML válido.
+{
+  "rule": "RN-101.10",
+  "description": "frase L de pressão",
+  "patches": [
+    {
+      "file": "content/days/16.yaml",
+      "set": {
+        "microlesson.screens.1.text": "Quem ama perdoa."
+      }
+    }
+  ]
+}

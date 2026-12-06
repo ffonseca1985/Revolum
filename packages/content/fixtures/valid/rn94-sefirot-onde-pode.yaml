@@ -1,0 +1,10 @@
+# Fixture de teste (E4). JSON é YAML válido.
+{
+  "rule": "RN-94",
+  "description": "\"Sefirot\" no Mapa, em tree-origin e a chave sefirot_map em código",
+  "ui": {
+    "apps/web/lib/screens/sefirot-map/map.tsx": "export const M = () => <h1>Mapa das Sefirot</h1>;\n",
+    "apps/web/lib/screens/tree-origin/origin.tsx": "export const O = () => <p>As Sefirot não estão na Bíblia.</p>;\n",
+    "apps/web/lib/flags.ts": "export const sefirot_map = false;\n"
+  }
+}

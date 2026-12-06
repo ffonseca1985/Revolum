@@ -1,0 +1,17 @@
+# Fixture de teste (E4). JSON é YAML válido.
+{
+  "rule": "RN-51",
+  "description": "Rm 12:2 sem 12:1",
+  "patches": [
+    {
+      "file": "content/stories/abraao.yaml",
+      "set": {
+        "references.2": {
+          "book": "ROM",
+          "chapter": 12,
+          "verse_start": 2
+        }
+      }
+    }
+  ]
+}

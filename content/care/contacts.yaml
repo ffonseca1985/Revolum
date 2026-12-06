@@ -1,0 +1,66 @@
+# Licença: TBD (F-11).
+# RF-23 CA2 e RN-61: único arquivo com os números da tela "Preciso de ajuda agora". Faz parte do app shell (RN-60).
+# Revalidar a cada max_age_days. Vencido: o CI falha quando content/ muda e só avisa nos demais.
+# Um job agendado (.github/workflows/content-contacts.yml) abre issue 30 dias antes do vencimento.
+# ATENÇÃO: verified_at registra a conferência feita na implementação (E4) contra as fontes oficiais abaixo;
+# antes do uso real, uma pessoa deve ligar/conferir e atualizar verified_at e verified_by (RN-104, E19).
+max_age_days: 180
+contacts:
+  - code: cvv
+    number: "188"
+    name: "CVV"
+    description: "Centro de Valorização da Vida: apoio emocional e prevenção do suicídio, 24 horas, gratuito."
+    url: https://cvv.org.br
+    source_url: https://cvv.org.br
+    verified_at: 2026-12-06
+    verified_by: "Implementação E4 (fonte oficial); reconferência humana pendente"
+  - code: samu
+    number: "192"
+    name: "SAMU"
+    description: "Serviço de Atendimento Móvel de Urgência: emergência de saúde."
+    source_url: https://www.gov.br/saude/pt-br/composicao/saes/samu-192
+    verified_at: 2026-12-06
+    verified_by: "Implementação E4 (fonte oficial); reconferência humana pendente"
+  - code: policia
+    number: "190"
+    name: "Polícia Militar"
+    description: "Perigo agora: ligue 190."
+    source_url: https://www.gov.br/pt-br/servicos/acionar-a-policia-militar
+    verified_at: 2026-12-06
+    verified_by: "Implementação E4 (fonte oficial); reconferência humana pendente"
+  - code: ligue180
+    number: "180"
+    name: "Ligue 180"
+    description: "Central de Atendimento à Mulher: violência contra a mulher, 24 horas, gratuito."
+    source_url: https://www.gov.br/mulheres/pt-br/ligue180
+    verified_at: 2026-12-06
+    verified_by: "Implementação E4 (fonte oficial); reconferência humana pendente"
+  - code: disque100
+    number: "100"
+    name: "Disque 100"
+    description: "Disque Direitos Humanos: violência contra criança, adolescente, pessoa idosa ou pessoa com deficiência."
+    source_url: https://www.gov.br/mdh/pt-br/disque100
+    verified_at: 2026-12-06
+    verified_by: "Implementação E4 (fonte oficial); reconferência humana pendente"
+services:
+  - code: ubs
+    name: "UBS (posto de saúde)"
+    description: "Atendimento de saúde perto de casa, inclusive para saúde mental."
+  - code: upa
+    name: "UPA"
+    description: "Pronto atendimento 24 horas."
+  - code: caps
+    name: "CAPS"
+    description: "Centro de Atenção Psicossocial: cuidado em saúde mental, sem precisar de encaminhamento."
+  - code: cras
+    name: "CRAS"
+    description: "Assistência social: benefícios, documentos e apoio à família."
+  - code: creas
+    name: "CREAS"
+    description: "Assistência social para quem sofre violência ou tem direitos violados."
+  - code: delegacia_mulher
+    name: "Delegacia da Mulher"
+    description: "Registro de ocorrência e pedido de medida protetiva."
+  - code: defensoria
+    name: "Defensoria Pública"
+    description: "Orientação jurídica gratuita."

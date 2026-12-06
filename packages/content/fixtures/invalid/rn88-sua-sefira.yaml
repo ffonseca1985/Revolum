@@ -1,0 +1,13 @@
+# Fixture de teste (E4). JSON é YAML válido.
+{
+  "rule": "RN-88",
+  "description": "\"sua Sefirá\" mesmo em content/jewish",
+  "patches": [
+    {
+      "file": "content/jewish/blocks/chesed-gevurah.yaml",
+      "set": {
+        "screens.2.text": "Descubra a sua Sefirá."
+      }
+    }
+  ]
+}

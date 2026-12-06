@@ -1,0 +1,26 @@
+id: jose-irmaos
+status: draft
+regime: estudo_fe
+activity_kind: knowledge
+confessional: true
+tradition: biblia
+layer: texto
+references:
+  - { book: GEN, chapter: 45, verse_start: 1, verse_end: 15 }
+  - { book: EPH, chapter: 4, verse_start: 32 }
+review_domains: [mental_health, biblical_evangelical, plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: [perdao_violencia]
+promise_disclaimer: false
+topics: [perdao]
+title: "José e os irmãos"
+context: "Contexto de teste."
+retold_text: "Texto recontado de teste."
+key_verse: { reference: { book: EPH, chapter: 4, verse_start: 32 }, text: "Versículo de teste (fixture).", adapted: true }
+turn: "Virada de teste."
+comprehension:
+  - { slot: 1, source: authored, id: jose.q1, activity_kind: knowledge, item_type: choice, prompt: "José se revelou aos irmãos?", options: ["sim", "não"], answer: 0, explanation: "Gn 45 conta isso." }
+  - { slot: 2, source: authored, id: jose.q2, activity_kind: knowledge, item_type: choice, prompt: "Onde José estava?", options: ["no Egito", "em Harã"], answer: 0, explanation: "Ele estava no Egito." }
+reflection: { question: "Pergunta de teste?" }
+bridge: "Ponte de teste."

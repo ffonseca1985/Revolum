@@ -1,0 +1,13 @@
+# Fixture de teste (E4). JSON é YAML válido.
+{
+  "rule": "RN-101.1",
+  "description": "perdão sem content_warning",
+  "patches": [
+    {
+      "file": "content/days/16.yaml",
+      "set": {
+        "content_warning": false
+      }
+    }
+  ]
+}
