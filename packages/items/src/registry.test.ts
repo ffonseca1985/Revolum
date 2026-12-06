@@ -1,0 +1,124 @@
+import { describe, expect, it } from "vitest";
+import { getTemplate, gradeResponse, listTemplates, templateKey } from "./registry.ts";
+import { INVALID_RESPONSE, UNCLASSIFIED_ERROR, defineTemplate } from "./template.ts";
+
+const SLICE = [
+  ["valor_posicional", "N0", "choice"],
+  ["troco_completar", "N0", "numeric"],
+  ["adicao_compensacao", "N1", "numeric"],
+  ["mult_decomposicao", "N1", "numeric"],
+  ["padrao_regra_dada", "N1", "numeric"],
+  ["raciocinio_inverso", "N1", "numeric"],
+  ["condicional_reciproca", "N4", "choice"],
+  ["preco_por_unidade", "N2", "choice"],
+  ["porcentagem_ancora", "N2", "numeric"],
+] as const;
+
+describe("template registry (RN-34a)", () => {
+  it("holds the 9 templates of the slice (§9.2), version 1, with the levels of p §10", () => {
+    expect(listTemplates().map((t) => [t.code, t.level, t.itemType])).toEqual(SLICE);
+    expect(listTemplates().every((t) => t.version === 1)).toBe(true);
+  });
+
+  it("finds a template by (code, version) and nothing else", () => {
+    expect(getTemplate("troco_completar", 1)?.code).toBe("troco_completar");
+    expect(getTemplate("troco_completar", 2)).toBeUndefined();
+    expect(getTemplate("parcelado_diferenca", 1)).toBeUndefined();
+    expect(templateKey("troco_completar", 1)).toBe("troco_completar@1");
+  });
+
+  it("cannot be changed from outside", () => {
+    const list = listTemplates() as unknown as unknown[];
+    expect(() => list.push(1)).toThrow(TypeError);
+    const template = getTemplate("troco_completar", 1) as unknown as Record<string, unknown>;
+    expect(() => {
+      template.version = 2;
+    }).toThrow(TypeError);
+  });
+
+  it("returns frozen instances", () => {
+    const item = getTemplate("troco_completar", 1)!.generate(13) as unknown as { prompt: string; distractors: unknown[] };
+    expect(() => {
+      item.prompt = "x";
+    }).toThrow(TypeError);
+    expect(() => item.distractors.push(1)).toThrow(TypeError);
+  });
+});
+
+describe("gradeResponse (RN-23)", () => {
+  const troco = { templateCode: "troco_completar", templateVersion: 1, seed: 13 };
+
+  it("grades from (code, version, seed) alone, in any Brazilian spelling", () => {
+    for (const response of ["R$ 6,50", "6,5", "6.50", "6,50"]) {
+      expect(gradeResponse(troco, response)).toEqual({ correct: true, errorCode: null, normalized: "6.5" });
+    }
+  });
+
+  it("names the error of a known distractor", () => {
+    expect(gradeResponse(troco, "7,50")).toEqual({ correct: false, errorCode: "errou_o_empresta_um", normalized: "7.5" });
+    expect(gradeResponse(troco, "R$ 6")).toEqual({ correct: false, errorCode: "ignorou_centavos", normalized: "6" });
+  });
+
+  it("marks other wrong answers as unclassified and non-numbers as invalid", () => {
+    expect(gradeResponse(troco, "3")).toEqual({ correct: false, errorCode: UNCLASSIFIED_ERROR, normalized: "3" });
+    expect(gradeResponse(troco, "seis")).toEqual({ correct: false, errorCode: INVALID_RESPONSE, normalized: null });
+  });
+
+  it("grades choice items by option value", () => {
+    const logic = { templateCode: "condicional_reciproca", templateVersion: 1, seed: 140 };
+    expect(gradeResponse(logic, "nao_outro_motivo").correct).toBe(true);
+    expect(gradeResponse(logic, " nao_outro_motivo ").correct).toBe(true);
+    expect(gradeResponse(logic, "sim").errorCode).toBe("afirmou_o_consequente");
+    expect(gradeResponse(logic, "nao_contrario").errorCode).toBe("concluiu_demais");
+    expect(gradeResponse(logic, "talvez")).toEqual({ correct: false, errorCode: INVALID_RESPONSE, normalized: null });
+  });
+
+  it("refuses an unknown template and a seed out of range", () => {
+    expect(() => gradeResponse({ ...troco, templateVersion: 9 }, "6,50")).toThrow(/unknown template troco_completar@9/);
+    expect(() => gradeResponse({ ...troco, seed: 2 ** 32 }, "6,50")).toThrow(RangeError);
+  });
+
+  it("refuses to check an instance of another template", () => {
+    const item = getTemplate("troco_completar", 1)!.generate(13);
+    expect(() => getTemplate("adicao_compensacao", 1)!.check("6,50", item)).toThrow(/checked by adicao_compensacao@1/);
+  });
+});
+
+describe("defineTemplate guards (RN-32)", () => {
+  const base = { code: "teste", version: 1, level: "N0", itemType: "numeric" } as const;
+  const draft = {
+    prompt: "?",
+    answer: "2",
+    answerLabel: "2",
+    distractors: [{ value: "3", label: "3", errorCode: "somou_um" }],
+    explanations: { correct: "ok", byError: { somou_um: "não" } },
+    params: {},
+  };
+  const generate = (patch: object, itemType: "numeric" | "choice" = "numeric") =>
+    defineTemplate({ ...base, itemType, build: () => ({ ...draft, ...patch }) }).generate(1);
+
+  it("accepts a valid draft", () => {
+    expect(generate({}).answer).toBe("2");
+  });
+
+  it("fails generation when a distractor equals the answer or another distractor", () => {
+    expect(() => generate({ distractors: [{ value: "2", label: "2", errorCode: "somou_um" }] })).toThrow(/distractor equal/);
+    const twice = { value: "3", label: "3", errorCode: "somou_um" };
+    expect(() => generate({ distractors: [twice, twice] })).toThrow(/distractor equal/);
+  });
+
+  it("fails generation on non-canonical numbers, numeric options or missing feedback", () => {
+    expect(() => generate({ answer: "2,0" })).toThrow(/canonical/);
+    expect(() => generate({ options: [{ value: "2", label: "2" }] })).toThrow(/numeric item with options/);
+    expect(() => generate({ explanations: { correct: "ok", byError: {} } })).toThrow(/without explanation/);
+  });
+
+  it("fails generation on choice items with wrong options", () => {
+    expect(() => generate({}, "choice")).toThrow(/2 to 4 options/);
+    const options = [
+      { value: "2", label: "2" },
+      { value: "4", label: "4" },
+    ];
+    expect(() => generate({ options }, "choice")).toThrow(/options differ/);
+  });
+});

@@ -14,3 +14,7 @@ A especificação (`projects/conselho/n-especificacao-implementacao.md`) é a fo
 - [Persistência](persistencia.md): um banco, um schema por domínio, migrations e transações entre domínios.
 - [Idioma do código](idioma-do-codigo.md): nomes em inglês, texto do usuário em português.
 - [Stack](stack.md): versões, ferramentas, cadeia de suprimentos e deploy.
+
+## Aprendizagem
+
+- [Gabarito no pack](gabarito-no-pack.md): correção no aparelho, recorreção no servidor com o mesmo motor de Itens, registro imutável de Templates.
