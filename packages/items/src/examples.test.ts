@@ -1,0 +1,109 @@
+import { describe, expect, it } from "vitest";
+import { getTemplate } from "./registry.ts";
+
+/**
+ * "Pronto quando" of E3: the 9 templates reproduce the examples of parecer p §10 with fixed seeds. Each seed is the
+ * smallest one that yields the example. Differences from the parecer's text: money is written with 2 decimals
+ * (RN-33: "R$ 90,00", not "R$ 90"), and the rule of q5 is split into short sentences.
+ */
+const EXAMPLES = [
+  {
+    code: "valor_posicional",
+    seed: 144,
+    prompt: "Qual valor é maior: R$ 1.050,00 ou R$ 1.500,00?",
+    answer: "R$ 1.500,00",
+    distractors: { leu_digito_a_digito: "R$ 1.050,00" },
+    options: ["R$ 1.050,00", "R$ 1.500,00"],
+  },
+  {
+    code: "troco_completar",
+    seed: 13,
+    prompt: "Você comprou R$ 13,50 e pagou com uma nota de R$ 20,00. Qual é o troco?",
+    answer: "R$ 6,50",
+    distractors: { errou_o_empresta_um: "R$ 7,50", ignorou_centavos: "R$ 6,00" },
+  },
+  {
+    code: "adicao_compensacao",
+    seed: 714,
+    prompt: "Quanto é 48 + 29?",
+    answer: "77",
+    distractors: { esqueceu_o_vai_um: "67" },
+  },
+  {
+    code: "mult_decomposicao",
+    seed: 217,
+    prompt: "Um pacote de café custa R$ 4,90. Quanto custam 6 pacotes?",
+    answer: "R$ 29,40",
+    distractors: { separou_reais_e_centavos: "R$ 24,54", ignorou_centavos: "R$ 29,00" },
+  },
+  {
+    code: "padrao_regra_dada",
+    seed: 681,
+    prompt:
+      "Ana guarda R$ 15,00 toda semana. Depois de 1 semana, tem R$ 15,00. Depois de 2 semanas, tem R$ 30,00. Quanto terá depois de 6 semanas?",
+    answer: "R$ 90,00",
+    distractors: { contou_uma_semana_a_menos: "R$ 75,00", contou_uma_semana_a_mais: "R$ 105,00" },
+  },
+  {
+    code: "raciocinio_inverso",
+    seed: 1581,
+    prompt: "Maria gastou R$ 35,00 na feira e ficou com R$ 65,00. Quanto ela tinha antes?",
+    answer: "R$ 100,00",
+    distractors: { subtraiu_em_vez_de_somar: "R$ 30,00" },
+  },
+  {
+    code: "condicional_reciproca",
+    seed: 140,
+    prompt:
+      'Regra: "Todo boleto pago até o dia 10 não tem multa." O boleto de João não teve multa. Podemos ter certeza de que ele pagou até o dia 10?',
+    answer: "Não, pode haver outro motivo",
+    distractors: { afirmou_o_consequente: "Sim", concluiu_demais: "Não, ele pagou atrasado" },
+    options: ["Sim", "Não, pode haver outro motivo", "Não, ele pagou atrasado"],
+  },
+  {
+    code: "preco_por_unidade",
+    seed: 5544,
+    prompt: "Arroz: pacote de 5 kg por R$ 27,50 ou pacote de 1 kg por R$ 6,20. Qual sai mais barato por quilo?",
+    answer: "O de 5 kg",
+    distractors: { comparou_preco_total: "O de 1 kg" },
+    options: ["O de 5 kg", "O de 1 kg"],
+  },
+  {
+    code: "porcentagem_ancora",
+    seed: 65,
+    prompt: "Uma blusa custa R$ 80,00 e tem 10% de desconto. Quanto você paga?",
+    answer: "R$ 72,00",
+    distractors: { calculou_so_o_desconto: "R$ 8,00", tirou_dez_reais: "R$ 70,00" },
+  },
+] as const;
+
+describe("examples of parecer p §10", () => {
+  it("covers the 9 templates of the slice", () => {
+    expect(EXAMPLES.map((e) => e.code)).toHaveLength(9);
+  });
+
+  it.each(EXAMPLES)("$code with seed $seed", (example) => {
+    const template = getTemplate(example.code, 1);
+    expect(template).toBeDefined();
+    const item = template!.generate(example.seed);
+    expect(item.prompt).toBe(example.prompt);
+    expect(item.answerLabel).toBe(example.answer);
+    expect(Object.fromEntries(item.distractors.map((d) => [d.errorCode, d.label]))).toEqual(example.distractors);
+    if ("options" in example) expect(item.options.map((o) => o.label)).toEqual(example.options);
+  });
+
+  it("shows the strategy of the parecer in the feedback", () => {
+    expect(getTemplate("troco_completar", 1)!.generate(13).explanations.correct).toBe(
+      "Complete o valor. De R$ 13,50 até R$ 14,00 faltam R$ 0,50. De R$ 14,00 até R$ 20,00 faltam R$ 6,00. Troco: R$ 6,50.",
+    );
+    expect(getTemplate("adicao_compensacao", 1)!.generate(714).explanations.correct).toBe(
+      "Arredonde 29 para 30: 48 + 30 = 78. Você somou 1 a mais, então tire 1: 77.",
+    );
+    expect(getTemplate("mult_decomposicao", 1)!.generate(217).explanations.correct).toBe(
+      "R$ 4,90 é R$ 5,00 menos R$ 0,10. 6 × R$ 5,00 = R$ 30,00. 6 × R$ 0,10 = R$ 0,60. R$ 30,00 − R$ 0,60 = R$ 29,40.",
+    );
+    expect(getTemplate("porcentagem_ancora", 1)!.generate(65).explanations.correct).toBe(
+      "10% é dividir por 10: R$ 80,00 ÷ 10 = R$ 8,00 de desconto. R$ 80,00 − R$ 8,00 = R$ 72,00.",
+    );
+  });
+});

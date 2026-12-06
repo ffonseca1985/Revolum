@@ -1,6 +1,19 @@
-/** Largest accepted generation seed (§8.4: seed is 0..4294967295). */
-export const MAX_SEED = 4_294_967_295;
-
-export function isValidSeed(seed: number): boolean {
-  return Number.isInteger(seed) && seed >= 0 && seed <= MAX_SEED;
-}
+/**
+ * @evolum/items: the item engine (E3). Pure TypeScript, no I/O, no framework. The device player (E6) and the
+ * server re-grading (E8) import the same functions from here, so both compute the same instance and verdict.
+ */
+export { MAX_SEED, fnv1a32, isValidSeed, mulberry32, seedForSlot } from "./random.ts";
+export { centsToCanonical, formatMoney, normalizeNumber } from "./number.ts";
+export {
+  INVALID_RESPONSE,
+  UNCLASSIFIED_ERROR,
+  type CheckResult,
+  type ChoiceOption,
+  type Distractor,
+  type Explanations,
+  type ItemInstance,
+  type Level,
+  type Template,
+  type TemplateItemType,
+} from "./template.ts";
+export { getTemplate, gradeResponse, listTemplates, templateKey, type GeneratedItemRef } from "./registry.ts";

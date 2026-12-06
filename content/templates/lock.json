@@ -1,0 +1,49 @@
+{
+  "templates": {
+    "adicao_compensacao@1": {
+      "source": "packages/items/src/templates/addition-by-compensation.v1.ts",
+      "sourceSha256": "980cf8d6ec6e0f5f1d7b83ea465ab7aee7ee933b142ae5f5866a460f8cb77e23",
+      "outputSha256": "cc55f0eb3237fa0aaf3284c33959dd24e4d35153876e3e63eb525e7d8cf46648"
+    },
+    "condicional_reciproca@1": {
+      "source": "packages/items/src/templates/conditional-converse.v1.ts",
+      "sourceSha256": "fcd2b1beb16b2a8d02afcb4df6233fb528952d4883407a50913ac893284b2c81",
+      "outputSha256": "ce95f917c5028f50fb813017d8665f151c2c7963d0015fb4a794ab3040caed8c"
+    },
+    "mult_decomposicao@1": {
+      "source": "packages/items/src/templates/multiplication-by-decomposition.v1.ts",
+      "sourceSha256": "2333f73cccfd526cfe31405b2727d4f9d2e856dcbbc8dfd08d010ec80c76a68b",
+      "outputSha256": "138fd4ed8718e02335f05c45f23d468fa2ae96d4e365d77033b160efead073ad"
+    },
+    "padrao_regra_dada@1": {
+      "source": "packages/items/src/templates/pattern-with-given-rule.v1.ts",
+      "sourceSha256": "f4fdb3b7e21ecc531cb3184b0aa91de9278080a4d73ee422ec082e9366e4a39b",
+      "outputSha256": "f7d38681cda96fe8735af7a74385689f8569ec69bb6bec8276032a8595878477"
+    },
+    "porcentagem_ancora@1": {
+      "source": "packages/items/src/templates/anchor-percentage.v1.ts",
+      "sourceSha256": "e7c277974c088563e38c0f5f365203a6e89c389c513d4d0c9ea23ff5477a89e8",
+      "outputSha256": "c8815d35271e941df335a54cc48ed88b32aa258055c2312bcee36f140c4e6e9e"
+    },
+    "preco_por_unidade@1": {
+      "source": "packages/items/src/templates/unit-price.v1.ts",
+      "sourceSha256": "b7d73f442b288386b39eb062a68b7c116fd1e592e8bfc81b217b7483b2a9125e",
+      "outputSha256": "2a6bde63e8d7ad9676833ab39935526964dc1b243af5131ed4481cc54985cba6"
+    },
+    "raciocinio_inverso@1": {
+      "source": "packages/items/src/templates/working-backwards.v1.ts",
+      "sourceSha256": "332c0dd233e9025bf3c7c704776d61c06655809fae43ff063d1dc6e094b85246",
+      "outputSha256": "1c1e43a6e66c05df7f6671cbd3994b9c70c54a6fe89e09a583ea305e120b48f8"
+    },
+    "troco_completar@1": {
+      "source": "packages/items/src/templates/change-by-completing.v1.ts",
+      "sourceSha256": "1b2fffce33e2ba177fd77c9a546979da0a9ea994ce694c77e13eb4cb083a660d",
+      "outputSha256": "7e8785488f7cc70db1dd6cce64be1583adbe90ec761b25d8ab605f4bd3d383d2"
+    },
+    "valor_posicional@1": {
+      "source": "packages/items/src/templates/place-value.v1.ts",
+      "sourceSha256": "91cd786a2f04508fc0b7c3c57b6fb3a5048a8d4829cbf1dccaae04b6b3ca8bfc",
+      "outputSha256": "b00bf8582f14133cd8870350f60b148e3633e9547634da7ebf4183d13664f9c4"
+    }
+  }
+}

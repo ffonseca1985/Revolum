@@ -10,12 +10,16 @@
   "scripts": {
     "lint": "eslint . --max-warnings 0",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run --coverage",
+    "lock:templates": "node scripts/write-template-lock.ts"
   },
   "devDependencies": {
     "@evolum/eslint-config": "workspace:*",
     "@evolum/typescript-config": "workspace:*",
+    "@types/node": "catalog:tooling",
+    "@vitest/coverage-v8": "5.1.1",
     "eslint": "catalog:tooling",
+    "fast-check": "4.11.0",
     "typescript": "catalog:tooling",
     "vitest": "catalog:test"
   }
