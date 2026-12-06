@@ -5,7 +5,8 @@
   "description": "Shared kernel: database connection, transaction runner, the single migration chain and roles. Holds no tables.",
   "type": "module",
   "exports": {
-    ".": "./src/index.ts"
+    ".": "./src/index.ts",
+    "./testing": "./src/testing.ts"
   },
   "scripts": {
     "lint": "eslint . --max-warnings 0",
@@ -14,7 +15,8 @@
     "db:up": "docker compose -f docker-compose.yml up -d --wait",
     "db:down": "docker compose -f docker-compose.yml down",
     "db:generate": "drizzle-kit generate",
-    "db:migrate": "node src/migrate.ts"
+    "db:migrate": "node --env-file-if-exists=../../.env src/migrate.ts",
+    "db:seed": "node --env-file-if-exists=../../.env src/seed.ts"
   },
   "dependencies": {
     "drizzle-orm": "catalog:drizzle",

@@ -72,7 +72,10 @@ Texto integral de cada invariante: §2.2 da spec. Na dúvida, vale o texto da sp
 | `pnpm test` | Roda Vitest (e Playwright onde houver) | a partir de E1 |
 | `pnpm lint` | ESLint + `dependency-cruiser` | a partir de E1 |
 | `pnpm typecheck` | TypeScript strict | a partir de E1 |
-| `pnpm db:migrate` | Aplica migrations do Drizzle | a partir de E2 |
+| `pnpm db:up` | Sobe o Postgres local (Docker) | a partir de E2 |
+| `pnpm db:migrate` | Aplica migrations do Drizzle e `roles.sql` | a partir de E2 |
+| `pnpm db:seed` | Grava a semente determinística de dev | a partir de E2 |
+| `pnpm db:test` | Testes de integração com Postgres real | a partir de E2 |
 | `pnpm content:check` | Valida `content/` contra schemas e regras | a partir de E4 |
 
 ## O que não construir (§11 da spec)

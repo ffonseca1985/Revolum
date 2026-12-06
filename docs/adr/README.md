@@ -11,6 +11,8 @@ A especificação (`projects/conselho/n-especificacao-implementacao.md`) é a fo
 ## Fundamentos
 
 - [Fronteiras de domínio](fronteiras-de-dominio.md): um pacote por domínio, camadas hexagonais, APIs públicas.
-- [Persistência](persistencia.md): um banco, um schema por domínio, migrations e transações entre domínios.
+- [Persistência](persistencia.md): um banco, um schema por domínio, migrations, papéis e transações entre domínios.
+- [Driver e transações](driver-e-transacoes.md): `node-postgres` em todo lugar, pooler do Neon, READ COMMITTED.
+- [Identificador de pessoa](identificador-de-pessoa.md): `user.id` em `text` do Better Auth, tabelas de autenticação em `identity`.
 - [Idioma do código](idioma-do-codigo.md): nomes em inglês, texto do usuário em português.
 - [Stack](stack.md): versões, ferramentas, cadeia de suprimentos e deploy.

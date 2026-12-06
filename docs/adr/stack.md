@@ -15,9 +15,9 @@ Turborepo + pnpm workspaces, no formato do starter oficial do Turborepo:
 - Configuração compartilhada como pacotes: `@evolum/eslint-config` (flat config) e `@evolum/typescript-config` (`base.json`, `library.json`, `react-library.json`, `nextjs.json`), consumidos por `workspace:*`.
 - Pacotes: `@evolum/identity`, `@evolum/content`, `@evolum/learning`, `@evolum/economy`, `@evolum/insights` (um schema PostgreSQL cada, camadas hexagonais), `@evolum/items` (biblioteca pura), `@evolum/db` (shared kernel), `@evolum/ui`, `@evolum/eslint-config`, `@evolum/typescript-config`. O `packages/core` de §8.2 não existe.
 
-Tarefas do `turbo.json`: `build` (saída `.next/**`, sem `.next/cache/**`), `lint`, `typecheck`, `test` (unidade), `test:integration` (Postgres real, sem cache, entra em E2), `test:e2e` (depende de `build`), `dev` (persistente, sem cache) e três tarefas da raiz: `//#test:architecture` (I33, RN-84 e dependências proibidas), `//#lint:deps` (dependency-cruiser) e `//#typecheck:root`. Variáveis declaradas em `globalEnv`, `env` e `passThroughEnv` para o cache ficar correto local e remotamente.
+Tarefas do `turbo.json`: `build` (saída `.next/**`, sem `.next/cache/**`), `lint`, `typecheck`, `test` (unidade), `test:integration` (Postgres real, sem cache), `test:e2e` (depende de `build`), `dev` (persistente, sem cache) e três tarefas da raiz: `//#test:architecture` (I33, RN-84 e dependências proibidas), `//#lint:deps` (dependency-cruiser) e `//#typecheck:root`. Variáveis declaradas em `globalEnv`, `env` e `passThroughEnv` para o cache ficar correto local e remotamente.
 
-Comandos da raiz: `pnpm dev`, `pnpm build`, `pnpm test`, `pnpm test:integration`, `pnpm test:e2e`, `pnpm lint`, `pnpm typecheck`, `pnpm knip`.
+Comandos da raiz: `pnpm dev`, `pnpm build`, `pnpm test`, `pnpm test:integration`, `pnpm test:e2e`, `pnpm lint`, `pnpm typecheck`, `pnpm knip`, `pnpm db:up`, `pnpm db:migrate`, `pnpm db:seed` e `pnpm db:test` (o mesmo que `test:integration`).
 
 ### Versões instaladas (29/11/2026)
 
@@ -33,7 +33,7 @@ Comandos da raiz: `pnpm dev`, `pnpm build`, `pnpm test`, `pnpm test:integration`
 | tailwindcss / @tailwindcss/postcss | 4.3.5 | |
 | zod | 4.6.7 | em `@evolum/content`; usado a partir de E4 |
 | drizzle-orm / drizzle-kit | 0.45.4 / 0.31.11 | linha estável; 1.0 ainda em RC |
-| pg / @types/pg | 8.23.1 / 8.23.1 | driver provisório; o definitivo sai do ADR de E2 |
+| pg / @types/pg | 8.23.1 / 8.23.1 | único driver ([Driver e transações](driver-e-transacoes.md)) |
 | vitest | 5.1.1 | 5.1.2 tem menos de 7 dias |
 | @playwright/test | 1.65.1 | Chromium, perfil Pixel 7 |
 | eslint | 10.15.0 | 10.16.0 tem menos de 7 dias |
@@ -96,7 +96,7 @@ No Next 16 o arquivo `middleware.ts` foi renomeado para `proxy.ts` (o antigo nom
 - `secrets`: gitleaks.
 - `verify`: `pnpm install --frozen-lockfile`, `lint`, `typecheck`, `test`, `build`, `knip`.
 - `e2e`: instala o Chromium do Playwright e roda `pnpm test:e2e` (smoke da página inicial).
-- Testes com Postgres real (`test:integration`) entram em E2, com serviço de Postgres no job.
+- `integration`: serviço `postgres:18-alpine` (mesmas credenciais locais do `docker-compose.yml`); roda `db:migrate` duas vezes (idempotência), `db:seed`, `db:test` e confere que `drizzle-kit generate` não encontra mudança pendente.
 
 ### Deploy na Vercel
 

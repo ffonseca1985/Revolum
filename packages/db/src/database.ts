@@ -11,7 +11,7 @@ export type Database = PgDatabase<NodePgQueryResultHKT>;
 
 /**
  * Opens the shared pool. Called once by the app's composition root, never by a domain package.
- * The final driver (neon-serverless or node-postgres) and transaction policy are settled in E2's ADR.
+ * node-postgres everywhere, including production through the Neon pooler: docs/adr/driver-e-transacoes.md.
  */
 export function createDatabase(connectionString: string): { db: Database; close: () => Promise<void> } {
   const pool = new pg.Pool({ connectionString });

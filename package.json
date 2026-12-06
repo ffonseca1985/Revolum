@@ -13,7 +13,11 @@
     "knip": "knip",
     "test:architecture": "vitest run --dir tests",
     "lint:deps": "depcruise apps packages --config .dependency-cruiser.cjs",
-    "typecheck:root": "tsc --noEmit -p tsconfig.json"
+    "typecheck:root": "tsc --noEmit -p tsconfig.json",
+    "db:up": "pnpm --filter @evolum/db db:up",
+    "db:migrate": "pnpm --filter @evolum/db db:migrate",
+    "db:seed": "pnpm --filter @evolum/db db:seed",
+    "db:test": "turbo run test:integration"
   },
   "devDependencies": {
     "@evolum/eslint-config": "workspace:*",
