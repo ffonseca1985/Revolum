@@ -1,0 +1,13 @@
+# Fixture de teste (E4). JSON é YAML válido.
+{
+  "rule": "RN-88",
+  "description": "\"abrir\" junto de nome de nó em content/jewish sem exceção",
+  "patches": [
+    {
+      "file": "content/jewish/blocks/chesed-gevurah.yaml",
+      "set": {
+        "screens.0.text": "Chesed: abrir a mão."
+      }
+    }
+  ]
+}

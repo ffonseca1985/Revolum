@@ -1,0 +1,13 @@
+# Fixture de teste (E4). JSON é YAML válido.
+{
+  "rule": "RN-83",
+  "description": "sefirot_link com equivale_a",
+  "patches": [
+    {
+      "file": "content/days/12.yaml",
+      "set": {
+        "sefirot_link.relation": "equivale_a"
+      }
+    }
+  ]
+}

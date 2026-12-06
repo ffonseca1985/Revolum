@@ -1,0 +1,18 @@
+id: chesed-gevurah
+status: draft
+regime: estudo_fe
+confessional: true
+tradition: judaica
+layer: tradicao_judaica
+references: []
+review_domains: [jewish, biblical_evangelical, mental_health, plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+promise_disclaimer: false
+topics: [relacao]
+node: chesed_gevurah
+screens:
+  - { id: cg-1, text: "Na tradição judaica, Chesed é a bondade que dá." }
+  - { id: cg-2, text: "Gevurah é a força que põe limite." }
+  - { id: cg-3, text: "Os dois polos são lidos juntos, em equilíbrio." }

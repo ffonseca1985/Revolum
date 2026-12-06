@@ -1,0 +1,62 @@
+# Licença: TBD (F-11).
+# História do Dia 1 (§9.2), coleção "Gente que voltou" (F-14). Texto recontado + Versículo-chave em redação
+# própria, marcado "(adaptado)" na tela (F-09, RN-53). Nenhum texto de tradução licenciada no repositório.
+# Versículo-chave "a definir" na grade: proposta do editor, decisão do revisor evangélico (E-20). Draft.
+id: abraao
+status: draft
+regime: estudo_fe
+activity_kind: knowledge
+confessional: true
+tradition: biblia
+layer: texto
+references:
+  - { book: GEN, chapter: 12, verse_start: 1, verse_end: 4 }
+  - { book: GEN, chapter: 12, verse_start: 10, verse_end: 20 }
+  - { book: ROM, chapter: 12, verse_start: 1, verse_end: 2 }
+review_domains: [biblical_evangelical, plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+# Gn 12:2-3 narra o que Deus disse a Abrão; a marca evita ler como promessa de resultado para quem lê.
+promise_disclaimer: true
+topics: []
+title: "Abraão: sair sem ver o caminho inteiro"
+context: "Paulo escreveu aos cristãos de Roma: não deixem que o mundo dê a forma de vocês; deixem Deus renovar a maneira de pensar. Muito antes disso, um homem chamado Abrão já tinha aprendido que mudar começa com um passo."
+retold_text: |
+  Abrão morava em Harã com a família. Já não era jovem. Um dia, Deus falou com ele: era para deixar a sua terra e ir para um lugar que Deus ainda ia mostrar.
+
+  Abrão não recebeu um mapa. Recebeu um chamado. Deus disse que faria dele um povo grande e que, por meio dele, muitas famílias da terra seriam abençoadas.
+
+  Abrão juntou o que tinha, chamou a esposa, Sarai, e o sobrinho, Ló, e partiu. Ele tinha setenta e cinco anos.
+key_verse:
+  reference: { book: GEN, chapter: 12, verse_start: 1 }
+  text: "Deixe a sua terra, a sua família e a casa do seu pai, e vá para a terra que eu vou mostrar a você."
+  adapted: true
+turn: "Abrão saiu sem ver o caminho inteiro. Mas quem tem fé também tem medo: pouco depois, no Egito, com medo de ser morto, ele mentiu e disse que Sarai era sua irmã. O texto não esconde a queda. A história de Abrão segue mesmo assim: Deus continua com ele, e ele continua caminhando."
+comprehension:
+  - slot: 1
+    source: authored
+    id: abraao.q1
+    activity_kind: knowledge
+    item_type: choice
+    prompt: "Quando Abrão saiu de Harã, ele sabia para onde ia?"
+    options:
+      - "Sim, tinha o caminho todo planejado."
+      - "Não, saiu sem ver o caminho inteiro."
+    answer: 1
+    explanation: "O chamado foi para uma terra que Deus ainda ia mostrar. Abrão deu o primeiro passo sem saber o resto."
+  - slot: 2
+    source: authored
+    id: abraao.q2
+    activity_kind: knowledge
+    item_type: choice
+    prompt: "O que o texto conta sobre Abrão no Egito?"
+    options:
+      - "Que ele nunca sentiu medo."
+      - "Que ele teve medo e mentiu."
+      - "Que ele voltou para Harã."
+    answer: 1
+    explanation: "O texto mostra que Abrão teve medo e errou. Ter fé não quer dizer nunca ter medo."
+reflection:
+  question: "Que primeiro passo você tem adiado, mesmo sem ver o caminho todo?"
+bridge: "Hoje, na Lição, o primeiro passo é pequeno: uma conta que você talvez evite. Não precisa ver tudo para começar."

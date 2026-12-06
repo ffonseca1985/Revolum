@@ -1,0 +1,13 @@
+# Fixture de teste (E4). JSON é YAML válido.
+{
+  "rule": "RN-34a",
+  "description": "Item gerado com Template inexistente",
+  "patches": [
+    {
+      "file": "content/days/01.yaml",
+      "set": {
+        "items.0.template.version": 9
+      }
+    }
+  ]
+}

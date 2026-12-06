@@ -1,0 +1,13 @@
+# Fixture de teste (E4). JSON é YAML válido.
+{
+  "rule": "I21",
+  "description": "Missão sem Variante sem custo",
+  "patches": [
+    {
+      "file": "content/missions/d01.troco.yaml",
+      "unset": [
+        "variants.no_cost"
+      ]
+    }
+  ]
+}

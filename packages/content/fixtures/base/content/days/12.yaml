@@ -1,0 +1,38 @@
+# Fixture sintética: Lição de ethos com sefirot_link e Bloco da tradição judaica (RN-80 a RN-83).
+id: d12
+path: renovar-a-mente
+day_number: 12
+kind: lesson
+status: draft
+title: "Dar e pôr limite"
+regime: ethos
+axes: [E]
+confessional: false
+tradition: evolum
+layer: aplicacao
+references: []
+review_domains: [jewish, mental_health, plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+promise_disclaimer: false
+topics: [relacao]
+purpose: "Saber dizer não protege você e quem está perto."
+microlesson:
+  screens:
+    - { id: d12-s1, text: "Dar e pôr limite andam juntos." }
+  short_screens:
+    - { id: d12-c1, text: "Dar e pôr limite andam juntos." }
+items:
+  - { slot: 1, source: authored, id: d12.k1, activity_kind: knowledge, item_type: choice, competency: limite.dizer_nao, prompt: "Dizer não com respeito é:", options: ["possível", "grosseria"], answer: 0, explanation: "Dá para dizer não com respeito." }
+  - { slot: 2, source: authored, id: d12.k2, activity_kind: knowledge, item_type: choice, competency: limite.dizer_nao, prompt: "Um limite claro ajuda:", options: ["as duas pessoas", "ninguém"], answer: 0, explanation: "Limite claro evita mal-entendido." }
+  - { slot: 3, source: authored, id: d12.k3, activity_kind: knowledge, item_type: choice, competency: limite.dizer_nao, prompt: "Pôr limite é falta de amor?", options: ["não", "sim"], answer: 0, explanation: "Limite também é cuidado." }
+short_slots: [1, 2]
+sefirot_link: { node: chesed_gevurah, relation: analogia_parcial }
+editorial_checklist:
+  respectful_to_poorest: { answer: sim, justification: "Fixture." }
+  acknowledges_limits: { answer: sim, justification: "Fixture." }
+  collective_path: { answer: sim, justification: "Fixture." }
+  flour_and_torah: { answer: sim, justification: "Fixture." }
+mission: d12.limite
+optional_block: { kind: jewish_block, ref: chesed-gevurah }

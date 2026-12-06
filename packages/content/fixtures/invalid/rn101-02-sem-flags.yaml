@@ -1,0 +1,15 @@
+# Fixture de teste (E4). JSON é YAML válido.
+{
+  "rule": "RN-101.2",
+  "description": "perdão sem perdao_violencia",
+  "patches": [
+    {
+      "file": "content/days/16.yaml",
+      "set": {
+        "sensitive_flags": [
+          "abuso_poder"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+# Fixture de teste (E4). JSON é YAML válido.
+{
+  "rule": "RN-55",
+  "description": "topics com esforco sem as quatro respostas",
+  "patches": [
+    {
+      "file": "content/days/01.yaml",
+      "set": {
+        "topics": [
+          "dinheiro",
+          "esforco"
+        ]
+      }
+    }
+  ]
+}

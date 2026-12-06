@@ -1,0 +1,15 @@
+# Fixture de teste (E4). JSON é YAML válido.
+{
+  "rule": "RN-50",
+  "description": "topics milagre_provisao sem promise_disclaimer",
+  "patches": [
+    {
+      "file": "content/stories/agar.yaml",
+      "set": {
+        "topics": [
+          "milagre_provisao"
+        ]
+      }
+    }
+  ]
+}

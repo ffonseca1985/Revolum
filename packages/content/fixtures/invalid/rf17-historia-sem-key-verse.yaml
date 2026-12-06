@@ -1,0 +1,13 @@
+# Fixture de teste (E4). JSON é YAML válido.
+{
+  "rule": "RF-17",
+  "description": "História sem key_verse",
+  "patches": [
+    {
+      "file": "content/stories/abraao.yaml",
+      "unset": [
+        "key_verse"
+      ]
+    }
+  ]
+}

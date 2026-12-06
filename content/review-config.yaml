@@ -1,0 +1,16 @@
+# RN-54: domínios de revisão ligados. Católico e pentecostal ficam no enum, desligados (F-13): ligar é uma linha.
+domains:
+  math_education: true
+  finance: true
+  mental_health: true
+  biblical_evangelical: true
+  jewish: true
+  plain_language: true
+  biblical_catholic: false
+  biblical_pentecostal: false
+# RN-105: sem psicólogo com CRP nomeado (F-10) não há Lição de perdão; o Dia 16 sai com o substituto de techne.
+forgiveness_enabled: false
+# RN-93: sem Revisor judeu nomeado (F-10) a flag fica desligada; o código entra, o conteúdo não.
+sefirot_map: false
+# §9.1 item 4: Dias da fatia de 7 dias.
+slice_days: [1, 2, 3, 4, 6, 7, 8]

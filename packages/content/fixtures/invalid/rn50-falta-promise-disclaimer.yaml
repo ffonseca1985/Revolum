@@ -1,0 +1,17 @@
+# Fixture de teste (E4). JSON é YAML válido.
+{
+  "rule": "RN-50",
+  "description": "cita Js 1:9 sem promise_disclaimer",
+  "patches": [
+    {
+      "file": "content/stories/agar.yaml",
+      "set": {
+        "references.1": {
+          "book": "JOS",
+          "chapter": 1,
+          "verse_start": 9
+        }
+      }
+    }
+  ]
+}

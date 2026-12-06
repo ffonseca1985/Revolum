@@ -1,0 +1,13 @@
+# Fixture de teste (E4). JSON é YAML válido.
+{
+  "rule": "RN-51",
+  "description": "código de livro desconhecido",
+  "patches": [
+    {
+      "file": "content/stories/abraao.yaml",
+      "set": {
+        "references.0.book": "XYZ"
+      }
+    }
+  ]
+}

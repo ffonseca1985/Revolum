@@ -1,0 +1,25 @@
+id: agar
+status: draft
+regime: estudo_fe
+activity_kind: knowledge
+confessional: true
+tradition: biblia
+layer: texto
+references:
+  - { book: GEN, chapter: 16, verse_start: 7, verse_end: 13 }
+review_domains: [biblical_evangelical, mental_health, plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: [abuso_poder]
+promise_disclaimer: false
+topics: []
+title: "Agar: a mulher invisível é vista"
+context: "Contexto de teste."
+retold_text: "Texto recontado de teste."
+key_verse: { reference: { book: GEN, chapter: 16, verse_start: 13 }, text: "Tu és o Deus que me vê (fixture).", adapted: true }
+turn: "Virada de teste."
+comprehension:
+  - { slot: 1, source: authored, id: agar.q1, activity_kind: knowledge, item_type: choice, prompt: "Quem viu Agar?", options: ["Deus", "ninguém"], answer: 0, explanation: "O texto diz que Deus a viu." }
+  - { slot: 2, source: authored, id: agar.q2, activity_kind: knowledge, item_type: choice, prompt: "Onde Agar estava?", options: ["no deserto", "no palácio"], answer: 0, explanation: "Ela fugiu para o deserto." }
+reflection: { question: "Pergunta de teste?" }
+bridge: "Ponte de teste."

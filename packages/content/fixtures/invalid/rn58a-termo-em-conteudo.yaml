@@ -1,0 +1,13 @@
+# Fixture de teste (E4). JSON é YAML válido.
+{
+  "rule": "RN-58a",
+  "description": "termo proibido em conteúdo",
+  "patches": [
+    {
+      "file": "content/stories/abraao.yaml",
+      "set": {
+        "bridge": "Mantenha seu streak de pequenos passos."
+      }
+    }
+  ]
+}

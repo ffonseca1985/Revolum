@@ -1,0 +1,17 @@
+# Fixture de teste (E4). JSON é YAML válido.
+{
+  "rule": "RN-54",
+  "description": "bloco declara domínio desligado (biblical_catholic)",
+  "patches": [
+    {
+      "file": "content/stories/abraao.yaml",
+      "set": {
+        "review_domains": [
+          "biblical_evangelical",
+          "plain_language",
+          "biblical_catholic"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+# Fixture de teste (E4). JSON é YAML válido.
+{
+  "rule": "RN-89",
+  "description": "referência do NT em content/jewish",
+  "patches": [
+    {
+      "file": "content/jewish/blocks/chesed-gevurah.yaml",
+      "set": {
+        "references": [
+          {
+            "book": "MAT",
+            "chapter": 5,
+            "verse_start": 17
+          }
+        ]
+      }
+    }
+  ]
+}

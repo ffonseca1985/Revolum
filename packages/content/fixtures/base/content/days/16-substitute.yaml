@@ -1,0 +1,32 @@
+# Fixture sintética: substituto de techne do Dia 16 (RN-105, P13).
+id: d16t
+path: renovar-a-mente
+day_number: 16
+kind: lesson
+forgiveness_substitute: true
+status: draft
+title: "Preço por quilo II"
+regime: techne
+axes: [M]
+confessional: false
+tradition: evolum
+layer: metodo
+references: []
+review_domains: [math_education, plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+promise_disclaimer: false
+topics: [dinheiro]
+purpose: "Comparar preços ajuda o dinheiro a render."
+microlesson:
+  screens:
+    - { id: d16t-s1, text: "Divida o preço pelo peso." }
+  short_screens:
+    - { id: d16t-c1, text: "Divida o preço pelo peso." }
+items:
+  - { slot: 1, source: template, activity_kind: knowledge, item_type: choice, competency: preco.por_unidade, template: { code: preco_por_unidade, version: 1 } }
+  - { slot: 2, source: template, activity_kind: knowledge, item_type: numeric, competency: porcentagem.ancora, template: { code: porcentagem_ancora, version: 1 } }
+  - { slot: 3, source: template, activity_kind: knowledge, item_type: numeric, competency: troco.completar, template: { code: troco_completar, version: 1 } }
+short_slots: [1, 2]
+mission: d16.preco

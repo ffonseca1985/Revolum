@@ -1,0 +1,34 @@
+# Fixture de teste (E4). JSON é YAML válido.
+{
+  "rule": "RN-25",
+  "description": "Lição com 2 discernment",
+  "patches": [
+    {
+      "file": "content/days/03.yaml",
+      "set": {
+        "items.5": {
+          "slot": 6,
+          "source": "authored",
+          "id": "d03.d2",
+          "activity_kind": "discernment",
+          "item_type": "choice",
+          "prompt": "Outra?",
+          "options": [
+            "a",
+            "b"
+          ],
+          "positions": [
+            {
+              "text": "a",
+              "reasons": "r"
+            },
+            {
+              "text": "b",
+              "reasons": "r"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

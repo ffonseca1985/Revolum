@@ -1,0 +1,288 @@
+import { isForgivenessDay } from "./forgiveness.ts";
+import { hashOf } from "./hash.ts";
+import { optionalBlockKey, templateKey, type ContentModel, type Located, type OptionalBlock } from "./model.ts";
+import { displayReference } from "./references.ts";
+import type { Books, Day, Item, LessonDay, Mission, Reference, Review, Reviewer, Screen } from "./schemas.ts";
+import { isPublishable, type SignableBlock } from "./signatures.ts";
+
+/**
+ * Pack compiler (§7.3). A pack is identical for every person (I11): the build takes no preference, no profile and
+ * no clock. Production includes only blocks marked `published` with valid signatures; `includeDraft` (preview
+ * only, RF-37) includes everything and marks the pack `draft: true`.
+ */
+
+export const PACK_FORMAT = 1;
+
+export interface PackReference extends Reference {
+  /** "Gênesis 12:1-4", generated from the structure (RN-51). */
+  readonly display: string;
+}
+
+export type PackItem =
+  | {
+      readonly slot: number;
+      readonly source: "template";
+      readonly item_type: Item["item_type"];
+      readonly activity_kind: "knowledge" | "discernment";
+      readonly competency: string | null;
+      readonly assessment_role: "none" | "pre" | "post";
+      readonly template: { readonly code: string; readonly version: number; readonly level: string };
+    }
+  | (Omit<Extract<Item, { source: "authored" }>, "competency"> & { readonly competency: string | null });
+
+export interface PackLesson {
+  readonly id: string;
+  readonly purpose: string;
+  readonly screens: Screen[];
+  readonly short_screens: Screen[];
+  readonly items: PackItem[];
+  readonly short_slots: number[];
+  readonly tradition: string;
+  readonly layer: string;
+  readonly references: PackReference[];
+  readonly sensitive_flags: string[];
+  readonly promise_disclaimer: boolean;
+  readonly content_warning: boolean;
+  readonly safety_gate: boolean;
+  readonly forgiveness_first_screen: string | null;
+  /** Present only when the Jewish tradition block of the Day is published with it (RN-82). */
+  readonly sefirot_link: { readonly node: string; readonly relation: string } | null;
+}
+
+export interface PackMission {
+  readonly code: string;
+  readonly when: string | null;
+  readonly duration_minutes: number | null;
+  readonly main: Mission["main"];
+  readonly variants: Mission["variants"];
+  readonly unsent_only: boolean;
+  readonly letter: Mission["letter"] | null;
+  readonly religious_component: Mission["religious_component"];
+  readonly sensitive_flags: string[];
+}
+
+/** The optional block as published: the block's own fields, without editorial metadata, references displayed. */
+export type PackOptionalBlock = { readonly kind: OptionalBlock["kind"] } & Record<string, unknown>;
+
+export interface LessonPack {
+  readonly format: typeof PACK_FORMAT;
+  /** True in preview builds with draft content (RF-37: banner "PREVIEW, conteúdo em revisão"). */
+  readonly draft: boolean;
+  readonly path: string;
+  readonly day_number: number;
+  readonly kind: "lesson" | "rest";
+  readonly title: string;
+  readonly regime: "techne" | "ethos" | null;
+  readonly axes: string[];
+  readonly confessional: boolean;
+  /** True on the forgiveness Day; the name never says the topic (RN-102). */
+  readonly sensitive_topic: boolean;
+  readonly lesson: PackLesson | null;
+  /** Screens of a Day of pause (RN-27). */
+  readonly rest_screens: Screen[] | null;
+  readonly mission: PackMission;
+  readonly optional_block: PackOptionalBlock | null;
+  /** Competencies practiced in this Day; `reviewable: false` means no spaced review and no Folha (RN-29, RF-16 CA5). */
+  readonly competencies: { readonly code: string; readonly axis: string; readonly label: string; readonly reviewable: boolean }[];
+  /** Short signatures of the blocks in the pack. */
+  readonly reviews: { readonly block: string; readonly domain: string; readonly name: string; readonly reviewed_at: string }[];
+}
+
+export interface PackManifest {
+  readonly format: typeof PACK_FORMAT;
+  readonly path: string;
+  readonly draft: boolean;
+  /** day_number → content_hash of /packs/{content_hash}.json. A Day missing here shows "Em breve". */
+  readonly days: Record<string, string>;
+}
+
+export interface BuiltPack {
+  readonly content_hash: string;
+  readonly pack: LessonPack;
+}
+
+export interface SelectedDay {
+  readonly day: Located<Day>;
+  readonly mission: Located<Mission>;
+  readonly optional: Located<OptionalBlock> | undefined;
+  readonly draft: boolean;
+}
+
+export interface BuildOptions {
+  readonly includeDraft: boolean;
+  /** forgiveness_enabled of review-config.yaml (RN-105). */
+  readonly forgivenessEnabled: boolean;
+}
+
+/** Day choice shared by the pack build and the import: status, signatures, forgiveness switch and its substitute. */
+export function selectDays(model: ContentModel, options: BuildOptions): SelectedDay[] {
+  const reviewers = model.reviewers;
+  const ok = (block: SignableBlock) => options.includeDraft || isPublishable(block, reviewers);
+  const templatesOk = (day: Day) =>
+    day.kind !== "lesson" ||
+    day.items.every((item) => {
+      if (item.source !== "template") return true;
+      const meta = model.templates.get(templateKey(item.template.code, item.template.version))?.value;
+      return meta !== undefined && ok(meta);
+    });
+
+  const numbers = [...new Set(model.days.map((d) => d.value.day_number))].sort((a, b) => a - b);
+  const selected: SelectedDay[] = [];
+  for (const number of numbers) {
+    const candidates = model.days.filter((d) => d.value.day_number === number);
+    const optionalOf = (day: Day) => (day.optional_block ? model.optionalBlocks.get(optionalBlockKey(day.optional_block.kind, day.optional_block.ref)) : undefined);
+    const forgiveness = candidates.find((d) => d.value.kind === "lesson" && !d.value.forgiveness_substitute && isForgivenessDay(d.value as LessonDay, model.missions.get(d.value.mission)?.value, optionalOf(d.value)?.value));
+    const substitute = candidates.find((d) => d.value.forgiveness_substitute);
+    const regular = candidates.find((d) => !d.value.forgiveness_substitute);
+    const order = forgiveness ? (options.forgivenessEnabled ? [forgiveness, substitute] : [substitute]) : [regular];
+    for (const day of order) {
+      if (!day) continue;
+      const mission = model.missions.get(day.value.mission);
+      if (!mission || !ok(day.value) || !ok(mission.value) || !templatesOk(day.value)) continue;
+      const optional = optionalOf(day.value);
+      const includedOptional = optional && ok(optional.value.block) ? optional : undefined;
+      const draft = [day.value, mission.value, ...(includedOptional ? [includedOptional.value.block] : [])].some((b) => b.status === "draft");
+      selected.push({ day, mission, optional: includedOptional, draft });
+      break;
+    }
+  }
+  return selected;
+}
+
+/** RN-29: a competency is reviewable with at least one Template or at least six authored knowledge items. */
+export function reviewableCompetencies(model: ContentModel, options: BuildOptions): Set<string> {
+  const selected = selectDays(model, options);
+  const templates = new Set(
+    [...model.templates.values()].filter((t) => options.includeDraft || isPublishable(t.value, model.reviewers)).map((t) => t.value.competency),
+  );
+  const authored = new Map<string, number>();
+  for (const { day } of selected) {
+    if (day.value.kind !== "lesson") continue;
+    for (const item of day.value.items) {
+      if (item.source === "authored" && item.activity_kind === "knowledge" && item.competency) {
+        authored.set(item.competency, (authored.get(item.competency) ?? 0) + 1);
+      }
+    }
+  }
+  return new Set([...templates, ...[...authored].filter(([, count]) => count >= 6).map(([code]) => code)]);
+}
+
+const displayRefs = (refs: readonly Reference[], books: Books | undefined): PackReference[] =>
+  refs.map((r) => ({ ...r, display: books ? displayReference(r, books) : `${r.book} ${r.chapter}:${r.verse_start}` }));
+
+const EDITORIAL_KEYS = new Set(["status", "reviews", "review_domains", "review_due_at", "topics", "editorial_checklist"]);
+
+/** Recursively replaces every reference object with its displayed form. */
+function withDisplay(value: unknown, books: Books | undefined): unknown {
+  if (Array.isArray(value)) return value.map((child) => withDisplay(child, books));
+  if (value === null || typeof value !== "object") return value;
+  const record = value as Record<string, unknown>;
+  if (typeof record.book === "string" && typeof record.chapter === "number") return displayRefs([record as unknown as Reference], books)[0];
+  return Object.fromEntries(Object.entries(record).filter(([key]) => !EDITORIAL_KEYS.has(key)).map(([key, child]) => [key, withDisplay(child, books)]));
+}
+
+function shortReviews(block: string, reviews: readonly Review[], reviewers: readonly Reviewer[]) {
+  return reviews.map((review) => ({
+    block,
+    domain: review.domain,
+    name: reviewers.find((r) => r.github === review.reviewer)?.name ?? review.name,
+    reviewed_at: review.reviewed_at,
+  }));
+}
+
+function packItem(item: Item, model: ContentModel): PackItem {
+  if (item.source === "template") {
+    const level = model.templates.get(templateKey(item.template.code, item.template.version))?.value.level ?? "N0";
+    return {
+      slot: item.slot,
+      source: "template",
+      item_type: item.item_type,
+      activity_kind: item.activity_kind,
+      competency: item.competency ?? null,
+      assessment_role: item.assessment_role ?? "none",
+      template: { code: item.template.code, version: item.template.version, level },
+    };
+  }
+  return { ...item, competency: item.competency ?? null, assessment_role: item.assessment_role ?? "none" };
+}
+
+/** Compiles one selected Day into its pack. */
+function compileDay(selected: SelectedDay, model: ContentModel, reviewable: Set<string>): BuiltPack {
+  const { day, mission, optional } = selected;
+  const value = day.value;
+  const books = model.books;
+  const reviewers = model.reviewers;
+  const lessonDay = value.kind === "lesson" ? value : undefined;
+  const jewishIncluded = optional?.value.kind === "jewish_block";
+  const competencies = [...new Set(lessonDay?.items.flatMap((item) => (item.competency ? [item.competency] : [])) ?? [])]
+    .sort()
+    .map((code) => {
+      const competency = model.competencies.get(code);
+      return { code, axis: competency?.axis ?? "M", label: competency?.label ?? code, reviewable: reviewable.has(code) };
+    });
+
+  const pack: LessonPack = {
+    format: PACK_FORMAT,
+    draft: selected.draft,
+    path: value.path,
+    day_number: value.day_number,
+    kind: value.kind,
+    title: value.title,
+    regime: lessonDay?.regime ?? null,
+    axes: lessonDay?.axes ?? [],
+    confessional: lessonDay?.confessional ?? false,
+    sensitive_topic: lessonDay ? isForgivenessDay(lessonDay, mission.value, optional?.value) : false,
+    lesson: lessonDay
+      ? {
+          id: lessonDay.id,
+          purpose: lessonDay.purpose,
+          screens: lessonDay.microlesson.screens,
+          short_screens: lessonDay.microlesson.short_screens,
+          items: [...lessonDay.items].sort((a, b) => a.slot - b.slot).map((item) => packItem(item, model)),
+          short_slots: [...lessonDay.short_slots].sort((a, b) => a - b),
+          tradition: lessonDay.tradition,
+          layer: lessonDay.layer,
+          references: displayRefs(lessonDay.references, books),
+          sensitive_flags: lessonDay.sensitive_flags,
+          promise_disclaimer: lessonDay.promise_disclaimer,
+          content_warning: lessonDay.content_warning ?? false,
+          safety_gate: lessonDay.safety_gate ?? false,
+          forgiveness_first_screen: lessonDay.forgiveness_first_screen ?? null,
+          sefirot_link: lessonDay.sefirot_link && jewishIncluded ? lessonDay.sefirot_link : null,
+        }
+      : null,
+    rest_screens: value.kind === "rest" ? value.screens : null,
+    mission: {
+      code: mission.value.code,
+      when: mission.value.when ?? null,
+      duration_minutes: mission.value.duration_minutes ?? null,
+      main: mission.value.main,
+      variants: mission.value.variants,
+      unsent_only: mission.value.unsent_only ?? false,
+      letter: mission.value.letter ?? null,
+      religious_component: mission.value.religious_component,
+      sensitive_flags: mission.value.sensitive_flags,
+    },
+    optional_block: optional ? ({ kind: optional.value.kind, ...(withDisplay(optional.value.block, books) as object) } as PackOptionalBlock) : null,
+    competencies,
+    reviews: [
+      ...shortReviews("lesson", value.reviews, reviewers),
+      ...shortReviews("mission", mission.value.reviews, reviewers),
+      ...(optional ? shortReviews("optional_block", optional.value.block.reviews, reviewers) : []),
+    ],
+  };
+  return { content_hash: hashOf(pack), pack };
+}
+
+/** Builds every pack and the manifest. Same content, same hashes, whatever the order of keys in the YAML. */
+export function buildPacks(model: ContentModel, options: BuildOptions): { packs: BuiltPack[]; manifest: PackManifest } {
+  const reviewable = reviewableCompetencies(model, options);
+  const packs = selectDays(model, options).map((selected) => compileDay(selected, model, reviewable));
+  const manifest: PackManifest = {
+    format: PACK_FORMAT,
+    path: model.path?.value.code ?? "",
+    draft: packs.some((p) => p.pack.draft),
+    days: Object.fromEntries(packs.map((p) => [String(p.pack.day_number), p.content_hash])),
+  };
+  return { packs, manifest };
+}

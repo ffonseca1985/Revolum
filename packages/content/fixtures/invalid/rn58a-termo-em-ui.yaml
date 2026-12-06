@@ -1,0 +1,8 @@
+# Fixture de teste (E4). JSON é YAML válido.
+{
+  "rule": "RN-58a",
+  "description": "termo proibido em string de UI",
+  "ui": {
+    "apps/web/app/today/page.tsx": "export default function P() { return <p>Ganhe Seeds hoje</p>; }\n"
+  }
+}

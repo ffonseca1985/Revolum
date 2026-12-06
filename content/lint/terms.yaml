@@ -1,0 +1,144 @@
+# RN-58a: termos proibidos. Comparação sem diferenciar maiúsculas, acentos e apóstrofos, por palavra inteira.
+# scope: content (campos de texto de content/**), ui (texto de interface em apps/web/** e packages/ui/**) ou both.
+# kind: phrase | cooccurrence (mesma frase, RN-88) | unicode_range (RN-87) | identifier (RF-19) | restricted_names (RN-94).
+# Exceções valem só em conteúdo, nunca na interface. Exceção a Nome divino, escrita hebraica ou coocorrência
+# de RN-88 exige assinatura jewish (exceptions_require). O editor revisa esta lista.
+terms:
+  - id: moeda
+    rule: RN-58a
+    kind: phrase
+    scope: both
+    patterns: ["Seeds", "ganhe sementes", "ganhou sementes", "saldo de sementes", "sementes acumuladas", "gastar sementes", "trocar sementes"]
+    message: "não existe moeda no MVP (I33); \"semente\" só na linguagem da Árvore"
+
+  - id: streak
+    rule: RN-58a
+    kind: phrase
+    scope: both
+    patterns: ["streak", "sequência perdida"]
+    message: "sem streak nem perda por ausência (I2, I4)"
+
+  - id: niveis-nomeados
+    rule: RN-58a
+    kind: phrase
+    scope: both
+    patterns: ["nível Semente", "nível Aprendiz", "nível Explorador", "nível Construtor", "nível Transformador", "nível Mentor", "nível Legado"]
+    message: "o XP não tem níveis com nome (RN-11)"
+
+  - id: promessas-e-mitos
+    rule: RN-58a
+    kind: phrase
+    scope: both
+    patterns:
+      - "Duolingo"
+      - "PNL"
+      - "neuroplasticidade"
+      - "reprogramar a mente"
+      - "treino cerebral"
+      - "QI"
+      - "domine seus medos"
+      - "combater a raiva"
+      - "mindfulness cristão"
+      - "Deus promete"
+    message: "termo proibido: promessa, mito ou marca que o Evolum não usa (I9, I26, RN-50)"
+
+  - id: fariseu
+    rule: RN-58a
+    kind: phrase
+    scope: both
+    patterns: ["fariseu", "fariseus", "farisaico"]
+    message: "\"fariseu\" não é sinônimo de hipócrita (I29); uso histórico só com exceção do editor"
+
+  - id: ocultar-fe
+    rule: RF-19
+    kind: phrase
+    scope: both
+    patterns: ["ocultar fé", "Mostrar conteúdo de fé", "esconder conteúdo de fé"]
+    message: "a Camada de fé é sempre visível (F-05); não existe opção de ocultar"
+
+  - id: show-faith
+    rule: RF-19
+    kind: identifier
+    scope: both
+    patterns: ["show_faith", "showFaith", "hide_faith", "hideFaith"]
+    message: "não existe preferência nem identificador para ocultar a fé (F-05)"
+
+  - id: frases-l-perdao
+    rule: RN-101.10
+    kind: phrase
+    scope: both
+    patterns:
+      - "Você precisa perdoar"
+      - "Perdoe hoje"
+      - "Quem ama perdoa"
+      - "Se você não perdoar, Deus não vai te perdoar"
+      - "setenta vezes sete"
+      - "Não guarde rancor"
+      - "Quem não perdoa adoece"
+      - "Perdoe e esqueça"
+      - "Perdoar é esquecer"
+      - "Perdoe e volte"
+      - "Dê outra chance"
+      - "Ele mudou"
+      - "Ela mudou"
+      - "Retire a queixa"
+      - "Retire a denúncia"
+      - "Converse com quem te feriu"
+      - "Procure a pessoa"
+      - "Envie a carta"
+      - "Perdoe e seja curado"
+      - "O perdão vai curar"
+      - "Estamos com você"
+      - "Estamos acompanhando você"
+      - "Conte para nós"
+    message: "frase de pressão sobre perdão ou de vigilância (termo L, RN-101)"
+
+  - id: nomes-divinos
+    rule: RN-86
+    kind: phrase
+    scope: both
+    patterns: ["YHWH", "YHVH", "Javé", "Jeová", "Yahweh", "Iavé", "Ehyeh", "Elohim", "El Shaddai", "Adonai", "Tzevaot", "Sabaoth", "Ein Sof", "Shechiná", "Shechinah"]
+    exceptions_require: jewish
+    message: "Nome divino não aparece na interface; em conteúdo só com exceção assinada por jewish"
+
+  - id: escrita-hebraica
+    rule: RN-87
+    kind: unicode_range
+    scope: both
+    range: ["0590", "05FF"]
+    content_requires_jewish_domain: true
+    message: "escrita hebraica não aparece na interface; em conteúdo só em bloco com o domínio jewish"
+
+  - id: sefirot-coocorrencia
+    rule: RN-88
+    kind: cooccurrence
+    scope: both
+    patterns: ["Keter", "Chochmah", "Binah", "Da'at", "Chesed", "Gevurah", "Tiferet", "Netzach", "Hod", "Yesod", "Malchut", "Sefirot", "Sefirá"]
+    with: ["nível", "XP", "pontos", "meta", "ativar", "abrir", "energia", "vibração", "canalizar"]
+    exceptable_with: ["abrir", "meta"]
+    exceptions_require: jewish
+    exceptions: []
+    message: "nome de Sefirá na mesma frase que palavra de pontuação, ativação ou energia"
+
+  - id: sefirot-expressoes
+    rule: RN-88
+    kind: phrase
+    scope: both
+    patterns: ["sua Sefirá", "qual Sefirá", "perfil sefirótico", "Sefirá dominante", "desequilíbrio", "gematria", "numerologia", "tarô", "fio vermelho", "Cabala prática"]
+    message: "expressão proibida em qualquer escopo, sem exceção"
+
+  - id: fonte-judaica-fala-por-si
+    rule: RN-89
+    kind: phrase
+    scope: content
+    paths: ["content/jewish/**"]
+    patterns: ["Jesus", "Cristo", "Messias", "Trindade", "Espírito Santo"]
+    message: "a fonte judaica fala por si: sem leitura cristológica nos Blocos da tradição judaica e no Mapa"
+
+  - id: sefirot-fora-do-lugar
+    rule: RN-94
+    kind: restricted_names
+    scope: both
+    patterns: ["Sefirot", "Sefirá", "Sefira", "Keter", "Chochmah", "Binah", "Da'at", "Chesed", "Gevurah", "Tiferet", "Netzach", "Hod", "Yesod", "Malchut", "chochmah_binah", "chesed_gevurah", "netzach_hod"]
+    allowed_paths: ["content/jewish/**", "apps/web/lib/screens/sefirot-map/**", "apps/web/lib/screens/tree-origin/**"]
+    message: "nomes das Sefirot só aparecem no Mapa das Sefirot e nos Blocos da tradição judaica"

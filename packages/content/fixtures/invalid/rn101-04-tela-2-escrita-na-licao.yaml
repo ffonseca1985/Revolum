@@ -1,0 +1,16 @@
+# Fixture de teste (E4). JSON é YAML válido.
+{
+  "rule": "RN-101.4",
+  "description": "texto da tela 2 escrito na Lição",
+  "patches": [
+    {
+      "file": "content/days/16.yaml",
+      "set": {
+        "microlesson.screens.0.text": "Perdoar não é esquecer."
+      },
+      "unset": [
+        "microlesson.screens.0.ref"
+      ]
+    }
+  ]
+}

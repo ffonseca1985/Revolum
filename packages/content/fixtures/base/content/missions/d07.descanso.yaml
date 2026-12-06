@@ -1,0 +1,13 @@
+code: d07.descanso
+day_number: 7
+status: draft
+review_domains: [plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+topics: [descanso]
+main: { text: "Converse sobre a semana com alguém.", costs_money: false, leaves_home: false, requires_contact: true }
+variants:
+  no_cost: { text: "Marque um bloco de descanso do tamanho possível.", costs_money: false, leaves_home: false, requires_contact: false }
+  solo: { text: "Escreva 3 linhas sobre a semana no caderno.", costs_money: false, leaves_home: false, requires_contact: false }
+religious_component: optional

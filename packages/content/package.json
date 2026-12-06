@@ -18,12 +18,14 @@
   },
   "dependencies": {
     "@evolum/db": "workspace:*",
-    "zod": "catalog:zod",
-    "drizzle-orm": "catalog:drizzle"
+    "drizzle-orm": "catalog:drizzle",
+    "yaml": "2.9.1",
+    "zod": "catalog:zod"
   },
   "devDependencies": {
     "@evolum/eslint-config": "workspace:*",
     "@evolum/typescript-config": "workspace:*",
+    "@types/node": "catalog:tooling",
     "eslint": "catalog:tooling",
     "typescript": "catalog:tooling",
     "vitest": "catalog:test"

@@ -1,0 +1,24 @@
+# Licença: TBD (F-11).
+# Missão do Dia 1 (§9.2). Código estável (RN-39). Variante sem custo obrigatória (I21, RN-35).
+code: d01.troco
+day_number: 1
+status: draft
+review_domains: [plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+topics: [dinheiro]
+when: "Na próxima compra"
+duration_minutes: 2
+main:
+  text: "Na próxima compra, calcule o troco de cabeça antes do caixa e depois confira."
+  costs_money: false
+  leaves_home: true
+  requires_contact: false
+variants:
+  no_cost:
+    text: "Pegue um folheto ou uma lista de preços em casa e calcule o troco de 3 preços, como se pagasse com uma nota de R$ 20."
+    costs_money: false
+    leaves_home: false
+    requires_contact: false
+religious_component: none

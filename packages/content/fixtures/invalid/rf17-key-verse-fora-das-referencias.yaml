@@ -1,0 +1,17 @@
+# Fixture de teste (E4). JSON é YAML válido.
+{
+  "rule": "RF-17",
+  "description": "key_verse fora de references[]",
+  "patches": [
+    {
+      "file": "content/stories/abraao.yaml",
+      "set": {
+        "key_verse.reference": {
+          "book": "GEN",
+          "chapter": 15,
+          "verse_start": 6
+        }
+      }
+    }
+  ]
+}

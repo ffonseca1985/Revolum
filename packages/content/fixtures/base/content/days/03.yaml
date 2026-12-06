@@ -1,0 +1,41 @@
+# Fixture sintética: Lição de ethos com bandeira sensível, checklist e História.
+id: d03
+path: renovar-a-mente
+day_number: 3
+kind: lesson
+status: draft
+title: "Para que servem as emoções"
+regime: ethos
+axes: [E]
+confessional: false
+tradition: ciencia
+layer: ciencia
+evidence_level: "consenso da psicologia (fixture)"
+references: []
+review_domains: [mental_health, plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: [abuso_poder]
+promise_disclaimer: false
+topics: [emocao]
+purpose: "Dar nome ao que sente ajuda a decidir o que fazer."
+microlesson:
+  screens:
+    - { id: d03-s1, text: "Toda emoção tem uma função. O medo protege." }
+    - { id: d03-s2, text: "A raiva mostra que um limite foi passado." }
+  short_screens:
+    - { id: d03-c1, text: "Emoções têm função." }
+items:
+  - { slot: 1, source: authored, id: d03.k1, activity_kind: knowledge, item_type: choice, competency: emocao.funcao, prompt: "O medo serve para:", options: ["proteger", "enfeitar"], answer: 0, explanation: "O medo avisa de perigo." }
+  - { slot: 2, source: authored, id: d03.k2, activity_kind: knowledge, item_type: choice, competency: emocao.funcao, prompt: "A raiva costuma indicar:", options: ["um limite passado", "fome"], answer: 0, explanation: "A raiva aponta limite." }
+  - { slot: 3, source: authored, id: d03.k3, activity_kind: knowledge, item_type: true_false_reason, competency: emocao.funcao, prompt: "Tristeza tem a ver com perda.", answer: true, reasons: ["Ela aparece quando algo importante falta", "Ela nunca tem motivo"], reason_answer: 0, explanation: "A tristeza acompanha a perda." }
+  - { slot: 4, source: authored, id: d03.k4, activity_kind: knowledge, item_type: sequence, competency: emocao.funcao, prompt: "Ponha na ordem:", steps: ["perceber", "nomear", "escolher o que fazer"], explanation: "Primeiro perceber, depois nomear." }
+  - { slot: 5, source: authored, id: d03.d1, activity_kind: discernment, item_type: choice, prompt: "Chorar no trabalho é…", options: ["normal", "depende"], positions: [{ text: "normal", reasons: "Emoção não escolhe lugar." }, { text: "depende", reasons: "Cada ambiente tem regras." }] }
+short_slots: [1, 2]
+editorial_checklist:
+  respectful_to_poorest: { answer: sim, justification: "Exemplos do dia a dia, sem custo." }
+  acknowledges_limits: { answer: sim, justification: "Diz que nem tudo depende da pessoa." }
+  collective_path: { answer: sim, justification: "Aponta CAPS e CRAS." }
+  flour_and_torah: { answer: sim, justification: "Trata de necessidade material na mesma unidade." }
+mission: d03.nomear
+optional_block: { kind: story, ref: agar }

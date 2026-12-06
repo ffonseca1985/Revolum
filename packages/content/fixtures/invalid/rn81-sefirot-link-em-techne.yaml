@@ -1,0 +1,16 @@
+# Fixture de teste (E4). JSON é YAML válido.
+{
+  "rule": "RN-81",
+  "description": "sefirot_link em Lição de techne",
+  "patches": [
+    {
+      "file": "content/days/01.yaml",
+      "set": {
+        "sefirot_link": {
+          "node": "tiferet",
+          "relation": "inspira"
+        }
+      }
+    }
+  ]
+}

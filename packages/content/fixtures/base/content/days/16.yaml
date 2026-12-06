@@ -1,0 +1,44 @@
+# Fixture sintética da Lição de perdão com o Protocolo P completo (RN-100, RN-101). Fora da fatia.
+id: d16
+path: renovar-a-mente
+day_number: 16
+kind: lesson
+status: draft
+title: "Perdão: o que é e o que não é"
+regime: ethos
+axes: [E]
+confessional: false
+tradition: evolum
+layer: aplicacao
+references: []
+review_domains: [mental_health, biblical_evangelical, plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: [perdao_violencia, abuso_poder]
+promise_disclaimer: false
+topics: [perdao, relacao]
+content_warning: true
+safety_gate: true
+forgiveness_first_screen: d16-s2
+purpose: "Entender o que perdão é, e o que não é, protege você."
+microlesson:
+  screens:
+    - { id: d16-s2, kind: forgiveness, ref: care/forgiveness.yaml }
+    - { id: d16-s3, text: "Perdão é um processo interno, sem prazo." }
+    - { id: d16-s4, text: "Exemplo fictício: uma amiga esqueceu um compromisso." }
+    - { id: d16-s5, kind: items }
+    - { id: d16-s6, text: "Pedir desculpas sem \"mas\"." }
+  short_screens:
+    - { id: d16-c1, text: "Perdão é um processo interno, sem prazo." }
+items:
+  - { slot: 1, source: authored, id: d16.k1, activity_kind: knowledge, item_type: choice, competency: desculpa.sem_mas, prompt: "Perdoar obriga a voltar a conviver?", options: ["não", "sim"], answer: 0, explanation: "Perdão não é reconciliação." }
+  - { slot: 2, source: authored, id: d16.k2, activity_kind: knowledge, item_type: choice, competency: desculpa.sem_mas, prompt: "Denunciar é falta de perdão?", options: ["não", "sim"], answer: 0, explanation: "Pedir proteção não é falta de perdão." }
+  - { slot: 3, source: authored, id: d16.k3, activity_kind: knowledge, item_type: choice, competency: desculpa.sem_mas, prompt: "Qual pedido de desculpas é sem \"mas\"?", options: ["Desculpe, eu errei.", "Desculpe, mas você também…"], answer: 0, explanation: "O \"mas\" desfaz o pedido." }
+short_slots: [1, 2]
+editorial_checklist:
+  respectful_to_poorest: { answer: sim, justification: "Fixture." }
+  acknowledges_limits: { answer: sim, justification: "Fixture." }
+  collective_path: { answer: sim, justification: "Fixture." }
+  flour_and_torah: { answer: sim, justification: "Fixture." }
+mission: d16.carta
+optional_block: { kind: story, ref: jose-irmaos }

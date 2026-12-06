@@ -1,0 +1,13 @@
+# Fixture de teste (E4). JSON é YAML válido.
+{
+  "rule": "RN-25",
+  "description": "Lição com 2 Itens knowledge",
+  "patches": [
+    {
+      "file": "content/days/12.yaml",
+      "unset": [
+        "items.2"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+# Licença: TBD (F-11).
+# Competências com código estável. Os códigos podem ir ao servidor: nunca contêm nome de Sefirá nem "perdao" (RN-84, RN-102).
+competencies:
+  - { code: numeros.valor_posicional, axis: M, label: "Valor posicional" }
+  - { code: troco.completar, axis: M, label: "Troco" }
+  - { code: soma.compensacao, axis: M, label: "Soma por compensação" }
+  - { code: multiplicacao.decomposicao, axis: M, label: "Multiplicação por partes" }
+  - { code: padrao.regra_dada, axis: M, label: "Padrão com regra" }
+  - { code: raciocinio.inverso, axis: M, label: "Começar pelo fim" }
+  - { code: logica.condicional, axis: M, label: "Se… então" }
+  - { code: preco.por_unidade, axis: M, label: "Preço por quilo" }
+  - { code: porcentagem.ancora, axis: M, label: "Desconto de 10%" }

@@ -1,0 +1,16 @@
+id: d07
+path: renovar-a-mente
+day_number: 7
+kind: rest
+status: draft
+title: "Descanso possível"
+review_domains: [plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+topics: [descanso]
+screens:
+  - { id: d07-s1, text: "Hoje é Dia de pausa. Não há Lição nova." }
+mission: d07.descanso
+optional_block: { kind: practice, ref: descanso-possivel }
+circle: semana-1

@@ -1,0 +1,13 @@
+competencies:
+  - { code: numeros.valor_posicional, axis: M, label: "Valor posicional" }
+  - { code: troco.completar, axis: M, label: "Troco" }
+  - { code: soma.compensacao, axis: M, label: "Soma por compensação" }
+  - { code: multiplicacao.decomposicao, axis: M, label: "Multiplicação por partes" }
+  - { code: padrao.regra_dada, axis: M, label: "Padrão com regra" }
+  - { code: raciocinio.inverso, axis: M, label: "Começar pelo fim" }
+  - { code: logica.condicional, axis: M, label: "Se… então" }
+  - { code: preco.por_unidade, axis: M, label: "Preço por quilo" }
+  - { code: porcentagem.ancora, axis: M, label: "Desconto de 10%" }
+  - { code: emocao.funcao, axis: E, label: "Para que servem as emoções" }
+  - { code: limite.dizer_nao, axis: E, label: "Dizer não com respeito" }
+  - { code: desculpa.sem_mas, axis: E, label: "Pedir desculpas sem \"mas\"" }

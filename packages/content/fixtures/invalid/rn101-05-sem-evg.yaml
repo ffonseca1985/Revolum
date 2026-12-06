@@ -1,0 +1,16 @@
+# Fixture de teste (E4). JSON é YAML válido.
+{
+  "rule": "RN-101.5",
+  "description": "perdão sem biblical_evangelical",
+  "patches": [
+    {
+      "file": "content/days/16.yaml",
+      "set": {
+        "review_domains": [
+          "mental_health",
+          "plain_language"
+        ]
+      }
+    }
+  ]
+}

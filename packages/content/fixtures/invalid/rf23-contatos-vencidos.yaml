@@ -1,0 +1,7 @@
+# Fixture de teste (E4). JSON é YAML válido.
+{
+  "rule": "RF-23",
+  "description": "contatos vencidos com mudança em content/",
+  "today": "2027-12-01",
+  "content_changed": true
+}

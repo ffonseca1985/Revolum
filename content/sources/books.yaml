@@ -1,0 +1,71 @@
+# Licença: TBD (F-11).
+# RN-51: lista fechada de códigos de livro (3 caracteres, padrão USFM), com nome e abreviação usados na tela.
+# A exibição ("Romanos 12:1-2") é gerada a partir da referência estruturada, nunca digitada.
+versification: "Protestante tradicional (numeração das Bíblias evangélicas em português). Diferenças entre tradições: decisão do revisor evangélico (E-03)."
+books:
+  - { code: GEN, name: "Gênesis", abbr: "Gn", testament: OT }
+  - { code: EXO, name: "Êxodo", abbr: "Êx", testament: OT }
+  - { code: LEV, name: "Levítico", abbr: "Lv", testament: OT }
+  - { code: NUM, name: "Números", abbr: "Nm", testament: OT }
+  - { code: DEU, name: "Deuteronômio", abbr: "Dt", testament: OT }
+  - { code: JOS, name: "Josué", abbr: "Js", testament: OT }
+  - { code: JDG, name: "Juízes", abbr: "Jz", testament: OT }
+  - { code: RUT, name: "Rute", abbr: "Rt", testament: OT }
+  - { code: 1SA, name: "1 Samuel", abbr: "1Sm", testament: OT }
+  - { code: 2SA, name: "2 Samuel", abbr: "2Sm", testament: OT }
+  - { code: 1KI, name: "1 Reis", abbr: "1Rs", testament: OT }
+  - { code: 2KI, name: "2 Reis", abbr: "2Rs", testament: OT }
+  - { code: 1CH, name: "1 Crônicas", abbr: "1Cr", testament: OT }
+  - { code: 2CH, name: "2 Crônicas", abbr: "2Cr", testament: OT }
+  - { code: EZR, name: "Esdras", abbr: "Ed", testament: OT }
+  - { code: NEH, name: "Neemias", abbr: "Ne", testament: OT }
+  - { code: EST, name: "Ester", abbr: "Et", testament: OT }
+  - { code: JOB, name: "Jó", abbr: "Jó", testament: OT }
+  - { code: PSA, name: "Salmos", abbr: "Sl", testament: OT }
+  - { code: PRO, name: "Provérbios", abbr: "Pv", testament: OT }
+  - { code: ECC, name: "Eclesiastes", abbr: "Ec", testament: OT }
+  - { code: SNG, name: "Cântico dos Cânticos", abbr: "Ct", testament: OT }
+  - { code: ISA, name: "Isaías", abbr: "Is", testament: OT }
+  - { code: JER, name: "Jeremias", abbr: "Jr", testament: OT }
+  - { code: LAM, name: "Lamentações", abbr: "Lm", testament: OT }
+  - { code: EZK, name: "Ezequiel", abbr: "Ez", testament: OT }
+  - { code: DAN, name: "Daniel", abbr: "Dn", testament: OT }
+  - { code: HOS, name: "Oseias", abbr: "Os", testament: OT }
+  - { code: JOL, name: "Joel", abbr: "Jl", testament: OT }
+  - { code: AMO, name: "Amós", abbr: "Am", testament: OT }
+  - { code: OBA, name: "Obadias", abbr: "Ob", testament: OT }
+  - { code: JON, name: "Jonas", abbr: "Jn", testament: OT }
+  - { code: MIC, name: "Miqueias", abbr: "Mq", testament: OT }
+  - { code: NAM, name: "Naum", abbr: "Na", testament: OT }
+  - { code: HAB, name: "Habacuque", abbr: "Hc", testament: OT }
+  - { code: ZEP, name: "Sofonias", abbr: "Sf", testament: OT }
+  - { code: HAG, name: "Ageu", abbr: "Ag", testament: OT }
+  - { code: ZEC, name: "Zacarias", abbr: "Zc", testament: OT }
+  - { code: MAL, name: "Malaquias", abbr: "Ml", testament: OT }
+  - { code: MAT, name: "Mateus", abbr: "Mt", testament: NT }
+  - { code: MRK, name: "Marcos", abbr: "Mc", testament: NT }
+  - { code: LUK, name: "Lucas", abbr: "Lc", testament: NT }
+  - { code: JHN, name: "João", abbr: "Jo", testament: NT }
+  - { code: ACT, name: "Atos", abbr: "At", testament: NT }
+  - { code: ROM, name: "Romanos", abbr: "Rm", testament: NT }
+  - { code: 1CO, name: "1 Coríntios", abbr: "1Co", testament: NT }
+  - { code: 2CO, name: "2 Coríntios", abbr: "2Co", testament: NT }
+  - { code: GAL, name: "Gálatas", abbr: "Gl", testament: NT }
+  - { code: EPH, name: "Efésios", abbr: "Ef", testament: NT }
+  - { code: PHP, name: "Filipenses", abbr: "Fp", testament: NT }
+  - { code: COL, name: "Colossenses", abbr: "Cl", testament: NT }
+  - { code: 1TH, name: "1 Tessalonicenses", abbr: "1Ts", testament: NT }
+  - { code: 2TH, name: "2 Tessalonicenses", abbr: "2Ts", testament: NT }
+  - { code: 1TI, name: "1 Timóteo", abbr: "1Tm", testament: NT }
+  - { code: 2TI, name: "2 Timóteo", abbr: "2Tm", testament: NT }
+  - { code: TIT, name: "Tito", abbr: "Tt", testament: NT }
+  - { code: PHM, name: "Filemom", abbr: "Fm", testament: NT }
+  - { code: HEB, name: "Hebreus", abbr: "Hb", testament: NT }
+  - { code: JAS, name: "Tiago", abbr: "Tg", testament: NT }
+  - { code: 1PE, name: "1 Pedro", abbr: "1Pe", testament: NT }
+  - { code: 2PE, name: "2 Pedro", abbr: "2Pe", testament: NT }
+  - { code: 1JN, name: "1 João", abbr: "1Jo", testament: NT }
+  - { code: 2JN, name: "2 João", abbr: "2Jo", testament: NT }
+  - { code: 3JN, name: "3 João", abbr: "3Jo", testament: NT }
+  - { code: JUD, name: "Judas", abbr: "Jd", testament: NT }
+  - { code: REV, name: "Apocalipse", abbr: "Ap", testament: NT }

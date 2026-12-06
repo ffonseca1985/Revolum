@@ -1,0 +1,14 @@
+# Fixture de teste (E4). JSON é YAML válido.
+{
+  "rule": "RN-53",
+  "description": "Versículo-chave literal de tradução sem licença",
+  "patches": [
+    {
+      "file": "content/stories/abraao.yaml",
+      "set": {
+        "key_verse.adapted": false,
+        "key_verse.source": "traducao-exemplo"
+      }
+    }
+  ]
+}

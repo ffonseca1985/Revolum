@@ -17,9 +17,15 @@
     "db:up": "pnpm --filter @evolum/db db:up",
     "db:migrate": "pnpm --filter @evolum/db db:migrate",
     "db:seed": "pnpm --filter @evolum/db db:seed",
-    "db:test": "turbo run test:integration"
+    "db:test": "turbo run test:integration",
+    "content:check": "node scripts/content-check.ts",
+    "content:build": "node scripts/content-build.ts",
+    "content:import": "node scripts/content-import.ts",
+    "content:approvals": "node scripts/review-approvals.ts",
+    "content:contacts": "node scripts/content-contacts-expiry.ts"
   },
   "devDependencies": {
+    "@evolum/content": "workspace:*",
     "@evolum/eslint-config": "workspace:*",
     "@evolum/typescript-config": "workspace:*",
     "@types/node": "catalog:tooling",

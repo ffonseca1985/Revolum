@@ -1,0 +1,13 @@
+# Fixture de teste (E4). JSON é YAML válido.
+{
+  "rule": "RN-101.6",
+  "description": "Missão de perdão que exige contato",
+  "patches": [
+    {
+      "file": "content/missions/d16.carta.yaml",
+      "set": {
+        "main.requires_contact": true
+      }
+    }
+  ]
+}

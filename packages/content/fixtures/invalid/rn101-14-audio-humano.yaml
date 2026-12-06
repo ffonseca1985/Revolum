@@ -1,0 +1,13 @@
+# Fixture de teste (E4). JSON é YAML válido.
+{
+  "rule": "RN-101.14",
+  "description": "áudio humano no Dia de perdão",
+  "patches": [
+    {
+      "file": "content/days/16.yaml",
+      "set": {
+        "microlesson.screens.1.audio": "1.mp3"
+      }
+    }
+  ]
+}
