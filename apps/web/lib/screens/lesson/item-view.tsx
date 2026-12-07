@@ -1,12 +1,33 @@
 "use client";
 
 import { Button } from "@evolum/ui/button";
-import { Option } from "@evolum/ui/option";
+import { Option, type OptionProps } from "@evolum/ui/option";
 import { useId, useState, type FormEvent } from "react";
 import type { FirstAnswer } from "../../local/profile-db";
 import { Listen } from "../../speech/listen";
 import { LessonFeedback } from "./lesson-chrome";
 import { answerLabel, explanationOf, firstAnswer, gradePlayable, type PlayableItem, type Verdict } from "./playable";
+
+/**
+ * How one option shows its state. "chosen": the check mark. "missed": chosen, but the answer was wrong; only the
+ * outline of "your choice", never the check mark or the color of a right answer, and never red.
+ */
+export type ChoiceMark = "chosen" | "missed" | "none";
+
+export function choiceMark(selected: boolean, wrong: boolean): ChoiceMark {
+  if (!selected) return "none";
+  return wrong ? "missed" : "chosen";
+}
+
+/** An answer option with its mark (lesson.css draws the "missed" dot). */
+export function ChoiceOption({ mark, children, ...props }: Omit<OptionProps, "selected" | "className"> & { mark: ChoiceMark }) {
+  return (
+    <Option {...props} className="lesson-option" selected={mark === "chosen"} data-choice={mark === "missed" ? "missed" : undefined}>
+      {mark === "missed" ? <span className="sr-only">Sua escolha: </span> : null}
+      {children}
+    </Option>
+  );
+}
 
 type Gradable = Exclude<PlayableItem, { kind: "discernment" }>;
 
@@ -38,6 +59,7 @@ export function ItemView({ item, onFirstAnswer, answered, onNext }: ItemViewProp
   const type = item.kind === "generated" ? item.instance.itemType : item.item.item_type;
   const prompt = item.kind === "generated" ? item.instance.prompt : item.item.prompt;
   const locked = outcome !== null;
+  const wrong = outcome?.kind === "verdict" && !outcome.verdict.correct;
 
   const record = (raw: string | null, verdict: Verdict | null) => {
     if (recorded) return;
@@ -118,9 +140,9 @@ export function ItemView({ item, onFirstAnswer, answered, onNext }: ItemViewProp
       {type === "choice" ? (
         <div role="group" aria-label="Escolha uma resposta" className="flex flex-col gap-2">
           {(item.kind === "generated" ? item.instance.options : (item.item.options ?? []).map((label, index) => ({ value: String(index), label }))).map((option) => (
-            <Option className="lesson-option" key={option.value} selected={response === option.value} disabled={locked} onClick={() => setResponse(option.value)}>
+            <ChoiceOption key={option.value} mark={choiceMark(response === option.value, wrong)} disabled={locked} onClick={() => setResponse(option.value)}>
               {option.label}
-            </Option>
+            </ChoiceOption>
           ))}
         </div>
       ) : null}
@@ -128,19 +150,19 @@ export function ItemView({ item, onFirstAnswer, answered, onNext }: ItemViewProp
       {type === "true_false_reason" && item.kind === "authored" ? (
         <>
           <div role="group" aria-label="Verdadeiro ou falso?" className="flex flex-col gap-2">
-            <Option className="lesson-option" selected={truth === "true"} disabled={locked} onClick={() => setTruth("true")}>
+            <ChoiceOption mark={choiceMark(truth === "true", wrong)} disabled={locked} onClick={() => setTruth("true")}>
               Verdadeiro
-            </Option>
-            <Option className="lesson-option" selected={truth === "false"} disabled={locked} onClick={() => setTruth("false")}>
+            </ChoiceOption>
+            <ChoiceOption mark={choiceMark(truth === "false", wrong)} disabled={locked} onClick={() => setTruth("false")}>
               Falso
-            </Option>
+            </ChoiceOption>
           </div>
           <p className="text-lg font-semibold">Por quê?</p>
           <div role="group" aria-label="Por quê?" className="flex flex-col gap-2">
             {(item.item.reasons ?? []).map((text, index) => (
-              <Option className="lesson-option" key={text} selected={reason === index} disabled={locked} onClick={() => setReason(index)}>
+              <ChoiceOption key={text} mark={choiceMark(reason === index, wrong)} disabled={locked} onClick={() => setReason(index)}>
                 {text}
-              </Option>
+              </ChoiceOption>
             ))}
           </div>
         </>
