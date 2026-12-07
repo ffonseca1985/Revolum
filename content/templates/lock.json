@@ -20,6 +20,11 @@
       "sourceSha256": "25c16652e6517c958bc8f48f2ea815b6526833b5f2efd1a823b00fc66e367430",
       "outputSha256": "b6f70642637c06ff3516c4926f4418331ce1fc6d06ce87d5e4fb8fbf1b5fa17e"
     },
+    "mult_decomposicao_inteiros@1": {
+      "source": "packages/items/src/templates/multiplication-by-decomposition-integers.v1.ts",
+      "sourceSha256": "2870f3e576bad5331bd004c0e8d5f1f3b805930872479a711b5e4b07cb1c2846",
+      "outputSha256": "ab2d191f55020a4063e045fb89276a77260fc8a74c5fca2bcef115282ea53447"
+    },
     "mult_decomposicao@1": {
       "source": "packages/items/src/templates/multiplication-by-decomposition.v1.ts",
       "sourceSha256": "2333f73cccfd526cfe31405b2727d4f9d2e856dcbbc8dfd08d010ec80c76a68b",

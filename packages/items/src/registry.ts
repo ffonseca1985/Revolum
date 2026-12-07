@@ -9,6 +9,7 @@ import { estimationIntegersV1 } from "./templates/estimation-integers.v1.ts";
 import { figurateNumbersV1 } from "./templates/figurate-numbers.v1.ts";
 import { multiplicationByDecompositionV1 } from "./templates/multiplication-by-decomposition.v1.ts";
 import { multiplicationByDecompositionV2 } from "./templates/multiplication-by-decomposition.v2.ts";
+import { multiplicationByDecompositionIntegersV1 } from "./templates/multiplication-by-decomposition-integers.v1.ts";
 import { patternWithGivenRuleV1 } from "./templates/pattern-with-given-rule.v1.ts";
 import { placeValueV1 } from "./templates/place-value.v1.ts";
 import { unitPriceV1 } from "./templates/unit-price.v1.ts";
@@ -34,6 +35,7 @@ const PUBLISHED: readonly Template[] = [
   figurateNumbersV1,
   doubleAndHalfV1,
   equalSharingV1,
+  multiplicationByDecompositionIntegersV1,
 ];
 
 /**
@@ -47,6 +49,7 @@ const RETIRED: ReadonlySet<string> = new Set(["mult_decomposicao@1"]);
 export type AgeBand = "child_6_9" | "child_10_12" | "teen_13_17" | "adult";
 
 const ALL_BANDS: readonly AgeBand[] = ["child_6_9", "child_10_12", "teen_13_17", "adult"];
+const FROM_10: readonly AgeBand[] = ["child_10_12", "teen_13_17", "adult"];
 
 /**
  * Audience of each version (RN-137): the Faixas whose context and numeric range the version serves, as in parecer p
@@ -59,6 +62,7 @@ const AUDIENCE: ReadonlyMap<string, readonly AgeBand[]> = new Map([
   ["numeros_figurados@1", ALL_BANDS],
   ["dobro_metade@1", ALL_BANDS],
   ["repartir_igual@1", ALL_BANDS],
+  ["mult_decomposicao_inteiros@1", FROM_10],
 ]);
 
 /** Item reference as stored in `answer.item_ref`: "template_code@version". */

@@ -15,12 +15,14 @@ const SLICE = [
 ] as const;
 
 const ALL_BANDS = ["child_6_9", "child_10_12", "teen_13_17", "adult"];
+const FROM_10 = ["child_10_12", "teen_13_17", "adult"];
 /** Parecer p adendo §4.4 authoring order, with level, item type and audience (spec 3.1 §7.3). */
 const J11 = [
   ["estimativa_inteiros", "N1", "choice", ALL_BANDS],
   ["numeros_figurados", "N1", "numeric", ALL_BANDS],
   ["dobro_metade", "N1", "numeric", ALL_BANDS],
   ["repartir_igual", "N1", "choice", ALL_BANDS],
+  ["mult_decomposicao_inteiros", "N1", "numeric", FROM_10],
 ] as const;
 
 describe("template registry (RN-34a)", () => {

@@ -228,3 +228,25 @@ describe("repartir_igual (p §4.3 and adendo §2)", () => {
     }
   });
 });
+
+describe("mult_decomposicao_inteiros (p §5 and adendo §2)", () => {
+  const template = getTemplate("mult_decomposicao_inteiros", 1)!;
+
+  it("6 × 49 figurinhas = 300 − 6 = 294", () => {
+    const item = template.generate(211);
+    expect(template.level).toBe("N1");
+    expect(item.prompt).toBe("Um pacote tem 49 figurinhas. Quantas figurinhas há em 6 pacotes?");
+    expect(item.answerLabel).toBe("294");
+    expect(Object.fromEntries(item.distractors.map((d) => [d.errorCode, d.label]))).toEqual({ esqueceu_de_tirar: "300", tirou_so_um: "299" });
+    expect(item.explanations.correct).toBe("49 é 50 menos 1. 6 × 50 = 300. 6 × 1 = 6. 300 − 6 = 294.");
+  });
+
+  it("4 × 19 lápis = 80 − 4 = 76", () => {
+    const item = template.generate(487);
+    expect(item.prompt).toBe("Uma caixa tem 19 lápis. Quantos lápis há em 4 caixas?");
+    expect(item.answerLabel).toBe("76");
+    expect(item.explanations.byError.tirou_so_um).toBe(
+      "Você contou 1 a mais em cada uma das 4 caixas, então tire 4, não 1. 19 é 20 menos 1. 4 × 20 = 80. 4 × 1 = 4. 80 − 4 = 76.",
+    );
+  });
+});
