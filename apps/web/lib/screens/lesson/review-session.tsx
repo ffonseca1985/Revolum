@@ -6,6 +6,7 @@ import { completeReview } from "../../local/attempts";
 import { uuidv7 } from "../../local/ids";
 import type { ReviewPlan } from "../../local/profile-db";
 import { ItemView } from "./item-view";
+import { GlowCard } from "./lesson-chrome";
 import { Practiced } from "./lesson-end";
 import { toPlayable } from "./playable";
 
@@ -43,11 +44,13 @@ export function ReviewSession({ profileId, plan, label, onDone }: { profileId: s
   }
 
   return (
-    <ItemView
-      item={item}
-      answered={false}
-      onFirstAnswer={(answer) => void completeReview(profileId, plan, attempt.id, attempt.startedAt, answer)}
-      onNext={() => setShowResult(true)}
-    />
+    <GlowCard>
+      <ItemView
+        item={item}
+        answered={false}
+        onFirstAnswer={(answer) => void completeReview(profileId, plan, attempt.id, attempt.startedAt, answer)}
+        onNext={() => setShowResult(true)}
+      />
+    </GlowCard>
   );
 }

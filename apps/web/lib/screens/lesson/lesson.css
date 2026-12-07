@@ -1,0 +1,336 @@
+/*
+ * Lesson player in the A2 look, "Futuro de papel e luz" (FJ-20, RNF-18). CSS only: transform and opacity, each
+ * movement runs once (enter, pulse on a right answer); nothing loops. Modo calmo and prefers-reduced-motion stop
+ * everything (app/globals.css) and the final state shows directly. Text always sits on a solid card (RNF-18 item 8).
+ * Colors come from the A2 tokens; the second value of each var() is a local fallback until tokens.css has them.
+ * Renovar a Mente is "papel de dia": its light is the leaf green, never neon (proposal A2, risk of casino look).
+ */
+.lesson-card,
+.lesson-phases,
+.lesson-voice,
+.lesson-feedback,
+.lesson-field,
+.lesson-option,
+.lesson-end,
+.lesson-mission {
+  --l-glow: var(--color-neon, #6fe3ff);
+  --l-ink: var(--color-ink, #14203a);
+  --l-sun: var(--color-sun, #ffb547);
+  --l-sun-soft: var(--color-sun-soft, #fff1d6);
+  --l-mist: var(--color-mist, #e6edfa);
+  --l-night: var(--color-night, #101a33);
+  --l-accent: var(--color-path-reason, #2f45a3);
+  --l-dur: var(--ev-dur-base, 320ms);
+  --l-slow: var(--ev-dur-slow, 600ms);
+  --l-ease: var(--ev-ease, cubic-bezier(0.3, 0.6, 0.3, 1));
+}
+
+[data-path="renovar-a-mente"]
+  :is(.lesson-card, .lesson-phases, .lesson-voice, .lesson-feedback, .lesson-field, .lesson-option, .lesson-end, .lesson-mission) {
+  --l-glow: var(--color-path-mind-glow, #86d1a8);
+  --l-accent: var(--color-path-mind, #1f5f3f);
+}
+
+@keyframes lesson-rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Fases: one bar of light instead of a row of dots. Progress in steps, never in time (I27). */
+.lesson-phases__track {
+  position: relative;
+  height: 0.75rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--l-night);
+}
+
+.lesson-phases__fill {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--l-glow), var(--l-sun));
+  transform: scaleX(var(--p, 0));
+  transform-origin: left;
+  transition: transform var(--l-slow) var(--l-ease);
+}
+
+.lesson-phases__name {
+  color: var(--l-accent);
+}
+
+/* Card with a hologram edge: solid paper, a border of light, one sheen when it appears. */
+.lesson-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 1.25rem;
+  background: var(--color-surface, #fff);
+  padding: 1rem;
+  box-shadow:
+    0 1px 0 rgb(20 32 58 / 5%),
+    0 6px 0 -2px #dde5f4,
+    0 14px 26px -16px rgb(20 32 58 / 35%);
+  animation: lesson-rise var(--l-dur) ease-out both;
+}
+
+.lesson-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  padding: 2px;
+  border-radius: inherit;
+  background: linear-gradient(120deg, var(--l-glow), #9fb2ff 35%, #d2aef0 65%, var(--l-sun));
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.lesson-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.lesson-card > .lesson-card__sheen {
+  position: absolute;
+  top: -30%;
+  bottom: -30%;
+  left: 0;
+  z-index: 0;
+  width: 45%;
+  background: linear-gradient(100deg, transparent, rgb(111 227 255 / 16%) 45%, rgb(210 174 240 / 14%) 55%, transparent);
+  opacity: 0;
+  transform: translateX(-140%) skewX(-14deg);
+  animation: lesson-sheen 1.6s var(--l-ease) 0.2s 1;
+  pointer-events: none;
+}
+
+@keyframes lesson-sheen {
+  20% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: translateX(300%) skewX(-14deg);
+  }
+}
+
+/* Right answer: one pulse of light crosses the card, behind the text. No sound, no confetti, no shake (RN-139 item 12). */
+.lesson-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(100deg, transparent 28%, var(--l-glow) 47%, var(--l-sun) 53%, transparent 72%);
+  opacity: 0;
+  transform: translateX(-100%);
+  pointer-events: none;
+}
+
+.lesson-card:has([data-result="correct"])::after {
+  animation: lesson-pulse 950ms ease-in-out 1;
+}
+
+@keyframes lesson-pulse {
+  25% {
+    opacity: 0.45;
+  }
+  to {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+}
+
+/* The answer field lights up while it has focus. The focus outline of the app stays (WCAG 2.4.7). */
+.lesson-field {
+  position: relative;
+  border-radius: 0.75rem;
+}
+
+.lesson-field::after {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  border-radius: 1rem;
+  box-shadow:
+    0 0 0 3px var(--l-glow),
+    0 0 18px 2px var(--l-glow);
+  opacity: 0;
+  transition: opacity var(--l-dur) ease-out;
+  pointer-events: none;
+}
+
+.lesson-field:focus-within::after {
+  opacity: 0.7;
+}
+
+.lesson-option {
+  transition: transform var(--ev-dur-fast, 160ms) ease-out;
+}
+
+.lesson-option:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.lesson-option[aria-pressed="true"] {
+  box-shadow: 0 0 0 3px var(--l-glow);
+}
+
+/* Feedback: the title says the result in words. A wrong answer is calm paper, never red. */
+.lesson-feedback {
+  display: flex;
+  border: 2px solid #b9c6e4;
+  border-radius: 1rem;
+  background: var(--color-surface, #fff);
+  padding: 1rem;
+  animation: lesson-rise var(--l-dur) ease-out both;
+}
+
+.lesson-feedback[data-kind="correct"] {
+  border-color: var(--l-sun);
+  background: var(--l-sun-soft);
+}
+
+.lesson-feedback[data-kind="incorrect"] {
+  background: var(--l-mist);
+}
+
+.lesson-feedback__icon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 999px;
+  background: var(--color-surface, #fff);
+  color: var(--l-ink);
+  font-weight: 700;
+}
+
+.lesson-feedback[data-kind="correct"] .lesson-feedback__icon {
+  background: var(--l-sun);
+}
+
+/* Narrator of Renovar a Mente: a wise neighbor, the voice of the app, no historical character. The balloon floats in once. */
+.lesson-voice__who {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--l-accent);
+}
+
+.lesson-voice__face {
+  flex: none;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 999px;
+  box-shadow:
+    0 0 0 2px #fff,
+    0 0 0 4px var(--l-glow);
+}
+
+.lesson-voice__body {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: lesson-breathe 4s ease-in-out infinite;
+}
+
+.lesson-voice__eyes {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  animation: lesson-blink 5.3s linear infinite;
+}
+
+@keyframes lesson-breathe {
+  50% {
+    transform: scale(1.02, 1.03);
+  }
+}
+
+@keyframes lesson-blink {
+  0%,
+  93%,
+  100% {
+    transform: scaleY(1);
+  }
+  95.5% {
+    transform: scaleY(0.12);
+  }
+}
+
+.lesson-voice__balloon {
+  position: relative;
+  margin-top: 0.75rem;
+  border: 2px solid var(--l-glow);
+  border-radius: 0.4rem 1.25rem 1.25rem;
+  background: var(--color-surface, #fff);
+  padding: 1rem;
+  box-shadow: 0 0 0 4px rgb(111 227 255 / 14%);
+  animation: lesson-float-in 480ms cubic-bezier(0.3, 1.3, 0.5, 1) both;
+}
+
+@keyframes lesson-float-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Fim natural (RF-54): a calm light, then the Mission as the next thing to do, off the screen. */
+.lesson-end__light {
+  display: block;
+  width: 4.5rem;
+  height: 4.5rem;
+  border-radius: 999px;
+  background: radial-gradient(circle, #fff 0 22%, var(--l-sun) 45%, rgb(255 181 71 / 0%) 70%);
+  animation: lesson-light-on var(--l-slow) var(--l-ease) both;
+}
+
+@keyframes lesson-light-on {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.lesson-mission {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  border: 2px solid var(--l-sun);
+  border-radius: 1.25rem;
+  background: var(--l-sun-soft);
+  padding: 1.25rem;
+  color: var(--l-ink);
+  animation: lesson-rise var(--l-dur) ease-out 120ms both;
+}
+
+.lesson-mission__tag {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+}
+
+.lesson-feedback[data-kind="info"] .lesson-feedback__icon {
+  background: var(--l-mist);
+}

@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { declareAndSkipOnboarding, playUntilEnd, waitForOfflineReady } from "./helpers";
+import { declareAndSkipOnboarding, playUntilEnd, setCalmMode, waitForOfflineReady } from "./helpers";
 
 /*
  * J6: the Mapa at /learn (RF-42, RF-43), its movement (RNF-18, IJ-11) and Modo calmo (I28). Needs a preview build
@@ -18,26 +18,6 @@ async function countAnimationFrames(page: Page) {
       (window as unknown as { __rafCalls: number }).__rafCalls += 1;
       return original(callback);
     };
-  });
-}
-
-/** Turns calm mode on for the active profile (the toggle arrives in E13). */
-async function setCalmMode(page: Page) {
-  await page.evaluate(async () => {
-    const done = <T,>(req: IDBRequest<T>) =>
-      new Promise<T>((resolve, reject) => {
-        req.onsuccess = () => resolve(req.result);
-        req.onerror = () => reject(req.error);
-      });
-    const meta = await done(indexedDB.open("evolum-meta"));
-    const id = await done(meta.transaction("session_state").objectStore("session_state").get("active_profile_id"));
-    meta.close();
-    const db = await done(indexedDB.open(`evolum-profile-${String(id)}`));
-    const prefs = (await done(db.transaction("prefs").objectStore("prefs").get("prefs"))) as Record<string, unknown> | undefined;
-    const tx = db.transaction("prefs", "readwrite");
-    tx.objectStore("prefs").put({ ...prefs, calm_mode: true }, "prefs");
-    await new Promise((resolve) => (tx.oncomplete = resolve));
-    db.close();
   });
 }
 

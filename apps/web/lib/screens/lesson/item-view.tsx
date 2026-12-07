@@ -1,10 +1,11 @@
 "use client";
 
 import { Button } from "@evolum/ui/button";
-import { Feedback } from "@evolum/ui/feedback";
 import { Option } from "@evolum/ui/option";
 import { useId, useState, type FormEvent } from "react";
 import type { FirstAnswer } from "../../local/profile-db";
+import { Listen } from "../../speech/listen";
+import { LessonFeedback } from "./lesson-chrome";
 import { answerLabel, explanationOf, firstAnswer, gradePlayable, type PlayableItem, type Verdict } from "./playable";
 
 type Gradable = Exclude<PlayableItem, { kind: "discernment" }>;
@@ -79,14 +80,22 @@ export function ItemView({ item, onFirstAnswer, answered, onNext }: ItemViewProp
   };
 
   return (
-    <form className="flex flex-col gap-5" onSubmit={submit}>
+    <form
+      className="flex flex-col gap-5"
+      onSubmit={submit}
+      data-result={outcome?.kind === "verdict" ? (outcome.verdict.correct ? "correct" : "incorrect") : outcome?.kind}
+    >
       <h2 className="text-2xl font-semibold leading-snug whitespace-pre-line">{prompt}</h2>
+      <div className="flex">
+        <Listen key={prompt} text={prompt} />
+      </div>
 
       {type === "numeric" ? (
         <div className="flex flex-col gap-2">
           <label htmlFor={inputId} className="text-lg">
             Sua resposta
           </label>
+          <div className="lesson-field">
           <input
             id={inputId}
             inputMode="decimal"
@@ -95,8 +104,9 @@ export function ItemView({ item, onFirstAnswer, answered, onNext }: ItemViewProp
             disabled={locked}
             onChange={(e) => setResponse(e.target.value)}
             aria-describedby={unreadable ? `${inputId}-hint` : undefined}
-            className="min-h-touch rounded-xl border-2 border-line bg-surface px-4 py-3 text-xl"
+            className="min-h-touch w-full rounded-xl border-2 border-line bg-surface px-4 py-3 text-xl"
           />
+          </div>
           {unreadable ? (
             <p id={`${inputId}-hint`} className="text-lg">
               Escreva só o número. Por exemplo: 6,50.
@@ -108,7 +118,7 @@ export function ItemView({ item, onFirstAnswer, answered, onNext }: ItemViewProp
       {type === "choice" ? (
         <div role="group" aria-label="Escolha uma resposta" className="flex flex-col gap-2">
           {(item.kind === "generated" ? item.instance.options : (item.item.options ?? []).map((label, index) => ({ value: String(index), label }))).map((option) => (
-            <Option key={option.value} selected={response === option.value} disabled={locked} onClick={() => setResponse(option.value)}>
+            <Option className="lesson-option" key={option.value} selected={response === option.value} disabled={locked} onClick={() => setResponse(option.value)}>
               {option.label}
             </Option>
           ))}
@@ -118,17 +128,17 @@ export function ItemView({ item, onFirstAnswer, answered, onNext }: ItemViewProp
       {type === "true_false_reason" && item.kind === "authored" ? (
         <>
           <div role="group" aria-label="Verdadeiro ou falso?" className="flex flex-col gap-2">
-            <Option selected={truth === "true"} disabled={locked} onClick={() => setTruth("true")}>
+            <Option className="lesson-option" selected={truth === "true"} disabled={locked} onClick={() => setTruth("true")}>
               Verdadeiro
             </Option>
-            <Option selected={truth === "false"} disabled={locked} onClick={() => setTruth("false")}>
+            <Option className="lesson-option" selected={truth === "false"} disabled={locked} onClick={() => setTruth("false")}>
               Falso
             </Option>
           </div>
           <p className="text-lg font-semibold">Por quê?</p>
           <div role="group" aria-label="Por quê?" className="flex flex-col gap-2">
             {(item.item.reasons ?? []).map((text, index) => (
-              <Option key={text} selected={reason === index} disabled={locked} onClick={() => setReason(index)}>
+              <Option className="lesson-option" key={text} selected={reason === index} disabled={locked} onClick={() => setReason(index)}>
                 {text}
               </Option>
             ))}
@@ -150,7 +160,7 @@ export function ItemView({ item, onFirstAnswer, answered, onNext }: ItemViewProp
             {item.order
               .filter((step) => !sequence.includes(step))
               .map((step) => (
-                <Option key={step} disabled={locked} onClick={() => setSequence([...sequence, step])}>
+                <Option className="lesson-option" key={step} disabled={locked} onClick={() => setSequence([...sequence, step])}>
                   {item.item.steps?.[step]}
                 </Option>
               ))}
@@ -169,32 +179,34 @@ export function ItemView({ item, onFirstAnswer, answered, onNext }: ItemViewProp
             Responder
           </Button>
           <Button variant="secondary" fullWidth onClick={dontKnow}>
+            <span aria-hidden="true">?</span>
             Não sei
           </Button>
         </div>
       ) : null}
 
       {outcome?.kind === "verdict" && outcome.verdict.correct ? (
-        <Feedback kind="correct" title="Isso mesmo.">
+        <LessonFeedback kind="correct" title="Isso mesmo.">
           <p>{outcome.verdict.explanation}</p>
-        </Feedback>
+        </LessonFeedback>
       ) : null}
       {outcome?.kind === "verdict" && !outcome.verdict.correct ? (
-        <Feedback kind="incorrect" title="Ainda não. Veja por quê:">
+        <LessonFeedback kind="incorrect" title="Ainda não. Veja por quê:">
           <p>{outcome.verdict.explanation}</p>
-        </Feedback>
+        </LessonFeedback>
       ) : null}
       {outcome?.kind === "dont_know" ? (
-        <Feedback kind="info" title="Tudo bem. Veja como se faz:">
+        <LessonFeedback kind="info" title="Tudo bem. Veja como se faz:">
           <p>{explanationOf(item)}</p>
           <p className="mt-2 font-semibold">Resposta: {answerLabel(item)}</p>
-        </Feedback>
+        </LessonFeedback>
       ) : null}
 
       {locked ? (
         <div className="flex flex-col gap-3">
           {outcome.kind === "verdict" && !outcome.verdict.correct ? (
             <Button variant="secondary" fullWidth onClick={tryAgain}>
+              <span aria-hidden="true">↻</span>
               Tentar de novo
             </Button>
           ) : null}

@@ -133,7 +133,7 @@ export function DayScreen({ day }: { day: number }) {
 
   const { pack, hash } = loaded;
   const wrap = (body: ReactNode) => (
-    <div className="flex flex-col gap-5">
+    <div className="flex flex-col gap-5" data-path={pack.path}>
       {header(pack.title)}
       {body}
     </div>
@@ -217,7 +217,6 @@ export function DayScreen({ day }: { day: number }) {
       profileId={profile.profile_id}
       pack={pack}
       contentHash={hash}
-      listen={currentPrefs.learn_mode === "listen_and_read"}
       resume={loaded.resume}
       onComplete={(outcome) => {
         void requestPersistentStorageOnce();

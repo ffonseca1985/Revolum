@@ -65,3 +65,23 @@ export function readProfileStore(page: Page, storeName: string): Promise<unknown
     return all(db.transaction(name).objectStore(name).getAll());
   }, storeName);
 }
+
+/** Turns calm mode on for the active profile (the toggle arrives in E13). */
+export async function setCalmMode(page: Page) {
+  await page.evaluate(async () => {
+    const done = <T,>(req: IDBRequest<T>) =>
+      new Promise<T>((resolve, reject) => {
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    const meta = await done(indexedDB.open("evolum-meta"));
+    const id = await done(meta.transaction("session_state").objectStore("session_state").get("active_profile_id"));
+    meta.close();
+    const db = await done(indexedDB.open(`evolum-profile-${String(id)}`));
+    const prefs = (await done(db.transaction("prefs").objectStore("prefs").get("prefs"))) as Record<string, unknown> | undefined;
+    const tx = db.transaction("prefs", "readwrite");
+    tx.objectStore("prefs").put({ ...prefs, calm_mode: true }, "prefs");
+    await new Promise((resolve) => (tx.oncomplete = resolve));
+    db.close();
+  });
+}

@@ -2,11 +2,11 @@
 
 import type { PackMission } from "@evolum/content/domain";
 import { Button } from "@evolum/ui/button";
-import { Card } from "@evolum/ui/card";
 import { Feedback } from "@evolum/ui/feedback";
 import { useState } from "react";
 import { markMission } from "../../local/attempts";
 import type { MissionStatus } from "../../local/profile-db";
+import { OutsideIcon } from "../lesson/lesson-end";
 
 const REPLIES: Record<MissionStatus, string> = {
   fiz: "Que bom que você fez.",
@@ -42,14 +42,18 @@ export function MissionView({
   return (
     <div className="flex flex-col gap-5">
       <h2 className="text-2xl font-semibold">Missão do Dia</h2>
-      <Card>
+      <section className="lesson-mission">
+        <p className="lesson-mission__tag text-lg">
+          <OutsideIcon />
+          Fora da tela
+        </p>
         <p className="text-xl">{mission.main.text}</p>
-        {details ? <p className="text-lg text-muted">{details}</p> : null}
-      </Card>
-      <Card>
-        <p className="text-lg font-semibold">Sem gastar e sem sair de casa</p>
+        {details ? <p className="text-lg">{details}</p> : null}
+      </section>
+      <section className="lesson-mission">
+        <p className="lesson-mission__tag text-lg">Sem gastar e sem sair de casa</p>
         <p className="text-xl">{mission.variants.no_cost.text}</p>
-      </Card>
+      </section>
       {status ? (
         <Feedback kind="info" title={REPLIES[status]} />
       ) : (
