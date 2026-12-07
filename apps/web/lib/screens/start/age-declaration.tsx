@@ -26,9 +26,9 @@ export function AgeDeclaration({ onDeclared }: { onDeclared: (profile: DevicePro
   }
 
   return (
-    <div className="flex flex-col gap-5">
+    <div className="ev-glass flex flex-col gap-5 rounded-3xl p-5">
       <h2 className="text-2xl font-semibold">O Evolum é para pessoas com 18 anos ou mais.</h2>
-      <Button fullWidth onClick={() => void declareAdult().then(onDeclared)}>
+      <Button fullWidth className="ev-raised" onClick={() => void declareAdult().then(onDeclared)}>
         Tenho 18 anos ou mais
       </Button>
       <Button variant="secondary" fullWidth onClick={() => setMinor(true)}>

@@ -37,13 +37,16 @@ export function Profiles() {
   };
 
   return (
-    <Card title="Perfis deste celular">
+    <Card title="Perfis deste celular" className="ev-glass">
       {profiles.length > 0 ? (
         <ul className="flex flex-col gap-2">
           {profiles.map((profile) => (
             <li key={profile.profile_id}>
               {profile.profile_id === activeId ? (
-                <p className="min-h-touch rounded-xl border-2 border-primary px-4 py-3 text-lg font-semibold">{profile.nickname} (em uso)</p>
+                <p className="flex min-h-touch items-center gap-3 rounded-xl border-2 border-primary bg-primary-soft px-4 py-3 text-lg font-semibold">
+                  <span aria-hidden="true" className="size-3 shrink-0 rounded-full bg-primary shadow-[0_0_0_3px_var(--color-path-mind-glow)]" />
+                  {profile.nickname} (em uso)
+                </p>
               ) : (
                 <Button
                   variant="secondary"
@@ -69,7 +72,7 @@ export function Profiles() {
           maxLength={30}
           autoComplete="off"
           onChange={(e) => setNickname(e.target.value)}
-          className="min-h-touch rounded-xl border-2 border-line bg-surface px-4 py-3 text-lg"
+          className="min-h-touch rounded-xl border-2 border-line bg-surface px-4 py-3 text-lg focus-visible:border-focus"
         />
         <Button type="submit" variant="secondary" fullWidth disabled={!nickname.trim()}>
           Criar outro perfil

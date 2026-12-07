@@ -1,31 +1,55 @@
 /*
- * Evolum design tokens (Tailwind CSS v4 theme).
- * Every text/background pair below meets WCAG 2.2 AA (4.5:1 for text, 3:1 for UI borders and focus).
- * Functional finish only: these screens are `fase0-instavel`; the visual identity comes after phase 0.
+ * Evolum design tokens (Tailwind CSS v4 theme), visual direction A2 "Futuro de papel e luz, animada" (FJ-20).
+ * Contrast (WCAG 2.2 AA, measured): ink on canvas 15.2:1; muted on canvas 7.0:1, on surface 7.4:1, on mist 6.3:1;
+ * white on primary 7.6:1; white on help 6.6:1; focus on canvas 5.3:1; line (UI borders) on canvas 3.6:1, on surface 3.8:1;
+ * neon on night 11.6:1; ink on sun 9.2:1; attention on sun-soft 6.7:1.
+ * Night and the path glows are for light and decoration: reading text always sits on a solid card (RNF-18 item 8).
  */
 @theme {
-  --color-canvas: #f7f5f0;
+  --color-canvas: #f6f8fc;
   --color-surface: #ffffff;
-  --color-ink: #1b1f23;
-  --color-muted: #47515b;
-  --color-line: #6b7680;
+  --color-ink: #14203a;
+  --color-muted: #4a5570;
+  --color-line: #7483a3;
   --color-primary: #1f5f3f;
   --color-primary-strong: #16462e;
   --color-primary-soft: #e3efe7;
   --color-on-primary: #ffffff;
-  --color-help: #a3261b;
-  --color-help-strong: #7f1d15;
+  --color-help: #b42318;
+  --color-help-strong: #8f1b12;
   --color-on-help: #ffffff;
   --color-success: #1e6b3a;
   --color-success-soft: #e4f2e8;
   --color-attention: #7a4a00;
   --color-attention-soft: #fdf1dc;
-  --color-focus: #1a56db;
+  --color-focus: #3b5bdb;
 
-  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", Arial, sans-serif;
+  /* A2: light, sky and the three Trilhas (glow colours are never text on white). */
+  --color-night: #101a33;
+  --color-neon: #6fe3ff;
+  --color-sun: #ffb547;
+  --color-sun-soft: #fff1d6;
+  --color-mist: #e6edfa;
+  --color-path-mind: #1f5f3f;
+  --color-path-mind-glow: #86d1a8;
+  --color-path-reason: #2f45a3;
+  --color-path-reason-glow: #9fb2ff;
+  --color-path-ask: #6b3e91;
+  --color-path-ask-glow: #d2aef0;
+
+  /* System rounded stack only: no web font, nothing from another domain (privacy and weight). */
+  --font-sans: ui-rounded, "SF Pro Rounded", "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, Roboto, "Noto Sans", Arial, sans-serif;
 
   /* Minimum touch target: 48 px (RF-07 CA1, RNF-04). */
   --spacing-touch: 3rem;
+}
+
+/* Motion (RNF-18): short, transform and opacity only. Calm mode and reduced motion turn all of it off (below). */
+:root {
+  --ev-dur-fast: 160ms;
+  --ev-dur-base: 280ms;
+  --ev-dur-slow: 420ms;
+  --ev-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 @layer base {
@@ -36,7 +60,12 @@
   }
 
   body {
-    background: var(--color-canvas);
+    /* Paper with two soft lights and a faint dot grid: static, no motion. */
+    background:
+      radial-gradient(60rem 26rem at 90% -8rem, #dfe9ff 0%, transparent 60%),
+      radial-gradient(44rem 22rem at -10% 4rem, #fff0d9 0%, transparent 55%),
+      radial-gradient(circle at 1px 1px, #d9e1f1 1px, transparent 1.4px) 0 0 / 22px 22px,
+      var(--color-canvas);
     color: var(--color-ink);
     font-family: var(--font-sans);
     line-height: 1.5;
@@ -46,14 +75,193 @@
     outline: 3px solid var(--color-focus);
     outline-offset: 2px;
   }
+}
 
-  @media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
-      animation-duration: 0.01ms !important;
-      transition-duration: 0.01ms !important;
-      scroll-behavior: auto !important;
-    }
+@layer components {
+  /* Card with a light edge and a slow holographic sheen behind the text. The card itself is solid white. */
+  .ev-glass {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: var(--color-surface);
+    border-color: transparent;
+    box-shadow:
+      0 1px 0 rgb(20 32 58 / 0.05),
+      0 6px 0 -2px #dde5f4,
+      0 14px 26px -16px rgb(20 32 58 / 0.35);
   }
+  .ev-glass::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: inherit;
+    padding: 1.5px;
+    background: linear-gradient(120deg, var(--color-neon), var(--color-path-reason-glow) 30%, var(--color-path-ask-glow) 62%, #ffd27a);
+    mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+  .ev-glass::after {
+    content: "";
+    position: absolute;
+    top: -30%;
+    bottom: -30%;
+    left: 0;
+    z-index: -1;
+    width: 45%;
+    background: linear-gradient(100deg, transparent, rgb(111 227 255 / 0.16) 45%, rgb(210 174 240 / 0.14) 55%, transparent);
+    transform: translateX(-140%) skewX(-14deg);
+    animation: ev-sheen 11s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  /* One pulse of light on a right answer or a light turned on: runs once, never loops, no flash. */
+  .ev-glow-sun {
+    position: relative;
+    isolation: isolate;
+  }
+  .ev-glow-sun::after {
+    content: "";
+    position: absolute;
+    inset: -4px;
+    z-index: -1;
+    border-radius: inherit;
+    box-shadow:
+      0 0 0 3px var(--color-sun),
+      0 0 24px 4px rgb(255 181 71 / 0.55);
+    opacity: 0;
+    animation: ev-sun-pulse 1.2s var(--ev-ease) 1 both;
+    pointer-events: none;
+  }
+
+  /* Night sky with stars in pure CSS (two layers, slow twinkle). Decorative: no reading text directly on it. */
+  .ev-sky {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    color: #e8eeff;
+    background:
+      radial-gradient(120% 70% at 50% 120%, rgb(111 227 255 / 0.28) 0%, transparent 60%),
+      radial-gradient(60% 50% at 85% 10%, rgb(210 174 240 / 0.22) 0%, transparent 70%),
+      linear-gradient(180deg, var(--color-night) 0%, #1b2a63 62%, #2f4a9a 100%);
+  }
+  .ev-sky::before,
+  .ev-sky::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+  }
+  .ev-sky::before {
+    background-image:
+      radial-gradient(1.5px 1.5px at 12% 22%, #fff 99%, transparent),
+      radial-gradient(1px 1px at 28% 64%, #fff 99%, transparent),
+      radial-gradient(1.5px 1.5px at 46% 18%, #cfefff 99%, transparent),
+      radial-gradient(1px 1px at 63% 48%, #fff 99%, transparent),
+      radial-gradient(2px 2px at 79% 28%, #fff 99%, transparent),
+      radial-gradient(1px 1px at 91% 70%, #cfefff 99%, transparent);
+    animation: ev-twinkle 6s ease-in-out infinite;
+  }
+  .ev-sky::after {
+    background-image:
+      radial-gradient(1px 1px at 7% 76%, #fff 99%, transparent),
+      radial-gradient(2px 2px at 21% 40%, #ffe6b8 99%, transparent),
+      radial-gradient(1px 1px at 38% 84%, #fff 99%, transparent),
+      radial-gradient(1.5px 1.5px at 55% 32%, #fff 99%, transparent),
+      radial-gradient(1px 1px at 71% 86%, #fff 99%, transparent),
+      radial-gradient(1.5px 1.5px at 96% 14%, #fff 99%, transparent);
+    animation: ev-twinkle 9s ease-in-out -4s infinite;
+  }
+  .ev-sky :focus-visible {
+    outline-color: var(--color-neon);
+  }
+
+  /* A new screen comes closer like a camera moving into a layer. Transform only: the content is ready and answers touch. */
+  .ev-enter {
+    animation: ev-enter var(--ev-dur-base) var(--ev-ease) backwards;
+  }
+
+  /* Raised press for the main call to action: static depth, short press on touch. */
+  .ev-raised {
+    box-shadow:
+      0 5px 0 -1px var(--color-primary-strong),
+      0 12px 20px -12px rgb(31 95 63 / 0.7);
+    transition: transform var(--ev-dur-fast) var(--ev-ease);
+  }
+  .ev-raised:active {
+    transform: translateY(3px);
+  }
+
+  /* Never moves, never waits: "Preciso de ajuda agora" and everything inside it (I10, RNF-18 item 7). */
+  .ev-still,
+  .ev-still * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+@keyframes ev-sheen {
+  0%,
+  55% {
+    transform: translateX(-140%) skewX(-14deg);
+  }
+  85%,
+  100% {
+    transform: translateX(300%) skewX(-14deg);
+  }
+}
+
+@keyframes ev-sun-pulse {
+  0% {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+  35% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.03);
+  }
+}
+
+@keyframes ev-twinkle {
+  0%,
+  100% {
+    opacity: 0.95;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@keyframes ev-enter {
+  from {
+    transform: translateY(10px) scale(0.985);
+  }
+}
+
+/*
+ * Calm mode (I28: `html[data-calm="true"]`, only present when it is on) and reduced motion have the same effect:
+ * no animation, no transition, final state shown at once (RNF-18 item 9).
+ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+html[data-calm="true"] *,
+html[data-calm="true"] *::before,
+html[data-calm="true"] *::after {
+  animation: none !important;
+  transition: none !important;
 }
