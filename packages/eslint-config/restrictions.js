@@ -1,6 +1,6 @@
 /**
  * Forbidden package lists, shared by ESLint, dependency-cruiser and tests/architecture.
- * Source: n-especificacao-implementacao.md, §8.1 ("Excluídos"), §8.9 and I15.
+ * Source: n-especificacao-implementacao.md, §8.1 ("Excluídos"), §8.9 and I15; Revisão 3, §9.1 rule 14 and RNF-18.
  */
 
 /** I15: no LLM SDK anywhere; the product works without AI. */
@@ -36,6 +36,9 @@ export const EXCLUDED_PACKAGES = [
   "framer-motion",
 ];
 
+/** RNF-18 and §9.1 rule 14 (Revisão 3): no game engine nor animation library; motion is CSS, WAAPI and View Transitions. */
+export const ANIMATION_ENGINE_PACKAGES = ["lottie-web", "@lottiefiles/*", "@rive-app/*", "pixi.js", "three", "phaser", "gsap"];
+
 /** §8.9 item 3: Sentry session replay is forbidden. */
 export const SENTRY_REPLAY_PACKAGES = ["@sentry-internal/replay", "@sentry-internal/replay-canvas", "@sentry/replay"];
 export const SENTRY_PACKAGES = ["@sentry/nextjs", "@sentry/browser", "@sentry/react", "@sentry/node", "@sentry/core"];
@@ -66,7 +69,7 @@ export const DOMAIN_PACKAGES = [
 ];
 
 /** Every package forbidden anywhere in the repository. */
-export const FORBIDDEN_PACKAGES = [...LLM_SDK_PACKAGES, ...EXCLUDED_PACKAGES, ...SENTRY_REPLAY_PACKAGES];
+export const FORBIDDEN_PACKAGES = [...LLM_SDK_PACKAGES, ...EXCLUDED_PACKAGES, ...ANIMATION_ENGINE_PACKAGES, ...SENTRY_REPLAY_PACKAGES];
 
 /** True when `name` matches a forbidden package (exact name or "@scope/*"). */
 export function isForbiddenPackage(name) {

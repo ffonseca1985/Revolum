@@ -4,8 +4,9 @@
  */
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
-import { formatIssue, type ContentModel, type Issue } from "@evolum/content/domain";
-import type { TextFile } from "@evolum/content";
+import { gzipSync } from "node:zlib";
+import { ART_ROOT, formatIssue, type ArtFile, type ContentModel, type Issue } from "@evolum/content/domain";
+import { parseContentFiles, type TextFile } from "@evolum/content";
 
 export const REPO_ROOT = path.resolve(import.meta.dirname, "..");
 
@@ -28,9 +29,42 @@ export function readText(rel: string): TextFile {
   return { path: rel, text: readFileSync(path.join(REPO_ROOT, rel), "utf8") };
 }
 
-/** Every file of content/ (README files are documentation, not content). */
+/** Every file of content/ (README files are documentation, not content). content/art/ is measured by readArt. */
 export function readContent(): TextFile[] {
-  return listFiles("content", new Set(["README.md"])).map(readText);
+  return listFiles("content", new Set(["README.md"]))
+    .filter((file) => !file.startsWith(`${ART_ROOT}/`))
+    .map(readText);
+}
+
+/**
+ * Art files with their gzip size (RNF-01). `dir` (absolute) replaces content/art/ in tests; paths are still
+ * reported as content/art/...
+ */
+export function readArt(dir: string = path.join(REPO_ROOT, ART_ROOT)): ArtFile[] {
+  const walk = (abs: string, rel: string): ArtFile[] =>
+    existsSync(abs)
+      ? readdirSync(abs)
+          .sort()
+          .filter((entry) => entry !== ".gitkeep" && entry !== ".DS_Store")
+          .flatMap((entry) => {
+            const childAbs = path.join(abs, entry);
+            const childRel = path.posix.join(rel, entry);
+            if (statSync(childAbs).isDirectory()) return walk(childAbs, childRel);
+            return [{ path: childRel, gzipBytes: gzipSync(readFileSync(childAbs), { level: 9 }).length }];
+          })
+      : [];
+  return walk(dir, ART_ROOT);
+}
+
+/** Trilha code → Guia code, from the `guide` field of content/paths/*.yaml (when a Trilha has one). */
+export function readPathGuides(content: readonly TextFile[]): Map<string, string> {
+  const { parsed } = parseContentFiles(content.filter((file) => file.path.startsWith("content/paths/")));
+  const guides = new Map<string, string>();
+  for (const { data } of parsed) {
+    const { code, guide } = (data ?? {}) as { code?: unknown; guide?: unknown };
+    if (typeof code === "string" && typeof guide === "string") guides.set(code, guide);
+  }
+  return guides;
 }
 
 /** Interface sources the term lint reads (RN-58a). */

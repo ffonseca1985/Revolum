@@ -77,6 +77,7 @@ Texto integral de cada invariante: §2.2 da spec. Na dúvida, vale o texto da sp
 | `pnpm db:seed` | Grava a semente determinística de dev | a partir de E2 |
 | `pnpm db:test` | Testes de integração com Postgres real | a partir de E2 |
 | `pnpm content:check` | Valida `content/` contra schemas e regras | a partir de E4 |
+| `pnpm budget` | Orçamento de bundle de RNF-01 depois do build (a arte é medida em `pnpm content:build`) | a partir de J4 |
 
 ## O que não construir (§11 da spec)
 
@@ -102,7 +103,7 @@ Não construa nada desta lista, mesmo que pareça fácil. Se precisar, abra ADR 
 18. Opção de ocultar a Camada de fé.
 19. Botão de compartilhar conteúdo.
 
-**Dependências proibidas (§8.1, "Excluídos"):** Zustand, TanStack Query, Vercel AI SDK, next-intl, Motion, qualquer SDK de LLM. O lint de E1 as bloqueia.
+**Dependências proibidas (§8.1, "Excluídos", e Revisão 3, §9.1 regra 14):** Zustand, TanStack Query, Vercel AI SDK, next-intl, Motion, qualquer SDK de LLM, `lottie-web`, `@lottiefiles/*`, `@rive-app/*`, `pixi.js`, `three`, `phaser`, `gsap`. O lint de E1 e J4 as bloqueia.
 
 ## Pacotes por domínio (decisão do fundador; ADRs em `docs/adr/`)
 

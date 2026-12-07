@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "turbo run dev",
     "build": "turbo run build",
+    "budget": "turbo run budget",
     "test": "turbo run test test:architecture",
     "test:integration": "turbo run test:integration",
     "test:e2e": "turbo run test:e2e",

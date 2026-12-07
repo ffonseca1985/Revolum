@@ -1,5 +1,6 @@
 export declare const LLM_SDK_PACKAGES: string[];
 export declare const EXCLUDED_PACKAGES: string[];
+export declare const ANIMATION_ENGINE_PACKAGES: string[];
 export declare const SENTRY_REPLAY_PACKAGES: string[];
 export declare const SENTRY_PACKAGES: string[];
 export declare const SENTRY_REPLAY_NAMES: string[];

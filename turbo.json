@@ -30,6 +30,12 @@
         "!.next/dev/**"
       ]
     },
+    "budget": {
+      "dependsOn": [
+        "build"
+      ],
+      "outputs": []
+    },
     "lint": {
       "dependsOn": [
         "^lint"
@@ -64,6 +70,9 @@
     "//#test:architecture": {
       "inputs": [
         "tests/**",
+        "scripts/**",
+        "content/**",
+        ".dependency-cruiser.cjs",
         "apps/web/app/**",
         "packages/*/src/**",
         "packages/db/**",

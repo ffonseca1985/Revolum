@@ -31,6 +31,14 @@ const FORBIDDEN_PACKAGES = NODE_MODULE(
     "next-intl",
     "motion",
     "framer-motion",
+    // Revisão 3, §9.1 rule 14 and RNF-18: no game engine nor animation library.
+    "lottie-web",
+    "@lottiefiles/[^/]+",
+    "@rive-app/[^/]+",
+    "pixi\\.js",
+    "three",
+    "phaser",
+    "gsap",
     "@sentry-internal/replay",
     "@sentry-internal/replay-canvas",
     "@sentry/replay",
@@ -46,7 +54,7 @@ module.exports = {
   forbidden: [
     {
       name: "forbidden-package",
-      comment: "I15, §8.1 and §8.9: LLM SDK, excluded library or Sentry session replay.",
+      comment: "I15, §8.1, §8.9 and §9.1 rule 14 (Revisão 3): LLM SDK, excluded library, game engine or animation library, or Sentry session replay.",
       severity: "error",
       from: {},
       to: { path: FORBIDDEN_PACKAGES },

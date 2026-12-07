@@ -48,6 +48,8 @@ jobs:
       - run: pnpm typecheck
       - run: pnpm test
       - run: pnpm build
+      # RNF-01 (J4): bundle budget of the production build; fails above budget.
+      - run: pnpm budget
       - run: pnpm knip
 
   e2e:

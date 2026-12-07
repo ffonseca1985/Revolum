@@ -1,6 +1,7 @@
 /** Pure domain of @evolum/content: no I/O, no framework, no database, no other domain. */
 export const BOUNDED_CONTEXT = "content";
 
+export { ART_BUDGET, ART_ROOT, checkArtBudget, type ArtFile } from "./art.ts";
 export { evaluateReviewApprovals, latestStates, type ChangedBlock, type PullRequestReview } from "./approvals.ts";
 export { contactsExpiringSoon, contactValidityIssues, daysBetween, expiresOn } from "./care.ts";
 export { checkContent, type CheckInput, type CheckResult } from "./check.ts";

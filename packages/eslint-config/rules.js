@@ -1,4 +1,5 @@
 import {
+  ANIMATION_ENGINE_PACKAGES,
   DOMAIN_PACKAGES,
   EXCLUDED_PACKAGES,
   LLM_SDK_PACKAGES,
@@ -22,6 +23,7 @@ const packagePatterns = (names, message) =>
 const GLOBAL_PATTERNS = [
   ...packagePatterns(LLM_SDK_PACKAGES, "I15: LLM SDKs are forbidden in Evolum (the product works without AI)."),
   ...packagePatterns(EXCLUDED_PACKAGES, "§8.1: library excluded from the MVP."),
+  ...packagePatterns(ANIMATION_ENGINE_PACKAGES, "RNF-18 / §9.1 rule 14: no game engine nor animation library (CSS, Web Animations API, View Transitions only)."),
   ...packagePatterns(SENTRY_REPLAY_PACKAGES, "§8.9: Sentry session replay is forbidden."),
   {
     group: ["@evolum/*/src", "@evolum/*/src/**", "@evolum/*/application", "@evolum/*/application/**", "@evolum/*/infra", "@evolum/*/infra/**"],

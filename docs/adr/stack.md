@@ -17,7 +17,7 @@ Turborepo + pnpm workspaces, no formato do starter oficial do Turborepo:
 
 Tarefas do `turbo.json`: `build` (saída `.next/**`, sem `.next/cache/**`), `lint`, `typecheck`, `test` (unidade), `test:integration` (Postgres real, sem cache), `test:e2e` (depende de `build`), `dev` (persistente, sem cache) e três tarefas da raiz: `//#test:architecture` (I33, RN-84 e dependências proibidas), `//#lint:deps` (dependency-cruiser) e `//#typecheck:root`. Variáveis declaradas em `globalEnv`, `env` e `passThroughEnv` para o cache ficar correto local e remotamente.
 
-Comandos da raiz: `pnpm dev`, `pnpm build`, `pnpm test`, `pnpm test:integration`, `pnpm test:e2e`, `pnpm lint`, `pnpm typecheck`, `pnpm knip`, `pnpm db:up`, `pnpm db:migrate`, `pnpm db:seed` e `pnpm db:test` (o mesmo que `test:integration`).
+Comandos da raiz: `pnpm dev`, `pnpm build`, `pnpm budget`, `pnpm test`, `pnpm test:integration`, `pnpm test:e2e`, `pnpm lint`, `pnpm typecheck`, `pnpm knip`, `pnpm db:up`, `pnpm db:migrate`, `pnpm db:seed` e `pnpm db:test` (o mesmo que `test:integration`).
 
 ### Versões instaladas (29/11/2026)
 
@@ -71,8 +71,28 @@ O TypeScript 7.0 não expõe a API JavaScript do compilador. Duas consequências
 | Zustand, TanStack Query | o estado local vive no IndexedDB e no pack; a sincronização é um contrato próprio (§8.4) | idem |
 | next-intl | o MVP é só pt-BR | idem |
 | Motion / Framer Motion | animação não é necessária e pesa em aparelho de entrada | idem |
+| Motor de jogo e biblioteca de animação: `lottie-web`, `@lottiefiles/*`, `@rive-app/*`, `pixi.js`, `three`, `phaser`, `gsap` | Revisão 3, §9.1 regra 14, RNF-18 e RN-139 item 4: movimento só com CSS, Web Animations API e View Transitions; pesam no aparelho de entrada e estouram o orçamento | idem; a lista fica em `ANIMATION_ENGINE_PACKAGES` (`packages/eslint-config/restrictions.js`) e o teste roda o dependency-cruiser sobre a fixture `tests/architecture/fixtures/forbidden-imports/animation-libraries.js` |
 | Replay de sessão do Sentry (`replayIntegration`, `@sentry-internal/replay`, `replaysSessionSampleRate`) | §8.9: replay vazaria o que a pessoa vê e toca (I11) | ESLint (import, chamada e opção de config) e dependency-cruiser |
 | Redis, pgvector, banco de grafo | §8.1 | revisão de PR |
+
+### Orçamento de bundle e de arte (RNF-01, J4)
+
+O CI mede o orçamento de RNF-01 antes da primeira peça de arte (Revisão 3, J4; antecipado de E17). Sem dependência nova: Node nativo (`zlib`, gzip nível 9) e o `esbuild` que o app já usa.
+
+| O que | Limite (gzip) | Fonte | Onde |
+|---|---|---|---|
+| JS inicial da rota de Lição (`/day/1`) | 150 KB | RNF-01 da 2.1 | `pnpm budget` |
+| Primeira visita da rota de Lição (HTML + JS + CSS) | 500 KB | RNF-01 da 2.1 | `pnpm budget` |
+| Pack de um Dia sem áudio (`public/packs/*.json`) | 100 KB | RNF-01 da 2.1 | `pnpm budget` |
+| JS da Moldura (`apps/web/lib/frame/index.ts`, carregado por `import()`) | 15 KB | RNF-01 da Revisão 3 | `pnpm budget` |
+| Arte de uma Trilha (Guia, símbolos e fundo da Região) | 150 KB | RNF-01 da Revisão 3 | `pnpm content:build` |
+| Uma pose de Guia | 12 KB | RNF-01 da Revisão 3 | `pnpm content:build` |
+
+- **`pnpm budget`** (`turbo run budget`, depende de `build`; `apps/web/scripts/check-bundle-budget.ts`, números em `BUDGET` de `apps/web/scripts/bundle-budget.ts`). Lê o HTML pré-renderizado de cada rota em `.next/server/app/`: os `<script src>` (sem os `noModule`) e as folhas de estilo são o que o navegador baixa primeiro. A Moldura é empacotada sozinha com esbuild, sem React e Next (que são de todas as rotas). Enquanto a entrada da Moldura não existe, e enquanto o build não publica pack, a linha sai como "pendente" e não falha. No CI, o job `verify` roda `pnpm budget` depois de `pnpm build`.
+- **Arte** (`checkArtBudget` em `@evolum/content/domain`, chamada por `scripts/content-build.ts`). Layout de `content/art/`: `paths/<trilha>/**` (símbolos e fundo da Região), `guides/<guia>/<pose>.<ext>` (uma pose por arquivo), `LICENSES.md` (J12). Formatos aceitos: `.svg`, `.webp`, `.png`, `.avif`; outro formato ou arquivo fora do layout é erro. A arte de uma Trilha soma a pasta dela e todas as poses do Guia dela (campo `guide` de `content/paths/*.yaml`, quando existir). `content/art/` não passa pelos schemas de `content:check`; o pipeline de J12 (SVGO, hash, manifesto `art`) se apoia neste layout.
+- Todos os números são **[H]**: recalibrar na fase 0 e com a arte real (J12), mudando `BUDGET`, `ART_BUDGET` e esta tabela no mesmo PR.
+
+**Medição de 06/12/2026 (Next 16.4.6, React 19.3.1, Turbopack):** `/day/1` carrega 160,1 KB gzip de JS inicial (brotli: 138,9 KB). Next e React sozinhos ocupam cerca de 139 KB; o código do Evolum, cerca de 25 KB. **O orçamento de 150 KB estoura**, e `pnpm budget` falha até que o fundador recalibre o número de RNF-01 (é [H]) ou o código encolha. Primeira visita: 167,0 KB de 500 KB.
 
 ### Offline (Serwist)
 
@@ -107,7 +127,7 @@ No Next 16 o arquivo `middleware.ts` foi renomeado para `proxy.ts` (o antigo nom
 `.github/workflows/ci.yml`, com actions fixadas por SHA:
 
 - `secrets`: gitleaks.
-- `verify`: `pnpm install --frozen-lockfile`, `lint`, `typecheck`, `test`, `build`, `knip`.
+- `verify`: `pnpm install --frozen-lockfile`, `lint`, `typecheck`, `test`, `build`, `budget` (RNF-01), `knip`.
 - `e2e`: instala o Chromium do Playwright e roda `pnpm test:e2e` (a partir de E5: ajuda, offline, rotas, axe).
 - `integration`: serviço `postgres:18-alpine` (mesmas credenciais locais do `docker-compose.yml`); roda `db:migrate` duas vezes (idempotência), `db:seed`, `db:test` e confere que `drizzle-kit generate` não encontra mudança pendente.
 
@@ -126,6 +146,7 @@ No Next 16 o arquivo `middleware.ts` foi renomeado para `proxy.ts` (o antigo nom
 - `pnpm i && pnpm build && pnpm test && pnpm lint && pnpm typecheck` passa numa máquina limpa e no CI.
 - Nenhum pacote de domínio tem etapa de build; o código-fonte TypeScript é a API.
 - Pacote excluído não aparece em nenhum `package.json` (teste `tests/architecture/forbidden-dependencies.test.ts`) nem em import (ESLint e dependency-cruiser).
+- O build passa no orçamento de RNF-01 (`pnpm budget`) e a arte de `content/art/` passa no limite por Trilha e por pose (`pnpm content:build`). Mudar um limite exige mudar esta tabela no mesmo PR.
 - Nenhum script de instalação roda sem estar em `allowBuilds`.
 
 ## Pendências do fundador (exigem credenciais)

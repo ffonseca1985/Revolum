@@ -31,6 +31,15 @@ describe("global bans", () => {
     'import { motion } from "motion/react";',
     'import { replayIntegration } from "@sentry/nextjs";',
     'import "@sentry-internal/replay";',
+    'import lottie from "lottie-web";',
+    'import { DotLottie } from "@lottiefiles/dotlottie-web";',
+    'import { Rive } from "@rive-app/canvas";',
+    'import { Application } from "pixi.js";',
+    'import * as THREE from "three";',
+    'import { OrbitControls } from "three/addons/controls/OrbitControls.js";',
+    'import Phaser from "phaser";',
+    'import { gsap } from "gsap";',
+    'import { ScrollTrigger } from "gsap/ScrollTrigger";',
   ])("rejects %s", async (code) => {
     expect(await ruleIds(baseConfig, "src/x.ts", code)).toContain("no-restricted-imports");
   });
@@ -57,6 +66,10 @@ describe("global bans", () => {
     expect(isForbiddenPackage("ai")).toBe(true);
     expect(isForbiddenPackage("aio")).toBe(false);
     expect(isForbiddenPackage("zod")).toBe(false);
+    expect(isForbiddenPackage("lottie-web")).toBe(true);
+    expect(isForbiddenPackage("@rive-app/react-canvas")).toBe(true);
+    expect(isForbiddenPackage("three")).toBe(true);
+    expect(isForbiddenPackage("threejs-math")).toBe(false);
   });
 });
 
