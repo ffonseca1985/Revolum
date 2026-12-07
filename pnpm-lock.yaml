@@ -259,6 +259,9 @@ importers:
       eslint:
         specifier: catalog:tooling
         version: 10.15.0(jiti@2.7.0)
+      fast-check:
+        specifier: 4.11.0
+        version: 4.11.0
       typescript:
         specifier: catalog:tooling
         version: 7.0.2

@@ -14,3 +14,14 @@ export {
   type RewardRule,
   type XpLedger,
 } from "./rewards.ts";
+
+export {
+  projectTree,
+  treeContains,
+  type MissionMark,
+  type ProfileKind,
+  type TreeBranch,
+  type TreeFact,
+  type TreeRegime,
+  type TreeState,
+} from "./tree.ts";

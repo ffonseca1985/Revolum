@@ -1,19 +1,19 @@
-import { Card } from "@evolum/ui/card";
 import { Practice } from "../../../lib/screens/practice/practice";
+import { TreeScreen } from "../../../lib/screens/tree/tree-screen";
 
 // Static shell (§8.6). Build fails if this page ever becomes dynamic.
 export const dynamic = "error";
 
 /**
- * Minha Árvore with Praticar (RN-29a). TODO(E10): the tree projection from @evolum/economy/domain (never regresses, I5).
+ * Minha Árvore (RF-16) with Praticar (RN-29a). The tree is projected on the device by @evolum/economy/domain from the
+ * local facts (J5); it never regresses (I5). Left for E10: GET /api/me/tree and "De onde vem a imagem da árvore".
  */
 export default function TreePage() {
   return (
     <>
       <h1 className="text-3xl font-semibold">Minha Árvore</h1>
-      <Card title="Sua árvore começa com água">
-        <p className="text-lg">Ela cresce com o que você aprende e com o que você faz fora da tela. Ela nunca perde folhas.</p>
-      </Card>
+      <p className="text-lg">Ela cresce com o que você aprende e com o que você faz fora da tela. Ela nunca perde nada.</p>
+      <TreeScreen />
       <Practice />
     </>
   );
