@@ -3,21 +3,23 @@
 import type { LessonPack } from "@evolum/content/domain";
 import { recordFirstAnswer, type LessonVariant } from "@evolum/learning/domain";
 import { Button } from "@evolum/ui/button";
-import { StepBar } from "@evolum/ui/step-bar";
 import { useMemo, useState } from "react";
 import { completeLesson, startLessonAttempt, type LessonOutcome } from "../../local/attempts";
 import { writeResume, type FirstAnswer, type LessonResume } from "../../local/profile-db";
 import { Listen } from "../../speech/listen";
 import { DiscernmentView } from "./discernment-view";
 import { ItemView } from "./item-view";
+import { GlowCard, LessonPhases, Voice } from "./lesson-chrome";
 import { MicrolessonScreen } from "./microlesson-screen";
 import { lessonSteps, toPlayable, type PlayableItem } from "./playable";
+
+/** The steps as phases of the game: understand, practice, review. Names only, never a score. */
+const PHASES = { screen: "Entender", item: "Praticar", review: "Revisar" } as const;
 
 export interface LessonPlayerProps {
   readonly profileId: string;
   readonly pack: LessonPack;
   readonly contentHash: string;
-  readonly listen: boolean;
   /** Where the person stopped (RF-10 CA4); ignored if the pack changed since. */
   readonly resume: LessonResume | undefined;
   readonly onComplete: (outcome: LessonOutcome) => void;
@@ -27,7 +29,7 @@ export interface LessonPlayerProps {
  * The lesson core (RF-10): "para que serve" → Microlesson → Prática → Revisão → end. Progress in steps, never in
  * time (I27). Every step is saved, so closing the app and coming back returns to the same item.
  */
-export function LessonPlayer({ profileId, pack, contentHash, listen, resume: saved, onComplete }: LessonPlayerProps) {
+export function LessonPlayer({ profileId, pack, contentHash, resume: saved, onComplete }: LessonPlayerProps) {
   const [resume, setResume] = useState<LessonResume | null>(saved && saved.content_hash === contentHash ? saved : null);
   const [finishing, setFinishing] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -41,15 +43,28 @@ export function LessonPlayer({ profileId, pack, contentHash, listen, resume: sav
     void writeResume(profileId, next);
   };
 
+  /** Renovar a Mente speaks through the wise neighbor (A2); other Trilhas keep the plain card. */
+  const narrated = pack.path === "renovar-a-mente";
+
   const start = async (variant: LessonVariant) => save(await startLessonAttempt(profileId, pack, contentHash, variant));
 
   if (!resume) {
     return (
       <div className="flex flex-col gap-5">
-        <section className="flex flex-col gap-3 rounded-2xl bg-primary-soft p-5">
+        <section className="flex flex-col gap-3">
           <h2 className="text-xl font-semibold">Para que serve isso na sua vida</h2>
-          <p className="text-xl leading-relaxed">{lesson.purpose}</p>
-          {listen ? <Listen text={lesson.purpose} /> : null}
+          {narrated ? (
+            <Voice>
+              <p className="text-xl leading-relaxed">{lesson.purpose}</p>
+            </Voice>
+          ) : (
+            <GlowCard>
+              <p className="text-xl leading-relaxed">{lesson.purpose}</p>
+            </GlowCard>
+          )}
+          <div className="flex">
+            <Listen text={lesson.purpose} />
+          </div>
         </section>
         <Button fullWidth onClick={() => void start("full")}>
           Começar a lição
@@ -93,7 +108,7 @@ export function LessonPlayer({ profileId, pack, contentHash, listen, resume: sav
   const current = steps[resume.step];
   let body = null;
   if (current?.type === "screen") {
-    body = <MicrolessonScreen key={current.screen.id} screen={current.screen} listen={listen} onNext={next} />;
+    body = <MicrolessonScreen key={current.screen.id} screen={current.screen} narrated={narrated} onNext={next} />;
   } else if (current) {
     const playable: PlayableItem | null =
       current.type === "item"
@@ -111,20 +126,24 @@ export function LessonPlayer({ profileId, pack, contentHash, listen, resume: sav
         </div>
       );
     } else if (playable.kind === "discernment") {
-      body = <DiscernmentView key={playable.slot} item={playable.item} onNext={next} />;
+      body = (
+        <GlowCard>
+          <DiscernmentView key={playable.slot} item={playable.item} onNext={next} />
+        </GlowCard>
+      );
     } else {
       body = (
-        <>
-          {playable.purpose === "review" ? <p className="text-lg font-semibold text-primary">Revisão: para não esquecer</p> : null}
-          <ItemView key={playable.slot} item={playable} answered={playable.slot in resume.answers} onFirstAnswer={onFirstAnswer} onNext={next} />
-        </>
+        <GlowCard key={playable.slot}>
+          {playable.purpose === "review" ? <p className="mb-3 text-lg font-semibold text-primary">Revisão: para não esquecer</p> : null}
+          <ItemView item={playable} answered={playable.slot in resume.answers} onFirstAnswer={onFirstAnswer} onNext={next} />
+        </GlowCard>
       );
     }
   }
 
   return (
     <div className="flex flex-col gap-5">
-      <StepBar current={resume.step + 1} total={steps.length} />
+      <LessonPhases current={resume.step + 1} total={steps.length} phase={PHASES[current?.type ?? "screen"]} />
       {finishing ? <p role="status">Guardando neste celular…</p> : body}
     </div>
   );

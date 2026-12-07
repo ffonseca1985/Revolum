@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
-import { declareAndSkipOnboarding, playStep, playUntilEnd, readProfileStore, waitForOfflineReady } from "./helpers";
+import { declareAndSkipOnboarding, playStep, playUntilEnd, readProfileStore, setCalmMode, waitForOfflineReady } from "./helpers";
 
 /*
  * E6: Day 1 on the device, as a Visitor. Needs a preview build (EVOLUM_INCLUDE_DRAFT=1): Day 1 is still draft.
@@ -182,3 +182,29 @@ test("axe: Day 1 screens (declaration, onboarding, item, feedback, end)", async 
   await playUntilEnd(page);
   await expectNoViolations(page);
 });
+
+for (const mode of ["calm", "reduced"] as const) {
+  test(`RNF-18, I28: the lesson player moves nothing (${mode === "calm" ? "Modo calmo" : "prefers-reduced-motion"})`, async ({ page }) => {
+    if (mode === "reduced") await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/day/1");
+    await declareAndSkipOnboarding(page);
+    if (mode === "calm") {
+      await setCalmMode(page);
+      await page.reload();
+      await expect(page.locator("html")).toHaveAttribute("data-calm", "true");
+    }
+    const still = async () => {
+      await page.waitForTimeout(300);
+      expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
+    };
+    await page.getByRole("button", { name: "Versão de 3 minutos" }).click();
+    await still();
+    await page.getByRole("button", { name: "Continuar" }).click();
+    await page.getByRole("button", { name: "Continuar" }).click();
+    await page.getByRole("button", { name: "Não sei" }).click();
+    await still();
+    await page.getByRole("button", { name: "Seguir" }).click();
+    await playUntilEnd(page);
+    await still();
+  });
+}

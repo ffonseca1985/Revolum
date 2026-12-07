@@ -18,7 +18,7 @@ export function DiscernmentView({ item, onNext }: { item: AuthoredPackItem; onNe
       <p className="text-lg text-muted">Aqui não tem resposta certa. Escolha o que você faria.</p>
       <div role="group" aria-label="Escolha uma opção" className="flex flex-col gap-2">
         {(item.options ?? []).map((text, index) => (
-          <Option key={text} selected={choice === index} disabled={choice !== null} onClick={() => setChoice(index)}>
+          <Option className="lesson-option" key={text} selected={choice === index} disabled={choice !== null} onClick={() => setChoice(index)}>
             {text}
           </Option>
         ))}
