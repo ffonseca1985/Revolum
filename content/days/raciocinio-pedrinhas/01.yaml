@@ -1,0 +1,82 @@
+# Licença: TBD (F-11).
+# Raciocínio · Primeiros passos, Dia 1 (§9.5; p adendo §4.2): "Pedrinhas que contam". DRAFT (E-26), sem assinatura.
+# Slots: numeros_figurados ×2 (Competência nova) + adicao_compensacao ×1 (retomada). Todos N1, audience com as quatro Faixas.
+# A primeira tela é um desafio, não uma explicação (x item 7): a resposta só aparece na tela seguinte.
+#
+# Falas de Pitágoras (RN-120, I42). Ficam comentadas até J7 pôr `guide_lines` no schema; assinatura `mental_health`
+# com `child_specialist` (RN-128) e `history` (§9.5) antes de qualquer sessão com criança.
+# guide_lines:
+#   - guide: pitagoras
+#     speech_kind: imagined
+#     text: "Eu sou Pitágoras, do jeito que a gente imagina. Vamos ver o que umas pedrinhas sabem contar?"
+#   - guide: pitagoras
+#     speech_kind: biographical
+#     fact_ref: pitagoricos.figurados
+#     text: "Conta-se que os seguidores de Pitágoras arrumavam pedrinhas em triângulos e quadrados para estudar os números."
+#
+# Convite (RN-129). Enquanto o schema exigir `mission`, o mesmo texto está em content/missions/d01.pedrinhas_figuras.yaml.
+# invitation:
+#   text: "Com feijões, botões ou tampinhas que tiver em casa, monte o quadrado de lado 4 e o triângulo de 4 fileiras. Qual usa mais?"
+#   costs_money: false
+#   leaves_home: false
+id: pedrinhas-d01
+path: raciocinio-pedrinhas
+day_number: 1
+kind: lesson
+status: draft
+title: "Pedrinhas que contam"
+regime: techne
+axes: [M]
+confessional: false
+tradition: evolum
+layer: metodo
+references: []
+review_domains: [math_education, plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+promise_disclaimer: false
+topics: []
+purpose: "Quem vê a regra de uma figura descobre quantas pedrinhas ela tem sem precisar contar uma por uma."
+microlesson:
+  screens:
+    - id: pedrinhas-d01-s1
+      text: "Desafio: uma pedrinha. Depois 4, num quadrado. Depois 9, num quadrado maior. Se a próxima figura também for um quadrado, quantas pedrinhas ela tem? Pense antes de passar."
+      alt_text: "Três quadrados de pedrinhas: 1 pedrinha; 2 fileiras de 2; 3 fileiras de 3."
+    - id: pedrinhas-d01-s2
+      text: "São 16: 4 fileiras de 4. Cada quadrado novo ganha uma pedrinha a mais em cada lado. Lado 4, então 4 × 4 = 16."
+    - id: pedrinhas-d01-s3
+      text: "Em triângulo também dá: 1, 3, 6, 10. Cada figura ganha uma fileira nova embaixo, com uma pedrinha a mais que a de cima."
+      alt_text: "Triângulos de pedrinhas: 1; 1 + 2; 1 + 2 + 3; 1 + 2 + 3 + 4."
+    - id: pedrinhas-d01-s4
+      text: "Conta de cabeça também tem truque. 38 + 19: some 20, que dá 58. Você somou 1 a mais, então tire 1. Dá 57."
+  short_screens:
+    - id: pedrinhas-d01-c1
+      text: "Quadrado de pedrinhas: lado vezes lado. Triângulo: some as fileiras, 1 + 2 + 3 + …"
+    - id: pedrinhas-d01-c2
+      text: "38 + 19: some 20, que dá 58, e tire o 1 que sobrou. Dá 57."
+items:
+  - slot: 1
+    source: template
+    activity_kind: knowledge
+    item_type: numeric
+    competency: padrao.numeros_figurados
+    template: { code: numeros_figurados, version: 1 }
+  - slot: 2
+    source: template
+    activity_kind: knowledge
+    item_type: numeric
+    competency: padrao.numeros_figurados
+    template: { code: numeros_figurados, version: 1 }
+  - slot: 3
+    source: template
+    activity_kind: knowledge
+    item_type: numeric
+    competency: soma.compensacao
+    template: { code: adicao_compensacao, version: 1 }
+short_slots: [1, 3]
+mission: d01.pedrinhas_figuras
+# Descoberta (RN-117): algo que se percebe no cenário, igual para todos (I40).
+discovery:
+  id: pedrinhas-calculus
+  caption: "Uma pedrinha com uma palavra riscada: calculus. Em latim, quer dizer pedrinha. É dela que vem a palavra cálculo."

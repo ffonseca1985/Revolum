@@ -1,0 +1,20 @@
+# Licença: TBD (F-11).
+# Tesouro do Guardião de raciocinio-pedrinhas (§9.5, RN-115, RN-116). DRAFT (E-26). Igual para todos, anunciado no Mapa
+# e no início do Guardião, entregue por conclusão, nunca por acerto (I40). Não é moeda nem prêmio (I33).
+# Em Trilha com Faixa de menor, a ação fora da tela é o Convite do Dia do Guardião (RN-116, RN-129): o mesmo texto de
+# content/missions/d06.pedrinhas_conferir.yaml (main.text), que vira `invitation` em J11.
+id: tres-jeitos-de-conferir
+status: draft
+review_domains: [math_education, plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+topics: []
+name: "Três jeitos de conferir"
+page:
+  title: "Três jeitos de conferir"
+  sentences:
+    - "Arredonde e veja se a resposta fica perto: 48 + 31 fica perto de 50 + 30."
+    - "Faça o caminho de volta: o que sobrou mais o que foi gasto dá o que havia antes."
+    - "Na partilha, a sobra é sempre menor que o número de partes."
+outside_action: "Ache 3 números em casa (no calendário, numa embalagem, num livro). Some de cabeça, arredondando, e depois confira no papel."

@@ -1,0 +1,23 @@
+# Licença: TBD (F-11).
+# CONVITE do Dia 2 de raciocinio-caminhos (RN-129), guardado como Missão até o schema aceitar `invitation` (J11).
+# Leia o cabeçalho de content/missions/d01.caminhos_algarismos.yaml.
+code: d02.caminhos_arredondar
+day_number: 2
+status: draft
+review_domains: [plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+topics: []
+main:
+  text: "Em embalagens ou etiquetas da casa, some dois valores de cabeça: arredonde, some e devolva a diferença. Confira no papel."
+  costs_money: false
+  leaves_home: false
+  requires_contact: false
+variants:
+  no_cost:
+    text: "Some de cabeça 59 + 38, 199 + 47 e 98 + 98, arredondando e devolvendo a diferença. Confira no papel."
+    costs_money: false
+    leaves_home: false
+    requires_contact: false
+religious_component: none

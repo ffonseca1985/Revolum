@@ -1,0 +1,20 @@
+# Licença: TBD (F-11).
+# Tesouro do Guardião de raciocinio-caminhos, "A feira dos números" (§9.5, RN-115, RN-116). DRAFT (E-26). Igual para
+# todos, anunciado antes, entregue por conclusão, nunca por acerto (I40). Não é moeda nem prêmio (I33).
+# Em Trilha com Faixa de menor, a ação fora da tela é o Convite do Dia do Guardião (RN-116, RN-129): o mesmo texto de
+# content/missions/d06.caminhos_feira.yaml (main.text), que vira `invitation` em J11.
+id: conferir-antes-de-aceitar
+status: draft
+review_domains: [math_education, plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+topics: [dinheiro]
+name: "Conferir antes de aceitar"
+page:
+  title: "Conferir antes de aceitar"
+  sentences:
+    - "Antes de aceitar um total, arredonde: R$ 4,90 é quase R$ 5, e 6 pacotes dão perto de R$ 30."
+    - "Para multiplicar preço quebrado, faça com o redondo e tire a diferença de cada unidade."
+    - "Compare pacotes pelo preço de 1 quilo, não pelo preço da etiqueta."
+outside_action: "Pegue um cupom fiscal, uma lista de compras ou um folheto. Arredonde os preços e veja se o total faz sentido."

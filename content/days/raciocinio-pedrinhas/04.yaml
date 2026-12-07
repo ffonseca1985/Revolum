@@ -1,0 +1,73 @@
+# Licença: TBD (F-11).
+# Raciocínio · Primeiros passos, Dia 4 (§9.5; p adendo §4.2): "Partes iguais". DRAFT (E-26), sem assinatura.
+# Slots: repartir_igual ×2 (Competência nova) + padrao_regra_dada ×1 (retomada). Todos N1. repartir_igual às vezes não
+# tem sobra, de propósito (p adendo-2 §2.2): a Microlição mostra os dois casos.
+#
+# guide_lines (RN-120; comentadas até J7):
+#   - guide: pitagoras
+#     speech_kind: imagined
+#     text: "Repartir é justo quando cada parte fica igual. E o que sobra também se conta."
+#
+# invitation (RN-129; até lá, content/missions/d04.pedrinhas_montinhos.yaml):
+#   text: "Pegue um punhado de feijões ou botões e reparta em 3 montinhos iguais. Quantos sobraram? Agora tente com 4 montinhos."
+#   costs_money: false
+#   leaves_home: false
+id: pedrinhas-d04
+path: raciocinio-pedrinhas
+day_number: 4
+kind: lesson
+status: draft
+title: "Partes iguais"
+regime: techne
+axes: [M]
+confessional: false
+tradition: evolum
+layer: metodo
+references: []
+review_domains: [math_education, plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+promise_disclaimer: false
+topics: []
+purpose: "Repartir em partes iguais, e saber o que sobra, ajuda a dividir qualquer coisa de um jeito justo."
+microlesson:
+  screens:
+    - id: pedrinhas-d04-s1
+      text: "Desafio: 13 figurinhas para 4 pessoas, todas com a mesma quantidade. Quantas cada uma ganha? Sobra alguma?"
+    - id: pedrinhas-d04-s2
+      text: "Reparta como numa roda: uma para cada, de novo e de novo. Depois de 3 voltas, foram 4 × 3 = 12. Cada uma ganha 3, e sobra 1."
+      alt_text: "Quatro montinhos de 3 figurinhas e uma figurinha sozinha no meio."
+    - id: pedrinhas-d04-s3
+      text: "Às vezes não sobra nada. 12 figurinhas para 4 pessoas: 3 para cada, certinho."
+    - id: pedrinhas-d04-s4
+      text: "Sobrou mais do que o número de pessoas? Então ainda dá mais uma volta na roda."
+  short_screens:
+    - id: pedrinhas-d04-c1
+      text: "13 para 4: uma para cada, em voltas. 4 × 3 = 12. Cada uma ganha 3, e sobra 1."
+    - id: pedrinhas-d04-c2
+      text: "Se sobrar mais do que o número de pessoas, ainda dá mais uma volta."
+items:
+  - slot: 1
+    source: template
+    activity_kind: knowledge
+    item_type: choice
+    competency: divisao.repartir
+    template: { code: repartir_igual, version: 1 }
+  - slot: 2
+    source: template
+    activity_kind: knowledge
+    item_type: choice
+    competency: divisao.repartir
+    template: { code: repartir_igual, version: 1 }
+  - slot: 3
+    source: template
+    activity_kind: knowledge
+    item_type: numeric
+    competency: padrao.regra_dada
+    template: { code: padrao_regra_dada, version: 1 }
+short_slots: [1, 2]
+mission: d04.pedrinhas_montinhos
+discovery:
+  id: pedrinhas-roda
+  caption: "No chão, quatro montinhos iguais e uma pedrinha sozinha no meio da roda. A sobra é sempre menor que o número de montinhos."

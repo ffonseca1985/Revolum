@@ -1,0 +1,76 @@
+# Licença: TBD (F-11).
+# Raciocínio · Primeiros passos, Dia 2 (§9.5; p adendo §4.2): "Dobrar a horta" (era "Dobrar o jardim"; MJ-13, RN-141).
+# DRAFT (E-26), sem assinatura. Slots: dobro_metade ×2 (Competência nova) + numeros_figurados ×1 (retomada). Todos N1.
+#
+# guide_lines (RN-120; comentadas até J7; assinatura mental_health com child_specialist e history):
+#   - guide: pitagoras
+#     speech_kind: imagined
+#     text: "Dobrar é fácil de dizer. Será que é fácil de contar? Vamos testar com a horta."
+#   - guide: pitagoras
+#     speech_kind: source
+#     reference: "Euclides, Elementos, livro VII, definição 6"
+#     text: "Euclides, um matemático grego que viveu depois de Pitágoras, escreveu assim: número par é o que se divide em duas partes iguais."
+#
+# invitation (RN-129; até lá, content/missions/d02.pedrinhas_sapatos.yaml):
+#   text: "Conte quantos pares de sapato há na porta ou no armário. Sem contar de novo, diga quantos sapatos são."
+#   costs_money: false
+#   leaves_home: false
+id: pedrinhas-d02
+path: raciocinio-pedrinhas
+day_number: 2
+kind: lesson
+status: draft
+title: "Dobrar a horta"
+regime: techne
+axes: [M]
+confessional: false
+tradition: evolum
+layer: metodo
+references: []
+review_domains: [math_education, plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+promise_disclaimer: false
+topics: []
+purpose: "Dobrar e repartir em dois de cabeça ajuda a dividir lanche, juntar pares e conferir contas do dia a dia."
+microlesson:
+  screens:
+    - id: pedrinhas-d02-s1
+      text: "Desafio: um canteiro tem 7 mudas. Na semana que vem, o número dobra. Na outra, dobra de novo. Quantas mudas no fim?"
+    - id: pedrinhas-d02-s2
+      text: "7 dobrado dá 14. 14 dobrado dá 28. Dobrar é juntar duas vezes o mesmo número."
+    - id: pedrinhas-d02-s3
+      text: "Número grande? Dobre por partes. 36 é 30 + 6. O dobro de 30 é 60, o dobro de 6 é 12. Junte: 72."
+      alt_text: "36 separado em 30 e 6. Dobro de 30: 60. Dobro de 6: 12. 60 + 12 = 72."
+    - id: pedrinhas-d02-s4
+      text: "Metade é o caminho de volta: repartir em duas partes iguais. Metade de 74: metade de 70 é 35, metade de 4 é 2. Dá 37."
+  short_screens:
+    - id: pedrinhas-d02-c1
+      text: "Dobro por partes: 36 é 30 + 6, então o dobro é 60 + 12 = 72."
+    - id: pedrinhas-d02-c2
+      text: "Metade por partes: 74 é 70 + 4, então a metade é 35 + 2 = 37."
+items:
+  - slot: 1
+    source: template
+    activity_kind: knowledge
+    item_type: numeric
+    competency: numeros.dobro_metade
+    template: { code: dobro_metade, version: 1 }
+  - slot: 2
+    source: template
+    activity_kind: knowledge
+    item_type: numeric
+    competency: numeros.dobro_metade
+    template: { code: dobro_metade, version: 1 }
+  - slot: 3
+    source: template
+    activity_kind: knowledge
+    item_type: numeric
+    competency: padrao.numeros_figurados
+    template: { code: numeros_figurados, version: 1 }
+short_slots: [1, 2]
+mission: d02.pedrinhas_sapatos
+discovery:
+  id: pedrinhas-estaca-da-horta
+  caption: "Riscos numa estaca da horta: 1, 2, 4, 8, 16. Cada risco é o dobro do anterior. Em quatro dobras, 1 já virou 16."

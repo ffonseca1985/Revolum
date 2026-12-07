@@ -1,0 +1,23 @@
+# Licença: TBD (F-11).
+# CONVITE do Dia 4 de raciocinio-caminhos (RN-129), guardado como Missão até o schema aceitar `invitation` (J11).
+# Leia o cabeçalho de content/missions/d01.caminhos_algarismos.yaml.
+code: d04.caminhos_gnomon
+day_number: 4
+status: draft
+review_domains: [plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+topics: []
+main:
+  text: "Com grãos, botões ou papel picado, monte o quadrado de lado 5 juntando os Ls: 1, 3, 5, 7, 9. Confira se deu 25."
+  costs_money: false
+  leaves_home: false
+  requires_contact: false
+variants:
+  no_cost:
+    text: "Num papel quadriculado ou num papel comum, pinte os Ls de 1, 3, 5, 7 e 9 quadradinhos e veja o quadrado de lado 5."
+    costs_money: false
+    leaves_home: false
+    requires_contact: false
+religious_component: none

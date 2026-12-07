@@ -1,0 +1,114 @@
+# Licença: TBD (F-11).
+# Raciocínio · Caminhando, Dia 6: Guardião-enigma do Trecho, "A feira dos números" (§9.5; p adendo §4.3; RN-115).
+# DRAFT (E-26), sem assinatura. Enigma, nunca golpe (FJ-22): um caderno de contas de feira para conferir; ninguém está
+# enganando ninguém, e não há vendedor vilão (I39). Sem vidas, tempo, derrota nem bônus; Tesouro por concluir (I40).
+# Slots: estimativa_decimais, mult_decomposicao@2, preco_por_unidade, raciocinio_inverso (N2, N2, N2, N1).
+# Substituto sem Template novo (p adendo §4.3): estimativa_inteiros no slot 1, ou troco_completar se não houver estimativa.
+# Sem slot pre/post (RF-34): sem Aquecimento, a moldura começa no slot 1 (RN-145).
+# A moldura anuncia exatamente as quatro contas dos Itens (m §3.2).
+#
+# guide_lines (RN-120; comentadas até J7):
+#   - guide: pitagoras
+#     speech_kind: biographical
+#     fact_ref: babilonia.tabuas
+#     text: "Chamam de \"teorema de Pitágoras\" uma regra sobre triângulos. Mas listas de números que seguem essa regra já aparecem numa tábua da Babilônia, a Plimpton 322, mais de mil anos antes dele. Ter o nome numa ideia não quer dizer ter sido o primeiro."
+#   - guide: pitagoras
+#     speech_kind: imagined
+#     text: "Na feira, quem confere não precisa desconfiar de ninguém. Só precisa fazer a conta."
+#
+# invitation (RN-129; também a ação fora da tela do Tesouro, RN-116; até lá, content/missions/d06.caminhos_feira.yaml):
+#   text: "Pegue um cupom fiscal, uma lista de compras ou um folheto. Arredonde os preços e veja se o total faz sentido."
+#   costs_money: false
+#   leaves_home: false
+id: caminhos-d06
+path: raciocinio-caminhos
+day_number: 6
+kind: lesson
+status: draft
+title: "Conferir a feira"
+regime: techne
+axes: [M]
+confessional: false
+tradition: evolum
+layer: metodo
+references: []
+review_domains: [math_education, plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+promise_disclaimer: false
+topics: [dinheiro]
+purpose: "Conferir uma conta de compra de cabeça, antes de aceitar o total, evita pagar pelo erro de alguém."
+microlesson:
+  screens:
+    - id: caminhos-d06-s1
+      text: "Você já tem as ferramentas: arredondar, quebrar para multiplicar, comparar por quilo e voltar pelo caminho."
+    - id: caminhos-d06-s2
+      text: "Para saber se um total faz sentido, troque cada preço pelo real mais perto. R$ 4,90 é quase R$ 5. Seis pacotes dão perto de R$ 30, não R$ 300."
+  short_screens:
+    - id: caminhos-d06-c1
+      text: "Troque o preço pelo real mais perto: 6 pacotes de R$ 4,90 dão perto de R$ 30."
+    - id: caminhos-d06-c2
+      text: "Arredondar, quebrar, comparar por quilo e voltar pelo caminho: você já sabe os quatro."
+items:
+  - slot: 1
+    source: template
+    activity_kind: knowledge
+    item_type: choice
+    competency: estimativa.ordem_de_grandeza
+    template: { code: estimativa_decimais, version: 1 }
+  - slot: 2
+    source: template
+    activity_kind: knowledge
+    item_type: numeric
+    competency: multiplicacao.decomposicao
+    template: { code: mult_decomposicao, version: 2 }
+  - slot: 3
+    source: template
+    activity_kind: knowledge
+    item_type: choice
+    competency: preco.por_unidade
+    template: { code: preco_por_unidade, version: 1 }
+  - slot: 4
+    source: template
+    activity_kind: knowledge
+    item_type: numeric
+    competency: raciocinio.inverso
+    template: { code: raciocinio_inverso, version: 1 }
+# Versão curta (§9.5): sem Aquecimento, 2 Itens da moldura.
+short_slots: [1, 3]
+mission: d06.caminhos_feira
+boss_frame:
+  title: "A feira dos números"
+  screens:
+    - id: caminhos-d06-g1
+      text: "No fim da feira, sobrou um caderno de contas: um total anotado, o preço de vários pacotes, dois tamanhos para comparar e um dinheiro gasto."
+    - id: caminhos-d06-g2
+      text: "Este é o Guardião do trecho: um enigma de contas. Algumas estão certas, outras não. Ninguém aqui quer enganar ninguém. A tarefa é conferir."
+    - id: caminhos-d06-g3
+      text: "Uma conta de cada vez. No fim, você guarda a página \"Conferir antes de aceitar\"."
+  starts_at_slot: 1
+  hints:
+    - slot: 1
+      steps:
+        - "Troque o preço pelo real inteiro mais perto."
+        - "Multiplique o preço redondo pela quantidade e compare com o total anotado."
+        - { template_explanation: true }
+    - slot: 2
+      steps:
+        - "Use o preço redondo: R$ 4,90 vira R$ 5."
+        - "Multiplique pela quantidade e tire os centavos que você pôs a mais em cada unidade."
+        - { template_explanation: true }
+    - slot: 3
+      steps:
+        - "Não compare o preço do pacote. Compare o preço de 1 quilo."
+        - "Divida o preço do pacote grande pelo peso dele. O outro já é de 1 kg."
+        - { template_explanation: true }
+    - slot: 4
+      steps:
+        - "Comece pelo fim: quanto sobrou?"
+        - "O dinheiro de antes virou duas partes: o que foi gasto e o que sobrou. Junte as duas."
+        - { template_explanation: true }
+discovery:
+  id: caminhos-balanca
+  caption: "Atrás da última banca, uma balança de dois pratos parada no meio. Num prato, a conta anotada; no outro, a estimativa. Conferir é ver se eles se equilibram."

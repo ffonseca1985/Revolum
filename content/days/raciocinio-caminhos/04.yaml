@@ -1,0 +1,80 @@
+# Licença: TBD (F-11).
+# Raciocínio · Caminhando, Dia 4 (§9.5; p adendo §4.3): "Pedrinhas e regras". DRAFT (E-26), sem assinatura.
+# Slots: numeros_figurados ×2 (nova) + padrao_regra_dada ×1 (nova, retoma "regra escrita"). Todos N1.
+# Para 13+ e adulto, a mesma figura da Pedrinhas ganha uma ideia a mais: o gnômon (os ímpares somados formam quadrados).
+# Substituto sem Template novo (p adendo §4.3): padrao_regra_dada ×2 + adicao_compensacao ×1.
+#
+# guide_lines (RN-120; comentadas até J7):
+#   - guide: pitagoras
+#     speech_kind: source
+#     reference: "Aristóteles, Física, livro III, capítulo 4 (203a10-15)"
+#     text: "Aristóteles conta que os pitagóricos punham peças em volta do 1, em forma de esquadro, e viam a figura crescer."
+#   - guide: pitagoras
+#     speech_kind: imagined
+#     text: "Não precisa acreditar em mim. Monte as pedrinhas e veja se o quadrado fecha."
+#
+# invitation (RN-129; até lá, content/missions/d04.caminhos_gnomon.yaml):
+#   text: "Com grãos, botões ou papel picado, monte o quadrado de lado 5 juntando os Ls: 1, 3, 5, 7, 9. Confira se deu 25."
+#   costs_money: false
+#   leaves_home: false
+id: caminhos-d04
+path: raciocinio-caminhos
+day_number: 4
+kind: lesson
+status: draft
+title: "Pedrinhas e regras"
+regime: techne
+axes: [M]
+confessional: false
+tradition: evolum
+layer: metodo
+references: []
+review_domains: [math_education, plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+promise_disclaimer: false
+topics: [dinheiro]
+purpose: "Ver a regra de um padrão deixa calcular qualquer passo dele sem fazer todos os anteriores."
+microlesson:
+  screens:
+    - id: caminhos-d04-s1
+      text: "Desafio: 1 + 3 + 5 + 7 + 9 + 11 + 13 + 15 + 17 + 19. Pode somar. Ou passe para a próxima tela e descubra um atalho."
+    - id: caminhos-d04-s2
+      text: "Monte com pedrinhas. Comece com 1. Junte 3 em forma de L e vira um quadrado de lado 2. Junte mais 5 e vira lado 3. Cada ímpar fecha o quadrado seguinte."
+      alt_text: "Um quadrado de pedrinhas crescendo: 1 no canto; um L de 3 em volta; um L de 5 em volta; um L de 7 em volta."
+    - id: caminhos-d04-s3
+      text: "Por isso os 10 primeiros ímpares somam o quadrado de lado 10: 10 × 10 = 100. A conta do desafio dá 100."
+    - id: caminhos-d04-s4
+      text: "Triângulos crescem de outro jeito: 1, 3, 6, 10, 15. Cada figura ganha uma fileira com uma pedrinha a mais."
+    - id: caminhos-d04-s5
+      text: "Regra escrita vale mais que palpite. Se alguém guarda R$ 30 por semana, depois de 7 semanas tem 7 × 30 = R$ 210."
+  short_screens:
+    - id: caminhos-d04-c1
+      text: "Quadrado de lado n: n × n pedrinhas. Os ímpares 1 + 3 + 5 + … formam quadrados."
+    - id: caminhos-d04-c2
+      text: "Com a regra escrita, multiplique: R$ 30 por semana, em 7 semanas, dá R$ 210."
+items:
+  - slot: 1
+    source: template
+    activity_kind: knowledge
+    item_type: numeric
+    competency: padrao.numeros_figurados
+    template: { code: numeros_figurados, version: 1 }
+  - slot: 2
+    source: template
+    activity_kind: knowledge
+    item_type: numeric
+    competency: padrao.numeros_figurados
+    template: { code: numeros_figurados, version: 1 }
+  - slot: 3
+    source: template
+    activity_kind: knowledge
+    item_type: numeric
+    competency: padrao.regra_dada
+    template: { code: padrao_regra_dada, version: 1 }
+short_slots: [1, 3]
+mission: d04.caminhos_gnomon
+discovery:
+  id: caminhos-esquadro
+  caption: "Um esquadro de marceneiro encostado num quadrado de pedrinhas. Os gregos chamavam o esquadro de gnômon, e também a peça em L que faz o quadrado crescer."
