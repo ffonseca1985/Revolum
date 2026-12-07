@@ -1,0 +1,30 @@
+# Licença: TBD (F-11).
+# Trilha "Antes de clicar": golpes comuns para jovens de 13 a 17 anos (decisão do fundador de 06/12/2026, "Mais conteúdo
+# espiritual e social", item 3). RASCUNHO sem assinatura: o build de produção não publica nada daqui, e nada roda para
+# menor antes de FJ-01 assinada e do portão de J14 (RN-146).
+#
+# Por que uma Trilha própria, e não um Trecho de raciocinio-caminhos (a, c e r, nesta tarefa):
+# - raciocinio-caminhos tem child_10_12 no audience. Para 10 a 12, golpe só no escopo "desconfie de quem pede senha ou
+#   foto" (I37, RN-128); skin falsa, Pix de volta e aposta ficariam fora da faixa. Um Trecho ali quebraria I37.
+# - "Quando uma Faixa precisa de outro conteúdo, isso é outra Trilha, nunca um Dia por Faixa" (RN-128, linha Template).
+# - Os Itens são autorais (source: authored): a regra ⊇ de Template não se aplica e não há Template novo nem código novo.
+# - adult fica fora: o adulto tem os golpes em Renovar a Mente (Dia 4, Pix e falso parente); skin de jogo não é a vida
+#   dele, e um adulto no audience não acrescenta nada que o piloto precise medir (a). Reabrir é uma linha.
+#
+# Regras de menor seguidas (RN-128, coluna teen_13_17): topics golpe só com assinatura finance + mental_health (a pedir);
+# sem sextorsão nem aliciamento (r); sem sensitive_flags, content_warning, texto livre nem bloco de fé; Convite no lugar
+# de Missão (RN-129: guardado como Missão até J11, ver o cabeçalho de content/missions/d01.antes_conferir_no_app.yaml).
+# Sem Guia (narrador): Pitágoras e Sócrates não têm nada a dizer sobre golpe sem inventar (I42).
+# Código neutro, sem idade nem dígito (RN-111). Símbolo e cor de partida (c): lupa, porque o gesto da Trilha é conferir;
+# azul-petróleo, longe do vermelho e do laranja da ajuda (RN-138). A cor final depende de FJ-20.
+# Dificuldade 1: os Itens não usam nível numérico (RN-136 vale para slots de Template; aqui não há nenhum).
+code: antes-de-clicar
+title: "Antes de clicar"
+subject: protecao_digital
+audience: [teen_13_17]
+difficulty: 1
+symbol: lupa
+color: "#1d6a72"
+day_count: 6
+segments:
+  - { id: trecho-das-mensagens, title: "Trecho das mensagens", days: [1, 6], boss_day: 6, treasure: pare-confira-conte }

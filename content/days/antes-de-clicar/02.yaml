@@ -1,0 +1,85 @@
+# Licença: TBD (F-11).
+# Antes de clicar, Dia 2 (13 a 17 anos). RASCUNHO sem assinatura (finance + mental_health + plain_language a pedir).
+# Golpe: pedido do código de verificação que chega por SMS ("mandei sem querer", "suporte", "amigo"), para tomar a conta
+# de mensagens, do jogo ou de rede social e pedir dinheiro aos contatos (h: frequente com jovens e adultos [V]).
+# Sem nome de app real. A tela do erro já cometido diz o que fazer, sem culpa (r).
+# Convite (RN-129) guardado em d02.antes_duas_etapas até J11:
+#   invitation:
+#     text: "Com um adulto, ativem a confirmação em duas etapas no app de mensagens de vocês."
+#     costs_money: false
+#     leaves_home: false
+id: antes-d02
+path: antes-de-clicar
+day_number: 2
+kind: lesson
+status: draft
+title: "O código é só seu"
+regime: techne
+axes: [$, D]
+confessional: false
+tradition: evolum
+layer: aplicacao
+references: []
+review_domains: [finance, mental_health, plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+promise_disclaimer: false
+topics: [golpe]
+purpose: "Nunca passar o código que chega para você impede que alguém entre na sua conta no seu lugar."
+microlesson:
+  screens:
+    - id: antes-d02-s1
+      text: "Chega um SMS com um código de 6 números. Logo depois, alguém escreve: \"Foi engano, mandei pro seu número. Me passa o código?\""
+    - id: antes-d02-s2
+      text: "Esse código é a chave da sua conta. Quem pede quer entrar no seu app de mensagens, no jogo ou na rede social usando o seu número. Depois, pede dinheiro aos seus contatos como se fosse você."
+    - id: antes-d02-s3
+      text: "Regra sem exceção: o código que chega para você não é para ninguém. Nem amigo, nem \"suporte\", nem alguém que diz ser da família. Empresa de verdade não pede o código."
+    - id: antes-d02-s4
+      text: "Proteção extra: a confirmação em duas etapas, nas configurações do app, cria uma senha a mais. Se alguém já pegou a sua conta, conte logo a um adulto: quanto antes, mais dá para recuperar."
+  short_screens:
+    - id: antes-d02-c1
+      text: "O código que chega para você não é para ninguém. Nem amigo, nem suporte."
+items:
+  - slot: 1
+    source: authored
+    id: antes.d02.suporte
+    activity_kind: knowledge
+    item_type: choice
+    competency: golpe.codigo_de_verificacao
+    prompt: "Alguém diz que é do suporte do jogo e pede o código que acabou de chegar por SMS, para confirmar o seu prêmio. O que fazer?"
+    options:
+      - "Passar o código, já que é do suporte"
+      - "Não passar e sair da conversa"
+      - "Passar só a metade do código"
+    answer: 1
+    explanation: "Suporte de verdade não pede o código que chega para você. Quem pede quer entrar na sua conta. Sair da conversa não é falta de educação: é proteção."
+  - slot: 2
+    source: authored
+    id: antes.d02.amigo
+    activity_kind: knowledge
+    item_type: true_false_reason
+    competency: golpe.codigo_de_verificacao
+    prompt: "Se quem pede o código é um amigo seu, pode passar."
+    answer: false
+    reasons:
+      - "A conta do amigo pode ter sido invadida, e quem escreve não é ele."
+      - "Amigo nunca pede nada."
+      - "O código só é perigoso com desconhecido."
+    reason_answer: 0
+    explanation: "Muitas vezes o golpe chega pela conta de alguém que você conhece, porque essa conta já foi tomada. Na dúvida, ligue para o amigo e ouça a voz dele."
+  - slot: 3
+    source: authored
+    id: antes.d02.depois_que_caiu
+    activity_kind: knowledge
+    item_type: choice
+    competency: golpe.codigo_de_verificacao
+    prompt: "Alguém passou o código e perdeu a conta. Qual é o melhor primeiro passo?"
+    options:
+      - "Não contar a ninguém, por vergonha"
+      - "Contar a um adulto de confiança e avisar os contatos que a conta não é mais você"
+      - "Esperar quem pegou a conta devolver"
+    answer: 1
+    explanation: "Cair num golpe não é vergonha: ele é feito para enganar. Contar rápido ajuda a recuperar a conta pelo próprio app e evita que os seus contatos caiam também."
+short_slots: [1, 2]
+mission: d02.antes_duas_etapas

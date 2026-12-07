@@ -1,0 +1,90 @@
+# Licença: TBD (F-11).
+# Antes de clicar, Dia 4 (13 a 17 anos). RASCUNHO sem assinatura (finance + mental_health + plain_language a pedir).
+# Perfil falso e "número novo da família". LIMITE DE r (parecer desta tarefa): só o essencial. O sinal é o PEDIDO (foto,
+# código, dinheiro, encontro, esconder dos pais), nunca a história de quem está do outro lado. Nada de sextorsão nem de
+# aliciamento em detalhe: nenhum caso narrado, nenhuma descrição do que acontece depois, nenhum "salve as provas" (o
+# material pode envolver imagem de menor; o adulto e os canais certos decidem). A saída é sempre a mesma: não mande nada,
+# conte a um adulto de confiança, a culpa não é sua. "Preciso de ajuda agora" continua visível (I36); este Dia não abre a
+# tela de ajuda por conta própria e não pergunta nada sobre a vida de quem joga (I12, I43).
+# O lint proíbe a palavra "segredo" fora do Dia 4 adulto (content/lint/terms.yaml): o texto diz "não contar aos seus
+# pais" e "esconder", que é como o pedido chega.
+# Convite (RN-129) guardado em d04.antes_palavra_senha até J11:
+#   invitation:
+#     text: "Combine com a sua família uma palavra-senha que não esteja em rede nenhuma. Pedido de dinheiro em nome da família só vale com ela."
+#     costs_money: false
+#     leaves_home: false
+id: antes-d04
+path: antes-de-clicar
+day_number: 4
+kind: lesson
+status: draft
+title: "Quem está do outro lado?"
+regime: techne
+axes: [$, D]
+confessional: false
+tradition: evolum
+layer: aplicacao
+references: []
+review_domains: [finance, mental_health, plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+promise_disclaimer: false
+topics: [golpe]
+purpose: "Olhar para o que o perfil pede, e não para a foto, ajuda a perceber quando alguém não é quem diz ser."
+microlesson:
+  screens:
+    - id: antes-d04-s1
+      text: "Na internet, qualquer pessoa monta um perfil: foto, idade, time, cidade. Às vezes, quem está do outro lado não é quem diz ser."
+    - id: antes-d04-s2
+      text: "O sinal não é a foto. É o pedido. Perfil que você só conhece pela tela e pede foto sua, código, dinheiro, um encontro, ou que você não conte aos seus pais: pare aí."
+    - id: antes-d04-s3
+      text: "Acontece também com a família: \"Oi, é sua mãe, troquei de número. Me manda um Pix?\" Uma palavra-senha combinada antes resolve: quem não sabe a palavra não é da família."
+    - id: antes-d04-s4
+      text: "Se algo assim aconteceu, a culpa não é sua. Não mande nada e conte a um adulto de confiança. Pedir ajuda é a jogada certa."
+  short_screens:
+    - id: antes-d04-c1
+      text: "Perfil que pede foto, código, dinheiro ou que você esconda dos seus pais: não mande nada e conte a um adulto."
+items:
+  - slot: 1
+    source: authored
+    id: antes.d04.pedido
+    activity_kind: knowledge
+    item_type: choice
+    competency: golpe.perfil_falso
+    prompt: "Um perfil que você conheceu num jogo online é legal com você há semanas. Hoje, pediu uma foto sua e disse para você não contar aos seus pais. O que isso indica?"
+    options:
+      - "Que virou amizade de verdade"
+      - "Um sinal de perigo: não mande nada e conte a um adulto de confiança"
+      - "Que é melhor mandar uma foto qualquer"
+    answer: 1
+    explanation: "Pedir para esconder dos seus pais é um dos sinais mais fortes. Quem quer o seu bem não pede isso. Ter conversado não foi erro seu: contar a um adulto é o passo certo."
+  - slot: 2
+    source: authored
+    id: antes.d04.mae_numero_novo
+    activity_kind: knowledge
+    item_type: choice
+    competency: golpe.perfil_falso
+    prompt: "Chega: \"Oi, é sua mãe, troquei de número. Me manda um Pix urgente?\" O que fazer primeiro?"
+    options:
+      - "Mandar o Pix, afinal é a sua mãe"
+      - "Ligar para o número antigo da sua mãe, ou pedir a palavra-senha da família"
+      - "Perguntar a data do seu aniversário"
+    answer: 1
+    explanation: "Ouvir a voz no número que você já tinha, ou pedir a palavra-senha, resolve. Data de aniversário e nome do bicho de estimação costumam estar nas redes; a palavra-senha não."
+  - slot: 3
+    source: authored
+    id: antes.d04.foto_de_perfil
+    activity_kind: knowledge
+    item_type: true_false_reason
+    competency: golpe.perfil_falso
+    prompt: "Se o perfil tem a foto de alguém da sua idade, quem escreve tem a sua idade."
+    answer: false
+    reasons:
+      - "Foto se copia de qualquer lugar: o perfil prova pouco."
+      - "Foto de perfil é sempre verdadeira."
+      - "Só aplicativo de namoro tem perfil falso."
+    reason_answer: 0
+    explanation: "Foto, nome e idade de um perfil podem ser de outra pessoa. Por isso o que importa é o que o perfil pede."
+short_slots: [1, 2]
+mission: d04.antes_palavra_senha

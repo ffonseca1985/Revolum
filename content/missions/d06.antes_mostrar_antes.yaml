@@ -1,0 +1,31 @@
+# Licença: TBD (F-11).
+# CONVITE do Dia 6 (Guardião) de antes-de-clicar (RN-129), guardado como Missão até J11 (ver d01.antes_conferir_no_app).
+# A ação fora da tela do Tesouro está em content/treasures/pare-confira-conte.yaml (RN-116): em Trilha com menor ela é
+# um Convite e não precisa repetir este texto.
+code: d06.antes_mostrar_antes
+day_number: 6
+status: draft
+review_domains: [finance, mental_health, plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+topics: [golpe]
+when: "Na próxima mensagem suspeita"
+duration_minutes: 2
+main:
+  text: "Na próxima mensagem de prêmio, Pix ou código que chegar, mostre a um adulto antes de responder."
+  costs_money: false
+  leaves_home: false
+  requires_contact: true
+variants:
+  no_cost:
+    text: "Ache no seu celular uma mensagem de propaganda e procure nela os sinais: pressa, link, pedido de código ou de Pix."
+    costs_money: false
+    leaves_home: false
+    requires_contact: false
+  solo:
+    text: "Ache no seu celular uma mensagem de propaganda e procure nela os sinais: pressa, link, pedido de código ou de Pix."
+    costs_money: false
+    leaves_home: false
+    requires_contact: false
+religious_component: none

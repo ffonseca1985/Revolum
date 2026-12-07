@@ -32,3 +32,10 @@ competencies:
   - { code: emocao.nomear, axis: E, label: "Dar nome ao que sente" }
   - { code: pensamento.fato_ou_nao, axis: E, label: "Fato, lembrança, medo ou suposição" }
   - { code: mensagem.tres_perguntas, axis: D, label: "Três perguntas para uma mensagem" }
+  # Trilha antes-de-clicar (golpes para 13 a 17, decisão do fundador de 06/12). Rótulos de partida: revisão FIN e LS.
+  # O Dia 6 reusa golpe.sinais, a mesma Competência do Dia 4 de Renovar a Mente.
+  - { code: golpe.link_falso, axis: D, label: "Reconhecer link falso" }
+  - { code: golpe.codigo_de_verificacao, axis: D, label: "Não passar o código" }
+  - { code: golpe.pix_de_volta, axis: $, label: "Conferir o Pix no extrato" }
+  - { code: golpe.perfil_falso, axis: D, label: "Olhar o que o perfil pede" }
+  - { code: golpe.dinheiro_facil, axis: $, label: "Quem ganha com o dinheiro fácil?" }

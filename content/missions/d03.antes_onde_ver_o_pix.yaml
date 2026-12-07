@@ -1,0 +1,30 @@
+# Licença: TBD (F-11).
+# CONVITE do Dia 3 de antes-de-clicar (RN-129), guardado como Missão até J11 (ver d01.antes_conferir_no_app).
+# A variante não depende de conta em banco: muitos jovens não têm.
+code: d03.antes_onde_ver_o_pix
+day_number: 3
+status: draft
+review_domains: [finance, mental_health, plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+topics: [golpe, dinheiro]
+when: "Quando um adulto da casa tiver um tempo"
+duration_minutes: 5
+main:
+  text: "Com um adulto, vejam onde o app do banco da família mostra os Pix que entraram. Combinem: pedido de Pix de volta, eu falo com você antes."
+  costs_money: false
+  leaves_home: false
+  requires_contact: true
+variants:
+  no_cost:
+    text: "Anote no celular a sua regra: \"Pedido de Pix por mensagem, eu mostro a um adulto antes.\""
+    costs_money: false
+    leaves_home: false
+    requires_contact: false
+  solo:
+    text: "Anote no celular a sua regra: \"Pedido de Pix por mensagem, eu mostro a um adulto antes.\""
+    costs_money: false
+    leaves_home: false
+    requires_contact: false
+religious_component: none
