@@ -8,13 +8,7 @@
 # A moldura anuncia exatamente as quatro contas que os Itens pedem (m §3.2: o Guardião desmonta o que anuncia).
 #
 # guide_lines (RN-120; comentadas até J7):
-#   - guide: pitagoras
-#     speech_kind: imagined
-#     text: "Até quem sabe muito erra conta. O jeito é conferir, uma de cada vez."
-#   - guide: pitagoras
-#     speech_kind: biographical
-#     fact_ref: pitagoras.sem_escritos
-#     text: "Pitágoras não deixou nada escrito. O que se conta dele veio de gente que viveu séculos depois, e parte é lenda. Por isso quem estuda história confere as fontes, como você confere uma conta."
+#   (J7: as falas estão ativas no campo guide_lines, no fim do arquivo.)
 #
 # invitation (RN-129; também a ação fora da tela do Tesouro, RN-116; até lá, content/missions/d06.pedrinhas_conferir.yaml):
 #   text: "Ache 3 números em casa (no calendário, numa embalagem, num livro). Some de cabeça, arredondando, e depois confira no papel."
@@ -32,7 +26,7 @@ confessional: false
 tradition: evolum
 layer: metodo
 references: []
-review_domains: [math_education, plain_language]
+review_domains: [math_education, plain_language, history]
 reviews: []
 review_due_at: 2027-12-01
 sensitive_flags: []
@@ -112,3 +106,12 @@ boss_frame:
 discovery:
   id: pedrinhas-conta-refeita
   caption: "Na última folha do caderno, uma conta riscada e, ao lado, a mesma conta refeita. Quem confere não apaga o erro: escreve o certo junto."
+# Falas do Guia (RN-120, I42; J7). Rascunho sem assinatura, como o resto do Dia.
+guide_lines:
+  - guide: pitagoras
+    speech_kind: imagined
+    text: "Até quem sabe muito erra conta. O jeito é conferir, uma de cada vez."
+  - guide: pitagoras
+    speech_kind: biographical
+    fact_ref: pitagoras.sem_escritos
+    text: "Pitágoras não deixou nada escrito. O que se conta dele veio de gente que viveu séculos depois, e parte é lenda. Por isso quem estuda história confere as fontes, como você confere uma conta."

@@ -4,13 +4,7 @@
 # porcentagem_ancora só usa 10% (dentro do teto de child_10_12, RN-143). topics: dinheiro, nunca golpe.
 #
 # guide_lines (RN-120; comentadas até J7):
-#   - guide: pitagoras
-#     speech_kind: source
-#     reference: "Aristóteles, Metafísica, livro I, capítulo 5 (985b31-986a2)"
-#     text: "Aristóteles escreveu que os chamados pitagóricos viam nas notas da música razões entre números."
-#   - guide: pitagoras
-#     speech_kind: imagined
-#     text: "Parte de um todo é razão. Metade, um décimo, um quilo dentro de cinco: é sempre comparar pedaços."
+#   (J7: as falas estão ativas no campo guide_lines, no fim do arquivo.)
 #
 # invitation (RN-129; até lá, content/missions/d05.caminhos_quilo.yaml):
 #   text: "Na despensa ou num folheto, ache dois tamanhos do mesmo produto e calcule quanto sai 1 quilo, ou 1 litro, de cada."
@@ -28,7 +22,7 @@ confessional: false
 tradition: evolum
 layer: metodo
 references: []
-review_domains: [math_education, plain_language]
+review_domains: [math_education, plain_language, history]
 reviews: []
 review_due_at: 2027-12-01
 sensitive_flags: []
@@ -74,3 +68,12 @@ mission: d05.caminhos_quilo
 discovery:
   id: caminhos-corda
   caption: "Uma corda esticada sobre uma tábua, com uma marca no meio. Prenda a corda na marca e toque: a nota sobe uma oitava. Metade da corda, som mais agudo."
+# Falas do Guia (RN-120, I42; J7). Rascunho sem assinatura, como o resto do Dia.
+guide_lines:
+  - guide: pitagoras
+    speech_kind: source
+    reference: "Aristóteles, Metafísica, livro I, capítulo 5 (985b31-986a2)"
+    text: "Aristóteles escreveu que os chamados pitagóricos viam nas notas da música razões entre números."
+  - guide: pitagoras
+    speech_kind: imagined
+    text: "Parte de um todo é razão. Metade, um décimo, um quilo dentro de cinco: é sempre comparar pedaços."

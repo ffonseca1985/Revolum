@@ -1,0 +1,20 @@
+# Fixture de teste (J7). JSON é YAML válido.
+{
+  "rule": "RN-120",
+  "description": "fala imagined de Pitágoras em Trilha só de adultos (P1-8)",
+  "message": "Trilha só de adultos",
+  "patches": [
+    {
+      "file": "content/days/renovar-a-mente/01.yaml",
+      "set": {
+        "guide_lines": [
+          {
+            "guide": "pitagoras",
+            "speech_kind": "imagined",
+            "text": "Vamos conferir o troco juntos?"
+          }
+        ]
+      }
+    }
+  ]
+}

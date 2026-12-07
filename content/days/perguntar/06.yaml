@@ -8,15 +8,7 @@
 # quem joga (I43, I37: sem topics emocao). Fonte do exame: Platão, Laques (190d–e; 196e–197c; 199e–201c).
 # Sem Aquecimento: Trilha sem slot pre/post (RF-34), então a moldura começa no slot 1 (RN-145).
 # Falas de Sócrates (I42, RN-120). Bloco pronto para J7:
-#   guide_lines:
-#     - guide: socrates
-#       speech_kind: source
-#       reference: "Platão, Laques 190d–e; 199e–201c"
-#       text: "Vamos procurar juntos o que é coragem. Se não acharmos hoje, voltamos a procurar amanhã."
-#     - guide: socrates
-#       speech_kind: source
-#       reference: "Platão, Laques 196e–197c"
-#       text: "Um dos meus amigos, Nícias, dizia: quem não tem medo porque não vê o perigo não é corajoso. É só alguém sem medo."
+#   (J7: as falas estão ativas no campo guide_lines, no fim do arquivo.)
 # Na Microlição e nas pistas o narrador conta o Laques sem aspas, com a fonte no texto.
 # Convite do Tesouro (RN-116, RN-129): outside_action de content/treasures/tres-perguntas-de-bolso.yaml.
 # Convite do Dia guardado em d06.examinar_uma_frase até J11 (ver o Dia 1).
@@ -32,7 +24,7 @@ confessional: false
 tradition: filosofia
 layer: metodo
 references: []
-review_domains: [plain_language, math_education, mental_health]
+review_domains: [plain_language, math_education, mental_health, history]
 reviews: []
 review_due_at: 2027-12-01
 sensitive_flags: []
@@ -156,3 +148,13 @@ boss_frame:
 discovery:
   id: perguntar-d06-pergunta-aberta
   caption: "Um cartão com uma pergunta ainda aberta: \"O que é coragem?\" No Laques, Sócrates e os amigos não acharam a resposta. Combinaram de continuar aprendendo, mesmo os mais velhos."
+# Falas do Guia (RN-120, I42; J7). Rascunho sem assinatura, como o resto do Dia.
+guide_lines:
+  - guide: socrates
+    speech_kind: source
+    reference: "Platão, Laques 190d–e; 199e–201c"
+    text: "Vamos procurar juntos o que é coragem. Se não acharmos hoje, voltamos a procurar amanhã."
+  - guide: socrates
+    speech_kind: source
+    reference: "Platão, Laques 196e–197c"
+    text: "Um dos meus amigos, Nícias, dizia: quem não tem medo porque não vê o perigo não é corajoso. É só alguém sem medo."

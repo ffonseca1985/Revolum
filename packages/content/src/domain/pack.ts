@@ -2,9 +2,9 @@ import { isForgivenessDay } from "./forgiveness.ts";
 import { hashOf } from "./hash.ts";
 import { dayKey, optionalBlockKey, templateKey, type ContentModel, type Located, type OptionalBlock } from "./model.ts";
 import { displayReference } from "./references.ts";
-import type { Books, BossFrame, Day, Discovery, HintStep, Item, LessonDay, Mission, Path, Reference, Review, Reviewer, Screen, Treasure } from "./schemas.ts";
+import type { Books, BossFrame, Day, Discovery, Guide, HintStep, Item, LessonDay, Mission, Path, Reference, Review, Reviewer, Screen, Treasure } from "./schemas.ts";
 import { isPublishable, type SignableBlock } from "./signatures.ts";
-import type { AgeBand } from "./vocabulary.ts";
+import type { AgeBand, SpeechKind } from "./vocabulary.ts";
 
 /**
  * Pack compiler (§7.3). A pack is identical for every person (I11): the build takes no preference, no profile and
@@ -88,6 +88,17 @@ export interface PackBossFrame {
   readonly hints: { readonly slot: number; readonly steps: readonly [HintStep, HintStep, HintStep] }[];
 }
 
+/**
+ * A line of a Guia as published (RN-120, RF-46): shown in a balloon with the Guia's name; `imagined` carries the label
+ * "fala imaginada", `source` the reference under the text. `fact_ref` is for the Revisor and stays out of the pack.
+ */
+export interface PackGuideLine {
+  readonly guide: string;
+  readonly speech_kind: SpeechKind;
+  readonly text: string;
+  readonly reference: string | null;
+}
+
 /** The optional block as published: the block's own fields, without editorial metadata, references displayed. */
 export type PackOptionalBlock = { readonly kind: OptionalBlock["kind"] } & Record<string, unknown>;
 
@@ -117,6 +128,32 @@ export interface LessonPack {
   readonly boss_frame?: PackBossFrame;
   /** Only when the Day declares one (RN-117). Absent otherwise. */
   readonly discovery?: PackDiscovery;
+  /** Lines of the Guias (RN-120), only of Guias published with the Day. Absent otherwise. */
+  readonly guide_lines?: PackGuideLine[];
+  /**
+   * Guias whose first appearance in the Trilha is this Day (lowest day_number with their lines): "Quem é este guia?"
+   * opens by itself here (RF-46). Derived from content, the same for everybody (I11). Absent when empty.
+   */
+  readonly guide_first?: string[];
+}
+
+/** Guia pack (`/packs/{content_hash}.json`, listed in manifest.guides): name and "Quem é este guia?" (RF-46). */
+export interface GuidePack {
+  readonly format: typeof PACK_FORMAT;
+  readonly kind: "guide";
+  readonly draft: boolean;
+  readonly code: string;
+  readonly name: string;
+  readonly period: string;
+  readonly existed: boolean;
+  readonly intro: string;
+  readonly poses: { readonly id: string; readonly alt: string }[];
+  readonly reviews: { readonly block: string; readonly domain: string; readonly name: string; readonly reviewed_at: string }[];
+}
+
+export interface BuiltGuide {
+  readonly content_hash: string;
+  readonly pack: GuidePack;
 }
 
 /**
@@ -172,8 +209,9 @@ export interface PackManifest {
   readonly paths: Record<string, ManifestPath>;
   /** Tesouro id → content_hash of its TreasurePack (J6). Only published Tesouros (preview: drafts too). */
   readonly treasures: Record<string, string>;
-  /** id → content_hash. Empty until J7 (Guia) and J12 (arte). */
+  /** Guia code → content_hash of its GuidePack (J7). Only published Guias (preview: drafts too). */
   readonly guides: Record<string, string>;
+  /** id → content_hash. Empty until J12 (arte). */
   readonly art: Record<string, string>;
 }
 
@@ -291,7 +329,7 @@ function packItem(item: Item, model: ContentModel): PackItem {
 }
 
 /** Compiles one selected Day into its pack. */
-function compileDay(selected: SelectedDay, model: ContentModel, reviewable: Set<string>): BuiltPack {
+function compileDay(selected: SelectedDay, model: ContentModel, reviewable: Set<string>, guides: GuideIndex): BuiltPack {
   const { day, mission, optional } = selected;
   const value = day.value;
   const books = model.books;
@@ -356,8 +394,64 @@ function compileDay(selected: SelectedDay, model: ContentModel, reviewable: Set<
     ],
     ...(lessonDay?.boss_frame ? { boss_frame: packBossFrame(lessonDay.boss_frame, model, value.path, value.day_number) } : {}),
     ...(value.discovery ? { discovery: packDiscovery(value.discovery) } : {}),
+    ...guideFields(lessonDay, guides),
   };
   return { content_hash: hashOf(pack), pack };
+}
+
+/** Guias in the build and, per Trilha, the first Day each one speaks in. */
+interface GuideIndex {
+  readonly included: ReadonlySet<string>;
+  /** `${path}:${guide}` → lowest day_number with lines of that Guia among the selected Days. */
+  readonly first: ReadonlyMap<string, number>;
+}
+
+const includedLines = (day: LessonDay | undefined, included: ReadonlySet<string>) => (day?.guide_lines ?? []).filter((line) => included.has(line.guide));
+
+function guideIndex(selected: readonly SelectedDay[], included: ReadonlySet<string>): GuideIndex {
+  const first = new Map<string, number>();
+  for (const { day } of selected) {
+    if (day.value.kind !== "lesson") continue;
+    for (const line of includedLines(day.value, included)) {
+      const key = `${day.value.path}:${line.guide}`;
+      first.set(key, Math.min(first.get(key) ?? Infinity, day.value.day_number));
+    }
+  }
+  return { included, first };
+}
+
+function guideFields(day: LessonDay | undefined, guides: GuideIndex): Pick<LessonPack, "guide_lines" | "guide_first"> {
+  const lines = includedLines(day, guides.included);
+  if (!day || lines.length === 0) return {};
+  const codes = [...new Set(lines.map((line) => line.guide))];
+  const first = codes.filter((code) => guides.first.get(`${day.path}:${code}`) === day.day_number);
+  return {
+    guide_lines: lines.map((line) => ({ guide: line.guide, speech_kind: line.speech_kind, text: line.text, reference: line.reference ?? null })),
+    ...(first.length > 0 ? { guide_first: first } : {}),
+  };
+}
+
+/** Guias to publish: production takes only `published` and signed ones; preview (RF-37) takes drafts too. */
+function compileGuides(model: ContentModel, options: BuildOptions): BuiltGuide[] {
+  return [...model.guides.values()]
+    .map((g) => g.value)
+    .filter((g: Guide) => options.includeDraft || isPublishable(g, model.reviewers))
+    .sort((a, b) => a.code.localeCompare(b.code))
+    .map((g) => {
+      const pack: GuidePack = {
+        format: PACK_FORMAT,
+        kind: "guide",
+        draft: g.status === "draft",
+        code: g.code,
+        name: g.name,
+        period: g.period,
+        existed: g.existed,
+        intro: g.intro,
+        poses: g.poses.map((pose) => ({ id: pose.id, alt: pose.alt })),
+        reviews: shortReviews("guide", g.reviews, model.reviewers),
+      };
+      return { content_hash: hashOf(pack), pack };
+    });
 }
 
 const packDiscovery = (discovery: Discovery): PackDiscovery => ({ id: discovery.id, caption: discovery.caption, art: discovery.art ?? null });
@@ -410,18 +504,24 @@ function manifestPath(path: Path, packs: readonly BuiltPack[]): ManifestPath {
 }
 
 /** Builds every pack and the manifest. Same content, same hashes, whatever the order of keys in the YAML. */
-export function buildPacks(model: ContentModel, options: BuildOptions): { packs: BuiltPack[]; treasures: BuiltTreasure[]; manifest: PackManifest } {
+export function buildPacks(
+  model: ContentModel,
+  options: BuildOptions,
+): { packs: BuiltPack[]; treasures: BuiltTreasure[]; guides: BuiltGuide[]; manifest: PackManifest } {
   const reviewable = reviewableCompetencies(model, options);
-  const packs = selectDays(model, options).map((selected) => compileDay(selected, model, reviewable));
+  const guides = compileGuides(model, options);
+  const selected = selectDays(model, options);
+  const index = guideIndex(selected, new Set(guides.map((g) => g.pack.code)));
+  const packs = selected.map((day) => compileDay(day, model, reviewable, index));
   const treasures = compileTreasures(model, options);
   const paths = [...model.paths.values()].map((p) => p.value).sort((a, b) => a.code.localeCompare(b.code));
   const manifest: PackManifest = {
     format: PACK_FORMAT,
-    draft: packs.some((p) => p.pack.draft) || treasures.some((t) => t.pack.draft),
+    draft: packs.some((p) => p.pack.draft) || treasures.some((t) => t.pack.draft) || guides.some((g) => g.pack.draft),
     paths: Object.fromEntries(paths.map((path) => [path.code, manifestPath(path, packs)])),
     treasures: Object.fromEntries(treasures.map((t) => [t.pack.id, t.content_hash])),
-    guides: {},
+    guides: Object.fromEntries(guides.map((g) => [g.pack.code, g.content_hash])),
     art: {},
   };
-  return { packs, treasures, manifest };
+  return { packs, treasures, guides, manifest };
 }

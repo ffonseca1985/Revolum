@@ -5,11 +5,7 @@
 # área, confere e descobre que não. Aqui ele aparece como "um menino da casa de Mênon"; a condição de escravo do
 # menino fica para 13 a 17 (d3 §2.5 b), fora do texto comum da Trilha.
 # Falas de Sócrates (I42, RN-120). Bloco pronto para J7:
-#   guide_lines:
-#     - guide: socrates
-#       speech_kind: source
-#       reference: "Platão, Mênon 82b–85b"
-#       text: "Você achava que dobrar o lado dobrava o quadrado. Vamos contar os quadradinhos e ver?"
+#   (J7: as falas estão ativas no campo guide_lines, no fim do arquivo.)
 # Na tela perguntar-d04-s2 o episódio aparece pelo narrador, sem aspas, com a fonte no texto.
 # Convite (RN-129) guardado em d04.quadradinhos até J11 (ver o Dia 1).
 id: perguntar-d04
@@ -24,7 +20,7 @@ confessional: false
 tradition: filosofia
 layer: metodo
 references: []
-review_domains: [plain_language, math_education, mental_health]
+review_domains: [plain_language, math_education, mental_health, history]
 reviews: []
 review_due_at: 2027-12-01
 sensitive_flags: []
@@ -98,3 +94,9 @@ mission: d04.quadradinhos
 discovery:
   id: perguntar-d04-sandalias-na-porta
   caption: "Um par de sandálias novas na porta. Platão conta que Sócrates quase nunca usava sandálias. No dia de um jantar de festa, ele apareceu de banho tomado e calçado, e um amigo quis saber aonde ele ia tão arrumado."
+# Falas do Guia (RN-120, I42; J7). Rascunho sem assinatura, como o resto do Dia.
+guide_lines:
+  - guide: socrates
+    speech_kind: source
+    reference: "Platão, Mênon 82b–85b"
+    text: "Você achava que dobrar o lado dobrava o quadrado. Vamos contar os quadradinhos e ver?"

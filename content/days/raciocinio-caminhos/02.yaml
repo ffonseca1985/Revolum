@@ -4,9 +4,7 @@
 # A Descoberta é a do tipo que m pediu (m §2.5): por que os caixas antigos contavam o troco para cima.
 #
 # guide_lines (RN-120; comentadas até J7):
-#   - guide: pitagoras
-#     speech_kind: imagined
-#     text: "Arredondar não é chutar. É fazer a conta fácil primeiro e acertar a diferença depois."
+#   (J7: as falas estão ativas no campo guide_lines, no fim do arquivo.)
 #
 # invitation (RN-129; até lá, content/missions/d02.caminhos_arredondar.yaml):
 #   text: "Em embalagens ou etiquetas da casa, some dois valores de cabeça: arredonde, some e devolva a diferença. Confira no papel."
@@ -24,7 +22,7 @@ confessional: false
 tradition: evolum
 layer: metodo
 references: []
-review_domains: [math_education, plain_language]
+review_domains: [math_education, plain_language, history]
 reviews: []
 review_due_at: 2027-12-01
 sensitive_flags: []
@@ -70,3 +68,8 @@ mission: d02.caminhos_arredondar
 discovery:
   id: caminhos-troco-para-cima
   caption: "Um caixa antigo põe o troco na mão do cliente, contando para cima até o valor da nota. Assim a conta é só de somar, e o cliente vê o dinheiro fechar."
+# Falas do Guia (RN-120, I42; J7). Rascunho sem assinatura, como o resto do Dia.
+guide_lines:
+  - guide: pitagoras
+    speech_kind: imagined
+    text: "Arredondar não é chutar. É fazer a conta fácil primeiro e acertar a diferença depois."

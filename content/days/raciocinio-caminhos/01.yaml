@@ -4,13 +4,7 @@
 # Tom para 13 anos e adulto: desafio direto, sem diminutivo, sem "amiguinho" (RN-139 item 10).
 #
 # guide_lines (RN-120; comentadas até J7; assinatura mental_health com child_specialist, porque a Trilha tem 10–17, e history):
-#   - guide: pitagoras
-#     speech_kind: imagined
-#     text: "Eu sou Pitágoras, do jeito que a gente imagina. Na minha época, ninguém escrevia número assim. Veja o que você tem nas mãos."
-#   - guide: pitagoras
-#     speech_kind: biographical
-#     fact_ref: numeracao.posicional
-#     text: "Os gregos antigos escreviam números com letras ou sinais, e o valor de cada um não mudava com o lugar. O sistema de posição, com o zero, veio da Índia e chegou à Europa muitos séculos depois."
+#   (J7: as falas estão ativas no campo guide_lines, no fim do arquivo.)
 #
 # invitation (RN-129; até lá, content/missions/d01.caminhos_algarismos.yaml):
 #   text: "Com os algarismos da data de hoje, escreva o maior e o menor número possível. Diga quanto vale cada algarismo em cada um."
@@ -28,7 +22,7 @@ confessional: false
 tradition: evolum
 layer: metodo
 references: []
-review_domains: [math_education, plain_language]
+review_domains: [math_education, plain_language, history]
 reviews: []
 review_due_at: 2027-12-01
 sensitive_flags: []
@@ -74,3 +68,12 @@ mission: d01.caminhos_algarismos
 discovery:
   id: caminhos-letras-gregas
   caption: "Numa pedra antiga, um número escrito com letras gregas, sem zero e sem casas. Para somar assim, era preciso decorar o valor de cada letra."
+# Falas do Guia (RN-120, I42; J7). Rascunho sem assinatura, como o resto do Dia.
+guide_lines:
+  - guide: pitagoras
+    speech_kind: imagined
+    text: "Eu sou Pitágoras, do jeito que a gente imagina. Na minha época, ninguém escrevia número assim. Veja o que você tem nas mãos."
+  - guide: pitagoras
+    speech_kind: biographical
+    fact_ref: numeracao.posicional
+    text: "Os gregos antigos escreviam números com letras ou sinais, e o valor de cada um não mudava com o lugar. O sistema de posição, com o zero, veio da Índia e chegou à Europa muitos séculos depois."

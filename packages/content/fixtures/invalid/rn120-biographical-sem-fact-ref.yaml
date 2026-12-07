@@ -1,0 +1,14 @@
+# Fixture de teste (J7). JSON é YAML válido.
+{
+  "rule": "RN-120",
+  "description": "fala biographical sem fact_ref",
+  "message": "biographical exige fact_ref",
+  "patches": [
+    {
+      "file": "content/days/raciocinio-pedrinhas/03.yaml",
+      "set": {
+        "guide_lines.0.speech_kind": "biographical"
+      }
+    }
+  ]
+}

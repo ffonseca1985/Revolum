@@ -1,0 +1,16 @@
+# Fixture de teste (J7). JSON é YAML válido.
+{
+  "rule": "I43",
+  "description": "guide_lines em Dia de perdão (Protocolo P)",
+  "message": "perdão",
+  "patches": [
+    {
+      "file": "content/days/raciocinio-pedrinhas/03.yaml",
+      "set": {
+        "topics": [
+          "perdao"
+        ]
+      }
+    }
+  ]
+}

@@ -4,6 +4,7 @@ import {
   checkContent,
   hasErrors,
   planImport,
+  type BuiltGuide,
   type BuiltPack,
   type BuiltTreasure,
   type CheckResult,
@@ -58,6 +59,8 @@ export interface ContentBuildResult {
   readonly packs: BuiltPack[];
   /** Tesouro packs, written next to the Day packs as /packs/{content_hash}.json (J6). */
   readonly treasures: BuiltTreasure[];
+  /** Guia packs, written next to the others (J7, RF-46). */
+  readonly guides: BuiltGuide[];
   readonly manifest: PackManifest | null;
 }
 
@@ -67,12 +70,12 @@ export interface ContentBuildResult {
  */
 export function runContentBuild(input: ContentRunInput & { readonly includeDraft: boolean }): ContentBuildResult {
   const check = runContentCheck(input);
-  if (hasErrors(check.issues)) return { issues: check.issues, packs: [], treasures: [], manifest: null };
-  const { packs, treasures, manifest } = buildPacks(check.model, {
+  if (hasErrors(check.issues)) return { issues: check.issues, packs: [], treasures: [], guides: [], manifest: null };
+  const { packs, treasures, guides, manifest } = buildPacks(check.model, {
     includeDraft: input.includeDraft,
     forgivenessEnabled: check.model.config?.forgiveness_enabled ?? false,
   });
-  return { issues: check.issues, packs, treasures, manifest };
+  return { issues: check.issues, packs, treasures, guides, manifest };
 }
 
 /**

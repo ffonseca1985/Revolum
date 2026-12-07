@@ -10,6 +10,8 @@ import {
   daySchema,
   flagsSchema,
   forgivenessSchema,
+  guideSchema,
+  guideTermsSchema,
   jewishBlockSchema,
   missionSchema,
   pathSchema,
@@ -31,6 +33,8 @@ import {
   type Contacts,
   type Day,
   type Flags,
+  type Guide,
+  type GuideTerms,
   type JewishBlock,
   type Mission,
   type Path,
@@ -83,11 +87,15 @@ export interface ContentModel {
   readonly paths: Map<string, Located<Path>>;
   /** Tesouros by id (content/treasures/<id>.yaml, RN-115). */
   readonly treasures: Map<string, Located<Treasure>>;
+  /** Guias by code (content/guides/<code>.yaml, RN-120). */
+  readonly guides: Map<string, Located<Guide>>;
   readonly books?: Books | undefined;
   readonly reviewers: Reviewer[];
   readonly topics: Set<string>;
   readonly config?: ReviewConfig | undefined;
   readonly terms?: Located<Terms>;
+  /** content/lint/guide-terms.yaml (RN-121, RN-142). */
+  readonly guideTerms?: Located<GuideTerms>;
   readonly contacts?: Located<Contacts>;
   readonly flags?: Located<Flags>;
   readonly forgiveness?: Located<z.infer<typeof forgivenessSchema>>;
@@ -109,6 +117,7 @@ const SINGLETONS = {
   "content/topics.yaml": "topics",
   "content/review-config.yaml": "config",
   "content/lint/terms.yaml": "terms",
+  "content/lint/guide-terms.yaml": "guideTerms",
   "content/care/contacts.yaml": "contacts",
   "content/care/flags.yaml": "flags",
   "content/care/forgiveness.yaml": "forgiveness",
@@ -146,6 +155,7 @@ export function loadModel(files: readonly ParsedFile[], issues: Issue[]): Conten
     approvals: [] as Approvals[],
     paths: new Map<string, Located<Path>>(),
     treasures: new Map<string, Located<Treasure>>(),
+    guides: new Map<string, Located<Guide>>(),
     reviewers: [] as Reviewer[],
     topics: new Set<string>(),
   } as {
@@ -173,6 +183,9 @@ export function loadModel(files: readonly ParsedFile[], issues: Issue[]): Conten
     else if (singleton === "terms") {
       const value = validate(termsSchema, path, data, issues);
       if (value) model.terms = { file: path, value };
+    } else if (singleton === "guideTerms") {
+      const value = validate(guideTermsSchema, path, data, issues);
+      if (value) model.guideTerms = { file: path, value };
     } else if (singleton === "contacts") {
       const value = validate(contactsSchema, path, data, issues);
       if (value) model.contacts = { file: path, value };
@@ -218,6 +231,13 @@ export function loadModel(files: readonly ParsedFile[], issues: Issue[]): Conten
         if (model.treasures.has(value.id)) issues.push(error(path, "RN-115", `id de Tesouro repetido: ${value.id}`, "id"));
         else if (path !== `content/treasures/${value.id}.yaml`) issues.push(error(path, "RF-36", `o arquivo do Tesouro ${value.id} chama content/treasures/${value.id}.yaml`, "id"));
         model.treasures.set(value.id, { file: path, value });
+      }
+    } else if (dir === "content/guides") {
+      const value = validate(guideSchema, path, data, issues);
+      if (value) {
+        if (model.guides.has(value.code)) issues.push(error(path, "RN-120", `código de Guia repetido: ${value.code}`, "code"));
+        else if (path !== `content/guides/${value.code}.yaml`) issues.push(error(path, "RF-36", `o arquivo do Guia ${value.code} chama content/guides/${value.code}.yaml`, "code"));
+        model.guides.set(value.code, { file: path, value });
       }
     } else if (dir === "content/sources") {
       const source = validate(sourceSchema, path, data, issues);

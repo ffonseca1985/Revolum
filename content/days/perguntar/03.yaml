@@ -3,11 +3,7 @@
 # Movimento do método: "como você sabe?" (d3 §3, faixa 9 a 12). Vi, me contaram, pensei: três jeitos de saber.
 # Usa a versão fiel de Apologia 21d, nunca a fórmula tardia "só sei que nada sei" (d3 §2.2, citações falsas).
 # Falas de Sócrates (I42, RN-120). Bloco pronto para J7:
-#   guide_lines:
-#     - guide: socrates
-#       speech_kind: source
-#       reference: "Platão, Apologia 21d"
-#       text: "Eu não sei. Mas também não penso que sei. Talvez seja essa a minha pequena vantagem."
+#   (J7: as falas estão ativas no campo guide_lines, no fim do arquivo.)
 # Na tela perguntar-d03-s2 a fala aparece pelo narrador, sem aspas, com a fonte no texto.
 # Convite (RN-129) guardado em d03.como_voce_sabe até J11 (ver o Dia 1).
 id: perguntar-d03
@@ -22,7 +18,7 @@ confessional: false
 tradition: filosofia
 layer: metodo
 references: []
-review_domains: [plain_language, mental_health]
+review_domains: [plain_language, mental_health, history]
 reviews: []
 review_due_at: 2027-12-01
 sensitive_flags: []
@@ -105,3 +101,9 @@ mission: d03.como_voce_sabe
 discovery:
   id: perguntar-d03-rolo-em-branco
   caption: "Um rolo de papiro em branco. Sócrates nunca escreveu um livro. Tudo o que sabemos dele foi escrito por outras pessoas, como Platão e Xenofonte. Como você sabe o que Sócrates disse? Pelos livros deles."
+# Falas do Guia (RN-120, I42; J7). Rascunho sem assinatura, como o resto do Dia.
+guide_lines:
+  - guide: socrates
+    speech_kind: source
+    reference: "Platão, Apologia 21d"
+    text: "Eu não sei. Mas também não penso que sei. Talvez seja essa a minha pequena vantagem."

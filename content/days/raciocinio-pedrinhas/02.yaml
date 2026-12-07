@@ -3,13 +3,7 @@
 # DRAFT (E-26), sem assinatura. Slots: dobro_metade ×2 (Competência nova) + numeros_figurados ×1 (retomada). Todos N1.
 #
 # guide_lines (RN-120; comentadas até J7; assinatura mental_health com child_specialist e history):
-#   - guide: pitagoras
-#     speech_kind: imagined
-#     text: "Dobrar é fácil de dizer. Será que é fácil de contar? Vamos testar com a horta."
-#   - guide: pitagoras
-#     speech_kind: source
-#     reference: "Euclides, Elementos, livro VII, definição 6"
-#     text: "Euclides, um matemático grego que viveu depois de Pitágoras, escreveu assim: número par é o que se divide em duas partes iguais."
+#   (J7: as falas estão ativas no campo guide_lines, no fim do arquivo.)
 #
 # invitation (RN-129; até lá, content/missions/d02.pedrinhas_sapatos.yaml):
 #   text: "Conte quantos pares de sapato há na porta ou no armário. Sem contar de novo, diga quantos sapatos são."
@@ -27,7 +21,7 @@ confessional: false
 tradition: evolum
 layer: metodo
 references: []
-review_domains: [math_education, plain_language]
+review_domains: [math_education, plain_language, history]
 reviews: []
 review_due_at: 2027-12-01
 sensitive_flags: []
@@ -74,3 +68,12 @@ mission: d02.pedrinhas_sapatos
 discovery:
   id: pedrinhas-estaca-da-horta
   caption: "Riscos numa estaca da horta: 1, 2, 4, 8, 16. Cada risco é o dobro do anterior. Em quatro dobras, 1 já virou 16."
+# Falas do Guia (RN-120, I42; J7). Rascunho sem assinatura, como o resto do Dia.
+guide_lines:
+  - guide: pitagoras
+    speech_kind: imagined
+    text: "Dobrar é fácil de dizer. Será que é fácil de contar? Vamos testar com a horta."
+  - guide: pitagoras
+    speech_kind: source
+    reference: "Euclides, Elementos, livro VII, definição 6"
+    text: "Euclides, um matemático grego que viveu depois de Pitágoras, escreveu assim: número par é o que se divide em duas partes iguais."

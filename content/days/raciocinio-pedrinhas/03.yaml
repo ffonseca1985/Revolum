@@ -4,9 +4,7 @@
 # adivinhada (p §1 item 4). padrao_regra_dada usa "guardar R$ X toda semana", sempre em reais inteiros (RN-143).
 #
 # guide_lines (RN-120; comentadas até J7):
-#   - guide: pitagoras
-#     speech_kind: imagined
-#     text: "Aqui ninguém precisa adivinhar a regra: ela vem escrita. Leia com calma e depois pule direto para o fim."
+#   (J7: as falas estão ativas no campo guide_lines, no fim do arquivo.)
 #
 # invitation (RN-129; até lá, content/missions/d03.pedrinhas_fileiras.yaml):
 #   text: "Com objetos da casa, monte 3 fileiras: cada uma com 2 a mais que a anterior. Sem montar, quantos terá a fileira 10?"
@@ -24,7 +22,7 @@ confessional: false
 tradition: evolum
 layer: metodo
 references: []
-review_domains: [math_education, plain_language]
+review_domains: [math_education, plain_language, history]
 reviews: []
 review_due_at: 2027-12-01
 sensitive_flags: []
@@ -70,3 +68,8 @@ mission: d03.pedrinhas_fileiras
 discovery:
   id: pedrinhas-escada
   caption: "Uma escada de pedrinhas some no alto do morro. Quem sabe a regra conta o degrau 100 sem subir os outros 99."
+# Falas do Guia (RN-120, I42; J7). Rascunho sem assinatura, como o resto do Dia.
+guide_lines:
+  - guide: pitagoras
+    speech_kind: imagined
+    text: "Aqui ninguém precisa adivinhar a regra: ela vem escrita. Leia com calma e depois pule direto para o fim."

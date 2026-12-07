@@ -8,6 +8,9 @@ domains:
   plain_language: true
   biblical_catholic: false
   biblical_pentecostal: false
+  # Revisão 3 (J7): historiador dos Guias e pedagogo dos anos iniciais (só exigido no Degrau B). Nomes: FJ-08.
+  history: true
+  early_education: true
 # RN-105: sem psicólogo com CRP nomeado (F-10) não há Lição de perdão; o Dia 16 sai com o substituto de techne.
 forgiveness_enabled: false
 # RN-93: sem Revisor judeu nomeado (F-10) a flag fica desligada; o código entra, o conteúdo não.

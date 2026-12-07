@@ -1,0 +1,14 @@
+# Fixture de teste (J7). JSON é YAML válido.
+{
+  "rule": "I42",
+  "description": "fala imagined com reference, como se fosse citação",
+  "message": "nunca traz reference",
+  "patches": [
+    {
+      "file": "content/days/raciocinio-pedrinhas/03.yaml",
+      "set": {
+        "guide_lines.0.reference": "Jâmblico, Vida de Pitágoras"
+      }
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+# Fixture de teste (J7). JSON é YAML válido.
+{
+  "rule": "RN-122",
+  "description": "content/guides/hipatia.yaml (fase 2, FJ-06)",
+  "message": "Guia fora do elenco: hipatia",
+  "files": {
+    "content/guides/hipatia.yaml": {
+      "code": "hipatia",
+      "status": "draft",
+      "review_domains": [
+        "plain_language",
+        "history"
+      ],
+      "reviews": [],
+      "review_due_at": "2027-12-01",
+      "sensitive_flags": [],
+      "topics": [],
+      "name": "Hipátia",
+      "period": "Alexandria, século IV",
+      "existed": true,
+      "intro": "Hipátia viveu de verdade.",
+      "poses": []
+    }
+  }
+}

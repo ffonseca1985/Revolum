@@ -4,15 +4,7 @@
 # Abertura: um enigma de praça, antes de qualquer explicação (x item 7: o primeiro minuto é jogo, não prova).
 # Falas de Sócrates (I42, RN-120). Até J7 elas ficam nas telas, ditas pelo narrador com a fonte no texto.
 # Bloco pronto para J7 (mover para guide_lines e tirar das telas):
-#   guide_lines:
-#     - guide: socrates
-#       speech_kind: source
-#       reference: "Platão, Mênon 72a–c"
-#       text: "Pedi uma coisa só e você me trouxe um enxame. Diga: o que todas as abelhas têm de igual, para serem abelhas?"
-#     - guide: socrates
-#       speech_kind: biographical
-#       fact_ref: "Platão, Apologia 17c; Xenofonte, Memoráveis I.1.10"
-#       text: "Sócrates viveu em Atenas há mais de 2.400 anos e conversava na praça do mercado."
+#   (J7: as falas estão ativas no campo guide_lines, no fim do arquivo.)
 # A segunda fala aparece na tela d01-s2 sem aspas. A primeira, na d01-s3, sem aspas, como paráfrase com a fonte.
 # Convite (RN-129): Trilha com menor não tem Missão. O schema ainda exige `mission` (J11 não entrou): o arquivo
 # d01.pergunta_do_jantar tem o texto do Convite em main.text, sem custo e sem sair de casa, pronto para virar `invitation`.
@@ -28,7 +20,7 @@ confessional: false
 tradition: filosofia
 layer: metodo
 references: []
-review_domains: [plain_language, mental_health]
+review_domains: [plain_language, mental_health, history]
 reviews: []
 review_due_at: 2027-12-01
 sensitive_flags: []
@@ -114,3 +106,13 @@ mission: d01.pergunta_do_jantar
 discovery:
   id: perguntar-d01-banca-da-praca
   caption: "Uma banca de feira na praça. Sócrates não tinha escola com paredes: conversava na praça do mercado, perto das bancas, no meio de quem comprava e vendia."
+# Falas do Guia (RN-120, I42; J7). Rascunho sem assinatura, como o resto do Dia.
+guide_lines:
+  - guide: socrates
+    speech_kind: source
+    reference: "Platão, Mênon 72a–c"
+    text: "Pedi uma coisa só e você me trouxe um enxame. Diga: o que todas as abelhas têm de igual, para serem abelhas?"
+  - guide: socrates
+    speech_kind: biographical
+    fact_ref: "Platão, Apologia 17c; Xenofonte, Memoráveis I.1.10"
+    text: "Sócrates viveu em Atenas há mais de 2.400 anos e conversava na praça do mercado."

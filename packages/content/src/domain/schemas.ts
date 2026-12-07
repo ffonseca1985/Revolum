@@ -13,6 +13,7 @@ import {
   SEFIROT_NODES,
   SEFIROT_RELATIONS,
   SENSITIVE_FLAGS,
+  SPEECH_KINDS,
   TEMPLATE_LEVELS,
   TRADITIONS,
 } from "./vocabulary.ts";
@@ -212,6 +213,22 @@ export const bossFrameSchema = z.strictObject({
 });
 export type BossFrame = z.infer<typeof bossFrameSchema>;
 
+/**
+ * One line of a Guia in a Day (RN-120, I42). The layer is always declared: `source` (paraphrase, with `reference`),
+ * `biographical` (fact, with `fact_ref`) or `imagined` (written by Evolum, shown with "fala imaginada"). The rules that
+ * tie the fields to the layer live in guides.ts, so each failure names its rule.
+ */
+export const guideLineSchema = z.strictObject({
+  guide: slug,
+  speech_kind: z.enum(SPEECH_KINDS),
+  text,
+  /** Work and passage, shown under the line (RF-46). Required for `source`. */
+  reference: text.optional(),
+  /** Id of the fact the Revisor `history` checks. Required for `biographical`; never shown. */
+  fact_ref: text.optional(),
+});
+export type GuideLine = z.infer<typeof guideLineSchema>;
+
 const dayCommon = {
   path: slug,
   day_number: z.int().min(1).max(21),
@@ -242,6 +259,8 @@ export const lessonDaySchema = z
     forgiveness_first_screen: slug.optional(),
     /** Only on the boss_day of a Trecho (RN-115). */
     boss_frame: bossFrameSchema.optional(),
+    /** Lines of the Guia (RN-120). Never on a Day of I43 (faith, sensitive, forgiveness): guides.ts. */
+    guide_lines: z.array(guideLineSchema).min(1).optional(),
     editorial_checklist: z.strictObject(Object.fromEntries(EDITORIAL_CHECKLIST_KEYS.map((key) => [key, checklistAnswer]))).optional(),
   })
   .superRefine(requireEvidenceLevel);
@@ -384,6 +403,41 @@ export const treasureSchema = z.strictObject({
 });
 export type Treasure = z.infer<typeof treasureSchema>;
 
+// ---------------------------------------------------------------- guide (RN-120, RF-46)
+
+/**
+ * Guia: content/guides/<code>.yaml. Signed like any block (`history` when the person existed). `intro` is the text of
+ * "Quem é este guia?". `imagined_allowed` is false when absent. `poses` lists the drawings of J12 (id and alt text).
+ */
+export const guideSchema = z.strictObject({
+  ...codedBlockBase,
+  sensitive_flags: z.array(z.enum(SENSITIVE_FLAGS)).max(0, "Guia não tem sensitive_flags (I43)"),
+  code: slug,
+  name: text,
+  period: text,
+  existed: z.boolean(),
+  intro: text,
+  imagined_allowed: z.boolean().optional(),
+  poses: z.array(z.strictObject({ id: slug, alt: text })),
+});
+export type Guide = z.infer<typeof guideSchema>;
+
+/** content/lint/guide-terms.yaml (RN-121, RN-142): words a Guia never says. `guides` limits an entry to those Guias. */
+export const guideTermsSchema = z.strictObject({
+  terms: z
+    .array(
+      z.strictObject({
+        id: slug,
+        rule: text,
+        patterns: z.array(text).min(1),
+        guides: z.array(slug).min(1).optional(),
+        message: text,
+      }),
+    )
+    .min(1),
+});
+export type GuideTerms = z.infer<typeof guideTermsSchema>;
+
 // ---------------------------------------------------------------- catalogs and configuration
 
 /** Trecho (RN-115): consecutive Days `[first, last]` of a Trilha, optionally ending in a Guardião (J6). */
@@ -461,6 +515,8 @@ export const reviewersSchema = z.strictObject({
       name: text,
       domains: z.array(z.enum(REVIEW_DOMAINS)).min(1),
       registry: text.optional(),
+      /** RN-128: psychologist with experience in childhood; required to sign Guide lines and help texts for minors. */
+      child_specialist: z.boolean().optional(),
       revoked_at: isoDate.optional(),
     }),
   ),

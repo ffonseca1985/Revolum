@@ -1,0 +1,19 @@
+# Fixture de teste (J7). JSON é YAML válido.
+{
+  "rule": "I42",
+  "description": "texto entre aspas em fala biographical de Pitágoras, sem reference",
+  "message": "entre aspas",
+  "patches": [
+    {
+      "file": "content/days/raciocinio-pedrinhas/03.yaml",
+      "set": {
+        "guide_lines.0": {
+          "guide": "pitagoras",
+          "speech_kind": "biographical",
+          "fact_ref": "pitagoras.vida",
+          "text": "Pitágoras dizia: \"estudem os números\"."
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+# Fixture de teste (J7). JSON é YAML válido.
+{
+  "rule": "RN-120",
+  "description": "Dia publicado com fala de Guia ainda em draft",
+  "message": "Guia não publicado",
+  "unsigned": [
+    "content/guides/pitagoras.yaml"
+  ]
+}

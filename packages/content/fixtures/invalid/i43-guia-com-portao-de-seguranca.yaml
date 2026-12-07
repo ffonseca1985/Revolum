@@ -1,0 +1,14 @@
+# Fixture de teste (J7). JSON é YAML válido.
+{
+  "rule": "I43",
+  "description": "guide_lines em Dia com safety_gate (Protocolo P)",
+  "message": "Portão de segurança",
+  "patches": [
+    {
+      "file": "content/days/raciocinio-pedrinhas/03.yaml",
+      "set": {
+        "safety_gate": true
+      }
+    }
+  ]
+}

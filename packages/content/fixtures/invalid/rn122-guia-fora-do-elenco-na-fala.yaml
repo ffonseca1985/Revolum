@@ -1,0 +1,14 @@
+# Fixture de teste (J7). JSON é YAML válido.
+{
+  "rule": "RN-122",
+  "description": "fala de figura bíblica como Guia",
+  "message": "Guia fora do elenco: moises",
+  "patches": [
+    {
+      "file": "content/days/raciocinio-pedrinhas/03.yaml",
+      "set": {
+        "guide_lines.0.guide": "moises"
+      }
+    }
+  ]
+}

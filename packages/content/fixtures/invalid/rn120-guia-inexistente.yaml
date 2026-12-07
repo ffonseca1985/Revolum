@@ -1,0 +1,9 @@
+# Fixture de teste (J7). JSON é YAML válido.
+{
+  "rule": "RN-120",
+  "description": "fala de Guia sem arquivo em content/guides",
+  "message": "Guia não encontrado: pitagoras",
+  "remove": [
+    "content/guides/pitagoras.yaml"
+  ]
+}

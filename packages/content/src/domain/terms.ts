@@ -27,6 +27,7 @@ const NON_TEXT_KEYS = new Set([
   "forgiveness_first_screen", "audio", "circle", "version", "level", "domain", "domains", "url", "source_url",
   "verified_at", "verified_by", "review_due_at", "number", "contact", "service", "evidence_level", "day_number",
   "slot", "short_slots", "answer", "reason_answer", "testament", "starts_at_slot", "boss_day", "treasure", "art",
+  "guide", "speech_kind", "fact_ref",
 ]);
 
 /** Content files that hold no learner-facing text. */

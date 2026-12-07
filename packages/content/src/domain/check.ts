@@ -3,6 +3,7 @@ import { contactValidityIssues, flagReferenceIssues } from "./care.ts";
 import { effectiveSefirotMap, jewishBlockIssues, jewishReferenceIssues, sefirotLinkIssues } from "./cabala.ts";
 import { bossDayIssues, bossFrameIssues, bossLossFieldIssues, chanceFieldIssues, discoveryIssues, gameNameIssues } from "./game.ts";
 import { forgivenessIssues, isForgivenessDay } from "./forgiveness.ts";
+import { guideIssues } from "./guides.ts";
 import { dedupeSchemaIssues, type Issue } from "./issues.ts";
 import { loadModel, optionalBlockKey, type ContentModel, type ParsedFile, type UiSourceFile } from "./model.ts";
 import {
@@ -93,6 +94,8 @@ export function checkContent(input: CheckInput): CheckResult {
   }
   for (const { file, value } of model.circles.values()) block(file, value, "circle");
   for (const { file, value } of model.treasures.values()) block(file, value, "treasure");
+  for (const { file, value } of model.guides.values()) block(file, value, "guide");
+  issues.push(...guideIssues(model));
   model.templates.forEach(({ file, value }) => block(file, value, "template"));
   if (model.flags) block(model.flags.file, model.flags.value, "care");
   if (model.forgiveness) block(model.forgiveness.file, model.forgiveness.value, "care");

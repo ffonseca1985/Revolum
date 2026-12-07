@@ -95,6 +95,25 @@ describe("content.review (RN-54)", () => {
     });
     expect(domain).toBe("jewish");
   });
+
+  // J7, migration 0003_review_domain_history (§7.1): the historian of the Guias and the teacher of the early years.
+  async function insertReview(tx: Database, domain: string): Promise<string> {
+    const { lessonVersionId } = await createLesson(tx);
+    await tx.execute(sql`SET LOCAL ROLE evolum_app`);
+    const { rows } = await tx.execute<{ domain: string }>(sql`
+      INSERT INTO content.review (id, lesson_version_id, domain, reviewer_name, reviewed_at, block_hash, approval_ref)
+      VALUES (${uuidv7()}, ${lessonVersionId}, ${domain}, 'Revisor de teste', now(), 'hash-bloco', 'PR #1') RETURNING domain`);
+    return rows[0]!.domain;
+  }
+
+  it("stores a review with domain 'history' and with domain 'early_education'", async () => {
+    expect(await rolledBack(db, (tx) => insertReview(tx, "history"))).toBe("history");
+    expect(await rolledBack(db, (tx) => insertReview(tx, "early_education"))).toBe("early_education");
+  });
+
+  it("rejects a domain outside the list", async () => {
+    expect(await sqlState(rolledBack(db, (tx) => insertReview(tx, "historia")))).toBe(SQLSTATE.checkViolation);
+  });
 });
 
 describe("content.item_template level (RN-136)", () => {

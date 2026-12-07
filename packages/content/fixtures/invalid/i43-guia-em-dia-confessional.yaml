@@ -1,0 +1,14 @@
+# Fixture de teste (J7). JSON é YAML válido.
+{
+  "rule": "I43",
+  "description": "guide_lines em Dia confessional (Camada de fé)",
+  "message": "confessional",
+  "patches": [
+    {
+      "file": "content/days/raciocinio-pedrinhas/03.yaml",
+      "set": {
+        "confessional": true
+      }
+    }
+  ]
+}

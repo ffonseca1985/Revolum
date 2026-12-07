@@ -3,11 +3,7 @@
 # Movimento do método: "o que você quer dizer com…?". Muita briga é sobre palavras. E perguntar para entender, não
 # para ganhar: a passagem do Górgias sobre gostar de ser corrigido é o antídoto contra a erística (d3 §5.1).
 # Falas de Sócrates (I42, RN-120). Bloco pronto para J7:
-#   guide_lines:
-#     - guide: socrates
-#       speech_kind: source
-#       reference: "Platão, Górgias 458a"
-#       text: "Eu gosto de ser corrigido tanto quanto de corrigir. Ser livrado de um engano é um ganho maior para quem estava enganado."
+#   (J7: as falas estão ativas no campo guide_lines, no fim do arquivo.)
 # Na tela perguntar-d05-s2 a fala aparece pelo narrador, sem aspas, com a fonte no texto.
 # Convite (RN-129) guardado em d05.o_que_voce_quer_dizer até J11 (ver o Dia 1).
 id: perguntar-d05
@@ -22,7 +18,7 @@ confessional: false
 tradition: filosofia
 layer: metodo
 references: []
-review_domains: [plain_language, mental_health]
+review_domains: [plain_language, mental_health, history]
 reviews: []
 review_due_at: 2027-12-01
 sensitive_flags: []
@@ -105,3 +101,9 @@ mission: d05.o_que_voce_quer_dizer
 discovery:
   id: perguntar-d05-lamparina-acesa
   caption: "Uma lamparina acesa no fim da praça. No Teeteto, de Platão, Sócrates diz que a filosofia começa no espanto: alguém se admira com uma coisa e quer entender. Toda pergunta boa começa assim."
+# Falas do Guia (RN-120, I42; J7). Rascunho sem assinatura, como o resto do Dia.
+guide_lines:
+  - guide: socrates
+    speech_kind: source
+    reference: "Platão, Górgias 458a"
+    text: "Eu gosto de ser corrigido tanto quanto de corrigir. Ser livrado de um engano é um ganho maior para quem estava enganado."

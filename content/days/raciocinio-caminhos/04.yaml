@@ -5,13 +5,7 @@
 # Substituto sem Template novo (p adendo §4.3): padrao_regra_dada ×2 + adicao_compensacao ×1.
 #
 # guide_lines (RN-120; comentadas até J7):
-#   - guide: pitagoras
-#     speech_kind: source
-#     reference: "Aristóteles, Física, livro III, capítulo 4 (203a10-15)"
-#     text: "Aristóteles conta que os pitagóricos punham peças em volta do 1, em forma de esquadro, e viam a figura crescer."
-#   - guide: pitagoras
-#     speech_kind: imagined
-#     text: "Não precisa acreditar em mim. Monte as pedrinhas e veja se o quadrado fecha."
+#   (J7: as falas estão ativas no campo guide_lines, no fim do arquivo.)
 #
 # invitation (RN-129; até lá, content/missions/d04.caminhos_gnomon.yaml):
 #   text: "Com grãos, botões ou papel picado, monte o quadrado de lado 5 juntando os Ls: 1, 3, 5, 7, 9. Confira se deu 25."
@@ -29,7 +23,7 @@ confessional: false
 tradition: evolum
 layer: metodo
 references: []
-review_domains: [math_education, plain_language]
+review_domains: [math_education, plain_language, history]
 reviews: []
 review_due_at: 2027-12-01
 sensitive_flags: []
@@ -78,3 +72,12 @@ mission: d04.caminhos_gnomon
 discovery:
   id: caminhos-esquadro
   caption: "Um esquadro de marceneiro encostado num quadrado de pedrinhas. Os gregos chamavam o esquadro de gnômon, e também a peça em L que faz o quadrado crescer."
+# Falas do Guia (RN-120, I42; J7). Rascunho sem assinatura, como o resto do Dia.
+guide_lines:
+  - guide: pitagoras
+    speech_kind: source
+    reference: "Aristóteles, Física, livro III, capítulo 4 (203a10-15)"
+    text: "Aristóteles conta que os pitagóricos punham peças em volta do 1, em forma de esquadro, e viam a figura crescer."
+  - guide: pitagoras
+    speech_kind: imagined
+    text: "Não precisa acreditar em mim. Monte as pedrinhas e veja se o quadrado fecha."

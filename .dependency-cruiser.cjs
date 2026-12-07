@@ -44,6 +44,16 @@ const FORBIDDEN_PACKAGES = NODE_MODULE(
     "@sentry/replay",
   ].join("|"),
 );
+/** §8.5 rule 12 (I43): screens that never import a Guia component. The folders that do not exist yet apply when they do. */
+const GUIDE_FREE_SCREENS = [
+  "^apps/web/lib/screens/help/",
+  "^apps/web/lib/screens/check-in/",
+  "^apps/web/lib/screens/practice/",
+  "^apps/web/lib/screens/day/story-view\\.tsx$",
+  "^apps/web/lib/screens/forgiveness/",
+  "^apps/web/lib/screens/sefirot-map/",
+  "^apps/web/lib/screens/tree-origin/",
+];
 /** Entry points apps may use: root, /domain, /ports, /composition. */
 const APP_ENTRY_POINTS = "^packages/[^/]+/src/(index|domain/index|ports/index|composition)\\.tsx?$";
 /** Entry points one domain may use in another: /ports and /composition only. */
@@ -147,6 +157,14 @@ module.exports = {
       severity: "error",
       from: { path: "^apps/web/lib/screens/sefirot-map/" },
       to: { path: ["^packages/(learning|economy)/", "^apps/web/lib/local/", ...SESSION_MODULES] },
+    },
+    {
+      name: "guide-out-of-sensitive",
+      comment:
+        "§8.5 rule 12 (MJ-5), I43 and RN-122: no Guia on the screens of help, check-in, practice, the Story (story-view.tsx only, not the whole day/ folder), forgiveness, the Sefirot map and the tree origin. Per file and by any path, direct or through another module.",
+      severity: "error",
+      from: { path: GUIDE_FREE_SCREENS },
+      to: { path: "^apps/web/lib/screens/guide/", reachable: true },
     },
     {
       name: "map-without-local-data",

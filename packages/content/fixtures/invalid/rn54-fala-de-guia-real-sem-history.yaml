@@ -1,0 +1,17 @@
+# Fixture de teste (J7). JSON é YAML válido.
+{
+  "rule": "RN-54",
+  "description": "Dia com fala de Pitágoras sem o domínio history",
+  "message": "history exigido para fala de Guia",
+  "patches": [
+    {
+      "file": "content/days/raciocinio-pedrinhas/03.yaml",
+      "set": {
+        "review_domains": [
+          "math_education",
+          "plain_language"
+        ]
+      }
+    }
+  ]
+}

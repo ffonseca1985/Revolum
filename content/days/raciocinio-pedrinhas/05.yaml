@@ -4,9 +4,7 @@
 # raciocinio_inverso usa feira e mercado, múltiplos de R$ 5, sempre ",00" (RN-143); topics: dinheiro, nunca golpe.
 #
 # guide_lines (RN-120; comentadas até J7):
-#   - guide: pitagoras
-#     speech_kind: imagined
-#     text: "Hoje a gente anda de costas: começa pelo fim e volta até o começo."
+#   (J7: as falas estão ativas no campo guide_lines, no fim do arquivo.)
 #
 # invitation (RN-129; até lá, content/missions/d05.pedrinhas_copo.yaml):
 #   text: "Ponha 20 feijões num copo e tire alguns sem contar. Conte os que ficaram e descubra quantos você tirou. Depois confira."
@@ -24,7 +22,7 @@ confessional: false
 tradition: evolum
 layer: metodo
 references: []
-review_domains: [math_education, plain_language]
+review_domains: [math_education, plain_language, history]
 reviews: []
 review_due_at: 2027-12-01
 sensitive_flags: []
@@ -70,3 +68,8 @@ mission: d05.pedrinhas_copo
 discovery:
   id: pedrinhas-pegadas
   caption: "Pegadas na areia, indo e voltando. Quem segue as pegadas ao contrário acha o lugar onde a caminhada começou."
+# Falas do Guia (RN-120, I42; J7). Rascunho sem assinatura, como o resto do Dia.
+guide_lines:
+  - guide: pitagoras
+    speech_kind: imagined
+    text: "Hoje a gente anda de costas: começa pelo fim e volta até o começo."

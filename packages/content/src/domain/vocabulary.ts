@@ -35,7 +35,19 @@ export const REVIEW_DOMAINS = [
   "biblical_pentecostal",
   "jewish",
   "plain_language",
+  // Revisão 3 (migration 0003_review_domain_history, J7): historian of the Guides and teacher of the early years.
+  "history",
+  "early_education",
 ] as const;
+
+/**
+ * Guias of the family test (FJ-06, list item 28 of §11): Pitágoras, Sócrates and the Protagonista (`companion` until
+ * E-27 gives the name). No other code is accepted: no biblical figure, no visitor (RN-122).
+ */
+export const GUIDE_CODES = ["pitagoras", "socrates", "companion"] as const;
+/** I42: the layer of every line of a character. */
+export const SPEECH_KINDS = ["source", "biographical", "imagined"] as const;
+export type SpeechKind = (typeof SPEECH_KINDS)[number];
 
 /** RN-52: each flag maps to a fixed protection block in content/care/flags.yaml. */
 export const SENSITIVE_FLAGS = ["suicidio", "saude_mental", "abuso_poder", "perdao_violencia", "luto", "infertilidade"] as const;

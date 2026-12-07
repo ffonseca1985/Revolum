@@ -1,0 +1,14 @@
+# Fixture de teste (J7). JSON é YAML válido.
+{
+  "rule": "RN-120",
+  "description": "fala imagined de Guia com imagined_allowed falso",
+  "message": "imagined_allowed: true",
+  "patches": [
+    {
+      "file": "content/guides/pitagoras.yaml",
+      "set": {
+        "imagined_allowed": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+# Lint das falas de Guia (RN-121, RN-142; J7). Lê o texto de cada fala em `guide_lines` dos Dias. Comparação sem
+# acento, sem apóstrofo e por palavra inteira (a mesma de content/lint/terms.yaml). Uma entrada com `guides` vale só
+# para as falas desses Guias. Cada expressão tem uma fixture que falha no teste de @evolum/content (J7).
+# Os termos de jogo e de perda ("vidas", "bloqueado", "moeda"...) continuam em content/lint/terms.yaml, que também
+# lê guide_lines.
+terms:
+  # RN-121, de r: o Guia não cria vínculo exclusivo, não guarda segredo, não cobra presença nem elogia a pessoa.
+  - id: vinculo-e-segredo
+    rule: RN-121
+    patterns:
+      - "segredo"
+      - "só entre nós"
+      - "não conta pra ninguém"
+      - "senti sua falta"
+      - "estava te esperando"
+      - "fiquei triste"
+      - "melhor amigo"
+      - "gosto mais de você"
+      - "você é um gênio"
+      - "você é um filósofo"
+    message: "o Guia não guarda segredo, não cobra presença, não cria vínculo exclusivo nem elogia a pessoa (RN-121, I43)"
+
+  # RN-121, de p §7.2: nenhuma numerologia nem mística pitagórica.
+  - id: numerologia
+    rule: RN-121
+    patterns:
+      - "número da sorte"
+      - "seu número"
+      - "número sagrado"
+      - "vibração"
+      - "tudo é número"
+      - "harmonia das esferas"
+      - "transmigração"
+      - "tetraktys"
+      # E-29 (p §7.2 e §9 item 4): lista inicial de numerologia, a completar por p e pelo Revisor `history`.
+      - "numerologia"
+      - "número pessoal"
+      - "número de nascimento"
+    message: "o Guia não fala de numerologia nem de mística dos números (RN-121, p §7.2)"
+
+  # E-29: citações falsas famosas (d3 §2.2, proibição 2). LISTA INICIAL, a completar por d3, p e o Revisor `history`
+  # antes do público. Cada expressão é o trecho que identifica a citação; a versão fiel entra como `source` com a
+  # referência (ex.: Apologia 21d no lugar de "só sei que nada sei").
+  - id: citacoes-falsas
+    rule: RN-121
+    patterns:
+      # Will Durant resumindo Aristóteles, não Aristóteles.
+      - "a excelência, portanto, não é um ato"
+      # Fórmula tardia; o passo real é Apologia 21d.
+      - "só sei que nada sei"
+      # Inscrição de Delfos, não frase de Sócrates.
+      - "conhece-te a ti mesmo"
+      # Atribuída a Aristóteles sem passo conhecido [V].
+      - "educar a mente sem educar o coração"
+      # Porta da Academia: fonte muito tardia [V].
+      - "que não entre aqui quem não sabe geometria"
+    message: "citação falsa famosa: não entra como fala de Guia (RN-121, E-29)"
+
+  # RN-142 (MJ-7): só para as falas do Protagonista. "Ligadas a quem joga" é checklist Nível 1.
+  - id: arco-do-protagonista
+    rule: RN-142
+    guides: [companion]
+    patterns:
+      - "trevas"
+      - "pecado"
+      - "perdido sem Deus"
+      - "depressão"
+    message: "a escuridão do Protagonista é estar perdido ou sem saber; nunca pecado, depressão nem falta de fé (RN-142)"

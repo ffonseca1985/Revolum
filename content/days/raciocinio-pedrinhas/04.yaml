@@ -4,9 +4,7 @@
 # tem sobra, de propósito (p adendo-2 §2.2): a Microlição mostra os dois casos.
 #
 # guide_lines (RN-120; comentadas até J7):
-#   - guide: pitagoras
-#     speech_kind: imagined
-#     text: "Repartir é justo quando cada parte fica igual. E o que sobra também se conta."
+#   (J7: as falas estão ativas no campo guide_lines, no fim do arquivo.)
 #
 # invitation (RN-129; até lá, content/missions/d04.pedrinhas_montinhos.yaml):
 #   text: "Pegue um punhado de feijões ou botões e reparta em 3 montinhos iguais. Quantos sobraram? Agora tente com 4 montinhos."
@@ -24,7 +22,7 @@ confessional: false
 tradition: evolum
 layer: metodo
 references: []
-review_domains: [math_education, plain_language]
+review_domains: [math_education, plain_language, history]
 reviews: []
 review_due_at: 2027-12-01
 sensitive_flags: []
@@ -71,3 +69,8 @@ mission: d04.pedrinhas_montinhos
 discovery:
   id: pedrinhas-roda
   caption: "No chão, quatro montinhos iguais e uma pedrinha sozinha no meio da roda. A sobra é sempre menor que o número de montinhos."
+# Falas do Guia (RN-120, I42; J7). Rascunho sem assinatura, como o resto do Dia.
+guide_lines:
+  - guide: pitagoras
+    speech_kind: imagined
+    text: "Repartir é justo quando cada parte fica igual. E o que sobra também se conta."

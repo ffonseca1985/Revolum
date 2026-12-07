@@ -63,9 +63,10 @@ const REVIEWER_BY_DOMAIN: Record<string, string> = {
   biblical_evangelical: "rev-evg",
   jewish: "rev-jud",
   plain_language: "rev-ls",
+  history: "rev-hist",
 };
 
-const SIGNED_FILE = /^content\/(days|missions|stories|practices|close-day|jewish\/blocks|circles|treasures)\/|^content\/care\/(flags|forgiveness)\.yaml$/;
+const SIGNED_FILE = /^content\/(days|missions|stories|practices|close-day|jewish\/blocks|circles|treasures|guides)\/|^content\/care\/(flags|forgiveness)\.yaml$/;
 
 function sign(block: Record<string, unknown>, hash?: string): void {
   block.status = "published";

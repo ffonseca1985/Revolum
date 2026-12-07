@@ -4,10 +4,7 @@
 # Substituto sem Template novo (p adendo §4.3): mult_decomposicao@2 no lugar de mult_decomposicao_inteiros.
 #
 # guide_lines (RN-120; comentadas até J7):
-#   - guide: pitagoras
-#     speech_kind: biographical
-#     fact_ref: babilonia.tabuas
-#     text: "Mais de mil anos antes de Pitágoras, na Babilônia, já havia tábuas de barro com tabelas de multiplicar. Conta grande não começou na Grécia."
+#   (J7: as falas estão ativas no campo guide_lines, no fim do arquivo.)
 #
 # invitation (RN-129; até lá, content/missions/d03.caminhos_quebrar.yaml):
 #   text: "Faça de cabeça 8 × 19, 6 × 29 e 9 × 49: use o número redondo e tire a diferença. Confira no papel."
@@ -25,7 +22,7 @@ confessional: false
 tradition: evolum
 layer: metodo
 references: []
-review_domains: [math_education, plain_language]
+review_domains: [math_education, plain_language, history]
 reviews: []
 review_due_at: 2027-12-01
 sensitive_flags: []
@@ -72,3 +69,9 @@ mission: d03.caminhos_quebrar
 discovery:
   id: caminhos-tabua-de-barro
   caption: "Uma tábua de barro da Babilônia, de uns 3.800 anos atrás, com uma tabela de multiplicar. Gente já fazia conta grande muito antes de Pitágoras."
+# Falas do Guia (RN-120, I42; J7). Rascunho sem assinatura, como o resto do Dia.
+guide_lines:
+  - guide: pitagoras
+    speech_kind: biographical
+    fact_ref: babilonia.tabuas
+    text: "Mais de mil anos antes de Pitágoras, na Babilônia, já havia tábuas de barro com tabelas de multiplicar. Conta grande não começou na Grécia."

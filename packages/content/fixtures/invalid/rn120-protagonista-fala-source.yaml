@@ -1,0 +1,38 @@
+# Fixture de teste (J7). JSON é YAML válido.
+{
+  "rule": "RN-120",
+  "description": "Protagonista (fictícia) com fala source",
+  "message": "não existiu: só fala imagined",
+  "files": {
+    "content/guides/companion.yaml": {
+      "code": "companion",
+      "status": "draft",
+      "review_domains": [
+        "plain_language"
+      ],
+      "reviews": [],
+      "review_due_at": "2027-12-01",
+      "sensitive_flags": [],
+      "topics": [],
+      "name": "Protagonista (teste)",
+      "period": "Brasil, hoje",
+      "existed": false,
+      "imagined_allowed": true,
+      "intro": "Ela não existe: é uma personagem do Evolum.",
+      "poses": []
+    }
+  },
+  "patches": [
+    {
+      "file": "content/days/raciocinio-pedrinhas/03.yaml",
+      "set": {
+        "guide_lines.0": {
+          "guide": "companion",
+          "speech_kind": "source",
+          "reference": "Livro inventado",
+          "text": "Eu li isso num livro."
+        }
+      }
+    }
+  ]
+}

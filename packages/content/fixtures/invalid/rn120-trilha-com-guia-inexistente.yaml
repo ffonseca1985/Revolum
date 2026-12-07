@@ -1,0 +1,9 @@
+# Fixture de teste (J7). JSON é YAML válido.
+{
+  "rule": "RN-120",
+  "description": "Trilha aponta para Guia sem arquivo",
+  "message": "Guia da Trilha não encontrado",
+  "remove": [
+    "content/guides/socrates.yaml"
+  ]
+}
