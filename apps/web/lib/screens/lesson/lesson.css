@@ -334,3 +334,17 @@
 .lesson-feedback[data-kind="info"] .lesson-feedback__icon {
   background: var(--l-mist);
 }
+
+/* A wrong choice keeps only the outline of "your choice" and a dot: no check mark, no green, no red. */
+.lesson-option[data-choice="missed"] {
+  border-color: #8a97b8;
+  background: var(--l-mist);
+}
+
+.lesson-option[data-choice="missed"] > span:first-child::after {
+  content: "";
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 999px;
+  background: currentColor;
+}
