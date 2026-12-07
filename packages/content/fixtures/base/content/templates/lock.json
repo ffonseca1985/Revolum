@@ -8,6 +8,7 @@
     { "code": "raciocinio_inverso", "version": 1, "hash": "fixture" },
     { "code": "condicional_reciproca", "version": 1, "hash": "fixture" },
     { "code": "preco_por_unidade", "version": 1, "hash": "fixture" },
-    { "code": "porcentagem_ancora", "version": 1, "hash": "fixture" }
+    { "code": "porcentagem_ancora", "version": 1, "hash": "fixture" },
+    { "code": "mult_decomposicao", "version": 2, "hash": "fixture" }
   ]
 }

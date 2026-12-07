@@ -66,7 +66,7 @@ items:
     item_type: numeric
     competency: multiplicacao.decomposicao
     assessment_role: pre
-    template: { code: mult_decomposicao, version: 1 }
+    template: { code: mult_decomposicao, version: 2 }
   - slot: 5
     source: template
     activity_kind: knowledge

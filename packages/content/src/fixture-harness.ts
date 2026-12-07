@@ -99,6 +99,8 @@ export interface Fixture {
   readonly name: string;
   readonly rule: string;
   readonly description: string;
+  /** Pattern the error message must match (invalid fixtures). */
+  readonly message?: string;
   readonly files?: Record<string, unknown>;
   readonly remove?: string[];
   readonly patches?: { file: string; set?: Record<string, unknown>; unset?: string[] }[];

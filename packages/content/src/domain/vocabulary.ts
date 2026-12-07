@@ -12,7 +12,8 @@ export const AXES = ["M", "$", "E", "C", "A", "D"] as const;
 export const ITEM_TYPES = ["numeric", "choice", "true_false_reason", "sequence"] as const;
 export const ASSESSMENT_ROLES = ["none", "pre", "post"] as const;
 export const CONTENT_STATUSES = ["draft", "published"] as const;
-export const TEMPLATE_LEVELS = ["N0", "N1", "N2", "N3", "N4", "N5", "N6"] as const;
+/** RN-136: Nm is N− (below N0). */
+export const TEMPLATE_LEVELS = ["Nm", "N0", "N1", "N2", "N3", "N4", "N5", "N6"] as const;
 
 /** RN-54. `biblical_catholic` and `biblical_pentecostal` exist in the enum and are switched off in review-config.yaml. */
 export const REVIEW_DOMAINS = [

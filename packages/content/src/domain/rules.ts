@@ -1,3 +1,4 @@
+import { getTemplate, isRetired } from "@evolum/items";
 import { error, warning, type Issue } from "./issues.ts";
 import { optionalBlockKey, templateKey, type ContentModel, type Located, type ParsedFile } from "./model.ts";
 import { anyCovers, collectReferences, covers, overlaps, ref, versesOf } from "./references.ts";
@@ -113,6 +114,9 @@ export function lessonIssues(day: Located<LessonDay>, model: ContentModel): Issu
     }
     if (item.source === "template") {
       const meta = model.templates.get(templateKey(item.template.code, item.template.version))?.value;
+      if (isRetired(item.template.code, item.template.version)) {
+        issues.push(error(file, "RN-34a", `Template ${item.template.code} versão ${item.template.version} foi retirado: aponte o Dia para a versão vigente`, `${field}.template`));
+      }
       if (!meta) {
         issues.push(error(file, "RN-34a", `Template ${item.template.code} versão ${item.template.version} não existe em content/templates/meta.yaml`, `${field}.template`));
       } else {
@@ -265,6 +269,25 @@ export function templateLockIssues(model: ContentModel): Issue[] {
   return [...model.templates.values()]
     .filter((t) => !locked.has(templateKey(t.value.code, t.value.version)))
     .map((t) => error(t.file, "RN-34a", `Template ${t.value.code} versão ${t.value.version} não está em content/templates/lock.json`, "templates"));
+}
+
+/** RN-136: the level declared in meta.yaml is the level of the Template registered in @evolum/items with the same code@version. */
+export function templateLevelIssues(model: ContentModel): Issue[] {
+  const issues: Issue[] = [];
+  for (const { file, value } of model.templates.values()) {
+    const registered = getTemplate(value.code, value.version);
+    if (registered && registered.level !== value.level) {
+      issues.push(
+        error(
+          file,
+          "RN-136",
+          `o nível de ${value.code} versão ${value.version} é ${value.level} aqui, mas o Template registrado em @evolum/items é ${registered.level}: os dois precisam ser iguais`,
+          "templates",
+        ),
+      );
+    }
+  }
+  return issues;
 }
 
 /** Reads `code@version` pairs from lock.json, whatever its exact shape: keys "code@version", {code, version} entries or {code: {version: hash}}. */

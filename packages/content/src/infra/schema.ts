@@ -43,7 +43,7 @@ export const competency = contentSchema.table(
   () => [check("competency_axis", sql`axis IN ('M', '$', 'E', 'C', 'A', 'D')`)],
 );
 
-/** RN-34a: a published (code, version) is never deleted nor edited. */
+/** RN-34a: a published (code, version) is never deleted nor edited. Levels: Nm (N−) and N0 to N6 (RN-136). */
 export const itemTemplate = contentSchema.table(
   "item_template",
   {
@@ -61,7 +61,7 @@ export const itemTemplate = contentSchema.table(
   (t) => [
     unique("item_template_code_version").on(t.code, t.version),
     check("item_template_version", sql`version >= 1`),
-    check("item_template_level", sql`level IN ('N0', 'N1', 'N2', 'N3', 'N4', 'N5', 'N6')`),
+    check("item_template_level", sql`level IN ('Nm', 'N0', 'N1', 'N2', 'N3', 'N4', 'N5', 'N6')`),
   ],
 );
 

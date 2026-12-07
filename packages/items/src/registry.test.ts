@@ -1,12 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { getTemplate, gradeResponse, listTemplates, templateKey } from "./registry.ts";
+import { getTemplate, gradeResponse, isRetired, listTemplates, templateKey } from "./registry.ts";
 import { INVALID_RESPONSE, UNCLASSIFIED_ERROR, defineTemplate } from "./template.ts";
 
 const SLICE = [
   ["valor_posicional", "N0", "choice"],
   ["troco_completar", "N0", "numeric"],
   ["adicao_compensacao", "N1", "numeric"],
-  ["mult_decomposicao", "N1", "numeric"],
+  ["mult_decomposicao", "N1", "numeric"], // retired: see mult_decomposicao@2
   ["padrao_regra_dada", "N1", "numeric"],
   ["raciocinio_inverso", "N1", "numeric"],
   ["condicional_reciproca", "N4", "choice"],
@@ -15,9 +15,21 @@ const SLICE = [
 ] as const;
 
 describe("template registry (RN-34a)", () => {
-  it("holds the 9 templates of the slice (§9.2), version 1, with the levels of p §10", () => {
-    expect(listTemplates().map((t) => [t.code, t.level, t.itemType])).toEqual(SLICE);
-    expect(listTemplates().every((t) => t.version === 1)).toBe(true);
+  it("holds the 9 templates of the slice (§9.2), version 1, then mult_decomposicao@2 at N2 (J1)", () => {
+    const keyed = listTemplates().map((t) => [templateKey(t.code, t.version), t.level, t.itemType]);
+    expect(keyed).toEqual([
+      ...SLICE.map(([code, level, itemType]) => [templateKey(code, 1), level, itemType]),
+      ["mult_decomposicao@2", "N2", "numeric"],
+    ]);
+  });
+
+  it("keeps a retired version loadable (RNF-16) and marks only mult_decomposicao@1 as retired", () => {
+    expect(getTemplate("mult_decomposicao", 1)?.level).toBe("N1");
+    expect(isRetired("mult_decomposicao", 1)).toBe(true);
+    expect(gradeResponse({ templateCode: "mult_decomposicao", templateVersion: 1, seed: 217 }, "29,40").correct).toBe(true);
+    const retired = listTemplates().filter((t) => isRetired(t.code, t.version));
+    expect(retired.map((t) => templateKey(t.code, t.version))).toEqual(["mult_decomposicao@1"]);
+    expect(isRetired("mult_decomposicao", 2)).toBe(false);
   });
 
   it("finds a template by (code, version) and nothing else", () => {

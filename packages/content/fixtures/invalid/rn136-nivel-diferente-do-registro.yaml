@@ -1,0 +1,14 @@
+# Fixture de teste (J1). JSON é YAML válido.
+{
+  "rule": "RN-136",
+  "description": "meta.yaml declara troco_completar@1 em N1, mas o Template registrado está em N0",
+  "message": "o nível de troco_completar versão 1 é N1 aqui, mas o Template registrado em @evolum/items é N0",
+  "patches": [
+    {
+      "file": "content/templates/meta.yaml",
+      "set": {
+        "templates.1.level": "N1"
+      }
+    }
+  ]
+}

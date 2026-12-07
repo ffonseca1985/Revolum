@@ -97,6 +97,26 @@ describe("content.review (RN-54)", () => {
   });
 });
 
+describe("content.item_template level (RN-136)", () => {
+  async function insertTemplate(tx: Database, level: string): Promise<string> {
+    const competencyId = uuidv7();
+    await tx.execute(sql`INSERT INTO content.competency (id, code, axis, label_pt) VALUES (${competencyId}, ${`comp-${competencyId}`}, 'M', 'Competência de teste')`);
+    await tx.execute(sql`SET LOCAL ROLE evolum_app`);
+    const { rows } = await tx.execute<{ level: string }>(sql`
+      INSERT INTO content.item_template (id, code, version, competency_id, level, generator_key, code_hash)
+      VALUES (${uuidv7()}, ${`tpl_${competencyId}`}, 1, ${competencyId}, ${level}, 'teste@1', 'hash-teste') RETURNING level`);
+    return rows[0]!.level;
+  }
+
+  it("stores level 'Nm' (N−)", async () => {
+    expect(await rolledBack(db, (tx) => insertTemplate(tx, "Nm"))).toBe("Nm");
+  });
+
+  it("rejects a level outside Nm and N0 to N6", async () => {
+    expect(await sqlState(rolledBack(db, (tx) => insertTemplate(tx, "N7")))).toBe(SQLSTATE.checkViolation);
+  });
+});
+
 describe("content is immutable after import for evolum_app", () => {
   it("rejects UPDATE and DELETE", async () => {
     for (const statement of [sql`UPDATE content.lesson_version SET pack_url = '/outro.json'`, sql`DELETE FROM content.lesson_version`]) {

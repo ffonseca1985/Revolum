@@ -1,5 +1,6 @@
 # Licença: TBD (F-11).
-# Metadados dos 9 Templates da fatia (§9.2; exemplos em projects/conselho/p-matematico.md §10).
+# Metadados dos Templates da fatia (§9.2; exemplos em projects/conselho/p-matematico.md §10).
+# O level de cada versão é o mesmo do Template registrado em @evolum/items (RN-136; o content:check confere).
 # O código do gerador fica em @evolum/items; content/templates/lock.json (E3) guarda o hash de cada versão publicada (RN-34a).
 # Cada versão exige assinatura do educador matemático (RN-34). Sem Revisor nomeado (F-10): draft.
 templates:
@@ -17,7 +18,7 @@ templates:
   - code: troco_completar
     version: 1
     competency: troco.completar
-    level: N1
+    level: N0
     item_type: numeric
     status: draft
     review_domains: [math_education, plain_language]
@@ -36,10 +37,23 @@ templates:
     review_due_at: 2027-12-01
     sensitive_flags: []
     topics: []
+  # Versão 1 retirada no registro (J1): N1 com centavos quebrados contraria RN-33. Fica carregável para recorrigir
+  # tentativas antigas (RN-34a); nenhum Dia pode apontar para ela.
   - code: mult_decomposicao
     version: 1
     competency: multiplicacao.decomposicao
     level: N1
+    item_type: numeric
+    status: draft
+    review_domains: [math_education, plain_language]
+    reviews: []
+    review_due_at: 2027-12-01
+    sensitive_flags: []
+    topics: [dinheiro]
+  - code: mult_decomposicao
+    version: 2
+    competency: multiplicacao.decomposicao
+    level: N2
     item_type: numeric
     status: draft
     review_domains: [math_education, plain_language]

@@ -1,8 +1,8 @@
 import { normalizeNumber } from "./number.ts";
 import { createRng, isValidSeed, type Rng } from "./random.ts";
 
-/** Level of the math progression (parecer p §2). RN-33 restricts results in N0 and N1. */
-export type Level = "N0" | "N1" | "N2" | "N3" | "N4" | "N5" | "N6";
+/** Level of the math progression (parecer p §2): Nm is N− (below N0), then N0 to N6 (RN-136). RN-33 restricts results up to N1. */
+export type Level = "Nm" | "N0" | "N1" | "N2" | "N3" | "N4" | "N5" | "N6";
 
 /** Item types produced by templates (subset of `item_type`, RF-11). */
 export type TemplateItemType = "numeric" | "choice";

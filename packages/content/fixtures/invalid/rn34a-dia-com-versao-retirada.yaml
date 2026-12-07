@@ -1,0 +1,14 @@
+# Fixture de teste (J1). JSON é YAML válido.
+{
+  "rule": "RN-34a",
+  "description": "Dia 1 aponta para mult_decomposicao@1, versão retirada",
+  "message": "Template mult_decomposicao versão 1 foi retirado: aponte o Dia para a versão vigente",
+  "patches": [
+    {
+      "file": "content/days/01.yaml",
+      "set": {
+        "items.3.template.version": 1
+      }
+    }
+  ]
+}

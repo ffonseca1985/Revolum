@@ -2,7 +2,7 @@ import fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { normalizeNumber } from "./number.ts";
 import { MAX_SEED } from "./random.ts";
-import { listTemplates } from "./registry.ts";
+import { isRetired, listTemplates } from "./registry.ts";
 import type { ItemInstance } from "./template.ts";
 
 /**
@@ -51,9 +51,6 @@ const ORACLES: Record<string, (item: ItemInstance) => string | number> = {
   },
 };
 
-/** RN-33 exception declared in mult_decomposicao: p §10 q4 (6 × R$ 4,90 = R$ 29,40) has dimes at N1. */
-const CENT_STEP: Record<string, number> = { mult_decomposicao: 10 };
-
 const centsOf = (canonical: string) => toCents(Number(canonical));
 
 function checkInstance(seed: number, item: ItemInstance, again: ItemInstance): void {
@@ -80,7 +77,10 @@ function checkInstance(seed: number, item: ItemInstance, again: ItemInstance): v
   expect(item.explanations.correct.length).toBeGreaterThan(0);
 
   // Grading: the answer is right; each distractor gives its error code.
-  const check = (response: string) => listTemplates().find((t) => t.code === item.templateCode)?.check(response, item);
+  const check = (response: string) =>
+    listTemplates()
+      .find((t) => t.code === item.templateCode && t.version === item.templateVersion)
+      ?.check(response, item);
   expect(check(item.answer)).toEqual({ correct: true, errorCode: null, normalized: item.answer });
   for (const d of item.distractors) expect(check(d.value)?.errorCode).toBe(d.errorCode);
 
@@ -97,7 +97,9 @@ function checkInstance(seed: number, item: ItemInstance, again: ItemInstance): v
       expect(normalizeNumber(value)).toBe(value);
       expect(centsOf(value)).toBeGreaterThan(0);
     }
-    if (item.level === "N0" || item.level === "N1") expect(centsOf(item.answer) % (CENT_STEP[item.templateCode] ?? 50)).toBe(0);
+    // RN-33 holds for every version not retired, with no list of exceptions (J1).
+    const restricted = item.level === "Nm" || item.level === "N0" || item.level === "N1";
+    if (restricted && !isRetired(item.templateCode, item.templateVersion)) expect(centsOf(item.answer) % 50).toBe(0);
   } else {
     expect(item.options.map((o) => o.value).sort()).toEqual([...values].sort());
     expect(item.options.length).toBeGreaterThanOrEqual(2);
@@ -114,7 +116,8 @@ describe.each(listTemplates().map((t) => [`${t.code}@${t.version}`, t] as const)
       }),
       { numRuns: 10_000 },
     );
-  });
+    // 10.000 runs with coverage, next to the other packages under turbo, can pass the 5 s default.
+  }, 30_000);
 
   it("works with seeds above 2^31 and at the edges", () => {
     for (const seed of [0, 2 ** 31 - 1, 2 ** 31, 2 ** 31 + 1, 3_000_000_000, MAX_SEED]) {
