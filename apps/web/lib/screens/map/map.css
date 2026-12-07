@@ -1,11 +1,54 @@
 /*
- * Movement of the Mapa (RNF-18, provisional until FJ-20): transform and opacity only, inside the content container.
- * Modo calmo and prefers-reduced-motion stop everything (app/globals.css); Modo calmo also hides the glow (glossary).
+ * Look and movement of the Mapa, direction A2 "Futuro de papel e luz" (FJ-20, to be signed). Palette from the skill
+ * evolum-arte-e-movimento; each color reads the token of packages/ui/src/tokens.css first, with its value as fallback.
+ * Movement (RNF-18): transform and opacity only, inside the content container. Modo calmo and prefers-reduced-motion
+ * stop everything (app/globals.css), and Modo calmo also hides the glow of the suggested Parada (glossary).
  */
+.map-root {
+  overflow-x: clip;
+}
+
+.map-sky {
+  background: linear-gradient(180deg, var(--night, #101a33) 0%, #1b2a63 45%, #2c4390 100%);
+}
+
+.map-region {
+  background: linear-gradient(180deg, #1b2a63 0%, var(--night, #101a33) 18%, var(--night, #101a33) 100%);
+}
+
+.map-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.map-sun {
+  background: radial-gradient(closest-side, var(--sun-soft, #fff1d6), transparent);
+  opacity: 0.9;
+}
+
+.map-beam {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 3px;
+  height: 2.5rem;
+  transform: translateX(-50%);
+  background: linear-gradient(180deg, var(--neon, #6fe3ff), transparent);
+  opacity: 0.7;
+}
+
+.map-beam-lit {
+  background: linear-gradient(180deg, var(--sun, #ffb547), transparent);
+  opacity: 1;
+}
+
+/* The camera comes down to the Mapa (A2 "Transição com profundidade"). */
 @keyframes map-enter {
   from {
     opacity: 0;
-    transform: scale(0.97);
+    transform: scale(0.94);
   }
   to {
     opacity: 1;
@@ -14,7 +57,7 @@
 }
 
 .map-enter {
-  animation: map-enter 350ms ease-out both;
+  animation: map-enter var(--ev-dur-base, 380ms) var(--ev-ease, cubic-bezier(0.15, 0.75, 0.25, 1)) both;
 }
 
 /* Soft glow of the suggested Parada: slow (2.4 s a cycle), far under 3 flashes a second (WCAG 2.3.1). */
@@ -23,7 +66,7 @@
     opacity: 0.2;
   }
   to {
-    opacity: 0.5;
+    opacity: 0.55;
   }
 }
 
@@ -33,4 +76,53 @@
 
 html[data-calm="true"] .map-glow {
   display: none;
+}
+
+/* Islands float, each in its own rhythm. */
+@keyframes map-float {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-5px);
+  }
+}
+
+.map-float {
+  animation: map-float 7s ease-in-out infinite alternate;
+}
+
+/* Parallax drift of the three sky layers: back slower, front faster (A2, at most three layers). */
+@keyframes map-drift {
+  from {
+    transform: translate3d(-6px, 0, 0);
+  }
+  to {
+    transform: translate3d(6px, 0, 0);
+  }
+}
+
+.map-drift-slow {
+  animation: map-drift 60s ease-in-out infinite alternate;
+}
+
+.map-drift {
+  animation: map-drift 40s ease-in-out infinite alternate-reverse;
+}
+
+.map-drift-fast {
+  animation: map-drift 22s ease-in-out infinite alternate;
+}
+
+@keyframes map-twinkle {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0.35;
+  }
+}
+
+.map-twinkle {
+  animation: map-twinkle 4.4s ease-in-out infinite alternate;
 }

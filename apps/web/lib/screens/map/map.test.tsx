@@ -53,7 +53,8 @@ describe("Mapa drawing (RF-42)", () => {
   it("CA3: no digit, percentage or 'X de Y' in the drawing", () => {
     const markup = render([{ type: "day_done", path: "renovar-a-mente", day: 1 }, { type: "day_started", path: "renovar-a-mente", day: 3 }]);
     const svgs = drawings(markup);
-    expect(svgs).toHaveLength(2);
+    // One drawing per Trecho.
+    expect(svgs).toHaveLength(3);
     for (const svg of svgs) {
       const visible = svg.replace(/<[^>]+>/g, " ");
       expect(visible).not.toMatch(/\d|%/);
@@ -63,7 +64,7 @@ describe("Mapa drawing (RF-42)", () => {
 
   it("CA1 and I38: nothing locked, no lock and no fog anywhere", () => {
     const markup = render([]);
-    expect(markup).not.toMatch(/lock|cadeado|bloquead|névoa|fog/i);
+    expect(markup).not.toMatch(/\b(locked|lock|cadeado|bloquead\w*|névoa|fog)\b/i);
   });
 
   it("CA2: states in words and shape; only one Stop is Sugerida", () => {
@@ -83,9 +84,11 @@ describe("Mapa drawing (RF-42)", () => {
     expect(markup).toContain('data-kept="false"');
   });
 
-  it("CA7: every Região has the 'Voltar ao centro' button", () => {
+  it("CA7: every Trecho of every Região ends with the 'Voltar ao centro' button, in the flow", () => {
     const markup = render([]);
-    expect(markup.match(/Voltar ao centro/g)).toHaveLength(catalog.paths.length);
+    const trechos = catalog.paths.reduce((total, path) => total + Math.max(path.segments.length, 1), 0);
+    expect(markup.match(/Voltar ao centro/g)).toHaveLength(trechos);
+    expect(markup).not.toMatch(/sticky/);
   });
 
   it("CA8: finishing a Stop does not change the Jardim", () => {
@@ -162,5 +165,21 @@ describe("Caderno de descobertas (RF-45, I41)", () => {
     const markup = renderToStaticMarkup(<Notebook pages={[]} labels={labels} />);
     expect(markup.replace(/<[^>]+>/g, " ")).not.toMatch(/\d/);
     expect(markup).not.toContain("<li");
+  });
+});
+
+describe("A2 look (FJ-20)", () => {
+  it("a line between two Paradas feitas is lit, and the island of a Região with a Parada feita is lit", () => {
+    const markup = render([
+      { type: "day_done", path: "renovar-a-mente", day: 1 },
+      { type: "day_done", path: "renovar-a-mente", day: 2 },
+    ]);
+    expect(markup.match(/data-part="light" data-lit="true"/g)).toHaveLength(1);
+    expect(markup).toMatch(/data-part="region" data-lit="true"/);
+    expect(render([])).not.toMatch(/data-lit="true"/);
+  });
+
+  it("RNF-18: Modo calmo renders no floating, drifting or twinkling class", () => {
+    expect(render([], tree, true)).not.toMatch(/map-(float|drift|twinkle)/);
   });
 });

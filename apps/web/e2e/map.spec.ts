@@ -74,12 +74,12 @@ test("J6: offline, Day 1 done shows its Parada as feita on the Mapa; no request 
   await expect(mapList(page).locator('[data-part="stop"]').first()).toContainText("feita");
   await expect(page.getByTestId("map-drawing").locator('[data-part="stop"]').first()).toHaveAttribute("data-state", "done");
   // CA3, I5, I41: no digit in the drawing; CA1: nothing locked.
-  await expect(page.getByTestId("map-drawing")).not.toContainText(/\d/);
+  for (const drawing of await page.getByTestId("map-drawing").all()) await expect(drawing).not.toContainText(/\d/);
   await expect(page.getByRole("main")).not.toContainText(/bloquead|cadeado/i);
   // CA6: the list reads Árvore, Jardim, then the Região.
   await expect(mapList(page).locator(":scope > li")).toHaveText([/^Árvore/, /^Jardim/, /^Região Renovar a Mente/]);
   // CA7: from the Região, one tap back to the center.
-  await page.getByRole("button", { name: "Voltar ao centro" }).click();
+  await page.getByRole("button", { name: "Voltar ao centro" }).first().click();
   await expect(page.getByTestId("map-center")).toBeInViewport();
 
   // I38: nothing regresses after a reload.
@@ -122,5 +122,65 @@ for (const mode of ["calm", "reduced"] as const) {
     await page.waitForTimeout(500);
     expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
     expect(await page.evaluate(() => (window as unknown as { __rafCalls: number }).__rafCalls)).toBe(0);
+  });
+}
+
+test("A2: tapping a Parada in the drawing dives into it and opens the Day", async ({ page }) => {
+  await page.goto("/learn");
+  await page.getByTestId("map-drawing").first().locator('[data-part="stop"]').first().click();
+  await expect(page).toHaveURL(/\/day\/1$/);
+});
+
+/** Bounding boxes intersect. */
+const intersects = (a: { x: number; y: number; width: number; height: number }, b: { x: number; y: number; width: number; height: number }) =>
+  a.x < b.x + b.width && b.x < a.x + a.width && a.y < b.y + b.height && b.y < a.y + a.height;
+
+/** Mobile check (founder): layout at small screens, scrolled to the last Parada of each Trecho. Screenshots go to test-results/map-mobile. */
+async function checkMobileLayout(page: Page, name: string) {
+  const dir = "test-results/map-mobile";
+  await page.screenshot({ path: `${dir}/${name}-full.png`, fullPage: true });
+  await page.getByRole("heading", { name: "Centro do Mapa" }).scrollIntoViewIfNeeded();
+  await page.screenshot({ path: `${dir}/${name}-top.png` });
+  await page.locator('[data-part="island"]').first().scrollIntoViewIfNeeded();
+  await page.screenshot({ path: `${dir}/${name}-island.png` });
+  // No sideways scroll (RNF-04).
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  const drawings = page.getByTestId("map-drawing");
+  const count = await drawings.count();
+  for (let i = 0; i < count; i++) {
+    const stops = drawings.nth(i).locator('[data-part="stop"]');
+    const last = stops.last();
+    await last.scrollIntoViewIfNeeded();
+    await page.screenshot({ path: `${dir}/${name}-trecho-${i + 1}-last.png` });
+    const box = await last.locator('[data-part="hit"]').boundingBox();
+    expect(box, "last Parada").not.toBeNull();
+    // Tap target of 48 px or more (RNF-04).
+    expect(Math.min(box!.width, box!.height)).toBeGreaterThanOrEqual(48);
+    // The "Voltar ao centro" buttons never cover a Parada (bug seen on a 390 × 844 phone).
+    for (const button of await page.getByRole("button", { name: "Voltar ao centro" }).all()) {
+      const other = await button.boundingBox();
+      if (other) expect(intersects(box!, other), `Trecho ${i + 1}: button over the last Parada`).toBe(false);
+    }
+  }
+}
+
+for (const [width, height] of [
+  [360, 740],
+  [390, 844],
+] as const) {
+  test(`mobile ${width}×${height}: the Mapa fits, with nothing done and with Day 1 done`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/learn");
+    await expect(mapList(page).locator('[data-part="stop"]').first()).toBeVisible();
+    await checkMobileLayout(page, `${width}x${height}-new`);
+
+    await page.goto("/day/1");
+    await declareAndSkipOnboarding(page);
+    await page.getByRole("button", { name: "Começar a lição" }).click();
+    await playUntilEnd(page);
+    await page.goto("/learn");
+    await expect(mapList(page).locator('[data-part="stop"]').first()).toHaveAttribute("data-state", "done");
+    await checkMobileLayout(page, `${width}x${height}-day1-done`);
   });
 }
