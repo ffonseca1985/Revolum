@@ -38,7 +38,7 @@ test("RN-27: Day 7 is done with Seguir, and Hoje then suggests Day 8", async ({ 
   await page.getByRole("button", { name: "Seguir" }).click();
   await expect(page.getByRole("heading", { name: "Missão do Dia" })).toBeVisible();
   expect(await readProfileStore(page, "days_done")).toMatchObject([{ day_number: 7 }]);
-  // No attempt, no XP (RN-27).
+  // No attempt (RN-27).
   expect(await readProfileStore(page, "sync_queue")).toEqual([]);
   await page.goto("/today");
   await expect(page.getByRole("link", { name: /Ir para o Dia 8/ })).toBeVisible();
@@ -83,7 +83,8 @@ test("RF-13: the reviewable competency of Day 3 comes back on Day 8, with the pa
   await page.getByRole("button", { name: "Certa" }).click();
   await page.getByRole("button", { name: "Responder" }).click();
   await page.getByRole("button", { name: "Seguir" }).click();
-  await expect(page.getByText("Pela revisão.")).toBeVisible();
+  // Fim natural (RF-54): the review shows up as practiced, never as XP (I48).
+  await expect(page.getByText(/^Você praticou: .*Tema revisável/)).toBeVisible();
   // Correct again: 1 day, then 3 days.
   expect((await progressOf(page))?.competencies["fixture.revisavel"]?.nextReviewOn).toBe("2027-03-06");
 });

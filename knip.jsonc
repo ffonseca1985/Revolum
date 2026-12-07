@@ -5,7 +5,9 @@
   "ignore": ["packages/*/src/application/index.ts"],
   "ignoreIssues": {
     // drizzle-kit reads the schema files by path; their exports count whether or not a query imports them.
-    "packages/*/src/infra/schema.ts": ["exports", "types"]
+    "packages/*/src/infra/schema.ts": ["exports", "types"],
+    // XP is frozen (I48, docs/adr/xp-congelado.md): rewards.ts stays as it was, with no reader outside its tests.
+    "packages/economy/src/domain/rewards.ts": ["exports", "types"]
   },
   "workspaces": {
     ".": {

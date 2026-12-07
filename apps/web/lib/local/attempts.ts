@@ -1,5 +1,4 @@
 import type { LessonPack } from "@evolum/content/domain";
-import { applyReward, type RewardOutcome, type XpLedger } from "@evolum/economy/domain";
 import {
   isDue,
   isLessonComplete,
@@ -26,9 +25,10 @@ import {
 } from "./profile-db";
 
 /**
- * Local attempts of the Visitor (E6). The rules come from @evolum/learning/domain and @evolum/economy/domain, the
- * same code the server runs (§8.8); this module only reads and writes IndexedDB. Each completion is one
- * transaction over progress_cache, sync_queue and lesson_resume.
+ * Local attempts of the Visitor (E6). The rules come from @evolum/learning/domain, the same code the server runs
+ * (§8.8); this module only reads and writes IndexedDB. Each completion is one transaction over progress_cache,
+ * sync_queue and lesson_resume. XP is frozen (I48, RN-135): nothing here computes or writes it; a legacy `xp` field
+ * already on the device is carried over untouched by the spreads below and never read.
  */
 
 const stripInstance = ({ instance: _instance, ...answer }: FirstAnswer) => answer;
@@ -96,15 +96,12 @@ function applyAnswer(competencies: Record<string, CompetencyProgress>, answer: F
 }
 
 export interface LessonOutcome {
-  readonly lesson: RewardOutcome;
-  readonly review: RewardOutcome | null;
-  readonly xpAdded: number;
   readonly practiced: string[];
   /** True when this was the profile's first lesson done (RF-03, RF-30 CA5). */
   readonly firstLesson: boolean;
 }
 
-/** Ends a lesson attempt: queues it (RF-30), updates competencies (RN-20, RN-21) and XP (RN-02 to RN-04). */
+/** Ends a lesson attempt: queues it (RF-30), updates competencies (RN-20, RN-21). */
 export async function completeLesson(profileId: string, pack: LessonPack, resume: LessonResume): Promise<LessonOutcome> {
   const lesson = pack.lesson;
   if (!lesson) throw new Error("not a lesson");
@@ -124,35 +121,9 @@ export async function completeLesson(profileId: string, pack: LessonPack, resume
   const competencies = { ...progress.competencies };
   for (const answer of answered) applyAnswer(competencies, answer, today, true);
 
-  let xp: XpLedger = progress.xp;
-  const lessonResult = applyReward(xp, {
-    type: "lesson_completed",
-    subjectId: `${pack.path}:${pack.day_number}`,
-    occurredOn: today,
-    regime: pack.regime,
-    activityKind: "knowledge",
-    confessional: pack.confessional,
-  });
-  xp = lessonResult.ledger;
-  let reviewOutcome: RewardOutcome | null = null;
-  const reviewAnswer = answered.find((a) => a.purpose === "review");
-  if (reviewAnswer?.competency && resume.review) {
-    const result = applyReward(xp, {
-      type: "review_done",
-      subjectId: reviewAnswer.competency,
-      occurredOn: today,
-      regime: resume.review.source.regime,
-      activityKind: "knowledge",
-      confessional: resume.review.source.confessional,
-    });
-    xp = result.ledger;
-    reviewOutcome = result.outcome;
-  }
-
   progress = {
     ...progress,
     competencies,
-    xp,
     lessons: { ...progress.lessons, [pack.day_number]: { variant: resume.variant, done_on: today } },
     missions: { ...progress.missions, [pack.mission.code]: progress.missions[pack.mission.code] ?? { day_number: pack.day_number, status: null } },
   };
@@ -178,12 +149,10 @@ export async function completeLesson(profileId: string, pack: LessonPack, resume
   await committed(tx);
 
   const practiced = [...new Set(answered.flatMap((a) => (a.competency ? [progress.labels[a.competency] ?? a.competency] : [])))];
-  return { lesson: lessonResult.outcome, review: reviewOutcome, xpAdded: xp.balance - before.xp.balance, practiced, firstLesson };
+  return { practiced, firstLesson };
 }
 
 export interface ReviewOutcome {
-  readonly reward: RewardOutcome;
-  readonly xpAdded: number;
   readonly wasDue: boolean;
 }
 
@@ -198,15 +167,7 @@ export async function completeReview(profileId: string, plan: ReviewPlan, attemp
   const wasDue = current ? isDue(current, today) : false;
   const competencies = { ...progress.competencies };
   applyAnswer(competencies, answer, today, wasDue);
-  const result = applyReward(progress.xp, {
-    type: "review_done",
-    subjectId: plan.competency,
-    occurredOn: today,
-    regime: plan.source.regime,
-    activityKind: "knowledge",
-    confessional: plan.source.confessional,
-  });
-  progressStore.put({ ...progress, competencies, xp: result.ledger }, "progress");
+  progressStore.put({ ...progress, competencies }, "progress");
   const event: QueuedEvent = {
     client_event_id: uuidv7(),
     type: "attempt",
@@ -224,10 +185,10 @@ export async function completeReview(profileId: string, plan: ReviewPlan, attemp
   };
   tx.objectStore(PROFILE_STORES.syncQueue).put(event);
   await committed(tx);
-  return { reward: result.outcome, xpAdded: result.xp, wasDue };
+  return { wasDue };
 }
 
-/** RF-15: Fiz, Tentei or Não deu. Never XP (RN-05); the queued payload has no text (CA1). */
+/** RF-15: Fiz, Tentei or Não deu. Never XP (I48); the queued payload has no text (CA1). */
 export async function markMission(profileId: string, missionCode: string, dayNumber: number, status: MissionStatus): Promise<void> {
   const db = await openProfileDb(profileId);
   const tx = db.transaction([PROFILE_STORES.progress, PROFILE_STORES.syncQueue], "readwrite");

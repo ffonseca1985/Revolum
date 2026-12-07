@@ -1,19 +1,8 @@
 /** Pure domain of @evolum/economy: no I/O, no framework, no database, no other domain. */
 export const BOUNDED_CONTEXT = "economy";
 
-export {
-  applyReward,
-  DAILY_XP_CAP,
-  EMPTY_LEDGER,
-  passesRewardGates,
-  REWARD_RULES,
-  type LearningFact,
-  type LearningFactType,
-  type RewardOutcome,
-  type RewardResult,
-  type RewardRule,
-  type XpLedger,
-} from "./rewards.ts";
+// XP is frozen (I48, RN-135, docs/adr/xp-congelado.md): rewards.ts stays in this folder with its tests, but it is
+// not exported here. Only files under packages/economy/src import it, by relative path.
 
 export {
   projectTree,

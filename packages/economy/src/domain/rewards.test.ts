@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { applyReward, DAILY_XP_CAP, EMPTY_LEDGER, REWARD_RULES, type LearningFact, type XpLedger } from "./index.ts";
+import { applyReward, DAILY_XP_CAP, EMPTY_LEDGER, REWARD_RULES, type LearningFact, type XpLedger } from "./rewards.ts";
 
 const lesson = (day: number, on = "2026-01-01", extra: Partial<LearningFact> = {}): LearningFact => ({
   type: "lesson_completed",

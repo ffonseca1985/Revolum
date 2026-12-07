@@ -20,6 +20,7 @@ A especificação (`projects/conselho/n-especificacao-implementacao.md`) é a fo
 ## Aprendizagem
 
 - [Gabarito no pack](gabarito-no-pack.md): correção no aparelho, recorreção no servidor com o mesmo motor de Itens, registro imutável de Templates.
+- [XP congelado](xp-congelado.md): XP fora da tela e sem leitor; schema, migrations e `rewards.ts` ficam no repositório; como descongelar.
 
 ## Aplicação
 

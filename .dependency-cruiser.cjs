@@ -112,6 +112,14 @@ module.exports = {
       to: { path: "^packages/(learning|economy)/src/", pathNot: "^packages/(learning|economy)/src/domain/index\\.ts$" },
     },
     {
+      name: "xp-frozen",
+      comment:
+        "§9.1 rule 10, I48 and RN-135 item 1: XP is frozen. Only packages/economy reaches rewards.ts (applyReward, REWARD_RULES, DAILY_XP_CAP) and the XP schema, by any path, direct or through a re-export. See docs/adr/xp-congelado.md.",
+      severity: "error",
+      from: { path: "^(apps|packages)/", pathNot: "^packages/economy/" },
+      to: { path: "^packages/economy/src/(domain/rewards|infra/schema)\\.ts$", reachable: true },
+    },
+    {
       name: "no-domain-folder-in-apps",
       comment: "§8.5 rule 6: apps/web has no domain folder of its own; rules live in the packages.",
       severity: "error",
