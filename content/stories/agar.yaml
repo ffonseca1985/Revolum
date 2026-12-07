@@ -1,0 +1,69 @@
+# Licença: TBD (F-11).
+# História do Dia 3 (§9.2), coleção "Gente que voltou" (F-14), estágio "Encontro" (hb §3). Texto recontado + Versículo-
+# chave em redação própria, marcado "(adaptado)" na tela (F-09, RN-53). Nenhum texto de tradução licenciada aqui.
+# `abuso_poder`: o app mostra Ligue 180, Disque 100 e 190 antes do Contexto (RF-20 CA1, I23). Ninguém digita o bloco.
+# Cuidados (hb §5.4, r §5, u §6.6, q): Gn 16:9 manda Agar voltar para a casa onde era maltratada. A virada diz o que o
+# texto narra e diz, com todas as letras, que isso não é ordem para quem lê hoje [PSI + EVG juntos: conferir a frase].
+# Gn 16:12 fica fora do recontado: Agar e Ismael são honrados também na tradição islâmica; sem polêmica (hb §5.4).
+# Sem Nome divino hebraico na tela (RN-58a): "Tu és o Deus que me vê", sem transliteração.
+# Gn 16:10-11 narra uma promessa feita a Agar: promise_disclaimer (RN-50). Reflexão voltada para fora, sem pergunta
+# que provoque revelação de risco (I12): nada de "quando você se sentiu invisível?". Draft, falta EVG, PSI e LS.
+id: agar
+status: draft
+regime: estudo_fe
+activity_kind: knowledge
+confessional: true
+tradition: biblia
+layer: texto
+references:
+  - { book: GEN, chapter: 16, verse_start: 1, verse_end: 6 }
+  - { book: GEN, chapter: 16, verse_start: 7, verse_end: 13 }
+  - { book: GEN, chapter: 21, verse_start: 14, verse_end: 19 }
+review_domains: [biblical_evangelical, mental_health, plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: [abuso_poder]
+promise_disclaimer: true
+topics: [emocao]
+title: "Agar: a mulher invisível é vista"
+context: "Abrão e Sarai não tinham filhos. Sarai deu a Abrão a sua escrava, Agar, uma egípcia, para ter um filho por meio dela. Agar não teve escolha. Quando ficou grávida, a casa virou briga: Sarai passou a maltratá-la, e Agar fugiu."
+retold_text: |
+  Agar fugiu para o deserto, grávida e sozinha. Parou junto de uma fonte de água, no caminho para Sur.
+
+  Ali, o anjo do Senhor a encontrou. Ele a chamou pelo nome e fez uma pergunta: "Agar, de onde você vem e para onde vai?" Ela disse a verdade: "Estou fugindo de Sarai, a minha senhora."
+
+  O anjo falou com ela sobre o filho que ia nascer. O menino se chamaria Ismael, que quer dizer "Deus ouve", porque Deus tinha ouvido o sofrimento dela.
+
+  Agar era escrava e estrangeira. Quase ninguém naquela casa olhava para ela. Ali no deserto, foi ela quem deu um nome a Deus.
+key_verse:
+  reference: { book: GEN, chapter: 16, verse_start: 13 }
+  text: "Tu és o Deus que me vê."
+  adapted: true
+turn: "Nesta história, quem cai não é Agar: são Abrão e Sarai, que usaram e maltrataram uma serva. O texto não esconde. Agar não foi encontrada por ser importante. Foi vista quando ninguém a via. O texto também conta que o anjo mandou Agar voltar para aquela casa. Ela era escrava, estava grávida e sem lugar para ir; o texto narra o que aconteceu com ela naquele mundo. Não é uma ordem para quem lê hoje: ninguém precisa voltar para quem maltrata. Anos depois, Agar sai de novo daquela casa, e Deus ouve outra vez."
+comprehension:
+  - slot: 1
+    source: authored
+    id: agar.q1
+    activity_kind: knowledge
+    item_type: choice
+    prompt: "Como o anjo começou a falar com Agar no deserto?"
+    options:
+      - "Chamou Agar pelo nome e perguntou de onde ela vinha e para onde ia."
+      - "Deu uma bronca por ela ter fugido."
+    answer: 0
+    explanation: "O anjo a chamou pelo nome e fez uma pergunta. Agar, que quase ninguém via, foi tratada como gente."
+  - slot: 2
+    source: authored
+    id: agar.q2
+    activity_kind: knowledge
+    item_type: choice
+    prompt: "Que nome Agar deu a Deus?"
+    options:
+      - "O Deus que me vê."
+      - "O Deus que castiga."
+      - "O Deus que está longe."
+    answer: 0
+    explanation: "Agar chamou Deus de \"o Deus que me vê\". Quem estava invisível para as pessoas foi vista por Deus."
+reflection:
+  question: "Quem, perto de você, quase ninguém vê?"
+bridge: "Na Lição de hoje, você dá nome às emoções. Dar nome é um jeito de ver o que se passa por dentro, sem julgar, como Agar foi chamada pelo nome."

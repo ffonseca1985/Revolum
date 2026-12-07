@@ -1,0 +1,30 @@
+# Licença: TBD (F-11).
+# Dia 7 da fatia (§9.1 item 7, §9.2): Dia de pausa (`kind: rest`, RN-27). Sem Lição, sem regime, sem Itens; conta como
+# concluído ao tocar em "Seguir". A Revisão espaçada, se houver Competência devida, é do app e pode ser pulada sem
+# efeito. Descanso é dom, não prêmio por produzir (u Prática 7); fechar o app também vale (§9.2).
+# "Farinha e Torá" (I25): a tela d07-s3 lembra que o descanso semanal é direito de quem trabalha [V jurídico:
+# Constituição, art. 7º, XV, repouso semanal remunerado]. Bloco opcional: Prática "Descanso possível". Círculo da
+# Semana 1: roteiro em content/circles/semana-1.yaml. Draft, falta LS.
+id: d07
+path: renovar-a-mente
+day_number: 7
+kind: rest
+status: draft
+title: "Descanso possível"
+review_domains: [plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+topics: [descanso]
+screens:
+  - id: d07-s1
+    text: "Hoje é Dia de pausa. Não há Lição nova. Descansar também conta como dia praticado."
+  - id: d07-s2
+    text: "Descanso não é prêmio para quem produziu muito. Ele faz parte de uma vida de gente. Você não precisa merecer."
+  - id: d07-s3
+    text: "Descanso também é direito. No Brasil, quem trabalha com carteira tem direito a um dia de descanso por semana, sem perder o pagamento."
+  - id: d07-s4
+    text: "Se quiser, revise alguma coisa da semana. Se não quiser, pode pular. Fechar o app hoje também vale."
+mission: d07.descanso
+optional_block: { kind: practice, ref: descanso-possivel }
+circle: semana-1
