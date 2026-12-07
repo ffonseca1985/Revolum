@@ -4,7 +4,7 @@
   "description": "sefirot_link em Lição de techne",
   "patches": [
     {
-      "file": "content/days/01.yaml",
+      "file": "content/days/renovar-a-mente/01.yaml",
       "set": {
         "sefirot_link": {
           "node": "tiferet",

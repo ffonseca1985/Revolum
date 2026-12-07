@@ -15,8 +15,10 @@ describe("XP frozen on the device", () => {
     expect(source("attempts.ts")).not.toMatch(/\bxp\s*[:,}]/);
   });
 
-  it("the progress_cache keeps the legacy xp field and the database version (RN-135 item 6)", () => {
+  it("the progress_cache keeps the legacy xp field (RN-135 item 6); the database moves to v2 only for the keys of J3 (RN-112)", () => {
     expect(source("profile-db.ts")).toMatch(/readonly xp\?: unknown;/);
-    expect(source("profile-db.ts")).toMatch(/openDatabase\(`evolum-profile-\$\{profileId\}`, 1,/);
+    expect(source("profile-db.ts")).toMatch(/PROFILE_DB_VERSION = 2;/);
+    // The v1 → v2 migration rewrites keys only; it never reads nor rewrites xp (profile-migration.test.ts).
+    expect(source("profile-migration.ts")).not.toMatch(/\bxp\b/);
   });
 });

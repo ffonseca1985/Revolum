@@ -1,6 +1,6 @@
 /**
  * Findings of the content pipeline. Messages are in Portuguese and name file, field and rule (RF-36 CA1),
- * e.g. "content/days/03.yaml: campo review_domains: falta o domínio mental_health (regra RN-54)".
+ * e.g. "content/days/renovar-a-mente/03.yaml: campo review_domains: falta o domínio mental_health (regra RN-54)".
  */
 export interface Issue {
   readonly level: "error" | "warning";

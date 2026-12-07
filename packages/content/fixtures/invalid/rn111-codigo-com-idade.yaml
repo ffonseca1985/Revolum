@@ -1,0 +1,30 @@
+# Fixture de teste (J3). JSON é YAML válido.
+{
+  "rule": "RN-111",
+  "description": "código de Trilha com faixa de idade em número",
+  "message": "número",
+  "files": {
+    "content/paths/raciocinio-9-11.yaml": {
+      "code": "raciocinio-9-11",
+      "title": "Raciocínio",
+      "subject": "raciocinio",
+      "audience": [
+        "child_10_12"
+      ],
+      "difficulty": 1,
+      "symbol": "triangle-dots",
+      "color": "#2f45a3",
+      "day_count": 5,
+      "segments": [
+        {
+          "id": "primeiro-trecho",
+          "title": "Primeiro trecho",
+          "days": [
+            1,
+            5
+          ]
+        }
+      ]
+    }
+  }
+}

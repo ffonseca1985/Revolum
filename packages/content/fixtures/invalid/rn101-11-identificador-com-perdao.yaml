@@ -4,7 +4,7 @@
   "description": "id de Item com \"perdao\"",
   "patches": [
     {
-      "file": "content/days/16.yaml",
+      "file": "content/days/renovar-a-mente/16.yaml",
       "set": {
         "items.0.id": "d16.perdao_k1"
       }

@@ -5,33 +5,35 @@ import { Card } from "@evolum/ui/card";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { learnerOverview, type LearnerOverview } from "../../local/day-states";
-import { useActiveProfile } from "../../local/use-active-profile";
+import { activePathOf, useActiveProfile } from "../../local/use-active-profile";
 import { loadPublishedDays } from "../../packs/pack-client";
 import { dayHref } from "../../path/days";
 
 /**
- * Hoje (RF-08): neutral greeting, one big button to the suggested Day (RN-26), the Mission in progress.
+ * Hoje (RF-08): neutral greeting, one big button to the suggested Day of the Trilha ativa (RN-26, RF-58), the Mission in progress.
  * Never XP (I48), lost days, delay or countdown (CA1, CA2).
  */
 export function TodayScreen() {
   const active = useActiveProfile();
   const profileId = active.status === "ready" ? (active.profile?.profile_id ?? null) : undefined;
+  const activePath = activePathOf(active);
   const [overview, setOverview] = useState<LearnerOverview | null>(null);
 
   useEffect(() => {
-    if (profileId === undefined) return;
+    if (profileId === undefined || activePath === null) return;
     let alive = true;
     void (async () => {
-      const result = await learnerOverview(profileId, await loadPublishedDays());
+      const result = await learnerOverview(profileId, await loadPublishedDays(activePath));
       if (alive) setOverview(result);
     })();
     return () => {
       alive = false;
     };
-  }, [profileId]);
+  }, [profileId, activePath]);
 
   const suggested = overview?.days.find((d) => d.dayNumber === overview.suggested);
-  const missions = overview?.progress ? Object.entries(overview.progress.missions) : [];
+  // RF-58: Hoje only suggests and reminds what belongs to the Trilha ativa; a Mission of another Trilha stays kept.
+  const missions = overview?.progress ? Object.entries(overview.progress.missions).filter(([, mark]) => mark.path === activePath) : [];
   const pending = missions.filter(([, mark]) => mark.status === null || mark.status === "nao_deu").sort(([, a], [, b]) => b.day_number - a.day_number)[0];
   const pendingText = pending ? overview?.days.find((d) => d.dayNumber === pending[1].day_number)?.pack?.mission.main.text : undefined;
 

@@ -6,6 +6,7 @@ import { Card } from "@evolum/ui/card";
 import { useEffect, useState } from "react";
 import { uuidv7 } from "../../local/ids";
 import { readProgress, type ProgressCache, type ReviewPlan } from "../../local/profile-db";
+import { liveReviewSources } from "../../local/review-sources";
 import { useActiveProfile } from "../../local/use-active-profile";
 import { ReviewSession } from "../lesson/review-session";
 
@@ -30,7 +31,7 @@ export function Practice() {
   }, [profileId, version]);
 
   if (!profileId || !progress) return null;
-  const competencies = practicableCompetencies(Object.values(progress.competencies)).filter((c) => (progress.review_sources[c.code] ?? []).length > 0);
+  const competencies = practicableCompetencies(Object.values(progress.competencies)).filter((c) => liveReviewSources(progress.review_sources[c.code] ?? []).length > 0);
 
   if (plan) {
     const label = progress.labels[plan.competency] ?? plan.competency;
@@ -55,7 +56,8 @@ export function Practice() {
       <p className="text-lg">Escolha o que quer revisar.</p>
       <ul className="flex flex-col gap-2">
         {competencies.map((competency) => {
-          const sources = progress.review_sources[competency.code] ?? [];
+          // RN-34b: never a new Item from a retired Template version.
+          const sources = liveReviewSources(progress.review_sources[competency.code] ?? []);
           return (
             <li key={competency.code}>
               <Button

@@ -1,6 +1,7 @@
-import type { LessonPack, PackManifest } from "@evolum/content/domain";
+import type { LessonPack, ManifestPath, PackManifest } from "@evolum/content/domain";
 import { rememberPack } from "../local/meta-db";
 import { MANIFEST_URL, PACK_CACHE, packUrl } from "./cache-name";
+import { normalizeManifest } from "./manifest";
 
 /**
  * Packs on the device (RF-30, §7.3). Every request goes without credentials: a pack is the same for everybody and
@@ -38,10 +39,10 @@ export function loadManifest(): Promise<PackManifest | null> {
     const network = await fromNetwork(MANIFEST_URL);
     if (network) {
       await keep(MANIFEST_URL, network.clone());
-      return (await network.json()) as PackManifest;
+      return normalizeManifest(await network.json());
     }
     const cached = await fromCache(MANIFEST_URL);
-    return cached ? ((await cached.json()) as PackManifest) : null;
+    return cached ? normalizeManifest(await cached.json()) : null;
   })().catch(() => null);
   return manifestOnce;
 }
@@ -59,17 +60,34 @@ export async function loadPack(hash: string): Promise<LessonPack | null> {
 }
 
 export interface PublishedDayPack {
+  readonly path: string;
   readonly dayNumber: number;
   readonly hash: string;
   readonly pack: LessonPack | null;
 }
 
-/** Every published Day with its pack (RF-30: the device keeps all of them). Packs it cannot get come as null. */
-export async function loadPublishedDays(): Promise<PublishedDayPack[]> {
+/** A Trilha of the manifest, or null when the device has no manifest or the Trilha is not in it. */
+export async function loadPath(pathCode: string): Promise<ManifestPath | null> {
+  return (await loadManifest())?.paths[pathCode] ?? null;
+}
+
+function daysOf(path: string, entry: ManifestPath): { path: string; dayNumber: number; hash: string }[] {
+  return Object.entries(entry.days)
+    .map(([day, hash]) => ({ path, dayNumber: Number(day), hash }))
+    .sort((a, b) => a.dayNumber - b.dayNumber);
+}
+
+/** Published Days of one Trilha with their packs (RF-30: the device keeps all of them). Packs it cannot get come as null. */
+export async function loadPublishedDays(pathCode: string): Promise<PublishedDayPack[]> {
+  const entry = await loadPath(pathCode);
+  if (!entry) return [];
+  return Promise.all(daysOf(pathCode, entry).map(async (day) => ({ ...day, pack: await loadPack(day.hash) })));
+}
+
+/** Published Days of every Trilha (the Árvore is one per profile and reads all of them, A-5). */
+export async function loadAllPublishedDays(): Promise<PublishedDayPack[]> {
   const manifest = await loadManifest();
   if (!manifest) return [];
-  const days = Object.entries(manifest.days)
-    .map(([day, hash]) => ({ dayNumber: Number(day), hash }))
-    .sort((a, b) => a.dayNumber - b.dayNumber);
+  const days = Object.entries(manifest.paths).flatMap(([path, entry]) => daysOf(path, entry));
   return Promise.all(days.map(async (day) => ({ ...day, pack: await loadPack(day.hash) })));
 }

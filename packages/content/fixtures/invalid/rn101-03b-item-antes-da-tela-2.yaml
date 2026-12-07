@@ -4,7 +4,7 @@
   "description": "tela de Item antes de \"O que perdão não é\"",
   "patches": [
     {
-      "file": "content/days/16.yaml",
+      "file": "content/days/renovar-a-mente/16.yaml",
       "set": {
         "microlesson.screens.0": {
           "id": "d16-s5",

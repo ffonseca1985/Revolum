@@ -8,15 +8,19 @@ import {
   type CompetencyProgress,
   type LessonVariant,
 } from "@evolum/learning/domain";
+import { dayKey } from "../path/days";
 import { localCalendarDay, uuidv7 } from "./ids";
+import { liveReviewSources } from "./review-sources";
 import { committed, request } from "./idb";
 import {
   EMPTY_PROGRESS,
   openProfileDb,
   PROFILE_STORES,
   readProgress,
+  type DayDoneRecord,
   type FirstAnswer,
   type LessonResume,
+  type MissionRecord,
   type MissionStatus,
   type ProgressCache,
   type QueuedEvent,
@@ -37,7 +41,8 @@ const stripInstance = ({ instance: _instance, ...answer }: FirstAnswer) => answe
 export function planReview(progress: ProgressCache, today: string, attemptId: string, exclude: readonly string[]): ReviewPlan | null {
   const due = pickDueCompetency(Object.values(progress.competencies), today, exclude);
   if (!due) return null;
-  const sources = progress.review_sources[due.code] ?? [];
+  // RN-34b: never a new Item from a retired Template version.
+  const sources = liveReviewSources(progress.review_sources[due.code] ?? []);
   if (sources.length === 0) return null;
   // Deterministic pick among the competency's items (generated items differ by seed anyway).
   const source = sources[Number.parseInt(attemptId.replaceAll("-", "").slice(-6), 16) % sources.length];
@@ -49,6 +54,8 @@ export async function startLessonAttempt(profileId: string, pack: LessonPack, co
   const progress = await readProgress(profileId);
   const own = pack.competencies.map((c) => c.code);
   return {
+    key: dayKey(pack.path, pack.day_number),
+    path: pack.path,
     day_number: pack.day_number,
     content_hash: contentHash,
     attempt_id: attemptId,
@@ -121,11 +128,13 @@ export async function completeLesson(profileId: string, pack: LessonPack, resume
   const competencies = { ...progress.competencies };
   for (const answer of answered) applyAnswer(competencies, answer, today, true);
 
+  const key = dayKey(pack.path, pack.day_number);
+  const mission: MissionRecord = progress.missions[pack.mission.code] ?? { path: pack.path, day_number: pack.day_number, status: null, ever_done: null };
   progress = {
     ...progress,
     competencies,
-    lessons: { ...progress.lessons, [pack.day_number]: { variant: resume.variant, done_on: today } },
-    missions: { ...progress.missions, [pack.mission.code]: progress.missions[pack.mission.code] ?? { day_number: pack.day_number, status: null } },
+    lessons: { ...progress.lessons, [key]: { variant: resume.variant, done_on: today, done_at: new Date().toISOString() } },
+    missions: { ...progress.missions, [pack.mission.code]: mission },
   };
   progressStore.put(progress, "progress");
   const event: QueuedEvent = {
@@ -145,7 +154,7 @@ export async function completeLesson(profileId: string, pack: LessonPack, resume
     },
   };
   tx.objectStore(PROFILE_STORES.syncQueue).put(event);
-  tx.objectStore(PROFILE_STORES.resume).delete(pack.day_number);
+  tx.objectStore(PROFILE_STORES.resume).delete(key);
   await committed(tx);
 
   const practiced = [...new Set(answered.flatMap((a) => (a.competency ? [progress.labels[a.competency] ?? a.competency] : [])))];
@@ -188,13 +197,19 @@ export async function completeReview(profileId: string, plan: ReviewPlan, attemp
   return { wasDue };
 }
 
-/** RF-15: Fiz, Tentei or Não deu. Never XP (I48); the queued payload has no text (CA1). */
-export async function markMission(profileId: string, missionCode: string, dayNumber: number, status: MissionStatus): Promise<void> {
+/**
+ * RF-15: Fiz, Tentei or Não deu. Never XP (I48); the queued payload has no text (CA1). `ever_done` keeps the last Fiz
+ * or Tentei: a later Não deu changes the status, never the history (RN-12, I5).
+ */
+export async function markMission(profileId: string, missionCode: string, path: string, dayNumber: number, status: MissionStatus): Promise<void> {
   const db = await openProfileDb(profileId);
   const tx = db.transaction([PROFILE_STORES.progress, PROFILE_STORES.syncQueue], "readwrite");
   const progressStore = tx.objectStore(PROFILE_STORES.progress);
   const progress = { ...EMPTY_PROGRESS, ...((await request(progressStore.get("progress"))) as ProgressCache | undefined) };
-  progressStore.put({ ...progress, missions: { ...progress.missions, [missionCode]: { day_number: dayNumber, status } } }, "progress");
+  const before = progress.missions[missionCode];
+  const ever_done = status === "nao_deu" ? (before?.ever_done ?? null) : status;
+  const mission: MissionRecord = { path, day_number: dayNumber, status, ever_done };
+  progressStore.put({ ...progress, missions: { ...progress.missions, [missionCode]: mission } }, "progress");
   const id = uuidv7();
   const event: QueuedEvent = { client_event_id: id, type: "mission_status", payload: { mission_code: missionCode, status, client_event_id: id, occurred_at: new Date().toISOString() } };
   tx.objectStore(PROFILE_STORES.syncQueue).put(event);
@@ -202,9 +217,10 @@ export async function markMission(profileId: string, missionCode: string, dayNum
 }
 
 /** RN-27: a Day of pause is done when the person taps "Seguir". Device only: no attempt, no XP. */
-export async function markRestDayDone(profileId: string, dayNumber: number): Promise<void> {
+export async function markRestDayDone(profileId: string, path: string, dayNumber: number): Promise<void> {
   const db = await openProfileDb(profileId);
   const tx = db.transaction(PROFILE_STORES.daysDone, "readwrite");
-  tx.objectStore(PROFILE_STORES.daysDone).put({ day_number: dayNumber, done_on: localCalendarDay() });
+  const record: DayDoneRecord = { key: dayKey(path, dayNumber), path, day_number: dayNumber, done_on: localCalendarDay(), done_at: new Date().toISOString() };
+  tx.objectStore(PROFILE_STORES.daysDone).put(record);
   await committed(tx);
 }

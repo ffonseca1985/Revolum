@@ -4,7 +4,7 @@
   "description": "campo de texto livre fora da lista permitida",
   "patches": [
     {
-      "file": "content/days/03.yaml",
+      "file": "content/days/renovar-a-mente/03.yaml",
       "set": {
         "microlesson.screens.2": {
           "id": "d03-s9",

@@ -27,7 +27,7 @@ test("J5 ready-when: offline, Tentei on the Day 1 mission grows a root that stay
   await declareAndSkipOnboarding(page);
   await page.getByRole("button", { name: "Começar a lição" }).click();
   await playUntilEnd(page);
-  await page.getByRole("button", { name: "Continuar" }).click();
+  await page.getByRole("button", { name: "Ver a missão" }).click();
   await expect(page.getByRole("heading", { name: "Missão do Dia" })).toBeVisible();
   await page.getByRole("button", { name: "Tentei" }).click();
   // The mark is written on the device before leaving the screen.

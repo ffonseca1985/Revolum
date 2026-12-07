@@ -1,0 +1,14 @@
+# Fixture de teste (J3). JSON é YAML válido.
+{
+  "rule": "RF-36",
+  "description": "Dia cuja Trilha não é a da pasta",
+  "message": "outra-trilha",
+  "patches": [
+    {
+      "file": "content/days/renovar-a-mente/03.yaml",
+      "set": {
+        "path": "outra-trilha"
+      }
+    }
+  ]
+}

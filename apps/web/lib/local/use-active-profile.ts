@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { getActiveProfile, type DeviceProfile } from "./meta-db";
+import { DEFAULT_PATH } from "../path/days";
 import { readPrefs, type Prefs } from "./profile-db";
 
 export type ActiveProfile =
@@ -27,4 +28,13 @@ export function useActiveProfile(): ActiveProfile & { reload: () => void } {
   }, [version]);
 
   return { ...state, reload };
+}
+
+/**
+ * The Trilha ativa (RF-58), or null while the profile loads. A Visitor without profile is in the default Trilha
+ * (RF-02 CA4). State of the device, never part of a URL (RN-111).
+ */
+export function activePathOf(active: ActiveProfile): string | null {
+  if (active.status !== "ready") return null;
+  return active.prefs?.active_path ?? DEFAULT_PATH;
 }

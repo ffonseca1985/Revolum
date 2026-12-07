@@ -9,8 +9,9 @@ import { markRestDayDone, planReview, type LessonOutcome } from "../../local/att
 import { localCalendarDay, uuidv7 } from "../../local/ids";
 import { requestPersistentStorageOnce } from "../../local/meta-db";
 import { readDaysDone, readProgress, readResume, type LessonResume, type ReviewPlan } from "../../local/profile-db";
-import { useActiveProfile } from "../../local/use-active-profile";
-import { loadManifest, loadPack } from "../../packs/pack-client";
+import { activePathOf, useActiveProfile } from "../../local/use-active-profile";
+import { loadPack, loadPath } from "../../packs/pack-client";
+import { dayKey } from "../../path/days";
 import { LessonEnd } from "../lesson/lesson-end";
 import { LessonPlayer } from "../lesson/lesson-player";
 import { ReviewSession } from "../lesson/review-session";
@@ -23,6 +24,7 @@ import { isStory, StoryView } from "./story-view";
 type Loaded =
   | { readonly kind: "loading" }
   | { readonly kind: "soon" }
+  | { readonly kind: "beyond"; readonly dayCount: number }
   | { readonly kind: "pack"; readonly pack: LessonPack; readonly hash: string; readonly resume: LessonResume | undefined; readonly done: boolean };
 
 /**
@@ -45,9 +47,20 @@ function SoonCard() {
   );
 }
 
+/** MJ-3: `/day/[n]` above the day_count of the Trilha ativa. Answers 200, like every static Day route. */
+function BeyondCard({ dayCount }: { dayCount: number }) {
+  return (
+    <Card title={`Este caminho tem ${dayCount} Paradas.`}>
+      <Link href="/learn" className="text-lg text-primary underline underline-offset-4">
+        Ver Aprender
+      </Link>
+    </Card>
+  );
+}
+
 /**
- * Screen of one Day (`/day/[n]`). Looks the Day up in the manifest kept on the device; without a pack it shows
- * "Em breve" (RF-09 CA2, CA3). With a pack: 18+ declaration (RF-04) and onboarding screen 1 (RF-03) the first time,
+ * Screen of one Day (`/day/[n]`) of the Trilha ativa, which is state of the profile and never part of the URL
+ * (RN-111). Looks the Day up in the manifest kept on the device; without a pack it shows "Em breve" (RF-09 CA2, CA3). With a pack: 18+ declaration (RF-04) and onboarding screen 1 (RF-03) the first time,
  * then the lesson player (RF-10 to RF-13) and the Fim natural (RF-54) or the Day of pause (RN-27), the Mission (RF-15) and the optional block.
  */
 export function DayScreen({ day }: { day: number }) {
@@ -57,16 +70,22 @@ export function DayScreen({ day }: { day: number }) {
   const [phase, setPhase] = useState<Phase>({ kind: "core" });
   const [again, setAgain] = useState(false);
   const prefs = active.status === "ready" ? active.prefs : null;
+  const activePath = activePathOf(active);
 
   useEffect(() => {
     if (prefs) applyFontSize(prefs.font_size);
   }, [prefs]);
 
   useEffect(() => {
+    if (activePath === null) return;
     let alive = true;
     void (async () => {
-      const manifest = await loadManifest();
-      const hash = manifest?.days[String(day)];
+      const path = await loadPath(activePath);
+      if (path && day > path.day_count) {
+        if (alive) setLoaded({ kind: "beyond", dayCount: path.day_count });
+        return;
+      }
+      const hash = path?.days[String(day)];
       const pack = hash ? await loadPack(hash) : null;
       if (!hash || !pack) {
         if (alive) setLoaded({ kind: "soon" });
@@ -75,15 +94,16 @@ export function DayScreen({ day }: { day: number }) {
       let resume: LessonResume | undefined;
       let done = false;
       if (profileId) {
-        resume = await readResume(profileId, day);
-        done = pack.kind === "rest" ? (await readDaysDone(profileId)).includes(day) : String(day) in (await readProgress(profileId)).lessons;
+        const key = dayKey(pack.path, day);
+        resume = await readResume(profileId, pack.path, day);
+        done = pack.kind === "rest" ? (await readDaysDone(profileId)).includes(key) : key in (await readProgress(profileId)).lessons;
       }
       if (alive) setLoaded({ kind: "pack", pack, hash, resume, done });
     })();
     return () => {
       alive = false;
     };
-  }, [day, profileId]);
+  }, [day, profileId, activePath]);
 
   const header = (title?: string) => (
     <div className="flex flex-col gap-1">
@@ -93,6 +113,14 @@ export function DayScreen({ day }: { day: number }) {
   );
 
   if (loaded.kind === "loading" || active.status === "loading") return header();
+  if (loaded.kind === "beyond") {
+    return (
+      <div className="flex flex-col gap-5">
+        {header()}
+        <BeyondCard dayCount={loaded.dayCount} />
+      </div>
+    );
+  }
   // The forgiveness Day needs the Protocolo P screens (E11): until then it is not played here.
   if (loaded.kind === "soon" || loaded.pack.sensitive_topic || loaded.pack.lesson?.safety_gate) {
     return (
@@ -127,7 +155,7 @@ export function DayScreen({ day }: { day: number }) {
     case "rest_review":
       return wrap(<ReviewSession profileId={profile.profile_id} plan={phase.plan} label={phase.label} onDone={afterCore} />);
     case "mission":
-      return wrap(<MissionView profileId={profile.profile_id} dayNumber={day} mission={pack.mission} onNext={afterMission} />);
+      return wrap(<MissionView profileId={profile.profile_id} path={pack.path} dayNumber={day} mission={pack.mission} onNext={afterMission} />);
     case "optional":
       return isStory(pack.optional_block) ? wrap(<StoryView story={pack.optional_block} onDone={() => setPhase(afterOptional())} />) : null;
     case "onboarding":
@@ -175,7 +203,7 @@ export function DayScreen({ day }: { day: number }) {
       <RestDay
         pack={pack}
         onFollow={async () => {
-          await markRestDayDone(profile.profile_id, day);
+          await markRestDayDone(profile.profile_id, pack.path, day);
           const progress = await readProgress(profile.profile_id);
           const plan = planReview(progress, localCalendarDay(), uuidv7(), []);
           setPhase(plan ? { kind: "rest_review", plan, label: progress.labels[plan.competency] ?? plan.competency } : { kind: "mission" });

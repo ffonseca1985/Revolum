@@ -1,0 +1,17 @@
+# Fixture de teste (J3). JSON é YAML válido.
+{
+  "rule": "RN-115",
+  "description": "Trechos que repetem um Dia",
+  "message": "repetem",
+  "patches": [
+    {
+      "file": "content/paths/renovar-a-mente.yaml",
+      "set": {
+        "segments.1.days": [
+          8,
+          15
+        ]
+      }
+    }
+  ]
+}

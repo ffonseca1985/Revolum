@@ -3,9 +3,9 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { learnerOverview, type DayOverview } from "../../local/day-states";
-import { useActiveProfile } from "../../local/use-active-profile";
-import { loadPublishedDays } from "../../packs/pack-client";
-import { dayHref, PATH_DAYS } from "../../path/days";
+import { activePathOf, useActiveProfile } from "../../local/use-active-profile";
+import { loadPath, loadPublishedDays } from "../../packs/pack-client";
+import { dayHref } from "../../path/days";
 
 const AXES: Record<string, string> = {
   M: "Mente e números",
@@ -18,27 +18,46 @@ const AXES: Record<string, string> = {
 
 const STATE_LABEL = { not_started: "Não iniciado", in_progress: "Em andamento", done: "Concluído" } as const;
 
-/** Aprender (RF-09): every Day in order, with title, axes and state. Every Day opens (I1). */
+interface ActiveTrilha {
+  readonly title: string;
+  readonly dayNumbers: readonly number[];
+  readonly days: readonly DayOverview[];
+}
+
+/**
+ * Aprender (RF-09): every Day of the Trilha ativa in order, with title, axes and state. Every Day opens (I1). The
+ * Trilha comes from the profile (RN-111) and its Days from the manifest; until J6 this list is the whole tab.
+ */
 export function LearnList() {
   const active = useActiveProfile();
   const profileId = active.status === "ready" ? (active.profile?.profile_id ?? null) : undefined;
-  const [days, setDays] = useState<readonly DayOverview[]>([]);
+  const activePath = activePathOf(active);
+  const [trilha, setTrilha] = useState<ActiveTrilha | null>(null);
 
   useEffect(() => {
-    if (profileId === undefined) return;
+    if (profileId === undefined || activePath === null) return;
     let alive = true;
     void (async () => {
-      const overview = await learnerOverview(profileId, await loadPublishedDays());
-      if (alive) setDays(overview.days);
+      const [path, published] = await Promise.all([loadPath(activePath), loadPublishedDays(activePath)]);
+      const overview = await learnerOverview(profileId, published);
+      const dayNumbers = Array.from({ length: path?.day_count ?? 0 }, (_, index) => index + 1);
+      if (alive) setTrilha({ title: path?.title ?? "", dayNumbers, days: overview.days });
     })();
     return () => {
       alive = false;
     };
-  }, [profileId]);
+  }, [profileId, activePath]);
 
+  if (trilha === null) return null;
+  if (trilha.dayNumbers.length === 0) {
+    return <p className="text-lg">Os Dias aparecem aqui quando o app se conectar pela primeira vez.</p>;
+  }
+  const days = trilha.days;
   return (
-    <ol className="flex flex-col gap-2">
-      {PATH_DAYS.map((day) => {
+    <>
+      {trilha.title ? <p className="text-lg">Trilha {trilha.title}. Todos os Dias abrem, na ordem que você quiser.</p> : null}
+      <ol className="flex flex-col gap-2">
+      {trilha.dayNumbers.map((day) => {
         const published = days.find((d) => d.dayNumber === day && d.pack);
         const pack = published?.pack;
         // R2-I2: a Day with a warning never looks pending.
@@ -62,6 +81,7 @@ export function LearnList() {
           </li>
         );
       })}
-    </ol>
+      </ol>
+    </>
   );
 }

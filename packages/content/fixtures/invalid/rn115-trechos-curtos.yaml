@@ -1,0 +1,14 @@
+# Fixture de teste (J3). JSON é YAML válido.
+{
+  "rule": "RN-115",
+  "description": "Trechos que não chegam ao fim da Trilha",
+  "message": "cobrem os Dias 1 a 15",
+  "patches": [
+    {
+      "file": "content/paths/renovar-a-mente.yaml",
+      "unset": [
+        "segments.2"
+      ]
+    }
+  ]
+}

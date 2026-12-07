@@ -5,7 +5,7 @@ import type { ImportPlan, LessonVersionImport } from "../domain/index.ts";
  * the persistence stage (E2); until it exists, the script runs as a dry run.
  */
 export interface ContentImportStore {
-  upsertPath(path: ImportPlan["path"]): Promise<void>;
+  upsertPath(path: ImportPlan["paths"][number]): Promise<void>;
   /** Inserts new competencies and refreshes `reviewable` (RN-29). */
   upsertCompetencies(competencies: ImportPlan["competencies"]): Promise<void>;
   /** Inserts template versions not yet stored. A stored version is never updated (RN-34a). */

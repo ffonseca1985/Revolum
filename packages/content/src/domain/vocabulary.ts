@@ -12,6 +12,16 @@ export const AXES = ["M", "$", "E", "C", "A", "D"] as const;
 export const ITEM_TYPES = ["numeric", "choice", "true_false_reason", "sequence"] as const;
 export const ASSESSMENT_ROLES = ["none", "pre", "post"] as const;
 export const CONTENT_STATUSES = ["draft", "published"] as const;
+/** Faixa etária (glossary of Revisão 3). A Trilha lists the bands it serves in `audience`. */
+export const AGE_BANDS = ["child_6_9", "child_10_12", "teen_13_17", "adult"] as const;
+export type AgeBand = (typeof AGE_BANDS)[number];
+/**
+ * Highest `day_count` a Trilha may have, and the last static route `/day/[n]` (RF-09, MJ-3). apps/web keeps a copy
+ * in lib/path/days.ts, tested equal, so the client bundle does not import this package.
+ */
+export const MAX_DAY_NUMBER = 30;
+/** The Trilha every adult Visitor starts in (RF-02 CA4) and the one the v1 device data belongs to (RN-112). */
+export const DEFAULT_PATH_CODE = "renovar-a-mente";
 /** RN-136: Nm is N− (below N0). */
 export const TEMPLATE_LEVELS = ["Nm", "N0", "N1", "N2", "N3", "N4", "N5", "N6"] as const;
 

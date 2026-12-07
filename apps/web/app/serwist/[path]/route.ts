@@ -1,7 +1,7 @@
 import { spawnSync } from "node:child_process";
 import { randomUUID } from "node:crypto";
 import { createSerwistRoute } from "@serwist/turbopack";
-import { PATH_DAYS, dayHref } from "../../../lib/path/days";
+import { DAY_ROUTES, dayHref } from "../../../lib/path/days";
 
 /*
  * Builds and serves the service worker (`/serwist/sw.js`) at build time, with Serwist's Turbopack
@@ -12,7 +12,7 @@ import { PATH_DAYS, dayHref } from "../../../lib/path/days";
 const revision = spawnSync("git", ["rev-parse", "HEAD"], { encoding: "utf-8" }).stdout?.trim() || randomUUID();
 
 /** App shell pages precached on install, so they open offline (I10, RF-01 CA1, RF-30, RN-60). */
-const SHELL_PAGES = ["/", "/today", "/learn", "/tree", "/me", "/offline", ...PATH_DAYS.map(dayHref)];
+const SHELL_PAGES = ["/", "/today", "/learn", "/tree", "/me", "/offline", ...DAY_ROUTES.map(dayHref)];
 
 export const { dynamic, dynamicParams, revalidate, generateStaticParams, GET } = createSerwistRoute({
   swSrc: "sw.ts",

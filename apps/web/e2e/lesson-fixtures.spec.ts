@@ -37,7 +37,7 @@ test("RN-27: Day 7 is done with Seguir, and Hoje then suggests Day 8", async ({ 
   await expect(page.getByText("Hoje é dia de pausa.")).toBeVisible();
   await page.getByRole("button", { name: "Seguir" }).click();
   await expect(page.getByRole("heading", { name: "Missão do Dia" })).toBeVisible();
-  expect(await readProfileStore(page, "days_done")).toMatchObject([{ day_number: 7 }]);
+  expect(await readProfileStore(page, "days_done")).toMatchObject([{ key: "renovar-a-mente:7", day_number: 7, done_at: expect.stringMatching(/T/) }]);
   // No attempt (RN-27).
   expect(await readProfileStore(page, "sync_queue")).toEqual([]);
   await page.goto("/today");

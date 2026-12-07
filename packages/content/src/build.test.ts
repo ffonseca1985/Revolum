@@ -4,6 +4,7 @@ import { importContent } from "./application/index.ts";
 import { evaluateReviewApprovals, type PullRequestReview } from "./domain/approvals.ts";
 import { checkContent } from "./domain/check.ts";
 import { blockHash, canonicalJson, hashOf, sha256Hex } from "./domain/hash.ts";
+import { planImport } from "./domain/import-plan.ts";
 import { buildPacks } from "./domain/pack.ts";
 import type { Reviewer } from "./domain/schemas.ts";
 import type { ContentImportStore } from "./ports/index.ts";
@@ -35,7 +36,9 @@ describe("content:build (RF-37)", () => {
   it("production never publishes drafts: the repository (all draft) yields no pack", () => {
     const { packs, manifest } = build(repoTree(), false);
     expect(packs).toEqual([]);
-    expect(manifest.days).toEqual({});
+    // The Trilha is listed even without a published Day: the device shows "Em breve" for each of its Days.
+    expect(manifest.paths["renovar-a-mente"]?.days).toEqual({});
+    expect(manifest.paths["renovar-a-mente"]?.day_count).toBe(21);
     expect(manifest.draft).toBe(false);
   });
 
@@ -44,7 +47,8 @@ describe("content:build (RF-37)", () => {
     expect(packs.map((p) => p.pack.day_number)).toEqual([1]);
     expect(packs[0]!.pack.draft).toBe(true);
     expect(manifest.draft).toBe(true);
-    expect(manifest.days["1"]).toBe(packs[0]!.content_hash);
+    expect(manifest.paths["renovar-a-mente"]?.days["1"]).toBe(packs[0]!.content_hash);
+    expect(packs[0]!.pack.format).toBe(2);
   });
 
   it("production builds signed published Days, with the faith block always inside the pack (I11)", () => {
@@ -84,6 +88,63 @@ describe("content:build (RF-37)", () => {
   });
 });
 
+describe("multi-Trilha (J3)", () => {
+  /** Base fixtures plus a second synthetic Trilha whose Day 1 is a copy of the first one's, in its own folder. */
+  function twoPaths(): Tree {
+    const repo = repoTree();
+    const first = repo.get("content/paths/renovar-a-mente.yaml") as Record<string, unknown>;
+    const day1 = repo.get("content/days/renovar-a-mente/01.yaml") as Record<string, unknown>;
+    // Added before signing, so the synthetic Reviewers sign the copy too.
+    return fixtureTree({
+      files: {
+        "content/paths/segunda-trilha.yaml": { ...first, code: "segunda-trilha", title: "Segunda Trilha", day_count: 5, segments: [{ id: "unico", title: "Único trecho", days: [1, 5] }] },
+        "content/days/segunda-trilha/01.yaml": { ...day1, path: "segunda-trilha" },
+      },
+    });
+  }
+
+  it("two Trilhas, each with a Day 1: no collision in the packs nor in the manifest", () => {
+    const tree = twoPaths();
+    expect(runTree(tree).issues.filter((i) => i.level === "error").map((i) => `${i.file}: ${i.message}`)).toEqual([]);
+    const { packs, manifest } = build(tree, false);
+    const day1 = packs.filter((p) => p.pack.day_number === 1);
+    expect(day1.map((p) => p.pack.path).sort()).toEqual(["renovar-a-mente", "segunda-trilha"]);
+    expect(new Set(day1.map((p) => p.content_hash)).size).toBe(2);
+    expect(Object.keys(manifest.paths)).toEqual(["renovar-a-mente", "segunda-trilha"]);
+    expect(manifest.paths["segunda-trilha"]?.days).toEqual({ "1": day1.find((p) => p.pack.path === "segunda-trilha")!.content_hash });
+    expect(manifest.paths["renovar-a-mente"]?.days["1"]).toBe(day1.find((p) => p.pack.path === "renovar-a-mente")!.content_hash);
+    expect(manifest.paths["segunda-trilha"]?.segments).toEqual([{ id: "unico", title: "Único trecho", days: [1, 5], boss_day: null, treasure: null }]);
+  });
+
+  it("RN-113: one manifest, the same for every device; the build takes no profile, preference or age", () => {
+    // buildPacks(model, options): options are includeDraft and forgivenessEnabled, both build-wide.
+    expect(buildPacks.length).toBe(2);
+    expect(build(twoPaths(), false).manifest).toEqual(build(twoPaths(), false).manifest);
+    expect(build(twoPaths(), false).manifest).not.toHaveProperty("path");
+  });
+
+  it("the import writes every Trilha, with code and title only (§8.1)", () => {
+    const plan = planImport(runTree(twoPaths()).model, { includeDraft: false, forgivenessEnabled: false });
+    expect(plan.paths).toEqual([
+      { code: "renovar-a-mente", title: "Renovar a Mente" },
+      { code: "segunda-trilha", title: "Segunda Trilha" },
+    ]);
+    expect(
+      plan.lessons
+        .filter((l) => l.day_number === 1)
+        .map((l) => l.path_code)
+        .sort(),
+    ).toEqual(["renovar-a-mente", "segunda-trilha"]);
+  });
+
+  it("a Day beyond the day_count of its Trilha fails (RF-36)", () => {
+    const tree = twoPaths();
+    const day = structuredClone(tree.get("content/days/renovar-a-mente/03.yaml")) as Record<string, unknown>;
+    tree.set("content/days/segunda-trilha/09.yaml", { ...day, path: "segunda-trilha", day_number: 9 });
+    expect(runTree(tree).issues.some((i) => i.rule === "RF-36" && /tem 5 Dias/.test(i.message))).toBe(true);
+  });
+});
+
 /** Every key name found anywhere in the value (used as a JSON.stringify allow-list to reorder keys). */
 function flatKeys(value: unknown, out: Record<string, true> = {}): Record<string, true> {
   if (Array.isArray(value)) value.forEach((v) => flatKeys(v, out));
@@ -103,7 +164,7 @@ describe("review-approvals (RN-59, RN-54)", () => {
     { github: "rev-jud", name: "Revisor JUD", domains: ["jewish"] },
     { github: "rev-old", name: "Revisor antigo", domains: ["mental_health"], revoked_at: "2026-11-01" },
   ] as Reviewer[];
-  const block = { file: "content/days/12.yaml", block_hash: "a".repeat(64), review_domains: ["biblical_evangelical", "mental_health", "jewish"] };
+  const block = { file: "content/days/renovar-a-mente/12.yaml", block_hash: "a".repeat(64), review_domains: ["biblical_evangelical", "mental_health", "jewish"] };
   const review = (login: string, state: PullRequestReview["state"], minute: number): PullRequestReview => ({
     login,
     state,

@@ -4,7 +4,7 @@
   "description": "campo de texto livre fora da carta",
   "patches": [
     {
-      "file": "content/days/16.yaml",
+      "file": "content/days/renovar-a-mente/16.yaml",
       "set": {
         "microlesson.screens.4": {
           "id": "d16-s7",

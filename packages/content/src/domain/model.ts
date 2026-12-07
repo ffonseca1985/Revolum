@@ -32,6 +32,7 @@ import {
   type Flags,
   type JewishBlock,
   type Mission,
+  type Path,
   type Practice,
   type ReviewConfig,
   type Reviewer,
@@ -76,7 +77,8 @@ export interface ContentModel {
   readonly sources: Map<string, Source>;
   readonly competencies: Map<string, Competency>;
   readonly approvals: Approvals[];
-  readonly path?: Located<z.infer<typeof pathSchema>>;
+  /** Trilhas by code (content/paths/<code>.yaml). */
+  readonly paths: Map<string, Located<Path>>;
   readonly books?: Books | undefined;
   readonly reviewers: Reviewer[];
   readonly topics: Set<string>;
@@ -91,6 +93,10 @@ export interface ContentModel {
 
 export const optionalBlockKey = (kind: OptionalBlockKind, id: string) => `${kind}:${id}`;
 export const templateKey = (code: string, version: number) => `${code}@${version}`;
+/** Key of a Day of a Trilha, the same on the device (RN-112) and in the economy subject id: "{path_code}:{day_number}". */
+export const dayKey = (pathCode: string, dayNumber: number) => `${pathCode}:${dayNumber}`;
+/** Folder of a Day file: content/days/<path_code>/NN.yaml. */
+export const dayFolder = (file: string) => file.split("/")[2] ?? "";
 
 const SINGLETONS = {
   "content/sources/books.yaml": "books",
@@ -134,6 +140,7 @@ export function loadModel(files: readonly ParsedFile[], issues: Issue[]): Conten
     sources: new Map<string, Source>(),
     competencies: new Map<string, Competency>(),
     approvals: [] as Approvals[],
+    paths: new Map<string, Located<Path>>(),
     reviewers: [] as Reviewer[],
     topics: new Set<string>(),
   } as {
@@ -177,6 +184,8 @@ export function loadModel(files: readonly ParsedFile[], issues: Issue[]): Conten
         if (meta) model.templates.set(templateKey(meta.code, meta.version), { file: path, value: meta });
       });
     } else if (dir === "content/days") {
+      issues.push(error(path, "RF-36", "Dia fora da pasta da Trilha: use content/days/<código da Trilha>/NN.yaml"));
+    } else if (/^content\/days\/[^/]+$/.test(dir)) {
       const day = validate(daySchema, path, data, issues);
       if (day) model.days.push({ file: path, value: day });
     } else if (dir === "content/missions") {
@@ -194,7 +203,10 @@ export function loadModel(files: readonly ParsedFile[], issues: Issue[]): Conten
       if (circle) model.circles.set(circle.id, { file: path, value: circle });
     } else if (dir === "content/paths") {
       const value = validate(pathSchema, path, data, issues);
-      if (value) model.path = { file: path, value };
+      if (value) {
+        if (model.paths.has(value.code)) issues.push(error(path, "RF-36", `código de Trilha repetido: ${value.code}`, "code"));
+        model.paths.set(value.code, { file: path, value });
+      }
     } else if (dir === "content/sources") {
       const source = validate(sourceSchema, path, data, issues);
       if (source) model.sources.set(source.code, source);
@@ -209,6 +221,6 @@ export function loadModel(files: readonly ParsedFile[], issues: Issue[]): Conten
   for (const [path, name] of Object.entries(SINGLETONS)) {
     if (!files.some((file) => file.path === path)) issues.push(error(path, "RF-36", `arquivo obrigatório ausente (${name})`));
   }
-  if (!model.path) issues.push(error("content/paths", "RF-36", "falta a Trilha (content/paths/*.yaml)"));
+  if (model.paths.size === 0) issues.push(error("content/paths", "RF-36", "falta a Trilha (content/paths/*.yaml)"));
   return model;
 }

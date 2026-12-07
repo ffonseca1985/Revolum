@@ -1,0 +1,15 @@
+# Fixture de teste (J3). JSON é YAML válido.
+{
+  "rule": "RN-115",
+  "description": "boss_day que não é o último Dia do Trecho",
+  "message": "último Dia do Trecho",
+  "patches": [
+    {
+      "file": "content/paths/renovar-a-mente.yaml",
+      "set": {
+        "segments.0.boss_day": 5,
+        "segments.0.treasure": "como-ler-uma-promocao"
+      }
+    }
+  ]
+}

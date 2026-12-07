@@ -5,12 +5,14 @@ import { dedupeSchemaIssues, type Issue } from "./issues.ts";
 import { loadModel, optionalBlockKey, type ContentModel, type ParsedFile, type UiSourceFile } from "./model.ts";
 import {
   dayLinkIssues,
+  difficultyLevelIssues,
   freeTextIssues,
   gateIssues,
   keyVersePresenceIssues,
   lessonIssues,
   missionIssues,
   noCostVariantIssues,
+  pathIssues,
   promiseIssues,
   referenceIssues,
   storyIssues,
@@ -52,7 +54,7 @@ export function checkContent(input: CheckInput): CheckResult {
     ...sefirotLinkIssues(input.files),
     ...noCostVariantIssues(input.files),
     ...keyVersePresenceIssues(input.files),
-    ...freeTextIssues(input.files),
+    ...freeTextIssues(input.files, model),
     ...referenceIssues(input.files, model),
     ...jewishReferenceIssues(input.files, model),
   );
@@ -61,7 +63,7 @@ export function checkContent(input: CheckInput): CheckResult {
     issues.push(...domainIssues(file, value, kind, config), ...signatureIssues(file, value, reviewers), ...topicIssues(file, value.topics, model));
   };
 
-  issues.push(...dayLinkIssues(model));
+  issues.push(...pathIssues(model), ...dayLinkIssues(model), ...difficultyLevelIssues(model));
   for (const day of model.days) {
     block(day.file, day.value, "day");
     if (day.value.kind !== "lesson") continue;

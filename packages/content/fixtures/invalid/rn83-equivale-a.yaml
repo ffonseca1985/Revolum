@@ -4,7 +4,7 @@
   "description": "sefirot_link com equivale_a",
   "patches": [
     {
-      "file": "content/days/12.yaml",
+      "file": "content/days/renovar-a-mente/12.yaml",
       "set": {
         "sefirot_link.relation": "equivale_a"
       }

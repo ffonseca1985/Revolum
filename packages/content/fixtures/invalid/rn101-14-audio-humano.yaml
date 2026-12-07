@@ -4,7 +4,7 @@
   "description": "áudio humano no Dia de perdão",
   "patches": [
     {
-      "file": "content/days/16.yaml",
+      "file": "content/days/renovar-a-mente/16.yaml",
       "set": {
         "microlesson.screens.1.audio": "1.mp3"
       }

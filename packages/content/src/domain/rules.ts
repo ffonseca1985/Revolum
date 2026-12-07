@@ -1,9 +1,9 @@
 import { getTemplate, isRetired } from "@evolum/items";
 import { error, warning, type Issue } from "./issues.ts";
-import { optionalBlockKey, templateKey, type ContentModel, type Located, type ParsedFile } from "./model.ts";
+import { dayFolder, dayKey, optionalBlockKey, templateKey, type ContentModel, type Located, type ParsedFile } from "./model.ts";
 import { anyCovers, collectReferences, covers, overlaps, ref, versesOf } from "./references.ts";
 import type { Day, LessonDay, Mission, Reference, Story } from "./schemas.ts";
-import { CHECKLIST_TOPICS, EDITORIAL_CHECKLIST_KEYS, FORGIVENESS_TOPIC, MIRACLE_TOPICS } from "./vocabulary.ts";
+import { CHECKLIST_TOPICS, EDITORIAL_CHECKLIST_KEYS, FORGIVENESS_TOPIC, MIRACLE_TOPICS, TEMPLATE_LEVELS } from "./vocabulary.ts";
 
 /** RN-50: promise texts that are read and discussed, never as "Deus promete isso a você". */
 const PROMISE_TEXTS = ["GEN 50:20", "JOS 1:9", "JDG 6:12", "1SA 1:17", "RUT 2:12", "JER 29:11", "PHP 4:13", "2KI 4:1-7", "2KI 20:6", "JOB 42:10", "MAL 3:10"].map(ref);
@@ -197,14 +197,21 @@ export function storyIssues(file: string, story: Story, model: ContentModel): Is
   return issues;
 }
 
+/** True when every Faixa of the Trilha is adult: no minor band in `audience`. */
+const isAdultPath = (model: ContentModel, code: unknown) => {
+  const audience = typeof code === "string" ? model.paths.get(code)?.value.audience : undefined;
+  return audience !== undefined && audience.every((band) => band === "adult");
+};
+
 /**
- * RN-63 / I12: free-text fields only from the allowed list, each in its place: the open answer only on Day 1,
- * Fechar o dia only in close-day blocks, the unsent letter only in an unsent_only mission.
+ * RN-63 / I12: free-text fields only from the allowed list, each in its place: the open answer only on Day 1 of an
+ * adult Trilha (a content rule, not a file path: J3), Fechar o dia only in close-day blocks, the unsent letter only
+ * in an unsent_only mission.
  */
-export function freeTextIssues(files: readonly ParsedFile[]): Issue[] {
+export function freeTextIssues(files: readonly ParsedFile[], model: ContentModel): Issue[] {
   const issues: Issue[] = [];
   const allowedIn: Record<string, (path: string, root: Record<string, unknown>) => boolean> = {
-    day1_open_answer: (path) => path === "content/days/01.yaml",
+    day1_open_answer: (path, root) => path.startsWith("content/days/") && root.day_number === 1 && isAdultPath(model, root.path),
     close_day: (path) => path.startsWith("content/close-day/"),
     unsent_letter: (path, root) => path.startsWith("content/missions/") && root.unsent_only === true,
   };
@@ -228,15 +235,18 @@ export function freeTextIssues(files: readonly ParsedFile[]): Issue[] {
   return issues;
 }
 
-/** Cross references of a Day: path, mission, optional block, circle; one file per Day number. */
+/** Cross references of a Day: Trilha and its folder, mission, optional block, circle; one file per Day of a Trilha. */
 export function dayLinkIssues(model: ContentModel): Issue[] {
   const issues: Issue[] = [];
-  const byNumber = new Map<number, Located<Day>[]>();
+  const byKey = new Map<string, Located<Day>[]>();
   for (const day of model.days) {
     const { file, value } = day;
-    byNumber.set(value.day_number, [...(byNumber.get(value.day_number) ?? []), day]);
-    if (model.path && value.path !== model.path.value.code) issues.push(error(file, "RF-36", `Trilha desconhecida: ${value.path}`, "path"));
-    if (model.path && value.day_number > model.path.value.day_count) issues.push(error(file, "RF-36", `a Trilha tem ${model.path.value.day_count} Dias`, "day_number"));
+    const key = dayKey(value.path, value.day_number);
+    byKey.set(key, [...(byKey.get(key) ?? []), day]);
+    const path = model.paths.get(value.path)?.value;
+    if (!path) issues.push(error(file, "RF-36", `Trilha desconhecida: ${value.path} (content/paths/)`, "path"));
+    else if (value.day_number > path.day_count) issues.push(error(file, "RF-36", `a Trilha ${path.code} tem ${path.day_count} Dias`, "day_number"));
+    if (dayFolder(file) !== value.path) issues.push(error(file, "RF-36", `o Dia é da Trilha ${value.path}: o arquivo fica em content/days/${value.path}/`, "path"));
     const mission = model.missions.get(value.mission);
     if (!mission) issues.push(error(file, "RN-39", `Missão não encontrada: ${value.mission} (content/missions/)`, "mission"));
     else if (mission.value.day_number !== value.day_number) issues.push(error(file, "RN-39", `a Missão ${value.mission} é do Dia ${mission.value.day_number}`, "mission"));
@@ -245,15 +255,62 @@ export function dayLinkIssues(model: ContentModel): Issue[] {
     }
     if (value.kind === "rest" && value.circle && !model.circles.has(value.circle)) issues.push(error(file, "RF-36", `Círculo não encontrado: ${value.circle}`, "circle"));
   }
-  for (const [number, days] of byNumber) {
+  for (const days of byKey.values()) {
     const substitutes = days.filter((d) => d.value.forgiveness_substitute);
     const regular = days.filter((d) => !d.value.forgiveness_substitute);
     const pairOk = days.length === 2 && substitutes.length === 1 && regular[0]?.value.topics.includes(FORGIVENESS_TOPIC);
-    if (days.length > 1 && !pairOk) issues.push(error(days[1]!.file, "RF-36", `há mais de um arquivo para o Dia ${number} (só a Lição de perdão tem substituto, RN-105)`, "day_number"));
+    if (days.length > 1 && !pairOk) {
+      const { path, day_number } = days[0]!.value;
+      issues.push(error(days[1]!.file, "RF-36", `há mais de um arquivo para o Dia ${day_number} da Trilha ${path} (só a Lição de perdão tem substituto, RN-105)`, "day_number"));
+    }
     for (const substitute of substitutes) {
       if (substitute.value.kind !== "lesson" || substitute.value.regime !== "techne") {
         issues.push(error(substitute.file, "RN-105", "o substituto da Lição de perdão é uma Lição de techne", "forgiveness_substitute"));
       }
+    }
+  }
+  return issues;
+}
+
+/** RN-111: words that tie a Trilha code to an age. Compared without accents, as substrings. */
+const AGE_WORDS = ["crianca", "infantil", "jovem", "teen", "kid", "child", "adulto", "adult"];
+
+/**
+ * Rules of the Trilha file. RN-111: the code goes to no URL, but it names folders and pack fields, so it never says an
+ * age: no digit at all (an age range like "9-11" is the risk) and none of the age words. RN-115: the Trechos cover
+ * 1..day_count in order, without gap or repetition; a `boss_day` is the last Day of its Trecho and brings a `treasure`.
+ */
+export function pathIssues(model: ContentModel): Issue[] {
+  const issues: Issue[] = [];
+  for (const { file, value } of model.paths.values()) {
+    if (file !== `content/paths/${value.code}.yaml`) {
+      issues.push(error(file, "RF-36", `o arquivo da Trilha ${value.code} chama content/paths/${value.code}.yaml`, "code"));
+    }
+    const plain = value.code.normalize("NFD").replace(/\p{Diacritic}/gu, "");
+    if (/\d/.test(plain)) issues.push(error(file, "RN-111", `o código da Trilha não tem número (idade não aparece em código): ${value.code}`, "code"));
+    const word = AGE_WORDS.find((w) => plain.includes(w));
+    if (word) issues.push(error(file, "RN-111", `o código da Trilha não diz idade ("${word}"): ${value.code}`, "code"));
+
+    let next = 1;
+    const ids = new Set<string>();
+    value.segments.forEach((segment, index) => {
+      const field = `segments.${index}`;
+      const [first, last] = segment.days;
+      if (ids.has(segment.id)) issues.push(error(file, "RN-115", `id de Trecho repetido: ${segment.id}`, `${field}.id`));
+      ids.add(segment.id);
+      if (last < first) issues.push(error(file, "RN-115", `o Trecho ${segment.id} vai do Dia ${first} ao Dia ${last}: intervalo invertido`, `${field}.days`));
+      if (first > next) issues.push(error(file, "RN-115", `buraco entre os Trechos: os Dias ${next} a ${first - 1} não estão em nenhum Trecho`, `${field}.days`));
+      if (first < next) issues.push(error(file, "RN-115", `Trechos repetem Dias: o Dia ${first} já está num Trecho anterior`, `${field}.days`));
+      if (segment.boss_day !== undefined) {
+        if (segment.boss_day !== last) issues.push(error(file, "RN-115", `o Guardião do Trecho ${segment.id} é o último Dia do Trecho (${last}), não o Dia ${segment.boss_day}`, `${field}.boss_day`));
+        if (!segment.treasure) issues.push(error(file, "RN-115", `Trecho com Guardião precisa de treasure`, `${field}.treasure`));
+      } else if (segment.treasure) {
+        issues.push(error(file, "RN-115", "treasure só existe em Trecho com Guardião (boss_day)", `${field}.treasure`));
+      }
+      next = Math.max(next, last + 1);
+    });
+    if (next - 1 !== value.day_count) {
+      issues.push(error(file, "RN-115", `os Trechos cobrem os Dias 1 a ${next - 1}, mas a Trilha tem ${value.day_count} Dias`, "segments"));
     }
   }
   return issues;
@@ -286,6 +343,35 @@ export function templateLevelIssues(model: ContentModel): Issue[] {
         ),
       );
     }
+  }
+  return issues;
+}
+
+/** RN-136 (Revisão 3.1 §3.3): Template levels each Dificuldade may use. [H, rever em P9] */
+const DIFFICULTY_LEVELS: Record<number, readonly [string, string]> = { 1: ["Nm", "N1"], 2: ["N0", "N3"], 3: ["N2", "N6"] };
+
+/** RN-136: every generated slot of a Day uses a Template level inside the range of its Trilha's Dificuldade. */
+export function difficultyLevelIssues(model: ContentModel): Issue[] {
+  const issues: Issue[] = [];
+  const rank = (level: string) => TEMPLATE_LEVELS.indexOf(level as (typeof TEMPLATE_LEVELS)[number]);
+  for (const { file, value: day } of model.days) {
+    const path = model.paths.get(day.path)?.value;
+    const range = path ? DIFFICULTY_LEVELS[path.difficulty] : undefined;
+    if (!path || !range || day.kind !== "lesson") continue;
+    day.items.forEach((item, index) => {
+      if (item.source !== "template") return;
+      const level = model.templates.get(templateKey(item.template.code, item.template.version))?.value.level;
+      if (level && (rank(level) < rank(range[0]) || rank(level) > rank(range[1]))) {
+        issues.push(
+          error(
+            file,
+            "RN-136",
+            `a Trilha ${path.code} tem Dificuldade ${path.difficulty} (níveis ${range[0]} a ${range[1]}), mas ${item.template.code} versão ${item.template.version} é ${level}`,
+            `items.${index}.template`,
+          ),
+        );
+      }
+    });
   }
   return issues;
 }

@@ -8,7 +8,7 @@ export { checkContent, type CheckInput, type CheckResult } from "./check.ts";
 export { blockHash, canonicalJson, hashOf, sha256Hex } from "./hash.ts";
 export { planImport, type ImportPlan, type ImportReview, type ImportSlot, type LessonVersionImport } from "./import-plan.ts";
 export { dedupeSchemaIssues, formatIssue, hasErrors, type Issue } from "./issues.ts";
-export type { ContentModel, Located, OptionalBlock, ParsedFile, UiSourceFile } from "./model.ts";
+export { dayKey, type ContentModel, type Located, type OptionalBlock, type ParsedFile, type UiSourceFile } from "./model.ts";
 export {
   buildPacks,
   PACK_FORMAT,
@@ -16,6 +16,7 @@ export {
   type BuildOptions,
   type BuiltPack,
   type LessonPack,
+  type ManifestPath,
   type PackItem,
   type PackLesson,
   type PackManifest,

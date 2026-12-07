@@ -4,7 +4,7 @@
   "description": "Item gerado com Template inexistente",
   "patches": [
     {
-      "file": "content/days/01.yaml",
+      "file": "content/days/renovar-a-mente/01.yaml",
       "set": {
         "items.0.template.version": 9
       }

@@ -4,7 +4,7 @@
   "description": "texto da tela 2 escrito na Lição",
   "patches": [
     {
-      "file": "content/days/16.yaml",
+      "file": "content/days/renovar-a-mente/16.yaml",
       "set": {
         "microlesson.screens.0.text": "Perdoar não é esquecer."
       },
