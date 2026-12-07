@@ -32,10 +32,14 @@ test("RF-02 CA1 and CA2: offline, without account, a Visitor finishes Day 1 and 
   await expect(page.getByText("PREVIEW, conteúdo em revisão")).toBeVisible();
   await page.getByRole("button", { name: "Começar a lição" }).click();
   await playUntilEnd(page);
-  await expect(page.getByText("+10 XP guardado neste celular")).toBeVisible();
+  // Fim natural (RF-54): what was practiced, the Mission as an invitation off the screen, no number (I48).
+  await expect(page.getByText(/^Você praticou: /)).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Agora, fora da tela" })).toBeVisible();
+  await expect(page.getByText("Por hoje está bom? Até a próxima.")).toBeVisible();
+  await expect(page.getByRole("main")).not.toContainText("XP");
 
-  // Mission (RF-15): no loss, no XP.
-  await page.getByRole("button", { name: "Continuar" }).click();
+  // Mission (RF-15): no loss.
+  await page.getByRole("button", { name: "Ver a missão" }).click();
   await expect(page.getByRole("heading", { name: "Missão do Dia" })).toBeVisible();
   await page.getByRole("button", { name: "Não deu desta vez" }).click();
   await expect(page.getByText("Tudo bem. A missão continua aqui quando quiser.")).toBeVisible();
@@ -114,7 +118,7 @@ test("RF-10 CA1: the 3-minute version plays short_slots and records variant shor
   await page.getByRole("button", { name: "Versão de 3 minutos" }).click();
   await expect(page.getByText("Passo 1 de 4")).toBeVisible();
   await playUntilEnd(page);
-  await expect(page.getByText("+10 XP guardado neste celular")).toBeVisible();
+  await expect(page.getByText(/^Você praticou: /)).toBeVisible();
   const queue = (await readProfileStore(page, "sync_queue")) as QueuedAttempt[];
   expect(queue[0]?.payload).toMatchObject({ kind: "lesson", variant: "short" });
   expect(queue[0]?.payload.answers.map((a) => a.slot)).toEqual([1, 2]);
@@ -143,7 +147,7 @@ test("RF-30 CA5: persist() is asked once, after the first lesson; the answer sta
   await page.getByRole("button", { name: "Fazer de novo" }).click();
   await page.getByRole("button", { name: "Versão de 3 minutos" }).click();
   await playUntilEnd(page);
-  await expect(page.getByText("O XP deste Dia já estava guardado neste celular.")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Agora, fora da tela" })).toBeVisible();
   expect(await page.evaluate(() => (window as unknown as { persistCalls: number }).persistCalls)).toBe(1);
 
   const persisted = await page.evaluate(

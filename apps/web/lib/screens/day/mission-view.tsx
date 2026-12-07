@@ -16,7 +16,7 @@ const REPLIES: Record<MissionStatus, string> = {
 
 /**
  * Missão do Dia (RF-15): what, when and how long, with the no-cost variant just below and the same prominence (I21).
- * [Fiz] [Tentei] [Não deu desta vez]: no XP ever, no loss, no guilt (CA2, CA3). The person may also mark it later.
+ * [Fiz] [Tentei] [Não deu desta vez]: nothing recorded but the mission status (CA3, I48), no loss, no guilt (CA2). The person may also mark it later.
  */
 export function MissionView({ profileId, dayNumber, mission, onNext }: { profileId: string; dayNumber: number; mission: PackMission; onNext: () => void }) {
   const [status, setStatus] = useState<MissionStatus | null>(null);

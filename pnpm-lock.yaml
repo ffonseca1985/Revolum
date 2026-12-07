@@ -96,9 +96,6 @@ importers:
 
   apps/web:
     dependencies:
-      '@evolum/economy':
-        specifier: workspace:*
-        version: link:../../packages/economy
       '@evolum/items':
         specifier: workspace:*
         version: link:../../packages/items

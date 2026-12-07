@@ -13,7 +13,6 @@
     "test:e2e": "playwright test"
   },
   "dependencies": {
-    "@evolum/economy": "workspace:*",
     "@evolum/items": "workspace:*",
     "@evolum/learning": "workspace:*",
     "@evolum/ui": "workspace:*",

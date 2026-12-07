@@ -3,7 +3,7 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   // Internal workspace packages export TypeScript source (Turborepo Just-in-Time packages).
-  transpilePackages: ["@evolum/ui", "@evolum/items", "@evolum/learning", "@evolum/economy"],
+  transpilePackages: ["@evolum/ui", "@evolum/items", "@evolum/learning"],
   poweredByHeader: false,
   // The repository's AGENTS.md is written by hand; `next dev` must not generate or rewrite it.
   agentRules: false,

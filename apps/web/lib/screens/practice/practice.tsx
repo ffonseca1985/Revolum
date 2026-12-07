@@ -16,7 +16,6 @@ import { ReviewSession } from "../lesson/review-session";
 export function Practice() {
   const active = useActiveProfile();
   const profileId = active.status === "ready" ? (active.profile?.profile_id ?? null) : null;
-  const calm = active.status === "ready" ? (active.prefs?.calm_mode ?? false) : false;
   const [progress, setProgress] = useState<ProgressCache | null>(null);
   const [plan, setPlan] = useState<ReviewPlan | null>(null);
   const [version, setVersion] = useState(0);
@@ -34,12 +33,13 @@ export function Practice() {
   const competencies = practicableCompetencies(Object.values(progress.competencies)).filter((c) => (progress.review_sources[c.code] ?? []).length > 0);
 
   if (plan) {
+    const label = progress.labels[plan.competency] ?? plan.competency;
     return (
-      <Card title={`Praticar: ${progress.labels[plan.competency] ?? plan.competency}`}>
+      <Card title={`Praticar: ${label}`}>
         <ReviewSession
           profileId={profileId}
           plan={plan}
-          calm={calm}
+          label={label}
           onDone={() => {
             setPlan(null);
             setVersion(version + 1);

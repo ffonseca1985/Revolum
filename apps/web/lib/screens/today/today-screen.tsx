@@ -11,7 +11,7 @@ import { dayHref } from "../../path/days";
 
 /**
  * Hoje (RF-08): neutral greeting, one big button to the suggested Day (RN-26), the Mission in progress.
- * Never XP, lost days, delay or countdown (CA1, CA2).
+ * Never XP (I48), lost days, delay or countdown (CA1, CA2).
  */
 export function TodayScreen() {
   const active = useActiveProfile();

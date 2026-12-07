@@ -1,0 +1,22 @@
+import { readFileSync } from "node:fs";
+import path from "node:path";
+import { describe, expect, it } from "vitest";
+
+const source = (file: string) => readFileSync(path.join(import.meta.dirname, file), "utf8");
+
+/** I48 and RN-135 items 1 and 6: the device neither computes nor writes XP; the legacy field stays, untyped. */
+describe("XP frozen on the device", () => {
+  it.each(["attempts.ts", "profile-db.ts"])("%s calls nothing of @evolum/economy", (file) => {
+    expect(source(file)).not.toMatch(/@evolum\/economy/);
+    expect(source(file)).not.toMatch(/applyReward|REWARD_RULES|DAILY_XP_CAP|EMPTY_LEDGER|XpLedger/);
+  });
+
+  it("attempts.ts never writes an xp field", () => {
+    expect(source("attempts.ts")).not.toMatch(/\bxp\s*[:,}]/);
+  });
+
+  it("the progress_cache keeps the legacy xp field and the database version (RN-135 item 6)", () => {
+    expect(source("profile-db.ts")).toMatch(/readonly xp\?: unknown;/);
+    expect(source("profile-db.ts")).toMatch(/openDatabase\(`evolum-profile-\$\{profileId\}`, 1,/);
+  });
+});

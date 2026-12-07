@@ -31,7 +31,7 @@ type Loaded =
 type Phase =
   | { readonly kind: "core" }
   | { readonly kind: "end"; readonly outcome: LessonOutcome }
-  | { readonly kind: "rest_review"; readonly plan: ReviewPlan }
+  | { readonly kind: "rest_review"; readonly plan: ReviewPlan; readonly label: string }
   | { readonly kind: "mission" }
   | { readonly kind: "optional" }
   | { readonly kind: "onboarding" }
@@ -48,7 +48,7 @@ function SoonCard() {
 /**
  * Screen of one Day (`/day/[n]`). Looks the Day up in the manifest kept on the device; without a pack it shows
  * "Em breve" (RF-09 CA2, CA3). With a pack: 18+ declaration (RF-04) and onboarding screen 1 (RF-03) the first time,
- * then the lesson player (RF-10 to RF-14) or the Day of pause (RN-27), the Mission (RF-15) and the optional block.
+ * then the lesson player (RF-10 to RF-13) and the Fim natural (RF-54) or the Day of pause (RN-27), the Mission (RF-15) and the optional block.
  */
 export function DayScreen({ day }: { day: number }) {
   const active = useActiveProfile();
@@ -117,16 +117,15 @@ export function DayScreen({ day }: { day: number }) {
   if (!currentPrefs) return wrap(null);
   if (!currentPrefs.onboarding_start_seen) return wrap(<OnboardingStart profileId={profile.profile_id} prefs={currentPrefs} onDone={() => active.reload()} />);
 
-  const calm = currentPrefs.calm_mode;
   const afterCore = () => setPhase({ kind: "mission" });
   const afterOptional = (): Phase => (currentPrefs.onboarding_after_lesson_seen ? { kind: "finished" } : { kind: "onboarding" });
   const afterMission = () => setPhase(isStory(pack.optional_block) ? { kind: "optional" } : afterOptional());
 
   switch (phase.kind) {
     case "end":
-      return wrap(<LessonEnd practiced={phase.outcome.practiced} lesson={phase.outcome.lesson} review={phase.outcome.review} calm={calm} onNext={afterCore} />);
+      return wrap(<LessonEnd practiced={phase.outcome.practiced} mission={pack.mission.main.text} onMission={afterCore} />);
     case "rest_review":
-      return wrap(<ReviewSession profileId={profile.profile_id} plan={phase.plan} calm={calm} onDone={afterCore} />);
+      return wrap(<ReviewSession profileId={profile.profile_id} plan={phase.plan} label={phase.label} onDone={afterCore} />);
     case "mission":
       return wrap(<MissionView profileId={profile.profile_id} dayNumber={day} mission={pack.mission} onNext={afterMission} />);
     case "optional":
@@ -177,8 +176,9 @@ export function DayScreen({ day }: { day: number }) {
         pack={pack}
         onFollow={async () => {
           await markRestDayDone(profile.profile_id, day);
-          const plan = planReview(await readProgress(profile.profile_id), localCalendarDay(), uuidv7(), []);
-          setPhase(plan ? { kind: "rest_review", plan } : { kind: "mission" });
+          const progress = await readProgress(profile.profile_id);
+          const plan = planReview(progress, localCalendarDay(), uuidv7(), []);
+          setPhase(plan ? { kind: "rest_review", plan, label: progress.labels[plan.competency] ?? plan.competency } : { kind: "mission" });
         }}
       />,
     );

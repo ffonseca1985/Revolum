@@ -4,29 +4,7 @@ import { Button } from "@evolum/ui/button";
 import { Card } from "@evolum/ui/card";
 import { useEffect, useId, useState, type FormEvent } from "react";
 import { createProfile, listProfiles, switchProfile, type DeviceProfile } from "../../local/meta-db";
-import { readProgress } from "../../local/profile-db";
 import { useActiveProfile } from "../../local/use-active-profile";
-
-/** XP in "Eu" (RN-11): never on Hoje; hidden in calm mode. For the Visitor, kept on this phone (RF-14 CA2). */
-export function LocalXp() {
-  const active = useActiveProfile();
-  const [xp, setXp] = useState<number | null>(null);
-  const profileId = active.status === "ready" ? (active.profile?.profile_id ?? null) : null;
-  useEffect(() => {
-    if (!profileId) return;
-    let alive = true;
-    void readProgress(profileId).then((progress) => alive && setXp(progress.xp.balance));
-    return () => {
-      alive = false;
-    };
-  }, [profileId]);
-  if (xp === null || active.status !== "ready" || active.prefs?.calm_mode) return null;
-  return (
-    <Card title="Seu XP">
-      <p className="text-lg">{xp} XP guardado neste celular.</p>
-    </Card>
-  );
-}
 
 /**
  * Profiles of this device (RF-06, without PIN until E12): each one has its own database, so switching shows nothing

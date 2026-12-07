@@ -1,7 +1,5 @@
 import type { PackItem } from "@evolum/content/domain";
-import type { XpLedger } from "@evolum/economy/domain";
 import type { CompetencyProgress, LessonVariant } from "@evolum/learning/domain";
-import { EMPTY_LEDGER } from "@evolum/economy/domain";
 import { getValue, openDatabase, putValue, request } from "./idb";
 
 /**
@@ -59,7 +57,11 @@ export type MissionStatus = "fiz" | "tentei" | "nao_deu";
 
 /** Local copy of progress (§7.2 `progress_cache`). For the Visitor it is the only copy. */
 export interface ProgressCache {
-  readonly xp: XpLedger;
+  /**
+   * Frozen XP (I48, RN-135 item 6): the XP an E6 build already kept on this device stays here, never read, never
+   * written, never migrated. Typed locally on purpose: apps/web imports nothing of rewards.ts.
+   */
+  readonly xp?: unknown;
   readonly competencies: Readonly<Record<string, CompetencyProgress>>;
   readonly review_sources: Readonly<Record<string, readonly ReviewSource[]>>;
   /** Lesson Days done, by day number. */
@@ -69,13 +71,13 @@ export interface ProgressCache {
   readonly labels: Readonly<Record<string, string>>;
 }
 
-export const EMPTY_PROGRESS: ProgressCache = { xp: EMPTY_LEDGER, competencies: {}, review_sources: {}, lessons: {}, missions: {}, labels: {} };
+export const EMPTY_PROGRESS: ProgressCache = { competencies: {}, review_sources: {}, lessons: {}, missions: {}, labels: {} };
 
 export interface Prefs {
   /** RF-03 screen 1: "Ouvir e ler" or "Só ler". */
   readonly learn_mode: "listen_and_read" | "read_only";
   readonly font_size: "A" | "A+" | "A++";
-  /** RF-28 (toggle in E13). Hides XP. */
+  /** RF-28 (toggle in E13). */
   readonly calm_mode: boolean;
   /** RF-03 screen 2. Never changes the path order (CA4). */
   readonly focus: string | null;
