@@ -1,3 +1,4 @@
+import type { TreasurePack } from "@evolum/content/domain";
 import { projectMap, type MapState } from "@evolum/economy/domain";
 import { suggestNextDay } from "@evolum/learning/domain";
 import { readDayDoneRecords, readProgress, readResumeKeys } from "../local/profile-db";
@@ -16,23 +17,14 @@ export interface MapView {
 }
 
 /**
- * Treasure file of the content half of J6 (`TreasurePack`, served at /packs/{hash}.json): only the fields read here.
- * Typed locally until that half is integrated.
- */
-interface TreasureFile {
-  readonly kind?: unknown;
-  readonly id?: unknown;
-  readonly name?: unknown;
-}
-
-/**
  * Treasure id → fixed name (I40), from `manifest.treasures` (id → content hash). A Treasure a Trecho names but the
  * manifest does not list yet (not published), or a file without a name, keeps its id on screen.
  */
 async function treasureNames(treasures: Readonly<Record<string, string>> | undefined): Promise<Record<string, string>> {
   const entries = await Promise.all(
     Object.entries(treasures ?? {}).map(async ([id, hash]) => {
-      const file = (await loadPack(hash).catch(() => null)) as TreasureFile | null;
+      // Served at /packs/{hash}.json like a Day; a missing or older file keeps the id on screen.
+      const file = (await loadPack(hash).catch(() => null)) as Partial<TreasurePack> | null;
       return file?.kind === "treasure" && typeof file.name === "string" ? [[id, file.name] as const] : [];
     }),
   );
