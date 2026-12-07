@@ -50,7 +50,7 @@ export interface Budget {
 export const BUDGET: Budget = {
   routes: [{ route: "/day/1", html: "day/1.html", initialJsBytes: 150 * KB, firstVisitBytes: 500 * KB, ownJsBytes: 40 * KB }],
   packBytes: 100 * KB,
-  lazy: [{ name: "Moldura", entry: "lib/frame/index.ts", maxBytes: 15 * KB }],
+  lazy: [{ name: "Moldura", entry: "lib/screens/boss/boss-player.tsx", maxBytes: 15 * KB }],
 };
 
 export type Encoding = "brotli" | "gzip";

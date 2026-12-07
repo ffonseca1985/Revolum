@@ -43,13 +43,15 @@ describe("bundle budget (RNF-01, J4)", () => {
   it("the budget is the one of the specification", () => {
     expect(BUDGET.routes.find((r) => r.route === "/day/1")).toMatchObject({ initialJsBytes: 150 * KB, firstVisitBytes: 500 * KB, ownJsBytes: 40 * KB });
     expect(BUDGET.packBytes).toBe(100 * KB);
-    expect(BUDGET.lazy).toEqual([{ name: "Moldura", entry: "lib/frame/index.ts", maxBytes: 15 * KB }]);
+    expect(BUDGET.lazy).toEqual([{ name: "Moldura", entry: "lib/screens/boss/boss-player.tsx", maxBytes: 15 * KB }]);
   });
 
-  it("passes within budget; the Moldura is pending while its entry does not exist", async () => {
+  it("passes within budget; the Moldura (the Guardião player) is measured", async () => {
     const measurements = await measureBudget({ nextDir: fakeBuild({ "framework-a.js": 90 * KB, "b.js": 30 * KB }), packsDir: noPacks });
     expect(overBudget(measurements)).toEqual([]);
-    expect(measurements.find((m) => m.label.startsWith("Moldura"))?.pending).toBe("a entrada ainda não existe");
+    const frame = measurements.find((m) => m.label.startsWith("Moldura"));
+    expect(frame?.pending).toBeUndefined();
+    expect(frame?.bytes).toBeGreaterThan(0);
   });
 
   it("fails with a fixture bundle above 150 KB brotli, and reports gzip without failing for it", async () => {

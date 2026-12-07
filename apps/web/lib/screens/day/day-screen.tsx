@@ -15,6 +15,7 @@ import { dayKey } from "../../path/days";
 import { LessonEnd } from "../lesson/lesson-end";
 import { LessonPlayer } from "../lesson/lesson-player";
 import { ReviewSession } from "../lesson/review-session";
+import { BossDay } from "../boss/boss-day";
 import { AgeDeclaration } from "../start/age-declaration";
 import { applyFontSize } from "../start/font-size";
 import { OnboardingAfterLesson, OnboardingStart } from "../start/onboarding";
@@ -196,6 +197,12 @@ export function DayScreen({ day }: { day: number }) {
         ) : null}
       </>,
     );
+  }
+
+  // J6: the Guardião (RF-44); a done Day plays in replay (RF-55).
+  if (pack.boss_frame) {
+    const listen = currentPrefs.learn_mode === "listen_and_read";
+    return wrap(<BossDay profileId={profile.profile_id} pack={pack} contentHash={hash} resume={loaded.resume} replay={loaded.done} frameOff={currentPrefs.frame_off} listen={listen} onMission={afterCore} />);
   }
 
   if (pack.kind === "rest") {

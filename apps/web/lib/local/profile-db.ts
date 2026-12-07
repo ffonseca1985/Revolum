@@ -103,6 +103,8 @@ export interface Prefs {
   readonly daily_minutes: string | null;
   readonly onboarding_start_seen: boolean;
   readonly onboarding_after_lesson_seen: boolean;
+  /** RF-56: the Moldura off, for the frame test only (toggle in the `family` and `fase0` artifacts, J13). Device only. */
+  readonly frame_off: boolean;
 }
 
 const DEFAULT_PREFS: Prefs = {
@@ -114,6 +116,7 @@ const DEFAULT_PREFS: Prefs = {
   daily_minutes: null,
   onboarding_start_seen: false,
   onboarding_after_lesson_seen: false,
+  frame_off: false,
 };
 
 /** Pending events (RF-30). Sent by the sync of E8, never in E6. */
