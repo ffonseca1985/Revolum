@@ -47,6 +47,11 @@
       ]
     },
     "test": {
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "$TURBO_ROOT$/content/**",
+        "$TURBO_ROOT$/scripts/content-*.ts"
+      ],
       "outputs": []
     },
     "test:integration": {
