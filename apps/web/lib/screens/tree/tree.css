@@ -1,0 +1,120 @@
+/*
+ * The Árvore in A2 ("papel e luz", FJ-20). Colors from the A2 tokens, with the A2 values as fallback while
+ * packages/ui/src/tokens.css changes. Bark and paper shadow are art colors of this drawing only.
+ * Movement (RNF-18): transform and opacity only; one loop per screen (the breath); growth runs once.
+ * Modo calmo and prefers-reduced-motion stop everything in app/globals.css: the final state is the resting one.
+ */
+.tree {
+  --tree-bark: #6d4a31;
+  --tree-shade: #93a8de;
+  background: var(--color-night, #101a33);
+}
+.tree-sky {
+  fill: var(--color-night, #101a33);
+}
+.tree-stars {
+  stroke: var(--color-mist, #e6edfa);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  opacity: 0.8;
+}
+.tree-far {
+  fill: var(--color-mist, #e6edfa);
+  opacity: 0.16;
+}
+.tree-shade {
+  fill: var(--tree-shade);
+}
+.tree-paper {
+  fill: var(--color-mist, #e6edfa);
+}
+.tree-ledge {
+  fill: var(--color-surface, #fff);
+}
+.tree-halo-in {
+  stop-color: var(--color-neon, #6fe3ff);
+  stop-opacity: 0.45;
+}
+.tree-halo-out {
+  stop-color: var(--color-neon, #6fe3ff);
+  stop-opacity: 0;
+}
+.tree-halo {
+  opacity: 0.8;
+}
+.tree-water {
+  fill: var(--color-neon, #6fe3ff);
+  fill-opacity: 0.45;
+  stroke: var(--color-neon, #6fe3ff);
+  stroke-width: 2;
+}
+.tree-wave,
+.tree-light,
+.tree-bark-line,
+.tree-sprout {
+  fill: none;
+  stroke-linecap: round;
+}
+.tree-wave {
+  stroke: var(--color-surface, #fff);
+  stroke-width: 2;
+  opacity: 0.8;
+}
+.tree-bark {
+  fill: var(--tree-bark);
+}
+.tree-bark-line {
+  stroke: var(--tree-bark);
+}
+.tree-light {
+  stroke: var(--color-neon, #6fe3ff);
+  stroke-width: 1.4;
+  opacity: 0.85;
+}
+.tree-bud,
+.tree-sun {
+  fill: var(--color-sun, #ffb547);
+}
+.tree-leaf {
+  fill: var(--color-path-mind-glow, #86d1a8);
+  stroke: var(--color-path-mind, #1f5f3f);
+  stroke-width: 1.4;
+}
+.tree-sprout {
+  stroke: var(--color-path-mind, #1f5f3f);
+  stroke-width: 2.4;
+}
+.tree-flower {
+  fill: var(--color-sun-soft, #fff1d6);
+  stroke: var(--color-sun, #ffb547);
+  stroke-width: 1.4;
+}
+
+/* The breath of light: 7 s a cycle, far from any flash (WCAG 2.3.1). It only brightens around the resting value. */
+@keyframes tree-breath {
+  from {
+    opacity: 0.8;
+    transform: none;
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+}
+.tree-breath {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: tree-breath 3.5s ease-in-out infinite alternate;
+}
+
+/* A part that grew since the last view in this session grows once; nothing ever shrinks back (I5). */
+@keyframes tree-grow {
+  from {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+}
+.tree-grow {
+  transform-box: fill-box;
+  animation: tree-grow 1.1s ease-out both;
+}

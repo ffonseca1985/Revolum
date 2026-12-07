@@ -50,3 +50,50 @@ test("J5 ready-when: offline, Tentei on the Day 1 mission grows a root that stay
   await expect(page.getByTestId("tree-drawing").locator('[data-part="root"]')).toHaveCount(1);
   expect(posts).toEqual([]);
 });
+
+/** Turns calm mode on for the active profile (the toggle arrives in E13). */
+async function setCalmMode(page: import("@playwright/test").Page) {
+  await page.evaluate(async () => {
+    const done = <T,>(req: IDBRequest<T>) =>
+      new Promise<T>((resolve, reject) => {
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    const meta = await done(indexedDB.open("evolum-meta"));
+    const id = await done(meta.transaction("session_state").objectStore("session_state").get("active_profile_id"));
+    meta.close();
+    const db = await done(indexedDB.open(`evolum-profile-${String(id)}`));
+    const prefs = (await done(db.transaction("prefs").objectStore("prefs").get("prefs"))) as Record<string, unknown> | undefined;
+    const tx = db.transaction("prefs", "readwrite");
+    tx.objectStore("prefs").put({ ...prefs, calm_mode: true }, "prefs");
+    await new Promise((resolve) => (tx.oncomplete = resolve));
+    db.close();
+  });
+}
+
+test("A2 (RNF-18, I28): one breath of light, none in Modo calmo; no sideways scroll at 360 px", async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 740 });
+  await page.goto("/day/1");
+  await declareAndSkipOnboarding(page);
+  await page.goto("/tree");
+  await expect(list(page).locator('[data-part="water"]')).toBeVisible();
+  // The first view of a session grows nothing: only the breath runs, one loop for the screen.
+  await expect.poll(() => page.evaluate(() => document.getAnimations().length)).toBe(1);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
+
+  await setCalmMode(page);
+  await page.reload();
+  await expect(page.locator('html[data-calm="true"]')).toHaveCount(1);
+  await expect(list(page).locator('[data-part="water"]')).toBeVisible();
+  expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
+  await expect(page.getByTestId("tree-drawing").locator('[data-part="water"]')).toBeVisible();
+});
+
+test.describe("reduced motion", () => {
+  test.use({ reducedMotion: "reduce" });
+  test("RNF-18 item 9: prefers-reduced-motion stops the breath too", async ({ page }) => {
+    await page.goto("/tree");
+    await expect(list(page).locator('[data-part="water"]')).toBeVisible();
+    expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
+  });
+});

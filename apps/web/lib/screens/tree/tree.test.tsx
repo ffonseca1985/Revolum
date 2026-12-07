@@ -3,7 +3,8 @@ import { projectTree, type TreeState } from "@evolum/economy/domain";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { treeFacts, type TreeSources } from "../../tree/facts";
-import { TreeDrawing } from "./tree-drawing";
+import { TreeDrawing, treeParts } from "./tree-drawing";
+import { freshParts } from "./tree-screen";
 import { treeLines } from "./tree-text";
 
 const pack = (over: Partial<LessonPack>): LessonPack =>
@@ -120,7 +121,29 @@ describe("drawing (RF-16 CA7, I5)", () => {
     expect(markup).toContain('data-part="water"');
   });
 
-  it("has no animation (RNF-18)", () => {
-    expect(renderToStaticMarkup(<TreeDrawing tree={full} />)).not.toMatch(/animate|transition/);
+  it("has no animation when drawn still, as in the Mapa (RNF-18)", () => {
+    expect(renderToStaticMarkup(<TreeDrawing tree={full} />)).not.toMatch(/animate|transition|tree-breath|tree-grow/);
+  });
+});
+
+describe("movement of the Árvore (RNF-18, I5, I38)", () => {
+  const one = projectTree(treeFacts(sources({ missionStatus: { "d01.troco": "tentei" } })));
+
+  it("on its own screen, one breath loop only", () => {
+    expect(renderToStaticMarkup(<TreeDrawing tree={full} alive />).match(/tree-breath/g)).toHaveLength(1);
+  });
+
+  it("the first view of a session grows nothing; a later view grows only what is new, once", () => {
+    expect(freshParts("p1", one).size).toBe(0);
+    const fresh = freshParts("p1", full);
+    expect([...fresh].sort()).toEqual(["b:M", "g:h.rute", "l:troco.completar", "r:d02.preco"]);
+    const markup = renderToStaticMarkup(<TreeDrawing tree={full} alive fresh={fresh} />);
+    expect(markup.match(/tree-grow/g)).toHaveLength(fresh.size);
+    // Seen now: the same tree again shows the final state directly.
+    expect(freshParts("p1", full).size).toBe(0);
+  });
+
+  it("every part of the tree has a key, and none of them is a number of progress", () => {
+    expect(treeParts(full)).toHaveLength(full.roots.length + full.branches.length + full.leaves.length + (full.garden?.length ?? 0));
   });
 });
