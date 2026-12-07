@@ -22,3 +22,9 @@ competencies:
   - { code: pergunta.fato_opiniao, axis: E, label: "Fato, opinião ou palpite" }
   - { code: pergunta.conferir_palpite, axis: M, label: "Conferir antes de acreditar" }
   - { code: pergunta.sentido_da_palavra, axis: E, label: "O que você quer dizer com…?" }
+  # Renovar a Mente, Dias 3 e 6 (§9.2), ethos. Rótulos de partida: confirmar com PSI e LS. Com 1 a 3 Itens autorais cada,
+  # ficam fora da Revisão espaçada e sem Folha na fatia (RN-29, E-13), até alguém escrever os 6 Itens por Competência.
+  - { code: emocao.funcao, axis: E, label: "Para que serve cada emoção" }
+  - { code: emocao.nomear, axis: E, label: "Dar nome ao que sente" }
+  - { code: pensamento.fato_ou_nao, axis: E, label: "Fato, lembrança, medo ou suposição" }
+  - { code: mensagem.tres_perguntas, axis: D, label: "Três perguntas para uma mensagem" }

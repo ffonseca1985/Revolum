@@ -1,0 +1,52 @@
+# Licença: TBD (F-11).
+# Prática de fé do Dia 7 (§9.2; RF-18; u Prática 7). Versão de fé e versão reflexiva lado a lado, de mesmo valor. Sem
+# botão "concluí"; nada é gravado nem contado; zero recompensa (I7, I11; u §5).
+# Dt 5:12-15: o descanso inclui o servo, o estrangeiro e o animal, e se justifica pela saída do Egito: é lei de
+# libertação. Mc 2:27 lido como Jesus, judeu, lembrando o sentido que o sábado já tinha, nunca como "Jesus aboliu" ou
+# "completou" o sábado (t: sem supersessionismo, I29). Sem rito judaico como enfeite: o texto não pede que ninguém
+# "faça Shabat" (t). Adaptação para 6x1, bico e cuidado sem folga (u). [JUD, se nomeado: conferir a leitura de Dt 5 e a
+# frase sobre Jesus; a tradição rabínica tem dito parecido com Mc 2:27, mas nada é citado sem fonte verificada.]
+# Versículos em redação própria com "(adaptado)" (RN-53); referências na tela geradas de `references` (RN-51).
+id: descanso-possivel
+status: draft
+regime: pratica_fe
+activity_kind: contemplative_practice
+confessional: true
+tradition: biblia
+layer: aplicacao
+references:
+  - { book: DEU, chapter: 5, verse_start: 12, verse_end: 15 }
+  - { book: MRK, chapter: 2, verse_start: 27 }
+review_domains: [biblical_evangelical, plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+promise_disclaimer: false
+topics: [descanso]
+title: "Descanso possível"
+faith_version:
+  title: "Descansar diante de Deus"
+  text: |
+    Na lei dada a Israel, o sétimo dia era de descanso para todos da casa: filhos, empregados, o estrangeiro e até os animais. E o motivo vinha junto: "Lembre-se de que você foi escravo no Egito, e o Senhor tirou você de lá." (adaptado) Descansar é viver como gente livre.
+
+    Jesus, judeu, guardava o sábado e lembrou o sentido dele: "O sábado foi feito para o ser humano, e não o ser humano para o sábado." (adaptado) Descanso é presente, não prêmio por produzir.
+
+    1. Escolha o seu bloco desta semana: uma tarde, uma manhã ou uma hora. O que der.
+    2. No começo, diga: "Senhor, este tempo é teu e meu."
+    3. Nesse bloco, não trabalhe para ganhar, não resolva pendências, não se cobre.
+    4. Faça o que restaura: dormir, comer com calma, estar com quem você ama, andar, cultuar, ler.
+    5. No fim, repita a frase, ou só agradeça.
+
+    Se você trabalha seis dias, cuida de alguém sem folga ou faz bico no fim de semana, um dia inteiro pode ser impossível. Não é falta de fé. Vale o tamanho possível.
+reflective_version:
+  title: "Bloco de descanso"
+  text: |
+    O seu valor não depende do quanto você produz. Gente livre também para.
+
+    1. Escolha um bloco desta semana, do tamanho possível.
+    2. Nesse bloco, não trabalhe para ganhar, não resolva pendências, não se cobre.
+    3. Faça o que restaura: dormir, comer com calma, estar com quem você ama, andar, ler.
+    4. No fim, note como você está. Só note.
+
+    Se uma folga inteira é impossível agora, a culpa não é sua. Vale o tamanho possível.
+timer_minutes: [1, 2, 3, 5]

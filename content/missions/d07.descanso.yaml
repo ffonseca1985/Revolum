@@ -1,0 +1,27 @@
+# Licença: TBD (F-11).
+# Missão do Dia 7 de Renovar a Mente (§9.2): marcar um bloco de descanso do tamanho possível. Sem verificação (u
+# Prática 7). A Variante sem custo da grade é "conversar sobre a semana com alguém ou escrever 3 linhas"; como ela não
+# pode exigir contato (I21), fica a escrita, e a conversa entra como "se quiser". O caderno é de papel ou o do app, que
+# fica só no aparelho (RN-63, I11).
+code: d07.descanso
+day_number: 7
+status: draft
+review_domains: [plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+topics: [descanso]
+when: "Hoje, para algum dia desta semana"
+duration_minutes: 2
+main:
+  text: "Marque um bloco de descanso desta semana, do tamanho possível: uma tarde, uma manhã ou uma hora. Fechar o Evolum pode fazer parte dele."
+  costs_money: false
+  leaves_home: false
+  requires_contact: false
+variants:
+  no_cost:
+    text: "Escreva três linhas sobre a sua semana, num papel ou no caderno do app. Se quiser, conte sobre ela para alguém."
+    costs_money: false
+    leaves_home: false
+    requires_contact: false
+religious_component: none

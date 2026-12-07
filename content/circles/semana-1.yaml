@@ -1,0 +1,47 @@
+# Licença: TBD (F-11).
+# Roteiro do Círculo da Semana 1 (§9.2, RF-31a, RF-32). É da Semana da Turma, não de um Dia: vale para quem fez um Dia
+# ou nenhum. Regras do Facilitador (m L3): ninguém é obrigado a falar; não se pede relato de dívida, violência ou fé;
+# crise vai para a tela de ajuda e para o serviço local; nada é anotado com nome. Não ensina Cabala nem fala de perdão
+# (RN-94, RN-108). O Círculo não é terapia. Os números de telefone ficam na tela de ajuda do app (contacts.yaml), não
+# aqui: um só lugar para revalidar (RN-61). Revisão: PSI e, quando nomeado, assistente social. Draft.
+id: semana-1
+status: draft
+review_domains: [mental_health, plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+topics: [descanso]
+week: 1
+title: "Círculo da Semana 1: o que é ser livre?"
+sections:
+  - title: "Abertura"
+    minutes: 5
+    text: |
+      Dê boas-vindas e diga os combinados em voz alta:
+      - Aqui ninguém é obrigado a falar. Pode só ouvir.
+      - Ninguém precisa contar de dívida, de violência ou da própria fé.
+      - O que se fala aqui fica aqui. Ninguém anota nome.
+      - Não importa em que Dia do app cada um está, nem se abriu o app.
+      Pergunte: "Como foi a semana?" Quem quiser responde em uma frase.
+  - title: "Conversa: o que é ser livre?"
+    minutes: 20
+    text: |
+      Faça a pergunta e espere. Silêncio também é resposta.
+      Se a conversa travar, use uma destas, uma de cada vez:
+      - Ser livre é fazer o que quiser?
+      - Dá para ser livre trabalhando seis dias por semana? E descansando um?
+      - O que prende a gente sem a gente perceber? O cansaço, um medo, o celular?
+      - Quem, perto de você, não tem a liberdade que você tem?
+      Quem quiser pode trazer uma frase da sua fé ou da sua vida. Ninguém discute quem está certo.
+      Para quem facilita: não dê a resposta, não corrija ninguém, não peça detalhes de histórias pessoais. Se alguém começar a contar algo pesado, agradeça, diga que pode conversar depois, em particular, e siga.
+  - title: "Fora da tela"
+    minutes: 10
+    text: |
+      Pergunte: "Alguém fez nesta semana alguma coisa fora do app? Uma conta de cabeça, uma pausa, uma mensagem conferida?"
+      Quem quiser diz uma coisa. Não diga quem fez mais nem quem fez menos. "Tentei" vale tanto quanto "fiz".
+  - title: "Encerramento"
+    minutes: 5
+    text: |
+      Diga: "Este Círculo não é terapia nem atendimento. Se alguém estiver passando por algo difícil, o botão Preciso de ajuda agora, no app, tem os telefones, e funciona sem internet."
+      Para quem facilita: se alguém estiver em crise, pare a atividade, abra com a pessoa a tela de ajuda e indique o serviço da cidade (UBS, CAPS, CRAS ou CREAS). Depois, não comente o caso com o grupo.
+      Agradeça a presença. Lembre a data do próximo encontro.

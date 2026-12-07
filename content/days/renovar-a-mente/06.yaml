@@ -1,0 +1,138 @@
+# Licença: TBD (F-11).
+# Dia 6 da fatia (§9.2): "Pensamento não é fato" (q unidade 1; r §7 dia 4). Conteúdo de PARTIDA em DRAFT, sem
+# assinatura de Revisor. Gerados pelo app, nunca digitados (I23, RF-24, RN-62): check-in no início e rodapé de ethos.
+# Quatro tipos de frase com definição fechada, para o Item ter gabarito de conceito (r §3.1 item 3): fato (aconteceu e
+# dá para conferir), lembrança (do passado), medo (algo ruim que pode vir, "e se…"), suposição (palpite sobre o que o
+# outro pensa ou quer). Desfusão ("estou tendo o pensamento de que…", ACT) sem o nome técnico. Três perguntas para
+# mensagens: quem diz, qual a fonte, o que ganha (q). Nada de "PNL" (I26). Exemplos fictícios de baixa carga.
+# review_domains inclui math_education porque a grade dá os eixos E M D e a RN-54 exige MAT com o eixo M; §9.3 não
+# lista MAT para o Dia 6. Pendência para n: tirar M dos eixos ou pôr MAT em §9.3.
+id: d06
+path: renovar-a-mente
+day_number: 6
+kind: lesson
+status: draft
+title: "Pensamento não é fato"
+regime: ethos
+axes: [E, M, D]
+confessional: false
+tradition: ciencia
+layer: ciencia
+evidence_level: "Modelo cognitivo da TCC (situação, pensamento, emoção, ação) e desfusão da ACT, r §7 e q §3; leitura crítica de mensagens, q unidade 1. Conceito com consenso amplo; nenhuma promessa de efeito. [V PSI]"
+references: []
+review_domains: [mental_health, math_education, plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+promise_disclaimer: false
+topics: [emocao, golpe]
+purpose: "Separar o que aconteceu do que a cabeça imagina ajuda a não sofrer à toa e a não cair em mensagem falsa."
+microlesson:
+  screens:
+    - id: d06-s1
+      text: "Um pensamento passa pela cabeça e parece verdade. Mas pensamento não é fato. É uma frase que a mente diz."
+    - id: d06-s2
+      text: "Diante de uma frase na sua cabeça, pergunte: isso é um fato, uma lembrança, um medo ou uma suposição?"
+      alt_text: "Fato: \"o ônibus atrasou 20 minutos\" (dá para conferir). Lembrança: \"semana passada ele também atrasou\". Medo: \"e se eu perder o emprego?\". Suposição: \"o motorista atrasou de propósito\"."
+    - id: d06-s3
+      text: "Notar não é brigar. Experimente dizer: \"estou tendo o pensamento de que vou perder o emprego\". O pensamento continua ali, mas fica do tamanho dele."
+    - id: d06-s4
+      text: "Com mensagem de celular é parecido. Antes de acreditar ou repassar, faça três perguntas. Quem diz? Qual é a fonte? O que essa pessoa ganha se eu acreditar?"
+    - id: d06-s5
+      text: "Exemplo: \"Urgente! O benefício vai ser cortado amanhã. Repasse para dez pessoas.\" Quem diz? Ninguém assina. Fonte? Nenhuma. O que ganha? Atenção, cliques e, às vezes, um golpe. Para conferir benefício, o caminho é o canal oficial ou o CRAS."
+  short_screens:
+    - id: d06-c1
+      text: "Pensamento não é fato. Pergunte: é fato, lembrança, medo ou suposição?"
+    - id: d06-c2
+      text: "Mensagem no celular? Antes de acreditar: quem diz, qual é a fonte, o que ganha se eu acreditar?"
+items:
+  - slot: 1
+    source: authored
+    id: d06.conta_de_luz
+    activity_kind: knowledge
+    item_type: choice
+    competency: pensamento.fato_ou_nao
+    prompt: "Dona Lúcia pensa: \"A conta de luz deste mês veio R$ 40 mais alta que a do mês passado.\" Que tipo de frase é essa?"
+    options:
+      - "Fato"
+      - "Medo"
+      - "Suposição"
+    answer: 0
+    explanation: "É fato: aconteceu e dá para conferir, olhando as duas contas."
+  - slot: 2
+    source: authored
+    id: d06.dono_da_loja
+    activity_kind: knowledge
+    item_type: choice
+    competency: pensamento.fato_ou_nao
+    prompt: "Carlos pensa: \"O dono da loja não respondeu minha mensagem porque não gostou de mim.\" Que tipo de frase é essa?"
+    options:
+      - "Fato"
+      - "Lembrança"
+      - "Suposição"
+    answer: 2
+    explanation: "É suposição: um palpite sobre o que o outro pensa. O fato é só que ele não respondeu. Pode ter sido falta de tempo."
+  - slot: 3
+    source: authored
+    id: d06.qual_pergunta
+    activity_kind: knowledge
+    item_type: choice
+    competency: mensagem.tres_perguntas
+    prompt: "Qual destas é uma das três perguntas para ler uma mensagem?"
+    options:
+      - "O que essa pessoa ganha se eu acreditar?"
+      - "Quantas pessoas já mandaram isso?"
+      - "A mensagem tem muitas figurinhas?"
+    answer: 0
+    explanation: "As três perguntas são: quem diz, qual é a fonte e o que essa pessoa ganha se eu acreditar. Muita gente repassar não torna nada verdade."
+  - slot: 4
+    source: authored
+    id: d06.pix_cobrado
+    activity_kind: knowledge
+    item_type: true_false_reason
+    competency: mensagem.tres_perguntas
+    prompt: "Jéssica recebe: \"Atenção! A partir de segunda, o Pix vai ser cobrado. Repasse.\" Não tem nome de quem escreveu nem link de órgão oficial. Vale repassar, porque muita gente já mandou."
+    answer: false
+    reasons:
+      - "Mensagem sem autor e sem fonte precisa ser conferida antes."
+      - "Se muita gente mandou, então é verdade."
+    reason_answer: 0
+    explanation: "Sem quem diz e sem fonte, a mensagem não se sustenta. Antes de repassar, confira num canal oficial ou num jornal conhecido."
+  - slot: 5
+    source: authored
+    id: d06.gas_no_grupo
+    activity_kind: discernment
+    item_type: choice
+    prompt: "No grupo da família, chega um áudio dizendo que vai faltar gás de cozinha e que é para comprar dois botijões hoje. O que você faz?"
+    options:
+      - "Pergunto no grupo de onde veio a notícia"
+      - "Não respondo e confiro numa fonte conhecida"
+      - "Depende"
+    positions:
+      - text: "Pergunto no grupo de onde veio a notícia"
+        reasons: "Perguntar a fonte, com calma, ajuda todo mundo a pensar antes de gastar. Dá para perguntar sem acusar ninguém."
+      - text: "Não respondo e confiro numa fonte conhecida"
+        reasons: "Evita discussão no grupo. Se a notícia for falsa, você não gastou à toa e pode avisar depois, em particular."
+      - text: "Depende"
+        reasons: "Depende de quem mandou e de como está o grupo. Com algumas pessoas, conversar em particular funciona melhor."
+        consequences: "Em qualquer caminho, a conta de dois botijões só vale depois de conferir."
+short_slots: [1, 3]
+editorial_checklist:
+  respectful_to_poorest:
+    answer: sim
+    justification: "Conta de luz, benefício, Pix e gás são preocupações reais de quem tem pouco; o Dia ensina a não gastar por medo de mensagem falsa."
+  acknowledges_limits:
+    answer: sim
+    justification: "Não diz que todo medo é exagero: a conta mais alta é fato. Ensina a separar, não a negar o problema."
+  collective_path:
+    answer: sim
+    justification: "Aponta o canal oficial e o CRAS para conferir benefício, e o grupo da família como lugar de perguntar a fonte."
+  flour_and_torah:
+    answer: sim
+    justification: "Benefício, conta e gás são a vida material do Dia; o pensamento é tratado junto com a necessidade, não no lugar dela. [D2: confirmar]"
+mission: d06.tres_perguntas
+optional_block: { kind: practice, ref: parar-e-ouvir }
+# Descoberta (RN-117): detalhe fixo do cenário, igual para todos; algo que a pessoa percebe, não o resumo da lição.
+discovery:
+  id: d06-cartazes-no-poste
+  caption: "Repare no poste da praça: cartazes colados uns por cima dos outros, todos com letra grande. Só um deles diz quem colou e como falar com essa pessoa."

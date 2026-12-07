@@ -1,0 +1,138 @@
+# Licença: TBD (F-11).
+# Dia 3 da fatia (§9.2): "Para que servem as emoções" (r §7, dias 1 e 2). Conteúdo de PARTIDA em DRAFT, sem assinatura
+# de Revisor (PSI, LS; EVG no Bloco opcional). Sem o psicólogo com CRP o Dia não sai (§9.3).
+# Gerados pelo app, nunca digitados aqui (I23, RF-20, RF-24, RN-62): o check-in no início (regime ethos), o rodapé de
+# ethos e o bloco de proteção de `abuso_poder` (Ligue 180, Disque 100, 190).
+# Regras de r §3.1: geral, nunca individual; exemplos fictícios de baixa carga; o Item avalia conceito, nunca
+# sentimento (emoção não tem gabarito: o caso "o que fazer com a raiva" é discernment). Intensidade em palavras
+# ("um pouco, bastante, muito"), nunca escala numérica (I12, §11 item 8). Nenhum campo de texto livre (RN-63).
+# Sem Descoberta: Dia com sensitive_flags (RN-117). Competências com menos de 6 Itens: fora da Revisão (RN-29, E-13).
+id: d03
+path: renovar-a-mente
+day_number: 3
+kind: lesson
+status: draft
+title: "Para que servem as emoções"
+regime: ethos
+axes: [E]
+confessional: false
+tradition: ciencia
+layer: ciencia
+evidence_level: "Psicoeducação sobre emoções (TCC e habilidades de regulação emocional), r §3 e §7. Conceito com consenso amplo; nenhuma promessa de efeito. [V PSI: conferir redação e nível]"
+references: []
+review_domains: [mental_health, plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: [abuso_poder]
+promise_disclaimer: false
+topics: [emocao]
+purpose: "Saber para que serve uma emoção ajuda a escolher o que fazer com ela, em vez de ser levado por ela."
+microlesson:
+  screens:
+    - id: d03-s1
+      text: "Emoção não é defeito. É um sinal. Medo, raiva e tristeza também têm uma função. Não existe emoção proibida."
+    - id: d03-s2
+      text: "O medo avisa de perigo. Às vezes ele dispara demais, como um alarme sensível. Mesmo assim, ele quer proteger você."
+      alt_text: "Dona Lúcia, 62 anos, sente medo ao atravessar a avenida. O medo faz ela olhar dos dois lados e esperar o sinal. É o alarme fazendo o trabalho dele."
+    - id: d03-s3
+      text: "A raiva aparece quando algo parece injusto ou quando um limite foi passado. Sentir raiva não é o mesmo que agir com raiva. Entre sentir e agir, dá para escolher."
+      alt_text: "Carlos, 20 anos, sente raiva quando descontam do salário uma hora que ele trabalhou. A raiva aponta a injustiça. Gritar ou procurar o RH é escolha dele."
+    - id: d03-s4
+      text: "A tristeza acompanha uma perda: uma pessoa, um trabalho, um plano. Ela pede tempo e, muitas vezes, companhia."
+    - id: d03-s5
+      text: "Dar nome ajuda. Irritado é um incômodo pequeno. Frustrado é quando você tentou e não deu certo. Com raiva é algo mais forte. Dá para dizer também o tamanho: um pouco, bastante ou muito."
+      alt_text: "Jéssica, 31 anos, tentou pagar um boleto três vezes e deu erro. Ela pode dizer: \"estou bastante frustrada\". Com nome e tamanho, fica mais fácil decidir o próximo passo."
+    - id: d03-s6
+      text: "Quando uma emoção forte dura semanas e atrapalha dormir, trabalhar ou sair de casa, vale procurar um serviço de saúde. Isso não é fraqueza. O botão de ajuda mostra onde."
+  short_screens:
+    - id: d03-c1
+      text: "Emoção é sinal, não defeito. O medo protege, a raiva aponta um limite, a tristeza acompanha uma perda."
+    - id: d03-c2
+      text: "Dar nome ajuda: irritado, frustrado ou com raiva? E de que tamanho: um pouco, bastante ou muito?"
+items:
+  - slot: 1
+    source: authored
+    id: d03.medo_protege
+    activity_kind: knowledge
+    item_type: choice
+    competency: emocao.funcao
+    prompt: "Dona Lúcia sente medo ao atravessar uma avenida movimentada. Para que serve esse medo?"
+    options:
+      - "Para proteger: ele faz ela prestar mais atenção."
+      - "Para mostrar que ela é fraca."
+      - "Para nada: medo é sempre ruim."
+    answer: 0
+    explanation: "O medo é um alarme. Ele avisa de perigo para a pessoa se proteger. Ter medo não é fraqueza."
+  - slot: 2
+    source: authored
+    id: d03.raiva_limite
+    activity_kind: knowledge
+    item_type: choice
+    competency: emocao.funcao
+    prompt: "Carlos fica com raiva quando descontam do salário uma hora que ele trabalhou. O que essa raiva costuma sinalizar?"
+    options:
+      - "Que algo parece injusto ou que um limite foi passado."
+      - "Que Carlos é uma pessoa ruim."
+      - "Que Carlos precisa gritar com alguém."
+    answer: 0
+    explanation: "A raiva aponta um limite ou uma injustiça. Sentir não é agir: Carlos pode escolher o que fazer, como conferir o holerite e conversar com o RH."
+  - slot: 3
+    source: authored
+    id: d03.tristeza_perda
+    activity_kind: knowledge
+    item_type: true_false_reason
+    competency: emocao.funcao
+    prompt: "Jéssica ficou triste quando a amiga se mudou para outra cidade. Ficar triste assim mostra que algo está errado com ela."
+    answer: false
+    reasons:
+      - "A tristeza costuma aparecer quando perdemos algo ou alguém que importa."
+      - "Quem é forte não fica triste."
+    reason_answer: 0
+    explanation: "A tristeza acompanha uma perda. Sentir falta de uma amiga mostra que a amizade importa."
+  - slot: 4
+    source: authored
+    id: d03.nome_frustracao
+    activity_kind: knowledge
+    item_type: choice
+    competency: emocao.nomear
+    prompt: "Qual palavra combina com \"eu tentei muito e não deu certo\"?"
+    options:
+      - "Frustração"
+      - "Irritação"
+      - "Medo"
+    answer: 0
+    explanation: "Frustração é o nome de quando o esforço não deu certo. Irritação é um incômodo pequeno. Medo avisa de um perigo."
+  - slot: 5
+    source: authored
+    id: d03.pe_no_onibus
+    activity_kind: discernment
+    item_type: choice
+    prompt: "No ônibus lotado, alguém pisa no seu pé e não pede desculpa. Você sente raiva. O que fazer com ela?"
+    options:
+      - "Dizer, com calma, que pisaram no seu pé"
+      - "Respirar e deixar passar"
+      - "Depende"
+    positions:
+      - text: "Dizer, com calma, que pisaram no seu pé"
+        reasons: "A raiva apontou um limite. Falar sem ofender cuida desse limite e dá à outra pessoa a chance de pedir desculpa."
+      - text: "Respirar e deixar passar"
+        reasons: "Foi coisa pequena e rápida. Deixar passar pode poupar energia para o que importa mais."
+      - text: "Depende"
+        reasons: "Depende do lugar, de quem é a pessoa e de como você está. Muita gente decide na hora, depois de respirar uma vez."
+        consequences: "Uma pausa curta entre sentir e agir ajuda a escolher, em vez de reagir."
+short_slots: [1, 2]
+editorial_checklist:
+  respectful_to_poorest:
+    answer: sim
+    justification: "Exemplos do dia a dia de quem anda de ônibus, paga boleto e trabalha por hora; nenhuma solução custa dinheiro."
+  acknowledges_limits:
+    answer: sim
+    justification: "A raiva de Carlos aponta uma injustiça real (desconto indevido), não um defeito dele; a tela d03-s6 diz que emoção forte e longa pede serviço de saúde."
+  collective_path:
+    answer: sim
+    justification: "Aponta o RH no caso do salário e o serviço de saúde pelo botão de ajuda; o rodapé de ethos e o bloco de abuso_poder são gerados pelo app."
+  flour_and_torah:
+    answer: sim
+    justification: "Emoção não é tratada como falta de fé nem separada da vida material: salário, boleto e trânsito são as situações do Dia. [D2: confirmar]"
+mission: d03.nomear
+optional_block: { kind: story, ref: agar }

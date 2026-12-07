@@ -1,0 +1,49 @@
+# Licença: TBD (F-11).
+# Prática de fé do Dia 6 (§9.1 item 5, §9.2; RF-18; u Prática 1). Versão de fé e versão reflexiva "Pare e note", lado a
+# lado e de mesmo valor. Olhos abertos por padrão (RF-18 CA2; u §6.4). Sem botão "concluí"; nada é gravado nem
+# contado; zero recompensa (I7, I11; u §5). O centro de Sl 46:10 é Deus, não a quietude (u): a versão de fé não vira
+# técnica de bem-estar, e a reflexiva não vira "mindfulness batizado".
+# `saude_mental`: o app mostra CVV 188 e UBS junto da prática de silêncio (u §6.3), gerado, nunca digitado (I23).
+# Versículo em redação própria com "(adaptado)" (RN-53); a referência na tela é gerada de `references` (RN-51).
+# [hebraísta: "parem" traduz o verbo de soltar/largar, u Prática 1; confirmar.] [E-03: numeração do Salmo 46.]
+id: parar-e-ouvir
+status: draft
+regime: pratica_fe
+activity_kind: contemplative_practice
+confessional: true
+tradition: biblia
+layer: aplicacao
+references:
+  - { book: PSA, chapter: 46, verse_start: 1, verse_end: 3 }
+  - { book: PSA, chapter: 46, verse_start: 10 }
+review_domains: [biblical_evangelical, mental_health, plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: [saude_mental]
+promise_disclaimer: false
+topics: []
+title: "Parar e ouvir"
+faith_version:
+  title: "Parar e ouvir"
+  text: |
+    O Salmo 46 foi cantado em tempo de ameaça, não de calma: a terra treme, as águas se agitam. No meio disso, Deus diz: "Parem e saibam que eu sou Deus." (adaptado) Parar, aqui, é soltar o que você não controla.
+
+    1. Sente como der. Fique de olhos abertos e olhe para um ponto à sua frente.
+    2. Leia a frase devagar, uma vez.
+    3. Respire um pouco mais devagar que o normal, sem forçar.
+    4. Fique em silêncio. A mente vai correr. Não brigue com ela: repita "parem" e volte. Voltar é a prática.
+    5. Para fechar, diga "obrigado", ou só "amém".
+
+    Se ficar ruim, olhe ao redor, mexa os pés e pare. Isso não é falta de fé.
+reflective_version:
+  title: "Pare e note"
+  text: |
+    O mesmo tempo, sem oração.
+
+    1. Sente como der, de olhos abertos.
+    2. Note três coisas: a sua respiração, um som perto de você e o peso do corpo onde você está sentado.
+    3. A mente vai correr. Não brigue com ela: note para onde ela foi e volte para a respiração.
+    4. Se quiser, leve uma frase com você: "Solte o que você não controla."
+
+    Se ficar ruim, olhe ao redor, mexa os pés e pare.
+timer_minutes: [1, 2, 3, 5]
