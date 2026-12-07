@@ -59,10 +59,11 @@ describe("content:build (RF-37)", () => {
     });
   });
 
-  it("preview with --include-draft builds Days 1, 3, 6, 7 and 8, marked as draft", () => {
+  it("preview with --include-draft builds Days 1, 2, 3, 4, 6, 7 and 8, marked as draft", () => {
     const { packs: all, manifest } = build(repoTree(), true);
     const packs = ofPath(all);
-    expect(packs.map((p) => p.pack.day_number)).toEqual([1, 3, 6, 7, 8]);
+    expect(packs.map((p) => p.pack.day_number)).toEqual([1, 2, 3, 4, 6, 7, 8]);
+    expect(packs.every((p) => p.pack.draft)).toBe(true);
     expect(packs[0]!.pack.draft).toBe(true);
     expect(manifest.draft).toBe(true);
     expect(manifest.paths["renovar-a-mente"]?.days["1"]).toBe(packs[0]!.content_hash);

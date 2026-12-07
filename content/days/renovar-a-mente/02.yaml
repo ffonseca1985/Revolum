@@ -1,0 +1,140 @@
+# Licença: TBD (F-11).
+# Dia 2 da fatia (§9.2): "Para onde vai meu dinheiro". Conteúdo de PARTIDA em DRAFT, sem assinatura de Revisor (F-10):
+# o build de produção não o publica. Revisores: FIN, MAT, LS (o EVG assina só a História de José).
+# Ordem (p, adendo 3 §1): o pré-teste mede a frio. A tela d02-s0 é gancho e convite (não ensina); o marcador
+# kind: items põe todos os Itens antes da Microlição, que explica depois o que a pessoa tentou. Limite registrado
+# (p, adendo 3 §1): o player ainda move todos os Itens juntos; quando ele puser só o slot `pre` antes da Microlição
+# (Aquecimento generalizado, pedido ao engenheiro), os slots 2 a 5 passam para depois de d02-s1..s4.
+# Itens: 1 Template `pre` (q8) + 3 autorais knowledge de categorias + 1 discernment. A Competência
+# dinheiro.categorias_gasto tem só 3 Itens autorais: fica fora da Revisão e sem Folha na fatia (RN-29, E-13).
+# Tom: gente real, sem culpa por gastar, sem "guarde e Deus multiplica" (I9, d2). Vontade não é erro.
+# promise_disclaimer: a grade de §9.2 marca o Dia 2; a marca aparece na tela da História de José, que é onde o texto
+# narra provisão. Aqui fica true para seguir a grade.
+#
+# Guia (fundador, 06/12, P1-8): Pitágoras nos Dias de conta, só com fala `source` ou `biographical` (I42). O Dia ainda
+# não tem o campo `guide_lines` (RN-120, J7). Proposta para quando o schema existir, a conferir por d3 e LS:
+# guide_lines:
+#   - layer: biographical
+#     text: "Eu vivi na Grécia, há uns 2.500 anos. Na minha escola, a gente gostava de contar as coisas para entender o mundo." [V d3]
+#   - layer: biographical
+#     text: "Hoje a conta é sua, e é de dinheiro de verdade. Comece pelo fim: o que sobrou e o que saiu contam a história."
+id: d02
+path: renovar-a-mente
+day_number: 2
+kind: lesson
+status: draft
+title: "Para onde vai meu dinheiro"
+regime: techne
+axes: [$, M]
+confessional: false
+tradition: evolum
+layer: metodo
+references: []
+review_domains: [finance, math_education, plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+promise_disclaimer: true
+topics: [dinheiro]
+purpose: "Saber para onde vai o dinheiro ajuda a decidir o que manter, o que cortar e quanto dá para guardar, sem adivinhar."
+microlesson:
+  screens:
+    - id: d02-s0
+      text: "Jéssica, 31 anos, é caixa de mercado. Passa o dia contando o dinheiro dos outros. No dia 20, abre a carteira e pensa: \"Cadê o meu?\". Hoje você vira detetive do dinheiro. Primeiro, algumas perguntas rápidas. Faça do seu jeito. Pode tocar em \"Não sei\"."
+    - { id: d02-itens, kind: items }
+    - id: d02-s1
+      text: "Agora, as ferramentas do detetive. A primeira: começar pelo fim. Gastou R$ 35 e sobraram R$ 15? O dinheiro de antes virou duas partes. Junte as duas: R$ 50."
+      alt_text: "Pense numa nota de R$ 50 que foi trocada. Uma parte foi embora, R$ 35. A outra ficou na carteira, R$ 15. As duas juntas são a nota inteira."
+    - id: d02-s2
+      text: "A segunda: separar o fixo do variável. Fixo vem todo mês, com valor parecido: aluguel, internet, prestação. Variável muda: mercado, lanche, passagem extra. No variável é que dá para mexer primeiro."
+    - id: d02-s3
+      text: "A terceira: necessidade ou vontade. Gás de cozinha é necessidade. O bolo para o neto é vontade. Vontade não é erro. Só é bom saber quanto ela pesa quando o mês aperta."
+    - id: d02-s4
+      text: "A última: anotar por um dia. Não é para se culpar. É para enxergar. Muito dinheiro some em gasto pequeno que ninguém lembra: o café, a recarga, a taxa do aplicativo."
+      alt_text: "Um café de R$ 6 por dia, de segunda a sexta, são R$ 30 na semana. Em quatro semanas, R$ 120. Sozinho, parece pouco. Somado, aparece."
+  short_screens:
+    - id: d02-c0
+      text: "Duas perguntas rápidas sobre dinheiro. Faça do seu jeito. Pode tocar em \"Não sei\"."
+    - { id: d02-c-itens, kind: items }
+    - id: d02-c1
+      text: "Comece pelo fim: o que você gastou mais o que sobrou é o que você tinha."
+    - id: d02-c2
+      text: "Fixo vem todo mês, igual: aluguel, internet. Variável muda: mercado, lanche. No variável dá para mexer primeiro."
+items:
+  # Pré-teste (§9.2, q8). Nada ensina antes dele (p, adendo 3).
+  - slot: 1
+    source: template
+    activity_kind: knowledge
+    item_type: numeric
+    competency: raciocinio.inverso
+    assessment_role: pre
+    template: { code: raciocinio_inverso, version: 1 }
+  - slot: 2
+    source: authored
+    id: d02.qual_e_fixo
+    activity_kind: knowledge
+    item_type: choice
+    competency: dinheiro.categorias_gasto
+    assessment_role: none
+    prompt: "Jéssica anotou três gastos do mês. Qual deles é fixo, isto é, vem todo mês com o mesmo valor?"
+    options:
+      - "Aluguel de R$ 700, todo dia 5"
+      - "Mercado da semana"
+      - "Lanche no intervalo"
+    answer: 0
+    explanation: "O aluguel vem todo mês, com o mesmo valor. Mercado e lanche mudam de uma semana para outra: são variáveis."
+    option_feedback:
+      - "Isso. O aluguel vem todo mês, com o mesmo valor."
+      - "O mercado muda toda semana: uma vez R$ 90, outra R$ 120. É variável."
+      - "O lanche muda conforme o dia. É variável, e é um bom lugar para olhar primeiro."
+  - slot: 3
+    source: authored
+    id: d02.necessidade_ou_vontade
+    activity_kind: knowledge
+    item_type: choice
+    competency: dinheiro.categorias_gasto
+    assessment_role: none
+    prompt: "Dona Lúcia, 62 anos, foi ao mercado com R$ 150. Comprou um botijão de gás e um bolo para o aniversário do neto. Qual dos dois é necessidade?"
+    options:
+      - "O botijão de gás"
+      - "O bolo"
+      - "Nenhum dos dois"
+    answer: 0
+    explanation: "Sem gás não tem comida em casa: é necessidade. O bolo é vontade, e vontade não é erro. Saber separar ajuda a decidir quando o dinheiro não dá para os dois."
+  - slot: 4
+    source: authored
+    id: d02.soma_da_comida
+    activity_kind: knowledge
+    item_type: numeric
+    competency: dinheiro.categorias_gasto
+    assessment_role: none
+    prompt: "Jéssica anotou o dia: passagem R$ 10, café R$ 6, recarga R$ 20, lanche R$ 14. Quanto foi para comida, em reais?"
+    answer: 20
+    explanation: "Comida foram o café e o lanche. R$ 6 + R$ 14 = R$ 20. Passagem é transporte; recarga é celular."
+  - slot: 5
+    source: authored
+    id: d02.cinquenta_a_mais
+    activity_kind: discernment
+    item_type: choice
+    assessment_role: none
+    prompt: "Neste mês, Jéssica fez hora extra e recebeu R$ 50 a mais. O que ela faz com esse dinheiro?"
+    options:
+      - "Guarda tudo"
+      - "Paga uma conta atrasada"
+      - "Depende"
+    positions:
+      - text: "Guarda tudo"
+        reasons: "Uma reserva pequena evita pegar empréstimo caro quando chega um imprevisto, como um remédio ou uma passagem."
+      - text: "Paga uma conta atrasada"
+        reasons: "Conta atrasada costuma ter multa e juros que crescem. Tirar esse peso também protege o mês que vem."
+      - text: "Depende"
+        reasons: "Depende de ter conta atrasada, de quanto ela cobra de juros e de o mês fechar ou não. Tem gente que separa um pouco para cada coisa."
+        consequences: "Anotar os gastos por alguns dias ajuda a saber o que pesa mais."
+short_slots: [1, 2]
+mission: d02.anotar_gastos
+optional_block: { kind: story, ref: jose }
+# Descoberta (RN-117): detalhe fixo do cenário, algo que a pessoa percebe, não o resumo da lição (revisão m P1-10).
+# [V FIN, LS: a caderneta de fiado da venda de bairro como prática conhecida do público.]
+discovery:
+  id: d02-caderneta-do-fiado
+  caption: "Repare na caderneta pendurada no balcão da venda. Por anos, o dono anotou a lápis o fiado de meio bairro, nome por nome. Ele não tinha calculadora, mas sabia para onde ia cada real."

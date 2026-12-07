@@ -1,0 +1,122 @@
+# Licença: TBD (F-11).
+# Dia 4 da fatia (§9.2): "Golpes de Pix e do falso parente" + lógica condicional. Conteúdo de PARTIDA em DRAFT, sem
+# assinatura de Revisor (F-10): o build de produção não o publica. Revisores: FIN, MAT, LS (o EVG assina só Amós).
+# Tom (FJ-22, I24, I34): o golpe é mecanismo, nunca a vítima. Quem caiu não é bobo; a culpa é de quem engana. Sem medo:
+# o Dia termina com o que fazer, inclusive depois de cair. Nenhum grupo social reconhecível como golpista.
+# Ordem (p, adendo 3 §1): o pré-teste (q9, N4) mede a frio. d04-s0 é gancho e convite e não ensina "se… então";
+# kind: items põe os Itens antes da Microlição. Limite registrado: quando o player puser só o slot `pre` antes da
+# Microlição (Aquecimento generalizado, pedido ao engenheiro), os slots 2 a 4 passam para depois de d04-s1..s5.
+# Dificuldade (IJ-20, RN-136): q9 é N4, mas é `pre`, fora da faixa da Trilha (p adendo-2 §4.4).
+# Itens: 1 Template `pre` + 3 autorais knowledge (sinais; o que fazer). golpe.sinais fica fora da Revisão e sem Folha
+# na fatia (RN-29, E-13). "Segredo" e "bloqueada" aparecem só na Microlição e nos Itens (exceção de terms.yaml).
+# [V FIN] devolução de Pix por golpe pelo banco (Mecanismo Especial de Devolução do Banco Central) e prazo para pedir;
+# boletim de ocorrência pela delegacia on-line do estado.
+# Guia: Pitágoras fala só nos Dias de conta (fundador, 06/12, P1-8); este Dia não recebe `guide_lines` (o Guia não
+# ensina golpe). Campo ainda inexistente no schema (RN-120, J7).
+id: d04
+path: renovar-a-mente
+day_number: 4
+kind: lesson
+status: draft
+title: "Golpes de Pix e do falso parente"
+regime: techne
+axes: [$, D, M]
+confessional: false
+tradition: evolum
+layer: metodo
+references: []
+review_domains: [finance, math_education, plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+promise_disclaimer: false
+topics: [dinheiro, golpe]
+purpose: "Reconhecer o golpe do falso parente e do Pix protege o seu dinheiro e o de quem você ama."
+microlesson:
+  screens:
+    - id: d04-s0
+      text: "Dona Lúcia, 62 anos, recebeu no WhatsApp: \"Oi, mãe! Troquei de número. Salva esse aí.\" Na foto, o filho sorrindo. O que aconteceu depois, você vai ver já. Antes, algumas perguntas rápidas. Faça do seu jeito. Pode tocar em \"Não sei\"."
+    - { id: d04-itens, kind: items }
+    - id: d04-s1
+      text: "O que aconteceu com Dona Lúcia? No dia seguinte, o \"filho\" pediu um Pix urgente para pagar um boleto. Pediu também segredo: \"Não conta pro pai, depois eu explico\". Ela fez o Pix. Não foi bobeira. Esse golpe é feito para funcionar com gente boa, que ama e quer ajudar."
+    - id: d04-s2
+      text: "Três sinais costumam vir juntos: número novo, pressa e pedido de segredo. Um sinal sozinho pode não ser nada. Os três juntos pedem uma pausa. Nas ligações do \"banco\", o roteiro muda pouco: \"sua conta foi bloqueada, me passe o código\"."
+    - id: d04-s3
+      text: "O que fazer: pare a conversa. Ligue para o número antigo da pessoa, aquele que você já tinha. Combine uma palavra-senha com a família. E nunca passe o código que chega por SMS: banco e parente de verdade não pedem."
+    - id: d04-s4
+      text: "E o \"se… então\"? \"Se é meu filho, a foto é dele.\" Mas a foto ser dele não prova que é ele: foto qualquer um copia do perfil. A regra vale num sentido só. Para saber, você precisa de outra prova: a voz no número antigo."
+      alt_text: "Pense no boleto: \"Se pagou até o dia 10, não tem multa.\" Não ter multa não prova que pagou até o dia 10; pode ter havido um acordo. Com a foto é igual: ela combina com o filho, mas não prova que é ele."
+    - id: d04-s5
+      text: "Caiu? A culpa é de quem engana, não sua. Ligue logo para o banco e peça a devolução do Pix por golpe. Depois, registre a ocorrência na delegacia, que pode ser pela internet. Quanto antes, melhor."
+  short_screens:
+    - id: d04-c0
+      text: "Duas perguntas rápidas. Faça do seu jeito. Pode tocar em \"Não sei\"."
+    - { id: d04-c-itens, kind: items }
+    - id: d04-c1
+      text: "Número novo, pressa e pedido de segredo juntos: pare. Ligue para o número que você já tinha antes de qualquer Pix."
+    - id: d04-c2
+      text: "Caiu? A culpa é de quem engana. Ligue logo para o banco e peça a devolução do Pix por golpe."
+items:
+  # Pré-teste (§9.2, q9). Nada ensina antes dele (p, adendo 3).
+  - slot: 1
+    source: template
+    activity_kind: knowledge
+    item_type: choice
+    competency: logica.condicional
+    assessment_role: pre
+    template: { code: condicional_reciproca, version: 1 }
+  - slot: 2
+    source: authored
+    id: d04.quantos_sinais
+    activity_kind: knowledge
+    item_type: choice
+    competency: golpe.sinais
+    assessment_role: none
+    prompt: "Chegou esta mensagem: \"Oi, tia! Esse é meu número novo. Preciso de um Pix agora, depois te explico. Não conta pra minha mãe.\" Quantos sinais de golpe ela tem?"
+    options:
+      - "Nenhum"
+      - "Um"
+      - "Três"
+    answer: 2
+    explanation: "São três: número novo, pressa (\"agora\") e pedido de segredo (\"não conta pra minha mãe\"). Os três juntos pedem uma pausa."
+  - slot: 3
+    source: authored
+    id: d04.primeiro_passo
+    activity_kind: knowledge
+    item_type: choice
+    competency: golpe.sinais
+    assessment_role: none
+    prompt: "Você ficou em dúvida se a mensagem é mesmo da sua sobrinha. Qual é o melhor primeiro passo?"
+    options:
+      - "Responder: \"É você mesmo?\""
+      - "Ligar para o número antigo dela"
+      - "Fazer um Pix pequeno para testar"
+    answer: 1
+    explanation: "Ligar para o número que você já tinha confere de verdade. Quem aplica o golpe responde \"sou eu, sim\" na hora. E um Pix pequeno já é dinheiro perdido."
+    option_feedback:
+      - "Quem aplica o golpe vai responder \"sou eu, sim\". A pergunta pela mesma conversa não confere nada."
+      - "Isso. O número antigo é o que você já sabia que era dela."
+      - "Pix pequeno também vai para a conta de quem engana, e depois vem outro pedido."
+  - slot: 4
+    source: authored
+    id: d04.codigo_do_banco
+    activity_kind: knowledge
+    item_type: true_false_reason
+    competency: golpe.sinais
+    assessment_role: none
+    prompt: "Ligaram dizendo ser da central do banco: \"Sua conta foi bloqueada. Me passe o código que chegou por SMS para liberar.\" Verdadeiro ou falso: pode passar o código, porque a pessoa sabia o seu nome completo."
+    answer: false
+    reasons:
+      - "Banco não pede código, senha nem token por telefone ou mensagem."
+      - "Pode passar, desde que a ligação seja em horário comercial."
+      - "Pode passar, se a pessoa souber também o seu CPF."
+    reason_answer: 0
+    explanation: "Falso. Nome e CPF vazam com facilidade e não provam nada. O banco não pede código por telefone. Desligue e ligue você para o número que está no verso do cartão."
+short_slots: [1, 2]
+mission: d04.palavra_senha
+optional_block: { kind: story, ref: amos }
+# Descoberta (RN-117): detalhe do cenário, não resumo da lição (revisão m P1-10). Não é Dia confessional nem tem
+# sensitive_flags (I44). [V LS: o telefone fixo de família como memória comum do público.]
+discovery:
+  id: d04-telefone-da-parede
+  caption: "Repare no telefone de disco preso na parede, no fim do caminho. A casa tinha um número só, e a família sabia de cor. Ligar para o número que você já conhece ainda é o jeito mais antigo de saber quem está do outro lado."

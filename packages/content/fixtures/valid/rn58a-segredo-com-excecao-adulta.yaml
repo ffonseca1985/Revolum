@@ -21,6 +21,15 @@
             ],
             "adult_only": true,
             "reason": "teste"
+          },
+          {
+            "path": "content/days/renovar-a-mente/04.yaml",
+            "fields": [
+              "microlesson.**",
+              "items.**"
+            ],
+            "adult_only": true,
+            "reason": "exceção real do Dia 4, mantida para o fixture não esconder o arquivo"
           }
         ]
       }

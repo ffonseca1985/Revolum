@@ -1,0 +1,70 @@
+# Licença: TBD (F-11).
+# História do Dia 8 (§9.2), coleção "Gente que voltou" (F-14). Texto recontado + Versículo-chave em redação própria,
+# marcado "(adaptado)" na tela (F-09, RN-53). Nenhum texto de tradução licenciada no repositório. Draft, sem EVG.
+# Versículo-chave "a definir" na grade: proposta do editor (Gn 26:22), decisão do EVG (E-20).
+# Base: hb1 §3.2. Virada (§9.2): cavar outro poço; mansidão não é passividade. Cuidado (hb1): "não brigue, cave outro
+# poço" não vale para injustiça grave; Isaque também fez acordo formal com juramento (Gn 26:28-31).
+# Queda narrada (Gn 26:6-11): Isaque repete a mentira do pai sobre a esposa. Não inventamos outra.
+# Os nomes dos poços vão traduzidos, sem escrita hebraica (RN-87). O Dia 8 é Guardião, mas a História fica fora do
+# jogo (I44): é Bloco opcional, sem Tesouro, Descoberta ou contagem.
+id: isaque
+status: draft
+regime: estudo_fe
+activity_kind: knowledge
+confessional: true
+tradition: biblia
+layer: texto
+references:
+  - { book: GEN, chapter: 26, verse_start: 6, verse_end: 11 }
+  - { book: GEN, chapter: 26, verse_start: 17, verse_end: 22 }
+  - { book: GEN, chapter: 26, verse_start: 26, verse_end: 31 }
+review_domains: [biblical_evangelical, plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+# Gn 26:22 ("vamos crescer nesta terra") é fala de Isaque sobre a própria vida; a marca evita ler como promessa.
+promise_disclaimer: true
+topics: []
+title: "Isaque: cavar outro poço"
+context: "Isaque era filho de Abraão. Vivia como pastor numa terra seca, onde poço era vida. Os vizinhos tinham entupido de terra os poços que o pai dele cavara."
+retold_text: |
+  Isaque não começou essa fase bem. Com medo, repetiu a mentira do pai e disse que a esposa, Rebeca, era sua irmã. A mentira foi descoberta.
+
+  Depois, ele desentupiu os poços do pai. Os servos cavaram um poço novo e acharam água. Os pastores da região vieram: "Essa água é nossa." Isaque chamou o poço de Briga e foi cavar adiante.
+
+  No segundo poço, brigaram de novo. Ele o chamou de Inimizade e seguiu. No terceiro, ninguém brigou. Isaque chamou esse de Lugar Amplo e disse: "Agora Deus nos deu espaço."
+
+  Mais tarde, os mesmos vizinhos vieram propor paz. Isaque recebeu todos, mas fez um acordo com juramento, às claras.
+key_verse:
+  reference: { book: GEN, chapter: 26, verse_start: 22 }
+  text: "Agora o Senhor nos deu espaço, e vamos crescer nesta terra."
+  adapted: true
+turn: "Isaque errou por medo, como o pai. Depois, escolheu não gastar a vida brigando por cada poço: cavou de novo, mais adiante. Mas mansidão não é ficar parado nem aceitar tudo. Ele continuou cavando e, quando veio a paz, pediu um acordo firme. Quando há violência ou direito roubado, buscar ajuda e justiça também é ser manso com coragem."
+comprehension:
+  - slot: 1
+    source: authored
+    id: isaque.q1
+    activity_kind: knowledge
+    item_type: choice
+    prompt: "O que Isaque fez quando os pastores brigaram pelo segundo poço?"
+    options:
+      - "Brigou até ficar com o poço."
+      - "Desistiu de procurar água."
+      - "Foi cavar outro poço, mais adiante."
+    answer: 2
+    explanation: "Isaque não desistiu nem brigou: cavou de novo, até achar o Lugar Amplo."
+  - slot: 2
+    source: authored
+    id: isaque.q2
+    activity_kind: knowledge
+    item_type: choice
+    prompt: "Quando os vizinhos vieram propor paz, o que Isaque fez?"
+    options:
+      - "Recebeu e fez um acordo com juramento."
+      - "Mandou todos embora."
+      - "Aceitou sem combinar nada."
+    answer: 0
+    explanation: "Ele recebeu quem o tinha expulsado, mas fez um acordo firme, às claras. Manso, mas não passivo."
+reflection:
+  question: "Hoje, onde vale a pena cavar adiante, e onde vale a pena firmar um acordo claro?"
+bridge: "No Guardião de hoje, a promoção que engana é um poço que não dá água. Você não precisa brigar com o folheto: faça a conta com calma e escolha a oferta que é boa de verdade."
