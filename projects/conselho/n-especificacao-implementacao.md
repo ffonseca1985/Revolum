@@ -1495,7 +1495,7 @@ O teste familiar só usa Perfil de menor depois de FJ-01 assinada e do portão d
 
 | Região (Trilha) | `audience` | Dificuldade | Rótulo na interface | Símbolo e cor de partida | Trechos e Guardião | Guia | Situação |
 |---|---|---|---|---|---|---|---|
-| **Renovar a Mente** (`renovar-a-mente`) | `[adult]` | **2** (BJ-4; IJ-20 pode levá-la a 3, RN-136) | — (a Região adulta não mostra rótulo) | broto de três folhas, `#1f5f3f` | Trecho 1 = Dias 1 a 8, Guardião no Dia 8 (FJ-22); Trechos 2 e 3 = Dias 9 a 15 e 16 a 21, sem Guardião até haver conteúdo; o Trecho com o Dia 16 nunca tem Guardião | Nenhum (narrador "vizinho sábio") | Fatia de §9.2; Dia 1 em `draft`; Dias 2 a 8 em escrita (E18) |
+| **Renovar a Mente** (`renovar-a-mente`) | `[adult]` | **2** (BJ-4; fica em 2 por IJ-20, RN-136) | — (a Região adulta não mostra rótulo) | broto de três folhas, `#1f5f3f` | Trecho 1 = Dias 1 a 8, Guardião no Dia 8 (FJ-22); Trechos 2 e 3 = Dias 9 a 15 e 16 a 21, sem Guardião até haver conteúdo; o Trecho com o Dia 16 nunca tem Guardião | Nenhum (narrador "vizinho sábio") | Fatia de §9.2; Dia 1 em `draft`; Dias 2 a 8 em escrita (E18) |
 | **Raciocínio** (`raciocinio-pedrinhas`) | `[child_6_9, child_10_12]` | 1 | "Raciocínio · Primeiros passos" | triângulo de três pontos, `#2f45a3` | 5 Paradas + Guardião-enigma no Dia 6 | Pitágoras + Protagonista | A escrever (J11, E-26) |
 | **Raciocínio** (`raciocinio-caminhos`) | `[child_10_12, teen_13_17, adult]` | 2 | "Raciocínio · Caminhando" | idem; J12 pode variar o tom dentro de RN-138 | 5 Paradas + Guardião-enigma "A feira dos números" no Dia 6 | Pitágoras + Protagonista | A escrever (J11, E-26) |
 | **Perguntar** (código neutro) | `[child_10_12, teen_13_17]` no teste; `[child_6_9]` só com perguntas sobre o mundo | 1 | — | lamparina, `#6b3e91` | 5 Paradas + Guardião-afirmação ("Coragem é nunca ter medo") | Sócrates + Protagonista | **Regra de corte:** entra só se estiver escrito e revisado em 3 semanas a partir da verificação da Revisão 3; senão o teste começa sem ele |
@@ -1927,7 +1927,7 @@ Respostas do fundador de 29/11/2026 (`decisoes-fundador.md`). **São definitivas
 | **E-34** | Número de iterações do PBKDF2 medido em Android de entrada (RN-147) | b | J8 |
 | **E-35** | Link "Sou adulto: ver a ajuda para adultos" na versão de menor (Padrão: não há link) | r | J10 |
 | **E-36** | Correções da skill de arte e da proposta A2 (MJ-12): apagar "O estado final 'acesa' é guardado" e trocar "Região acesa" por "Parada feita"; Jardim no coração do Mapa, junto da Árvore; remeter à RNF-01 deste documento; na A2, tirar `stroke-dashoffset` em laço e `data-calm="false"`; caminho do arquivo A2 (versionar `projects/propostas/visual-a2-futurista-animada.html` ou corrigir a skill) | Quem mantém a skill | J12 |
-| **E-37** | IJ-20: Dia 4 com `condicional_reciproca` (N4) × Dificuldade 2 de Renovar a Mente. Confirmar o Padrão de RN-136 (regra só de teto e Dificuldade 3 quando o Dia 4 entrar) ou tirar o Template do Dia 4 | p, b | E18 (Dia 4), J11 |
+| **E-37** | IJ-20: **resolvida** por p (`p-matematico-adendo-2.md` §4.4): Renovar a Mente fica em Dificuldade 2; slots `pre`/`post` ficam fora da faixa da Dificuldade, sob ⊇, RN-33 e RN-143 (RN-136). Implementado em J11b | p, b | — |
 | **E-38** | IJ-15: o reset de "Esqueci o PIN" também apaga o Espaço pessoal do Perfil adulto? (Padrão: não apaga, e o aviso diz que quem criar o PIN novo vê o Espaço pessoal) | b, r | J8 |
 | **E-39** | Confirmações do D2 pedidas nesta revisão: IJ-9 (duas chaves), IJ-10 (Jardim do Mapa muda com a fé aberta), IJ-14 (exceção a I7 e a §11 item 18 para menor), MJ-13 ("jardim" fora de nome de jogo), leitura de FJ-21, cuidados de RN-142 | d2 | J6 (IJ-10), J8, J11 |
 
@@ -2258,7 +2258,7 @@ As Revisões 3 e 3.1 estão em `rodadas/2026-12-06-jogo-trilhas-criancas/` (`n-e
 
 | Item | Problema | Resposta | Onde |
 |---|---|---|---|
-| **IJ-20** | A grade da fatia usa `condicional_reciproca` (N4) no Dia 4. Com BJ-4, Renovar a Mente tem Dificuldade 2 (`N0`–`N3`), e N4 a viola. A Dificuldade 3 (`N2`–`N6`) recusaria o N0 do Dia 1. O `content:check` com RN-136 fica vermelho quando o Dia 4 entrar | **Padrão** até p e b confirmarem: RN-136 vira regra só de teto quando o Dia 4 entrar, e Renovar a Mente passa a Dificuldade 3; alternativa: tirar o Template do Dia 4. Não bloqueia J3 nem J6, porque o Dia 4 ainda não está no catálogo | RN-136, §9.2, §9.5, E-37 |
+| **IJ-20** | A grade da fatia usa `condicional_reciproca` (N4) no Dia 4, acima da Dificuldade 2 | **Resolvido** por p (`p-matematico-adendo-2.md` §4.4): Dificuldade 2 mantida; slots `pre`/`post` fora da faixa (RN-136); implementado em J11b | RN-136, §9.2, §9.5, E-37 |
 
 ### 17.4 Fatos de código registrados
 
