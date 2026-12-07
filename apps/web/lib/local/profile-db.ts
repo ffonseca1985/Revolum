@@ -1,12 +1,13 @@
 import type { PackItem } from "@evolum/content/domain";
 import type { CompetencyProgress, LessonVariant } from "@evolum/learning/domain";
 import { DEFAULT_PATH, dayKey } from "../path/days";
-import { getValue, openDatabase, putValue, request } from "./idb";
+import { getAllValues, getValue, openDatabase, putValue, request } from "./idb";
 import {
   migrateDayDoneV1,
   migrateProgressV1,
   migrateResumeV1,
   missionHistoryOf,
+  type DayDoneRecord,
   type MissionDone,
   type MissionRecord,
   type MissionStatus,
@@ -228,6 +229,11 @@ export async function readDaysDone(profileId: string): Promise<string[]> {
   const db = await openProfileDb(profileId);
   const keys = await request(db.transaction(PROFILE_STORES.daysDone).objectStore(PROFILE_STORES.daysDone).getAllKeys());
   return keys.map(String);
+}
+
+/** Rest Days done (RN-27) with their instant (IJ-19). `done_at` is null on records migrated from v1. */
+export async function readDayDoneRecords(profileId: string): Promise<DayDoneRecord[]> {
+  return getAllValues<DayDoneRecord>(await openProfileDb(profileId), PROFILE_STORES.daysDone);
 }
 
 /**

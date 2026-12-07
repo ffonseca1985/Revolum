@@ -149,6 +149,14 @@ module.exports = {
       to: { path: ["^packages/(learning|economy)/", "^apps/web/lib/local/", ...SESSION_MODULES] },
     },
     {
+      name: "map-without-local-data",
+      comment:
+        "§8.5 rule 13 and IJ-10: the Mapa screen reads nothing of the device. It gets MapState and TreeState by props, from the same reading that serves /tree; lib/map does the reading.",
+      severity: "error",
+      from: { path: "^apps/web/lib/screens/map/" },
+      to: { path: "^apps/web/lib/local/", reachable: true },
+    },
+    {
       name: "authed-api-only-through-client",
       comment:
         "§8.5 rule 9 and §8.7 item 8: only lib/api/authed.ts talks to the authenticated API; client code never imports app/api. ESLint rejects fetch without credentials: \"omit\" elsewhere.",

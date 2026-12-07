@@ -18,3 +18,22 @@ html {
   scroll-padding-top: 5rem;
   scroll-padding-bottom: 6rem;
 }
+
+/*
+ * Modo calmo (RF-28) and prefers-reduced-motion have the same effect: no animation and no transition at all, the final
+ * state shown directly (RNF-18 item 9). `data-calm` exists only while Modo calmo is on (lib/navigation/calm-mode.tsx).
+ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+html[data-calm="true"] *,
+html[data-calm="true"] *::before,
+html[data-calm="true"] *::after {
+  animation: none !important;
+  transition: none !important;
+}

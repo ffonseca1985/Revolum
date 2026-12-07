@@ -52,7 +52,7 @@ function BeyondCard({ dayCount }: { dayCount: number }) {
   return (
     <Card title={`Este caminho tem ${dayCount} Paradas.`}>
       <Link href="/learn" className="text-lg text-primary underline underline-offset-4">
-        Ver Aprender
+        Ver o Mapa
       </Link>
     </Card>
   );
