@@ -1,0 +1,100 @@
+# Licença: TBD (F-11).
+# Perguntar, Dia 4 (§9.5, E-33). RASCUNHO sem assinatura: o build de produção não o publica.
+# Movimento do método: separar fato, opinião e palpite, e conferir o palpite antes de acreditar nele (d3 §3).
+# O episódio do Mênon (82b–85b) liga a pergunta à geometria (d3 §4, §9): o menino acha que dobrar o lado dobra a
+# área, confere e descobre que não. Aqui ele aparece como "um menino da casa de Mênon"; a condição de escravo do
+# menino fica para 13 a 17 (d3 §2.5 b), fora do texto comum da Trilha.
+# Falas de Sócrates (I42, RN-120). Bloco pronto para J7:
+#   guide_lines:
+#     - guide: socrates
+#       speech_kind: source
+#       reference: "Platão, Mênon 82b–85b"
+#       text: "Você achava que dobrar o lado dobrava o quadrado. Vamos contar os quadradinhos e ver?"
+# Na tela perguntar-d04-s2 o episódio aparece pelo narrador, sem aspas, com a fonte no texto.
+# Convite (RN-129) guardado em d04.quadradinhos até J11 (ver o Dia 1).
+id: perguntar-d04
+path: perguntar
+day_number: 4
+kind: lesson
+status: draft
+title: "O quadrado que enganou"
+regime: techne
+axes: [M, E]
+confessional: false
+tradition: filosofia
+layer: metodo
+references: []
+review_domains: [plain_language, math_education, mental_health]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+promise_disclaimer: false
+topics: []
+purpose: "Saber o que é fato, opinião ou palpite ajuda a decidir o que precisa ser conferido antes de acreditar."
+microlesson:
+  screens:
+    - id: perguntar-d04-s1
+      text: "Pegue um quadrado de 2 por 2 quadradinhos. Agora dobre o lado: 4 por 4. Quantas vezes o quadrado cresceu? Guarde seu palpite. Já já a gente confere."
+      alt_text: "Um quadrado de lado 2 tem 4 quadradinhos dentro. Um quadrado de lado 4 tem 4 fileiras de 4 quadradinhos."
+    - id: perguntar-d04-s2
+      text: "No Mênon, de Platão, Sócrates desenha um quadrado e só faz perguntas a um menino que nunca estudou geometria. O menino acha que, dobrando o lado, o quadrado fica duas vezes maior. Depois confere e descobre que não."
+    - id: perguntar-d04-s3
+      text: "Fato é o que dá para conferir: contar, medir, ver. Opinião é o gosto ou o jeito de ver de alguém. Palpite é o que a gente acha antes de conferir. O menino tinha um palpite e foi conferir."
+  short_screens:
+    - id: perguntar-d04-c1
+      text: "Fato dá para conferir. Opinião é o gosto de alguém. Palpite é o que se acha antes de conferir."
+items:
+  - slot: 1
+    source: authored
+    id: perguntar.d04.quadrado
+    activity_kind: knowledge
+    item_type: numeric
+    competency: pergunta.conferir_palpite
+    prompt: "Um quadrado de lado 2 tem 4 quadradinhos (2 × 2). Se o lado dobrar para 4, quantos quadradinhos ele terá?"
+    answer: 16
+    explanation: "4 × 4 = 16. O lado dobrou, mas o quadrado ficou 4 vezes maior, não 2. O menino do Mênon também pensou primeiro que ficaria 2 vezes maior."
+  - slot: 2
+    source: authored
+    id: perguntar.d04.melancia_peso
+    activity_kind: knowledge
+    item_type: choice
+    competency: pergunta.fato_opiniao
+    prompt: "Na feira, uma placa diz: \"Esta melancia pesa 5 quilos.\" Isso é fato, opinião ou palpite?"
+    options:
+      - "Fato"
+      - "Opinião"
+      - "Palpite"
+    answer: 0
+    explanation: "Dá para pôr a melancia na balança e conferir. Por isso é fato, mesmo que a placa possa estar errada."
+  - slot: 3
+    source: authored
+    id: perguntar.d04.melancia_gostosa
+    activity_kind: knowledge
+    item_type: choice
+    competency: pergunta.fato_opiniao
+    prompt: "Outra placa diz: \"Esta é a melancia mais gostosa da feira.\" Isso é fato, opinião ou palpite?"
+    options:
+      - "Fato"
+      - "Opinião"
+      - "Palpite"
+    answer: 1
+    explanation: "\"Mais gostosa\" depende do gosto de cada um. Não existe balança de gostoso. Por isso é opinião."
+  - slot: 4
+    source: authored
+    id: perguntar.d04.melancia_amanha
+    activity_kind: knowledge
+    item_type: choice
+    competency: pergunta.fato_opiniao
+    prompt: "Uma terceira placa diz: \"Amanhã a melancia vai ficar mais barata.\" Isso é fato, opinião ou palpite?"
+    options:
+      - "Fato"
+      - "Opinião"
+      - "Palpite"
+    answer: 2
+    explanation: "Amanhã ainda não chegou. Quem escreveu está achando antes de conferir. Por isso é palpite."
+short_slots: [1, 2]
+mission: d04.quadradinhos
+# Descoberta (RN-117). Fonte: Platão, Banquete 174a (Sócrates quase nunca usava sandálias).
+discovery:
+  id: perguntar-d04-sandalias-na-porta
+  caption: "Um par de sandálias novas na porta. Platão conta que Sócrates quase nunca usava sandálias. No dia de um jantar de festa, ele apareceu de banho tomado e calçado, e um amigo quis saber aonde ele ia tão arrumado."

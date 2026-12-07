@@ -1,0 +1,31 @@
+# Licença: TBD (F-11).
+# CONVITE do Dia 6 de Perguntar (RN-129), guardado como Missão até J11 (ver d01.pergunta_do_jantar). É também a ação
+# fora da tela do Tesouro (RN-116 CA3): o texto é o mesmo de outside_action em tres-perguntas-de-bolso.
+# Prática de d3 §6 ("a honra que vale é a de quem convive"): o Tesouro vai para a mesa da família.
+code: d06.examinar_uma_frase
+day_number: 6
+status: draft
+review_domains: [plain_language, mental_health]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+topics: []
+when: "Hoje, no jantar ou no lanche"
+duration_minutes: 10
+main:
+  text: "Mostre as três perguntas para alguém da sua casa e examinem juntos uma frase que todo mundo repete. Perguntar para entender, não para ganhar."
+  costs_money: false
+  leaves_home: false
+  requires_contact: true
+variants:
+  no_cost:
+    text: "Escolha uma frase que todo mundo repete e faça para ela as três perguntas, sozinho, no papel ou de cabeça."
+    costs_money: false
+    leaves_home: false
+    requires_contact: false
+  solo:
+    text: "Escolha uma frase que todo mundo repete e faça para ela as três perguntas, sozinho, no papel ou de cabeça."
+    costs_money: false
+    leaves_home: false
+    requires_contact: false
+religious_component: none

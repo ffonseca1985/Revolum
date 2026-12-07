@@ -1,0 +1,20 @@
+# Licença: TBD (F-11).
+# Tesouro do Guardião do Trecho "A praça das perguntas" de Perguntar (§9.5, RN-115, RN-116). RASCUNHO sem assinatura.
+# Fixo, igual para todos, anunciado antes e guardado por conclusão, nunca por acerto (I40). Não é moeda nem coleção.
+# É um objeto para usar fora da tela (d3 §6): as três perguntas do Trecho, para levar à mesa da família.
+# Em Trilha com menor, a ação fora da tela é um Convite (RN-116 CA3, RN-129): sem marcação e sem registro.
+id: tres-perguntas-de-bolso
+status: draft
+review_domains: [plain_language, mental_health]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+topics: []
+name: "Três perguntas de bolso"
+page:
+  title: "Três perguntas de bolso"
+  sentences:
+    - "O que você quer dizer com essa palavra?"
+    - "Como você sabe?"
+    - "Tem algum caso em que isso não vale?"
+outside_action: "Mostre as três perguntas para alguém da sua casa e examinem juntos uma frase que todo mundo repete. Perguntar para entender, não para ganhar."

@@ -1,0 +1,107 @@
+# Licença: TBD (F-11).
+# Perguntar, Dia 2 (§9.5, E-33). RASCUNHO sem assinatura: o build de produção não o publica.
+# Movimento do método: o contraexemplo. Uma regra com "todo" cai com um caso só (d3 §3, faixa 9 a 12; §5.1).
+# Cuidado contra a erística (d3 §5.1): achar o caso que derruba é para consertar a regra junto, não para ganhar.
+# Falas de Sócrates (I42, RN-120). Bloco pronto para J7:
+#   guide_lines:
+#     - guide: socrates
+#       speech_kind: source
+#       reference: "Platão, Mênon 73c–d"
+#       text: "Você diz que ser bom é saber mandar nas pessoas. E uma criança? Ser boa, para ela, é mandar nos outros?"
+# Na tela perguntar-d02-s2 a fala aparece pelo narrador, sem aspas, com a fonte no texto.
+# Convite (RN-129) guardado em d02.caca_ao_contraexemplo até J11 (ver o Dia 1).
+id: perguntar-d02
+path: perguntar
+day_number: 2
+kind: lesson
+status: draft
+title: "O pinguim e a regra"
+regime: techne
+axes: [M, E]
+confessional: false
+tradition: filosofia
+layer: metodo
+references: []
+review_domains: [plain_language, math_education, mental_health]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+promise_disclaimer: false
+topics: []
+purpose: "Procurar o caso que não cabe na regra ajuda a não acreditar em toda frase que começa com \"todo\" ou \"nunca\"."
+microlesson:
+  screens:
+    - id: perguntar-d02-s1
+      text: "Na parede da praça, alguém escreveu em letras grandes: \"Todo pássaro voa.\" Logo abaixo, passa um pinguim, andando devagar. O pinguim é pássaro. E não voa."
+      alt_text: "A frase diz que todo pássaro voa. O pinguim é pássaro e não voa. Um caso só basta para mostrar que a frase não vale para todos."
+    - id: perguntar-d02-s2
+      text: "Sócrates fazia isso nas conversas. No Mênon, de Platão, alguém diz que ser bom é saber mandar nas pessoas. Sócrates pergunta: e uma criança? Ser boa, para ela, é mandar nos outros?"
+    - id: perguntar-d02-s3
+      text: "Esse caso que não cabe na regra tem nome: contraexemplo. Achar um não é ganhar de ninguém. É ajudar a consertar a regra: \"Quase todo pássaro voa.\""
+  short_screens:
+    - id: perguntar-d02-c1
+      text: "Uma regra com \"todo\" cai com um caso só, o contraexemplo. Depois, dá para consertar a regra."
+items:
+  - slot: 1
+    source: authored
+    id: perguntar.d02.passaro
+    activity_kind: knowledge
+    item_type: choice
+    competency: pergunta.contraexemplo
+    prompt: "Regra: \"Todo pássaro voa.\" Qual destes casos derruba a regra?"
+    options:
+      - "O pardal"
+      - "O avestruz"
+      - "O beija-flor"
+    answer: 1
+    explanation: "O avestruz é pássaro e não voa. O pardal e o beija-flor voam: eles combinam com a regra e não a derrubam."
+  - slot: 2
+    source: authored
+    id: perguntar.d02.altura_idade
+    activity_kind: knowledge
+    item_type: choice
+    competency: pergunta.contraexemplo
+    prompt: "Regra: \"Quem é mais alto é mais velho.\" Qual destes casos derruba a regra?"
+    options:
+      - "Um pai de 40 anos, mais alto que o filho de 8."
+      - "Um jogador de basquete de 16 anos, mais alto que o técnico de 50."
+      - "Um bebê, mais baixo que a avó."
+    answer: 1
+    explanation: "O jogador é mais alto e mais novo que o técnico. Os outros dois casos combinam com a regra, então não a derrubam."
+  - slot: 3
+    source: authored
+    id: perguntar.d02.termina_em_zero
+    activity_kind: knowledge
+    item_type: true_false_reason
+    competency: pergunta.contraexemplo
+    prompt: "Regra: \"Todo número que termina em 0 é par.\" Existe um caso que derruba essa regra?"
+    answer: false
+    reasons:
+      - "Todo número que termina em 0 se divide em duas partes iguais, como 10 = 5 + 5 e 30 = 15 + 15."
+      - "O 100 termina em 0 e é ímpar."
+      - "Nenhuma regra com \"todo\" é verdadeira."
+    reason_answer: 0
+    explanation: "Procurar o contraexemplo também serve para descobrir que uma regra vale. Todo número que termina em 0 é 10 vezes outro número, e por isso se divide em duas partes iguais."
+  - slot: 4
+    source: authored
+    id: perguntar.d02.regra_com_falha
+    activity_kind: discernment
+    item_type: choice
+    prompt: "Achamos um caso que derruba a regra. E agora, a regra fica inútil?"
+    options:
+      - "Sim, regra com falha não serve"
+      - "Não, dá para consertar a regra"
+      - "Depende de para que a regra serve"
+    positions:
+      - text: "Sim, regra com falha não serve"
+        reasons: "Se a regra falha uma vez, pode falhar de novo na hora em que a gente mais precisa dela."
+      - text: "Não, dá para consertar a regra"
+        reasons: "\"Quase todo pássaro voa\" continua útil. A regra consertada fica mais verdadeira."
+      - text: "Depende de para que a regra serve"
+        reasons: "Para um palpite de brincadeira, a falha quase não importa. Para uma regra de segurança, uma falha só já importa muito."
+short_slots: [1, 2]
+mission: d02.caca_ao_contraexemplo
+# Descoberta (RN-117). Fonte: Platão, Apologia 30e (a imagem do inseto que pica o cavalo).
+discovery:
+  id: perguntar-d02-mutuca-no-cavalo
+  caption: "Uma mutuca pousada num cavalo de pedra. Sócrates se comparou a um inseto que pica um cavalo grande e preguiçoso, para ele acordar. O cavalo era a cidade dele, e as picadas eram as perguntas."

@@ -15,3 +15,10 @@ competencies:
   - { code: padrao.numeros_figurados, axis: M, label: "Pedrinhas que formam figuras" }
   - { code: numeros.dobro_metade, axis: M, label: "Dobro e metade" }
   - { code: divisao.repartir, axis: M, label: "Repartir em partes iguais" }
+  # Trilha Perguntar (§9.5, E-33). Eixos M e E [H]. Rótulos de partida: confirmar com a revisão de linguagem simples.
+  - { code: pergunta.o_que_e, axis: E, label: "Perguntar \"o que é?\"" }
+  - { code: pergunta.contraexemplo, axis: M, label: "O caso que derruba a regra" }
+  - { code: pergunta.como_sabe, axis: E, label: "Como você sabe?" }
+  - { code: pergunta.fato_opiniao, axis: E, label: "Fato, opinião ou palpite" }
+  - { code: pergunta.conferir_palpite, axis: M, label: "Conferir antes de acreditar" }
+  - { code: pergunta.sentido_da_palavra, axis: E, label: "O que você quer dizer com…?" }
