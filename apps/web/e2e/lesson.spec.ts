@@ -83,13 +83,13 @@ test("RF-10 CA4: closing on item 3 and coming back returns to item 3", async ({ 
   await page.goto("/day/1");
   await declareAndSkipOnboarding(page);
   await page.getByRole("button", { name: "Começar a lição" }).click();
-  // 5 screens, then items 1 and 2.
-  for (let i = 0; i < 7; i++) await playStep(page);
-  await expect(page.getByText("Passo 8 de 11")).toBeVisible();
+  // The invitation screen, then items 1 and 2 (the Items come before the Microlição: cold pre-test).
+  for (let i = 0; i < 3; i++) await playStep(page);
+  await expect(page.getByText("Passo 4 de 11")).toBeVisible();
   const prompt = await page.getByRole("main").getByRole("heading", { level: 2 }).textContent();
-  await expect.poll(async () => ((await readProfileStore(page, "lesson_resume")) as { step: number }[])[0]?.step).toBe(7);
+  await expect.poll(async () => ((await readProfileStore(page, "lesson_resume")) as { step: number }[])[0]?.step).toBe(3);
   await page.reload();
-  await expect(page.getByText("Passo 8 de 11")).toBeVisible();
+  await expect(page.getByText("Passo 4 de 11")).toBeVisible();
   await expect(page.getByRole("main").getByRole("heading", { level: 2 })).toHaveText(prompt ?? "");
 });
 
@@ -97,9 +97,9 @@ test("RN-28: Tentar de novo changes nothing recorded; I27: no timer", async ({ p
   await page.goto("/day/1");
   await declareAndSkipOnboarding(page);
   await page.getByRole("button", { name: "Começar a lição" }).click();
-  for (let i = 0; i < 6; i++) await playStep(page);
-  // Item 2 (numeric): a wrong answer, then another.
-  await expect(page.getByText("Passo 7 de 11")).toBeVisible();
+  for (let i = 0; i < 2; i++) await playStep(page);
+  // Item 2 (numeric), right after the invitation and item 1: a wrong answer, then another.
+  await expect(page.getByText("Passo 3 de 11")).toBeVisible();
   await page.getByLabel("Sua resposta").fill("0,01");
   await page.getByRole("button", { name: "Responder" }).click();
   await expect(page.getByText("Ainda não. Veja por quê:")).toBeVisible();
@@ -116,7 +116,9 @@ test("RF-10 CA1: the 3-minute version plays short_slots and records variant shor
   await page.goto("/day/1");
   await declareAndSkipOnboarding(page);
   await page.getByRole("button", { name: "Versão de 3 minutos" }).click();
-  await expect(page.getByText("Passo 1 de 4")).toBeVisible();
+  // Invitation, items 1 and 2, then two shortcut screens.
+  await expect(page.getByText("Passo 1 de 5")).toBeVisible();
+  await expect(page.getByText("Duas contas rápidas. Faça do seu jeito, de cabeça. Pode tocar em \"Não sei\".")).toBeVisible();
   await playUntilEnd(page);
   await expect(page.getByText(/^Você praticou: /)).toBeVisible();
   const queue = (await readProfileStore(page, "sync_queue")) as QueuedAttempt[];
@@ -173,7 +175,8 @@ test("axe: Day 1 screens (declaration, onboarding, item, feedback, end)", async 
   await page.getByRole("button", { name: "Pular" }).click();
   await expectNoViolations(page);
   await page.getByRole("button", { name: "Versão de 3 minutos" }).click();
-  await page.getByRole("button", { name: "Continuar" }).click();
+  await expectNoViolations(page);
+  // The invitation screen, then item 1.
   await page.getByRole("button", { name: "Continuar" }).click();
   await expectNoViolations(page);
   await page.getByRole("button", { name: "Não sei" }).click();
@@ -199,7 +202,7 @@ for (const mode of ["calm", "reduced"] as const) {
     };
     await page.getByRole("button", { name: "Versão de 3 minutos" }).click();
     await still();
-    await page.getByRole("button", { name: "Continuar" }).click();
+    // The invitation screen, then item 1.
     await page.getByRole("button", { name: "Continuar" }).click();
     await page.getByRole("button", { name: "Não sei" }).click();
     await still();

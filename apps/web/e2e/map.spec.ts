@@ -8,6 +8,17 @@ import { declareAndSkipOnboarding, playUntilEnd, setCalmMode, waitForOfflineRead
 
 const PATH_CODE = "renovar-a-mente";
 const mapList = (page: Page) => page.getByTestId("map-list");
+// content/ has several Trilhas: these tests are about the Região of renovar-a-mente, wherever it sits on the Mapa.
+const REGION_TITLE = "Renovar a Mente";
+/** Paradas of renovar-a-mente in the list. */
+const listStops = (page: Page) =>
+  mapList(page).locator('[data-part="region"]').filter({ hasText: `Região ${REGION_TITLE}` }).locator('[data-part="stop"]');
+/** Trecho drawings of renovar-a-mente. */
+const regionDrawings = (page: Page) =>
+  page
+    .locator('section[data-part="region"]')
+    .filter({ has: page.getByRole("heading", { level: 2, name: REGION_TITLE, exact: true }) })
+    .getByTestId("map-drawing");
 
 /** Counts every call to requestAnimationFrame from the first script of the page (RNF-18 item 9). */
 async function countAnimationFrames(page: Page) {
@@ -35,7 +46,7 @@ test("J6: offline, Day 1 done shows its Parada as feita on the Mapa; no request 
 
   await page.goto("/learn");
   await expect(page.getByRole("heading", { level: 1, name: "Mapa" })).toBeVisible();
-  const firstStop = mapList(page).locator('[data-part="stop"]').first();
+  const firstStop = listStops(page).first();
   await expect(firstStop).toHaveAttribute("data-state", "new");
   // RF-42 CA2: one suggested Parada, the first one.
   await expect(page.getByTestId("map-drawing").locator('[data-suggested="true"]')).toHaveCount(1);
@@ -50,21 +61,24 @@ test("J6: offline, Day 1 done shows its Parada as feita on the Mapa; no request 
   await page.getByRole("link", { name: "Voltar ao Mapa" }).click();
   await expect(page).toHaveURL(/\/learn$/);
 
-  await expect(mapList(page).locator('[data-part="stop"]').first()).toHaveAttribute("data-state", "done");
-  await expect(mapList(page).locator('[data-part="stop"]').first()).toContainText("feita");
-  await expect(page.getByTestId("map-drawing").locator('[data-part="stop"]').first()).toHaveAttribute("data-state", "done");
+  await expect(listStops(page).first()).toHaveAttribute("data-state", "done");
+  await expect(listStops(page).first()).toContainText("feita");
+  await expect(regionDrawings(page).first().locator('[data-part="stop"]').first()).toHaveAttribute("data-state", "done");
   // CA3, I5, I41: no digit in the drawing; CA1: nothing locked.
   for (const drawing of await page.getByTestId("map-drawing").all()) await expect(drawing).not.toContainText(/\d/);
   await expect(page.getByRole("main")).not.toContainText(/bloquead|cadeado/i);
   // CA6: the list reads Árvore, Jardim, then the Região.
-  await expect(mapList(page).locator(":scope > li")).toHaveText([/^Árvore/, /^Jardim/, /^Região Renovar a Mente/]);
+  const listed = await mapList(page).locator(":scope > li").allTextContents();
+  expect(listed.slice(0, 2)).toEqual([expect.stringMatching(/^Árvore/), expect.stringMatching(/^Jardim/)]);
+  expect(listed.slice(2).every((text) => text.startsWith("Região "))).toBe(true);
+  expect(listed.some((text) => text.startsWith(`Região ${REGION_TITLE}`))).toBe(true);
   // CA7: from the Região, one tap back to the center.
   await page.getByRole("button", { name: "Voltar ao centro" }).first().click();
   await expect(page.getByTestId("map-center")).toBeInViewport();
 
   // I38: nothing regresses after a reload.
   await page.reload();
-  await expect(mapList(page).locator('[data-part="stop"]').first()).toHaveAttribute("data-state", "done");
+  await expect(listStops(page).first()).toHaveAttribute("data-state", "done");
 
   for (const url of urls) expect(url, "RN-111").not.toContain(PATH_CODE);
   expect(posts).toEqual([]);
@@ -113,7 +127,7 @@ test("A2: tapping a Parada in the drawing dives into it and opens the Day", asyn
 
 test("RF-09 CA2: a Parada of a Day not yet published reads 'em breve' and opens its page, with no dive and no lock", async ({ page }) => {
   await page.goto("/learn");
-  const soon = page.getByTestId("map-drawing").first().locator('[data-part="stop"][data-soon="true"]').first();
+  const soon = regionDrawings(page).first().locator('[data-part="stop"][data-soon="true"]').first();
   await expect(soon).toContainText("em breve");
   await expect(soon).not.toContainText("nova");
   await soon.click();
@@ -170,7 +184,7 @@ for (const [width, height] of [
     await page.getByRole("button", { name: "Começar a lição" }).click();
     await playUntilEnd(page);
     await page.goto("/learn");
-    await expect(mapList(page).locator('[data-part="stop"]').first()).toHaveAttribute("data-state", "done");
+    await expect(listStops(page).first()).toHaveAttribute("data-state", "done");
     await checkMobileLayout(page, `${width}x${height}-day1-done`);
   });
 }
