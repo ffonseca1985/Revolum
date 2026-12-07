@@ -2,7 +2,7 @@
 {
   "rule": "RN-115",
   "description": "boss_day que não é o último Dia do Trecho",
-  "message": "último Dia do Trecho",
+  "message": "último Dia do Trecho \\(8\\), não o Dia 5",
   "patches": [
     {
       "file": "content/paths/renovar-a-mente.yaml",

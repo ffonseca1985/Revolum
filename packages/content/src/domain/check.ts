@@ -1,6 +1,7 @@
 import { assessmentPathIssues, templateAudienceIssues } from "./audience.ts";
 import { contactValidityIssues, flagReferenceIssues } from "./care.ts";
 import { effectiveSefirotMap, jewishBlockIssues, jewishReferenceIssues, sefirotLinkIssues } from "./cabala.ts";
+import { bossDayIssues, bossFrameIssues, bossLossFieldIssues, chanceFieldIssues, discoveryIssues, gameNameIssues } from "./game.ts";
 import { forgivenessIssues, isForgivenessDay } from "./forgiveness.ts";
 import { dedupeSchemaIssues, type Issue } from "./issues.ts";
 import { loadModel, optionalBlockKey, type ContentModel, type ParsedFile, type UiSourceFile } from "./model.ts";
@@ -58,18 +59,22 @@ export function checkContent(input: CheckInput): CheckResult {
     ...freeTextIssues(input.files, model),
     ...referenceIssues(input.files, model),
     ...jewishReferenceIssues(input.files, model),
+    ...chanceFieldIssues(input.files),
+    ...bossLossFieldIssues(input.files),
+    ...discoveryIssues(input.files),
+    ...bossDayIssues(input.files, model),
   );
 
   const block = (file: string, value: SignableBlock & { topics: readonly string[] }, kind: string) => {
     issues.push(...domainIssues(file, value, kind, config), ...signatureIssues(file, value, reviewers), ...topicIssues(file, value.topics, model));
   };
 
-  issues.push(...pathIssues(model), ...dayLinkIssues(model), ...difficultyLevelIssues(model));
+  issues.push(...pathIssues(model), ...dayLinkIssues(model), ...difficultyLevelIssues(model), ...gameNameIssues(model));
   for (const day of model.days) {
     block(day.file, day.value, "day");
     if (day.value.kind !== "lesson") continue;
     const lesson = { file: day.file, value: day.value };
-    issues.push(...lessonIssues(lesson, model), ...promiseIssues(day.file, day.value, day.value), ...jewishBlockIssues(lesson, model));
+    issues.push(...lessonIssues(lesson, model), ...bossFrameIssues(day.file, day.value), ...promiseIssues(day.file, day.value, day.value), ...jewishBlockIssues(lesson, model));
     const mission = model.missions.get(day.value.mission);
     const ref = day.value.optional_block;
     const optional = ref ? model.optionalBlocks.get(optionalBlockKey(ref.kind, ref.ref)) : undefined;
@@ -87,6 +92,7 @@ export function checkContent(input: CheckInput): CheckResult {
     if (value.kind === "story") issues.push(...storyIssues(file, value.block, model));
   }
   for (const { file, value } of model.circles.values()) block(file, value, "circle");
+  for (const { file, value } of model.treasures.values()) block(file, value, "treasure");
   model.templates.forEach(({ file, value }) => block(file, value, "template"));
   if (model.flags) block(model.flags.file, model.flags.value, "care");
   if (model.forgiveness) block(model.forgiveness.file, model.forgiveness.value, "care");

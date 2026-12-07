@@ -1,0 +1,17 @@
+# Fixture de teste (J6). JSON é YAML válido.
+{
+  "rule": "I44",
+  "description": "Descoberta num bloco de fé (História)",
+  "message": "bloco de fé não tem discovery",
+  "patches": [
+    {
+      "file": "content/stories/agar.yaml",
+      "set": {
+        "discovery": {
+          "id": "agar-descoberta",
+          "caption": "Uma frase."
+        }
+      }
+    }
+  ]
+}

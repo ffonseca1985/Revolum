@@ -1,0 +1,14 @@
+# Fixture de teste (J6). JSON é YAML válido.
+{
+  "rule": "I40",
+  "description": "campo chance na Descoberta",
+  "message": "campo de acaso",
+  "patches": [
+    {
+      "file": "content/days/renovar-a-mente/08.yaml",
+      "set": {
+        "discovery.chance": 0.5
+      }
+    }
+  ]
+}

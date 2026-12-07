@@ -1,0 +1,17 @@
+# Fixture de teste (J6). JSON é YAML válido.
+{
+  "rule": "RF-10",
+  "description": "versão curta do Guardião sem os slots do Aquecimento",
+  "message": "Aquecimento",
+  "patches": [
+    {
+      "file": "content/days/renovar-a-mente/08.yaml",
+      "set": {
+        "short_slots": [
+          3,
+          4
+        ]
+      }
+    }
+  ]
+}

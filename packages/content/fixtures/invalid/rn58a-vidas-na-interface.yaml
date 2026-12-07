@@ -1,0 +1,9 @@
+# Fixture de teste (J6). JSON é YAML válido.
+{
+  "rule": "RN-58a",
+  "description": "\"vidas\" na interface",
+  "message": "sem perda",
+  "ui": {
+    "apps/web/lib/boss.tsx": "export const B = () => <p>Você tem 3 vidas.</p>;"
+  }
+}

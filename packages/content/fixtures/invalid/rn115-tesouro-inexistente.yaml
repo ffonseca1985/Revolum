@@ -1,0 +1,14 @@
+# Fixture de teste (J6). JSON é YAML válido.
+{
+  "rule": "RN-115",
+  "description": "treasure que não existe em content/treasures",
+  "message": "Tesouro não encontrado",
+  "patches": [
+    {
+      "file": "content/paths/renovar-a-mente.yaml",
+      "set": {
+        "segments.0.treasure": "tesouro-que-nao-existe"
+      }
+    }
+  ]
+}

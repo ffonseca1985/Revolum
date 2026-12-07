@@ -1,0 +1,16 @@
+# Fixture de teste (J6). JSON é YAML válido.
+{
+  "rule": "RN-115",
+  "description": "template_explanation no degrau 2",
+  "message": "só o degrau 3",
+  "patches": [
+    {
+      "file": "content/days/renovar-a-mente/08.yaml",
+      "set": {
+        "boss_frame.hints.0.steps.1": {
+          "template_explanation": true
+        }
+      }
+    }
+  ]
+}

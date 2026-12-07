@@ -1,0 +1,14 @@
+# Fixture de teste (J6). JSON é YAML válido.
+{
+  "rule": "RN-115",
+  "description": "Dia do Guardião com content_warning",
+  "message": "content_warning",
+  "patches": [
+    {
+      "file": "content/days/renovar-a-mente/08.yaml",
+      "set": {
+        "content_warning": true
+      }
+    }
+  ]
+}

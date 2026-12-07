@@ -1,0 +1,14 @@
+# Fixture de teste (J6). JSON é YAML válido.
+{
+  "rule": "RN-115",
+  "description": "Dia do Guardião sem boss_frame",
+  "message": "precisa de boss_frame",
+  "patches": [
+    {
+      "file": "content/days/renovar-a-mente/08.yaml",
+      "unset": [
+        "boss_frame"
+      ]
+    }
+  ]
+}

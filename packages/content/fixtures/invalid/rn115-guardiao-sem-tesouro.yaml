@@ -1,4 +1,4 @@
-# Fixture de teste (J3). JSON é YAML válido.
+# Fixture de teste (J3; J6: o repositório já declara o Tesouro, então a fixture o retira). JSON é YAML válido.
 {
   "rule": "RN-115",
   "description": "Trecho com Guardião e sem Tesouro",
@@ -6,9 +6,7 @@
   "patches": [
     {
       "file": "content/paths/renovar-a-mente.yaml",
-      "set": {
-        "segments.0.boss_day": 8
-      }
+      "unset": ["segments.0.treasure"]
     }
   ]
 }

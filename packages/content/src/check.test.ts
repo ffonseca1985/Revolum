@@ -25,7 +25,9 @@ describe("one invalid fixture per rule (E4)", () => {
   for (const fixture of loadFixtures("invalid")) {
     it(`${fixture.name}: ${fixture.description} → ${fixture.rule}`, () => {
       const issues = runFixture(fixture).issues;
-      const hit = issues.find((i) => i.level === "error" && i.rule === fixture.rule);
+      // With `message`, any error of the rule whose message matches counts (a fixture may trip two checks of one rule).
+      const pattern = fixture.message ? new RegExp(fixture.message) : undefined;
+      const hit = issues.find((i) => i.level === "error" && i.rule === fixture.rule && (!pattern || pattern.test(i.message)));
       expect(hit, `esperava erro ${fixture.rule}; veio:\n${issues.map(formatIssue).join("\n")}`).toBeDefined();
       expect(formatIssue(hit!)).toMatch(/^(content|apps|packages)\/.+ \(regra /);
       if (fixture.message) expect(hit!.message).toMatch(new RegExp(fixture.message));
@@ -39,4 +41,17 @@ describe("valid fixtures (accepted cases)", () => {
       expect(errorsOf(runFixture(fixture).issues).map(formatIssue)).toEqual([]);
     });
   }
+});
+
+describe("schemas of the game frame (J6)", () => {
+  it("I39: the boss_frame schema has no field for lives, time, energy or score", async () => {
+    const { bossFrameSchema } = await import("./domain/schemas.ts");
+    expect(Object.keys(bossFrameSchema.shape).sort()).toEqual(["hints", "screens", "starts_at_slot", "title"]);
+  });
+
+  it("I40: no field of chance in the Tesouro and Descoberta schemas", async () => {
+    const { discoverySchema, treasureSchema } = await import("./domain/schemas.ts");
+    const keys = [...Object.keys(discoverySchema.shape), ...Object.keys(treasureSchema.shape)];
+    expect(keys.filter((k) => /chance|probability|random|weight|rarity/.test(k))).toEqual([]);
+  });
 });

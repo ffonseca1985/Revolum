@@ -22,6 +22,7 @@ import {
   templatesMetaSchema,
   termsSchema,
   topicsSchema,
+  treasureSchema,
   type Approvals,
   type Books,
   type Circle,
@@ -40,6 +41,7 @@ import {
   type Story,
   type TemplateMeta,
   type Terms,
+  type Treasure,
 } from "./schemas.ts";
 
 /** A content file already parsed from YAML or JSON. `path` is relative to the repository root. */
@@ -79,6 +81,8 @@ export interface ContentModel {
   readonly approvals: Approvals[];
   /** Trilhas by code (content/paths/<code>.yaml). */
   readonly paths: Map<string, Located<Path>>;
+  /** Tesouros by id (content/treasures/<id>.yaml, RN-115). */
+  readonly treasures: Map<string, Located<Treasure>>;
   readonly books?: Books | undefined;
   readonly reviewers: Reviewer[];
   readonly topics: Set<string>;
@@ -141,6 +145,7 @@ export function loadModel(files: readonly ParsedFile[], issues: Issue[]): Conten
     competencies: new Map<string, Competency>(),
     approvals: [] as Approvals[],
     paths: new Map<string, Located<Path>>(),
+    treasures: new Map<string, Located<Treasure>>(),
     reviewers: [] as Reviewer[],
     topics: new Set<string>(),
   } as {
@@ -206,6 +211,13 @@ export function loadModel(files: readonly ParsedFile[], issues: Issue[]): Conten
       if (value) {
         if (model.paths.has(value.code)) issues.push(error(path, "RF-36", `código de Trilha repetido: ${value.code}`, "code"));
         model.paths.set(value.code, { file: path, value });
+      }
+    } else if (dir === "content/treasures") {
+      const value = validate(treasureSchema, path, data, issues);
+      if (value) {
+        if (model.treasures.has(value.id)) issues.push(error(path, "RN-115", `id de Tesouro repetido: ${value.id}`, "id"));
+        else if (path !== `content/treasures/${value.id}.yaml`) issues.push(error(path, "RF-36", `o arquivo do Tesouro ${value.id} chama content/treasures/${value.id}.yaml`, "id"));
+        model.treasures.set(value.id, { file: path, value });
       }
     } else if (dir === "content/sources") {
       const source = validate(sourceSchema, path, data, issues);

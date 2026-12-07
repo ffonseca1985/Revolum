@@ -2,7 +2,7 @@ import { isForgivenessDay } from "./forgiveness.ts";
 import { hashOf } from "./hash.ts";
 import { dayKey, optionalBlockKey, templateKey, type ContentModel, type Located, type OptionalBlock } from "./model.ts";
 import { displayReference } from "./references.ts";
-import type { Books, Day, Item, LessonDay, Mission, Path, Reference, Review, Reviewer, Screen } from "./schemas.ts";
+import type { Books, BossFrame, Day, Discovery, HintStep, Item, LessonDay, Mission, Path, Reference, Review, Reviewer, Screen, Treasure } from "./schemas.ts";
 import { isPublishable, type SignableBlock } from "./signatures.ts";
 import type { AgeBand } from "./vocabulary.ts";
 
@@ -62,6 +62,32 @@ export interface PackMission {
   readonly sensitive_flags: string[];
 }
 
+/** Descoberta as published (RN-117): fixed, the same for everybody (I40). */
+export interface PackDiscovery {
+  readonly id: string;
+  readonly caption: string;
+  /** Art id of manifest.art (J12), or null. */
+  readonly art: string | null;
+}
+
+/**
+ * Moldura de história of a Guardião as published (RN-115, RN-145, RF-44). No lives, time, energy or score (I39).
+ * Player order: the Aquecimento (slots before `starts_at_slot`, no frame title, no screens, no Microlição before
+ * them), then title, screens and the Tesouro announced, then the slots from `starts_at_slot` on.
+ */
+export interface PackBossFrame {
+  readonly title: string;
+  readonly screens: { readonly id: string; readonly text: string; readonly art: string | null }[];
+  readonly starts_at_slot: number;
+  /** Id of the Tesouro of the Trecho (manifest.treasures key), for "Ao concluir, você guarda: {name}". */
+  readonly treasure: string | null;
+  /**
+   * One entry per knowledge slot of the frame, three steps each. A string step is authored text; `{ template_explanation:
+   * true }` (only step 3 of a generated slot) shows `ItemInstance.explanations.correct` of the generated Item whole.
+   */
+  readonly hints: { readonly slot: number; readonly steps: readonly [HintStep, HintStep, HintStep] }[];
+}
+
 /** The optional block as published: the block's own fields, without editorial metadata, references displayed. */
 export type PackOptionalBlock = { readonly kind: OptionalBlock["kind"] } & Record<string, unknown>;
 
@@ -87,6 +113,30 @@ export interface LessonPack {
   readonly competencies: { readonly code: string; readonly axis: string; readonly label: string; readonly reviewable: boolean }[];
   /** Short signatures of the blocks in the pack. */
   readonly reviews: { readonly block: string; readonly domain: string; readonly name: string; readonly reviewed_at: string }[];
+  /** Only on the boss Day of a Trecho (RN-115). Absent otherwise. */
+  readonly boss_frame?: PackBossFrame;
+  /** Only when the Day declares one (RN-117). Absent otherwise. */
+  readonly discovery?: PackDiscovery;
+}
+
+/**
+ * Tesouro pack (`/packs/{content_hash}.json`, listed in manifest.treasures). Same for everybody, no credentials (I11).
+ * In an adult-only Trilha `outside_action` is the main text of the boss Day's Mission (RN-116).
+ */
+export interface TreasurePack {
+  readonly format: typeof PACK_FORMAT;
+  readonly kind: "treasure";
+  readonly draft: boolean;
+  readonly id: string;
+  readonly name: string;
+  readonly page: { readonly title: string; readonly sentences: string[]; readonly art: string | null };
+  readonly outside_action: string;
+  readonly reviews: { readonly block: string; readonly domain: string; readonly name: string; readonly reviewed_at: string }[];
+}
+
+export interface BuiltTreasure {
+  readonly content_hash: string;
+  readonly pack: TreasurePack;
 }
 
 /** A Trilha as the manifest lists it (§8.3 of Revisão 3). Catalog metadata, equal for every device. */
@@ -120,8 +170,9 @@ export interface PackManifest {
   readonly draft: boolean;
   /** Path code → Trilha. Every Trilha of content/paths, published Days or not. */
   readonly paths: Record<string, ManifestPath>;
-  /** id → content_hash. Empty until J6 (Tesouro), J7 (Guia) and J12 (arte). */
+  /** Tesouro id → content_hash of its TreasurePack (J6). Only published Tesouros (preview: drafts too). */
   readonly treasures: Record<string, string>;
+  /** id → content_hash. Empty until J7 (Guia) and J12 (arte). */
   readonly guides: Record<string, string>;
   readonly art: Record<string, string>;
 }
@@ -303,8 +354,44 @@ function compileDay(selected: SelectedDay, model: ContentModel, reviewable: Set<
       ...shortReviews("mission", mission.value.reviews, reviewers),
       ...(optional ? shortReviews("optional_block", optional.value.block.reviews, reviewers) : []),
     ],
+    ...(lessonDay?.boss_frame ? { boss_frame: packBossFrame(lessonDay.boss_frame, model, value.path, value.day_number) } : {}),
+    ...(value.discovery ? { discovery: packDiscovery(value.discovery) } : {}),
   };
   return { content_hash: hashOf(pack), pack };
+}
+
+const packDiscovery = (discovery: Discovery): PackDiscovery => ({ id: discovery.id, caption: discovery.caption, art: discovery.art ?? null });
+
+function packBossFrame(frame: BossFrame, model: ContentModel, pathCode: string, dayNumber: number): PackBossFrame {
+  const segment = model.paths.get(pathCode)?.value.segments.find((s) => s.boss_day === dayNumber);
+  return {
+    title: frame.title,
+    screens: frame.screens.map((screen) => ({ id: screen.id, text: screen.text, art: screen.art ?? null })),
+    starts_at_slot: frame.starts_at_slot,
+    treasure: segment?.treasure ?? null,
+    hints: [...frame.hints].sort((a, b) => a.slot - b.slot).map((hint) => ({ slot: hint.slot, steps: hint.steps })),
+  };
+}
+
+/** Tesouros to publish: production takes only `published` and signed ones; preview (RF-37) takes drafts too. */
+function compileTreasures(model: ContentModel, options: BuildOptions): BuiltTreasure[] {
+  return [...model.treasures.values()]
+    .map((t) => t.value)
+    .filter((t: Treasure) => options.includeDraft || isPublishable(t, model.reviewers))
+    .sort((a, b) => a.id.localeCompare(b.id))
+    .map((t) => {
+      const pack: TreasurePack = {
+        format: PACK_FORMAT,
+        kind: "treasure",
+        draft: t.status === "draft",
+        id: t.id,
+        name: t.name,
+        page: { title: t.page.title, sentences: [...t.page.sentences], art: t.page.art ?? null },
+        outside_action: t.outside_action,
+        reviews: shortReviews("treasure", t.reviews, model.reviewers),
+      };
+      return { content_hash: hashOf(pack), pack };
+    });
 }
 
 function manifestPath(path: Path, packs: readonly BuiltPack[]): ManifestPath {
@@ -323,17 +410,18 @@ function manifestPath(path: Path, packs: readonly BuiltPack[]): ManifestPath {
 }
 
 /** Builds every pack and the manifest. Same content, same hashes, whatever the order of keys in the YAML. */
-export function buildPacks(model: ContentModel, options: BuildOptions): { packs: BuiltPack[]; manifest: PackManifest } {
+export function buildPacks(model: ContentModel, options: BuildOptions): { packs: BuiltPack[]; treasures: BuiltTreasure[]; manifest: PackManifest } {
   const reviewable = reviewableCompetencies(model, options);
   const packs = selectDays(model, options).map((selected) => compileDay(selected, model, reviewable));
+  const treasures = compileTreasures(model, options);
   const paths = [...model.paths.values()].map((p) => p.value).sort((a, b) => a.code.localeCompare(b.code));
   const manifest: PackManifest = {
     format: PACK_FORMAT,
-    draft: packs.some((p) => p.pack.draft),
+    draft: packs.some((p) => p.pack.draft) || treasures.some((t) => t.pack.draft),
     paths: Object.fromEntries(paths.map((path) => [path.code, manifestPath(path, packs)])),
-    treasures: {},
+    treasures: Object.fromEntries(treasures.map((t) => [t.pack.id, t.content_hash])),
     guides: {},
     art: {},
   };
-  return { packs, manifest };
+  return { packs, treasures, manifest };
 }

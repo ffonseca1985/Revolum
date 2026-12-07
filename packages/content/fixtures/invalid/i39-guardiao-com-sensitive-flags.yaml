@@ -1,0 +1,16 @@
+# Fixture de teste (J6). JSON é YAML válido.
+{
+  "rule": "I39",
+  "description": "Dia do Guardião com sensitive_flags",
+  "message": "sensitive_flags",
+  "patches": [
+    {
+      "file": "content/days/renovar-a-mente/08.yaml",
+      "set": {
+        "sensitive_flags": [
+          "luto"
+        ]
+      }
+    }
+  ]
+}

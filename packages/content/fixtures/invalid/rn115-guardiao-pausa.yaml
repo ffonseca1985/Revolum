@@ -1,0 +1,20 @@
+# Fixture de teste (J6). JSON é YAML válido.
+{
+  "rule": "RN-115",
+  "description": "Dia do Guardião como Dia de pausa",
+  "message": "kind: lesson",
+  "patches": [
+    {
+      "file": "content/paths/renovar-a-mente.yaml",
+      "set": {
+        "segments.0.boss_day": 8
+      }
+    },
+    {
+      "file": "content/days/renovar-a-mente/08.yaml",
+      "set": {
+        "kind": "rest"
+      }
+    }
+  ]
+}

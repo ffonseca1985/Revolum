@@ -26,13 +26,14 @@ const NON_TEXT_KEYS = new Set([
   "sefirot_link", "node", "relation", "book", "mission", "optional_block", "block_hash", "input", "free_text_kind",
   "forgiveness_first_screen", "audio", "circle", "version", "level", "domain", "domains", "url", "source_url",
   "verified_at", "verified_by", "review_due_at", "number", "contact", "service", "evidence_level", "day_number",
-  "slot", "short_slots", "answer", "reason_answer", "testament",
+  "slot", "short_slots", "answer", "reason_answer", "testament", "starts_at_slot", "boss_day", "treasure", "art",
 ]);
 
 /** Content files that hold no learner-facing text. */
 const NON_TEXT_FILES = [/^content\/lint\//, /^content\/reviewers\.yaml$/, /^content\/approvals\//, /^content\/review-config\.yaml$/, /\.json$/];
 
-function normalize(text: string): string {
+/** Lower case, without accents and apostrophes: the comparison form of every term rule. */
+export function normalize(text: string): string {
   return text.normalize("NFD").replace(/\p{M}/gu, "").replace(/['’`´]/g, "").toLowerCase();
 }
 
@@ -45,7 +46,8 @@ function globMatch(glob: string, path: string): boolean {
   return new RegExp(`^${pattern}$`).test(path);
 }
 
-function phraseRegex(pattern: string): RegExp {
+/** Whole-word, whitespace-tolerant regex of a phrase, to test against normalized text. */
+export function phraseRegex(pattern: string): RegExp {
   const body = normalize(pattern)
     .split(/\s+/)
     .map((word) => word.replace(/[.+?^${}()|[\]\\*]/g, "\\$&"))

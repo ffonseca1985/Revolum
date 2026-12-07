@@ -1,0 +1,15 @@
+# Fixture de teste (J6). JSON é YAML válido.
+{
+  "rule": "RN-115",
+  "description": "dois Trechos com o mesmo Tesouro",
+  "message": "já é guardado pelo Trecho",
+  "patches": [
+    {
+      "file": "content/paths/renovar-a-mente.yaml",
+      "set": {
+        "segments.1.boss_day": 15,
+        "segments.1.treasure": "como-ler-uma-promocao"
+      }
+    }
+  ]
+}

@@ -42,9 +42,22 @@ describe("content:build (RF-37)", () => {
     expect(manifest.draft).toBe(false);
   });
 
-  it("preview with --include-draft builds Day 1, marked as draft", () => {
+  it("production publishes no draft Tesouro either: manifest.treasures is empty, the segment still names it", () => {
+    const { treasures, manifest } = build(repoTree(), false);
+    expect(treasures).toEqual([]);
+    expect(manifest.treasures).toEqual({});
+    expect(manifest.paths["renovar-a-mente"]?.segments[0]).toEqual({
+      id: "primeiro-trecho",
+      title: "Primeiro trecho",
+      days: [1, 8],
+      boss_day: 8,
+      treasure: "como-ler-uma-promocao",
+    });
+  });
+
+  it("preview with --include-draft builds Days 1 and 8, marked as draft", () => {
     const { packs, manifest } = build(repoTree(), true);
-    expect(packs.map((p) => p.pack.day_number)).toEqual([1]);
+    expect(packs.map((p) => p.pack.day_number)).toEqual([1, 8]);
     expect(packs[0]!.pack.draft).toBe(true);
     expect(manifest.draft).toBe(true);
     expect(manifest.paths["renovar-a-mente"]?.days["1"]).toBe(packs[0]!.content_hash);
@@ -88,12 +101,68 @@ describe("content:build (RF-37)", () => {
   });
 });
 
+describe("Guardião, Tesouro and Descoberta in packs and manifest v2 (J6)", () => {
+  const preview = () => build(repoTree(), true);
+
+  it("the boss Day pack carries boss_frame (with the Tesouro id) and discovery; Day 1 carries only discovery", () => {
+    const { packs } = preview();
+    const day8 = packs.find((p) => p.pack.day_number === 8)!.pack;
+    const day1 = packs.find((p) => p.pack.day_number === 1)!.pack;
+    expect(day8.boss_frame).toMatchObject({ title: "A promoção que engana", starts_at_slot: 3, treasure: "como-ler-uma-promocao" });
+    expect(day8.boss_frame!.screens.length).toBeGreaterThanOrEqual(1);
+    expect(day8.boss_frame!.screens.length).toBeLessThanOrEqual(3);
+    expect(day8.boss_frame!.hints.map((h) => h.slot)).toEqual([3, 4, 5]);
+    for (const hint of day8.boss_frame!.hints) {
+      expect(hint.steps).toHaveLength(3);
+      expect(typeof hint.steps[0]).toBe("string");
+      expect(typeof hint.steps[1]).toBe("string");
+    }
+    expect(day8.discovery).toEqual({ id: "d08-lupa-no-folheto", caption: expect.any(String), art: null });
+    expect(day1.discovery?.id).toBe("d01-placa-do-caminho");
+    expect(day1).not.toHaveProperty("boss_frame");
+    // RN-145: every pre/post slot comes before starts_at_slot.
+    const warmUp = day8.lesson!.items.filter((i) => i.assessment_role !== "none").map((i) => i.slot);
+    expect(warmUp).toEqual([1, 2]);
+    expect(warmUp.every((slot) => slot < day8.boss_frame!.starts_at_slot)).toBe(true);
+  });
+
+  it("I39: the boss_frame of the pack has no lives, time, energy or score", () => {
+    const frame = preview().packs.find((p) => p.pack.day_number === 8)!.pack.boss_frame!;
+    expect(Object.keys(frame).sort()).toEqual(["hints", "screens", "starts_at_slot", "title", "treasure"]);
+    expect(JSON.stringify(frame)).not.toMatch(/"(lives?|time|timer|energy|score|points|bonus)"/);
+  });
+
+  it("the Tesouro pack is listed in manifest.treasures, same for everybody (I11), draft in preview", () => {
+    const { treasures, manifest } = preview();
+    expect(treasures.map((t) => t.pack.id)).toEqual(["como-ler-uma-promocao"]);
+    const treasure = treasures[0]!;
+    expect(manifest.treasures).toEqual({ "como-ler-uma-promocao": treasure.content_hash });
+    expect(treasure.content_hash).toBe(hashOf(treasure.pack));
+    expect(treasure.pack).toMatchObject({ format: 2, kind: "treasure", draft: true, name: "Como ler uma promoção" });
+    expect(treasure.pack.page.sentences.length).toBeGreaterThanOrEqual(1);
+    expect(treasure.pack.page.sentences.length).toBeLessThanOrEqual(3);
+    // RN-116: in an adult Trilha the outside action is the boss Day's Mission.
+    const day8 = preview().packs.find((p) => p.pack.day_number === 8)!.pack;
+    expect(treasure.pack.outside_action).toBe(day8.mission.main.text);
+    expect(build(repoTree(), true).manifest).toEqual(manifest);
+  });
+
+  it("signed and published, the Tesouro and the boss Day go to production", () => {
+    const { packs, treasures, manifest } = build(fixtureTree({}), false);
+    expect(packs.some((p) => p.pack.day_number === 8 && p.pack.boss_frame !== undefined)).toBe(true);
+    expect(treasures.map((t) => [t.pack.id, t.pack.draft])).toEqual([["como-ler-uma-promocao", false]]);
+    expect(Object.keys(manifest.treasures)).toEqual(["como-ler-uma-promocao"]);
+    expect(manifest.draft).toBe(false);
+  });
+});
+
 describe("multi-Trilha (J3)", () => {
   /** Base fixtures plus a second synthetic Trilha whose Day 1 is a copy of the first one's, in its own folder. */
   function twoPaths(): Tree {
     const repo = repoTree();
     const first = repo.get("content/paths/renovar-a-mente.yaml") as Record<string, unknown>;
-    const day1 = repo.get("content/days/renovar-a-mente/01.yaml") as Record<string, unknown>;
+    // The copy keeps no Descoberta: Descoberta ids are unique (RN-117).
+    const { discovery: _discovery, ...day1 } = repo.get("content/days/renovar-a-mente/01.yaml") as Record<string, unknown>;
     // Added before signing, so the synthetic Reviewers sign the copy too.
     return fixtureTree({
       files: {

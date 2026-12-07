@@ -142,3 +142,67 @@ terms:
     patterns: ["Sefirot", "Sefirá", "Sefira", "Keter", "Chochmah", "Binah", "Da'at", "Chesed", "Gevurah", "Tiferet", "Netzach", "Hod", "Yesod", "Malchut", "chochmah_binah", "chesed_gevurah", "netzach_hod"]
     allowed_paths: ["content/jewish/**", "apps/web/lib/screens/sefirot-map/**", "apps/web/lib/screens/tree-origin/**"]
     message: "nomes das Sefirot só aparecem no Mapa das Sefirot e nos Blocos da tradição judaica"
+
+  # Acréscimos da Revisão 3 (§1, "Termos proibidos na interface"; J6). Nomes de Região, Trecho, Guardião e Dia: RN-141,
+  # regra de código em packages/content/src/domain/game.ts. Falas de Guia: RN-121 (content/lint/guide-terms.yaml, J7).
+  - id: xp-fora-da-tela
+    rule: RN-58a
+    kind: phrase
+    scope: both
+    patterns: ["XP"]
+    message: "XP não aparece em nenhuma tela nem em conteúdo (I48)"
+
+  - id: perda-e-tranca
+    rule: RN-58a
+    kind: phrase
+    scope: both
+    patterns: ["vidas", "game over", "derrota", "você perdeu", "bloqueado", "bloqueada", "trancado", "trancada"]
+    message: "sem perda, derrota nem tranca no jogo (I1, I38, I39)"
+
+  - id: moeda-e-premio
+    rule: RN-58a
+    kind: phrase
+    scope: both
+    patterns: ["moeda", "moedas", "moedinha", "moedinhas", "gema", "gemas", "ouro", "baú", "raro", "rara", "sorte", "surpresa!"]
+    message: "Tesouro não é moeda nem prêmio de acaso (I33, I40)"
+
+  - id: nivel-da-pessoa
+    rule: RN-58a
+    kind: phrase
+    scope: both
+    patterns:
+      - "nível 0"
+      - "nível 1"
+      - "nível 2"
+      - "nível 3"
+      - "nível 4"
+      - "nível 5"
+      - "nível 6"
+      - "nível 7"
+      - "nível 8"
+      - "nível 9"
+      - "nível 10"
+      - "você está no Primeiros passos"
+      - "você está no Caminhando"
+      - "você está no Indo longe"
+      - "você é do Primeiros passos"
+      - "você é do Caminhando"
+      - "você é do Indo longe"
+      - "seu nível Primeiros passos"
+      - "seu nível Caminhando"
+      - "seu nível Indo longe"
+      - "seu nível é Primeiros passos"
+      - "seu nível é Caminhando"
+      - "seu nível é Indo longe"
+    message: "a pessoa não tem nível; os rótulos de Dificuldade são da Trilha, não da pessoa (MJ-6, RN-11)"
+
+  - id: vinculo-e-misterio
+    rule: RN-58a
+    kind: phrase
+    scope: both
+    patterns: ["gênio", "melhor amigo", "senti sua falta", "segredo", "só entre nós", "número da sorte", "seu número", "número sagrado", "vibração"]
+    # Uma Microlição de golpe adulto pode ensinar "golpista pede segredo" (§1). Exceção por arquivo, só em conteúdo.
+    exceptions:
+      - path: "content/days/renovar-a-mente/04.yaml"
+        reason: "Microlição de golpe adulto (Dia 4) ensina que quem aplica o golpe pede segredo (§1, Acréscimos da Revisão 3)"
+    message: "termo de apego, segredo ou misticismo numérico (I43, RN-121)"

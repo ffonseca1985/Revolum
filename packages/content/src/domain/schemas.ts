@@ -182,6 +182,36 @@ const optionalBlockRef = z.strictObject({
   ref: slug,
 });
 
+/**
+ * Descoberta (RN-117): a fixed detail of the scenery and a short caption the Parada reveals when it is done. Equal for
+ * everybody (I40). `art` is an art id of manifest.art (J12); it is not checked before J12.
+ */
+export const discoverySchema = z.strictObject({ id: slug, caption: text, art: slug.optional() });
+export type Discovery = z.infer<typeof discoverySchema>;
+
+/**
+ * One step of a Guardião hint. A string is authored text. `{ template_explanation: true }` shows the whole explanation
+ * of the generated Item (`ItemInstance.explanations.correct` of @evolum/items). The Template interface exposes no
+ * steps, so this marker is accepted only as step 3 of a generated slot (RN-115); steps 1 and 2 are always authored.
+ */
+export const hintStepSchema = z.union([text, z.strictObject({ template_explanation: z.literal(true) })]);
+export type HintStep = z.infer<typeof hintStepSchema>;
+
+/**
+ * Moldura de história of a Guardião (RN-115, RN-145, RF-44). There is deliberately no field for lives, time, energy,
+ * score or bonus (I39): the object is strict, so any such key fails.
+ */
+export const bossFrameSchema = z.strictObject({
+  title: text,
+  /** 1 to 3 opening screens, shown after the Aquecimento (RN-145). */
+  screens: z.array(z.strictObject({ id: slug, text, art: slug.optional() })).min(1).max(3),
+  /** First slot inside the frame. Slots before it form the Aquecimento (RN-145). */
+  starts_at_slot: z.int().min(1).max(98),
+  /** "Me dá uma pista": exactly three steps per slot. */
+  hints: z.array(z.strictObject({ slot: z.int().min(1).max(98), steps: z.tuple([hintStepSchema, hintStepSchema, hintStepSchema]) })).min(1),
+});
+export type BossFrame = z.infer<typeof bossFrameSchema>;
+
 const dayCommon = {
   path: slug,
   day_number: z.int().min(1).max(21),
@@ -190,6 +220,8 @@ const dayCommon = {
   optional_block: optionalBlockRef.optional(),
   /** This file replaces the forgiveness lesson of the same Day when forgiveness_enabled is false (RN-105). */
   forgiveness_substitute: z.literal(true).optional(),
+  /** RN-117: never on a confessional Day nor on a Day with sensitive_flags (I44). */
+  discovery: discoverySchema.optional(),
 };
 
 export const lessonDaySchema = z
@@ -208,6 +240,8 @@ export const lessonDaySchema = z
     content_warning: z.boolean().optional(),
     safety_gate: z.boolean().optional(),
     forgiveness_first_screen: slug.optional(),
+    /** Only on the boss_day of a Trecho (RN-115). */
+    boss_frame: bossFrameSchema.optional(),
     editorial_checklist: z.strictObject(Object.fromEntries(EDITORIAL_CHECKLIST_KEYS.map((key) => [key, checklistAnswer]))).optional(),
   })
   .superRefine(requireEvidenceLevel);
@@ -332,6 +366,23 @@ export const circleSchema = z.strictObject({
   sections: z.array(z.strictObject({ title: text, minutes: z.int().min(1), text })).min(1),
 });
 export type Circle = z.infer<typeof circleSchema>;
+
+// ---------------------------------------------------------------- treasure (RN-115, RN-116, I40)
+
+/**
+ * Tesouro: a fixed page of the Caderno de descobertas and an action outside the screen, announced before and kept when
+ * the Guardião is concluded. Not a currency, not a count, opens nothing (I40). Signed like any block.
+ */
+export const treasureSchema = z.strictObject({
+  ...blockBase,
+  sensitive_flags: z.array(z.enum(SENSITIVE_FLAGS)).max(0, "Tesouro não tem sensitive_flags (I39, I44)"),
+  /** Name shown in the Map and at the start of the Guardião ("Ao concluir, você guarda: {name}"). */
+  name: text,
+  page: z.strictObject({ title: text, sentences: z.array(text).min(1).max(3), art: slug.optional() }),
+  /** "Para levar lá para fora: …". In an adult-only Trilha it is the main text of the boss Day's Mission (RN-116). */
+  outside_action: text,
+});
+export type Treasure = z.infer<typeof treasureSchema>;
 
 // ---------------------------------------------------------------- catalogs and configuration
 

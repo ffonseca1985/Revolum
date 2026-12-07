@@ -1,0 +1,14 @@
+# Fixture de teste (J6). JSON é YAML válido.
+{
+  "rule": "RN-141",
+  "description": "título de Dia com nome de Sefirá",
+  "message": "Dia: \"Tiferet\"",
+  "patches": [
+    {
+      "file": "content/days/renovar-a-mente/08.yaml",
+      "set": {
+        "title": "O equilíbrio de Tiferet"
+      }
+    }
+  ]
+}

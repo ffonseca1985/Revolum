@@ -1,0 +1,14 @@
+# Fixture de teste (J6). JSON é YAML válido.
+{
+  "rule": "RN-145",
+  "description": "slot pre em posição maior ou igual a starts_at_slot",
+  "message": "fica no Aquecimento",
+  "patches": [
+    {
+      "file": "content/days/renovar-a-mente/08.yaml",
+      "set": {
+        "boss_frame.starts_at_slot": 2
+      }
+    }
+  ]
+}

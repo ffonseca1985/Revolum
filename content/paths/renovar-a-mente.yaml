@@ -1,6 +1,7 @@
 # Licença: TBD (F-11).
 # Trilha adulta do piloto (Revisão 3, §10.1). Símbolo e cor de partida (c §3.6); a cor final depende de FJ-20 e de RN-138.
-# Trechos de §10.1: o Guardião do Dia 8 (boss_day: 8, com treasure) só entra com J6; o Trecho com o Dia 16 nunca tem Guardião.
+# Trechos de §10.1. J6: o Guardião do Trecho 1 é o Dia 8 (§9.5, FJ-22), com o Tesouro "Como ler uma promoção" (draft, E-25).
+# O Trecho com o Dia 16 nunca tem Guardião.
 code: renovar-a-mente
 title: "Renovar a Mente"
 subject: vida_pratica
@@ -10,6 +11,6 @@ symbol: sprout
 color: "#1f5f3f"
 day_count: 21
 segments:
-  - { id: primeiro-trecho, title: "Primeiro trecho", days: [1, 8] }
+  - { id: primeiro-trecho, title: "Primeiro trecho", days: [1, 8], boss_day: 8, treasure: como-ler-uma-promocao }
   - { id: segundo-trecho, title: "Segundo trecho", days: [9, 15] }
   - { id: terceiro-trecho, title: "Terceiro trecho", days: [16, 21] }

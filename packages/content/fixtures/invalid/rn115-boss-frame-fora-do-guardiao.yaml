@@ -1,0 +1,35 @@
+# Fixture de teste (J6). JSON é YAML válido.
+{
+  "rule": "RN-115",
+  "description": "boss_frame num Dia que não é Guardião",
+  "message": "só existe no Dia do Guardião",
+  "patches": [
+    {
+      "file": "content/days/renovar-a-mente/01.yaml",
+      "set": {
+        "boss_frame": {
+          "title": "Um Guardião fora do lugar",
+          "screens": [
+            {
+              "id": "d01-g1",
+              "text": "Tela."
+            }
+          ],
+          "starts_at_slot": 2,
+          "hints": [
+            {
+              "slot": 2,
+              "steps": [
+                "Um.",
+                "Dois.",
+                {
+                  "template_explanation": true
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

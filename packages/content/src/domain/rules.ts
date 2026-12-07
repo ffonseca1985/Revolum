@@ -94,8 +94,19 @@ export function lessonIssues(day: Located<LessonDay>, model: ContentModel): Issu
   const slots = lesson.items.map((item) => item.slot);
   if (new Set(slots).size !== slots.length) issues.push(error(file, "schema", "slots repetidos", "items"));
   const knowledgeSlots = new Set(knowledge.map((item) => item.slot));
-  if (lesson.short_slots.length !== 2 || new Set(lesson.short_slots).size !== 2 || !lesson.short_slots.every((slot) => knowledgeSlots.has(slot))) {
-    issues.push(error(file, "RF-10", "short_slots lista 2 slots distintos de Itens knowledge da Lição (versão de 3 minutos)", "short_slots"));
+  // §9.5: the short version of a Guardião is the Aquecimento (every pre/post slot) plus 2 knowledge Items of the frame.
+  const warmUp = lesson.boss_frame ? lesson.items.filter((item) => (item.assessment_role ?? "none") !== "none").map((item) => item.slot) : [];
+  const shortFrame = lesson.short_slots.filter((slot) => !warmUp.includes(slot));
+  const shortOk =
+    new Set(lesson.short_slots).size === lesson.short_slots.length &&
+    warmUp.every((slot) => lesson.short_slots.includes(slot)) &&
+    shortFrame.length === 2 &&
+    shortFrame.every((slot) => knowledgeSlots.has(slot));
+  if (!shortOk) {
+    const message = lesson.boss_frame
+      ? "no Guardião, short_slots lista todos os slots do Aquecimento (pre ou post) e mais 2 slots distintos de Itens knowledge da moldura (§9.5)"
+      : "short_slots lista 2 slots distintos de Itens knowledge da Lição (versão de 3 minutos)";
+    issues.push(error(file, "RF-10", message, "short_slots"));
   }
   if (new Set(lesson.microlesson.screens.map((s) => s.id)).size !== lesson.microlesson.screens.length) {
     issues.push(error(file, "schema", "ids de tela repetidos", "microlesson.screens"));

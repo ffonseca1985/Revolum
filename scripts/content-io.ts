@@ -112,6 +112,7 @@ export function signedBlocks(model: ContentModel): SignedBlock[] {
     ...[...model.missions.values()].map((m) => at(m.file, m.value)),
     ...[...model.optionalBlocks.values()].map((b) => at(b.file, b.value.block)),
     ...[...model.circles.values()].map((c) => at(c.file, c.value)),
+    ...[...model.treasures.values()].map((t) => at(t.file, t.value)),
     ...[...model.templates.values()].map((t) => at(t.file, t.value, `${t.file} (${t.value.code}@${t.value.version})`)),
     ...(model.flags ? [at(model.flags.file, model.flags.value)] : []),
     ...(model.forgiveness ? [at(model.forgiveness.file, model.forgiveness.value)] : []),

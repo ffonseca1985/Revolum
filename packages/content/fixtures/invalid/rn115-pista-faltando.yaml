@@ -1,0 +1,14 @@
+# Fixture de teste (J6). JSON é YAML válido.
+{
+  "rule": "RN-115",
+  "description": "slot da moldura sem pista em três degraus",
+  "message": "falta a pista em três degraus do slot 5",
+  "patches": [
+    {
+      "file": "content/days/renovar-a-mente/08.yaml",
+      "unset": [
+        "boss_frame.hints.2"
+      ]
+    }
+  ]
+}

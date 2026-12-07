@@ -1,0 +1,14 @@
+# Fixture de teste (J6). JSON é YAML válido.
+{
+  "rule": "RN-145",
+  "description": "starts_at_slot que não é slot da Lição",
+  "message": "não é um slot desta Lição",
+  "patches": [
+    {
+      "file": "content/days/renovar-a-mente/08.yaml",
+      "set": {
+        "boss_frame.starts_at_slot": 9
+      }
+    }
+  ]
+}

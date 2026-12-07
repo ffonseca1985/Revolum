@@ -1,0 +1,25 @@
+# Licença: TBD (F-11).
+# Missão do Dia 8 (§9.2), também a ação fora da tela do Tesouro do Guardião (RN-116). Texto de partida em draft (E-25).
+# Código estável (RN-39). Variante sem custo obrigatória (I21, RN-35).
+code: d08.preco_quilo
+day_number: 8
+status: draft
+review_domains: [finance, plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+topics: [dinheiro]
+when: "Na próxima ida ao mercado"
+duration_minutes: 5
+main:
+  text: "Na próxima ida ao mercado, compare o preço por quilo de dois itens antes de escolher."
+  costs_money: false
+  leaves_home: true
+  requires_contact: false
+variants:
+  no_cost:
+    text: "Pegue um folheto de mercado, ou duas embalagens da sua despensa, e compare o preço por quilo de dois itens."
+    costs_money: false
+    leaves_home: false
+    requires_contact: false
+religious_component: none

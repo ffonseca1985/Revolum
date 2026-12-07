@@ -15,17 +15,21 @@ export {
   selectDays,
   type BuildOptions,
   type BuiltPack,
+  type BuiltTreasure,
   type LessonPack,
   type ManifestPath,
   type PackItem,
   type PackLesson,
+  type PackBossFrame,
+  type PackDiscovery,
   type PackManifest,
   type PackMission,
   type PackOptionalBlock,
   type PackReference,
+  type TreasurePack,
 } from "./pack.ts";
 export { displayReference } from "./references.ts";
-export type { Contacts, Flags, Reference, Reviewer, Screen } from "./schemas.ts";
+export type { Contacts, Flags, HintStep, Reference, Reviewer, Screen } from "./schemas.ts";
 export { isPublishable, isSigned, requiredDomains } from "./signatures.ts";
 export { isUiSource } from "./terms.ts";
 export * from "./vocabulary.ts";

@@ -1,0 +1,14 @@
+# Fixture de teste (J6). JSON é YAML válido.
+{
+  "rule": "RN-141",
+  "description": "título de Trecho com \"jardim\"",
+  "message": "Trecho: \"jardim\"",
+  "patches": [
+    {
+      "file": "content/paths/renovar-a-mente.yaml",
+      "set": {
+        "segments.0.title": "Trecho do jardim"
+      }
+    }
+  ]
+}

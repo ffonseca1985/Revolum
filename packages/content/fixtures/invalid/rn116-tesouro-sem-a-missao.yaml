@@ -1,0 +1,14 @@
+# Fixture de teste (J6). JSON é YAML válido.
+{
+  "rule": "RN-116",
+  "description": "Tesouro de Trilha adulta com ação diferente da Missão do Guardião",
+  "message": "Missão do Dia do Guardião",
+  "patches": [
+    {
+      "file": "content/treasures/como-ler-uma-promocao.yaml",
+      "set": {
+        "outside_action": "Guarde um folheto na gaveta."
+      }
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+# Fixture de teste (J6). JSON é YAML válido.
+{
+  "rule": "I40",
+  "description": "campo rarity no Tesouro",
+  "message": "rarity",
+  "patches": [
+    {
+      "file": "content/treasures/como-ler-uma-promocao.yaml",
+      "set": {
+        "rarity": "raro"
+      }
+    }
+  ]
+}

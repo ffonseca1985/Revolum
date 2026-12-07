@@ -1,0 +1,17 @@
+# Fixture de teste (J6). JSON é YAML válido.
+{
+  "rule": "RN-117",
+  "description": "dois Dias com o mesmo id de Descoberta",
+  "message": "id de Descoberta repetido",
+  "patches": [
+    {
+      "file": "content/days/renovar-a-mente/07.yaml",
+      "set": {
+        "discovery": {
+          "id": "d01-placa-do-caminho",
+          "caption": "Outra frase."
+        }
+      }
+    }
+  ]
+}

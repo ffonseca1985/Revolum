@@ -1,0 +1,14 @@
+# Fixture de teste (J6). JSON é YAML válido.
+{
+  "rule": "RN-58a",
+  "description": "nome de Tesouro como baú de ouro",
+  "message": "não é moeda",
+  "patches": [
+    {
+      "file": "content/treasures/como-ler-uma-promocao.yaml",
+      "set": {
+        "name": "Baú de ouro"
+      }
+    }
+  ]
+}

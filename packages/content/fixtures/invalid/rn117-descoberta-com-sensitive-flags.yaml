@@ -1,0 +1,17 @@
+# Fixture de teste (J6). JSON é YAML válido.
+{
+  "rule": "RN-117",
+  "description": "Descoberta em Dia com sensitive_flags",
+  "message": "sensitive_flags",
+  "patches": [
+    {
+      "file": "content/days/renovar-a-mente/03.yaml",
+      "set": {
+        "discovery": {
+          "id": "d03-descoberta",
+          "caption": "Uma frase."
+        }
+      }
+    }
+  ]
+}

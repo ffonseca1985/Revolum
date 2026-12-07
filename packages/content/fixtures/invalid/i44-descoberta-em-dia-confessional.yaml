@@ -1,0 +1,14 @@
+# Fixture de teste (J6). JSON é YAML válido.
+{
+  "rule": "I44",
+  "description": "Descoberta em Dia confessional",
+  "message": "Dia confessional não tem Descoberta",
+  "patches": [
+    {
+      "file": "content/days/renovar-a-mente/01.yaml",
+      "set": {
+        "confessional": true
+      }
+    }
+  ]
+}

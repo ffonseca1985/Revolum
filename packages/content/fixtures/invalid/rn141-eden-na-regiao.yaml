@@ -1,0 +1,14 @@
+# Fixture de teste (J6). JSON é YAML válido.
+{
+  "rule": "RN-141",
+  "description": "título da Trilha (Região) com \"Éden\"",
+  "message": "Região: \"Éden\"",
+  "patches": [
+    {
+      "file": "content/paths/renovar-a-mente.yaml",
+      "set": {
+        "title": "Caminho do Éden"
+      }
+    }
+  ]
+}

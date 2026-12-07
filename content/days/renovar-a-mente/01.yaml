@@ -96,3 +96,7 @@ items:
 short_slots: [1, 2]
 mission: d01.troco
 optional_block: { kind: story, ref: abraao }
+# Descoberta (RN-117): detalhe fixo do cenário, igual para todos. Texto de partida em draft.
+discovery:
+  id: d01-placa-do-caminho
+  caption: "Uma placa no começo do caminho: a conta de cabeça começa pelo lugar de cada algarismo."

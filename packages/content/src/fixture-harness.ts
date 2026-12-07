@@ -53,7 +53,7 @@ const REVIEWER_BY_DOMAIN: Record<string, string> = {
   plain_language: "rev-ls",
 };
 
-const SIGNED_FILE = /^content\/(days|missions|stories|practices|close-day|jewish\/blocks|circles)\/|^content\/care\/(flags|forgiveness)\.yaml$/;
+const SIGNED_FILE = /^content\/(days|missions|stories|practices|close-day|jewish\/blocks|circles|treasures)\/|^content\/care\/(flags|forgiveness)\.yaml$/;
 
 function sign(block: Record<string, unknown>, hash?: string): void {
   block.status = "published";
