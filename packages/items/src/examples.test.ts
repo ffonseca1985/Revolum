@@ -196,3 +196,35 @@ describe("dobro_metade (p §4.3 and adendo §2)", () => {
     expect(item.explanations.correct).toBe("Dobre as partes: 30 + 30 = 60 e 8 + 8 = 16. 60 + 16 = 76.");
   });
 });
+
+describe("repartir_igual (p §4.3 and adendo §2)", () => {
+  const template = getTemplate("repartir_igual", 1)!;
+
+  it("17 balas for 3 crianças: 5 for each, and 2 left over", () => {
+    const item = template.generate(1790);
+    expect(item.prompt).toBe("Há 17 balas para repartir igualmente entre 3 crianças. Quantas balas cada uma ganha, e quantas sobram?");
+    expect(item.answerLabel).toBe("5 para cada uma, e sobram 2");
+    expect(Object.fromEntries(item.distractors.map((d) => [d.errorCode, d.label]))).toEqual({
+      ignorou_sobra: "5 para cada uma, e não sobra nada",
+      sobrou_demais: "4 para cada uma, e sobram 5",
+      dividiu_ao_contrario: "3 para cada uma, e sobram 2",
+    });
+    expect(item.explanations.correct).toBe("3 × 5 = 15. 17 − 15 = 2. Cada uma ganha 5, e sobram 2.");
+  });
+
+  it("keeps the divisor from 2 to 5 and the total up to 50; most items have a leftover, some have none", () => {
+    const items = Array.from({ length: 2000 }, (_, seed) => template.generate(seed));
+    for (const { params } of items) {
+      expect(Number(params.divisor)).toBeGreaterThanOrEqual(2);
+      expect(Number(params.divisor)).toBeLessThanOrEqual(5);
+      expect(Number(params.total)).toBeLessThanOrEqual(50);
+    }
+    const none = items.filter((item) => item.answer.endsWith("_sobra_0")).length;
+    expect(none).toBeGreaterThan(0);
+    expect(none).toBeLessThan(items.length / 2);
+    // Without a leftover there is nothing to ignore.
+    for (const item of items.filter((i) => i.answer.endsWith("_sobra_0"))) {
+      expect(item.distractors.map((d) => d.errorCode)).not.toContain("ignorou_sobra");
+    }
+  });
+});

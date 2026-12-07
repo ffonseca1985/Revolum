@@ -20,6 +20,7 @@ const J11 = [
   ["estimativa_inteiros", "N1", "choice", ALL_BANDS],
   ["numeros_figurados", "N1", "numeric", ALL_BANDS],
   ["dobro_metade", "N1", "numeric", ALL_BANDS],
+  ["repartir_igual", "N1", "choice", ALL_BANDS],
 ] as const;
 
 describe("template registry (RN-34a)", () => {

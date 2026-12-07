@@ -64,6 +64,10 @@ const ORACLES: Record<string, (item: ItemInstance) => string | number> = {
     const [n = 0] = wholes(prompt);
     return (prompt.includes("metade") ? n / 2 : n * 2) * 100;
   },
+  repartir_igual: ({ prompt }) => {
+    const [total = 0, people = 1] = wholes(prompt);
+    return `cada_${Math.floor(total / people)}_sobra_${total % people}`;
+  },
 };
 
 const centsOf = (canonical: string) => toCents(Number(canonical));
