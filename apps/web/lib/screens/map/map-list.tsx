@@ -1,7 +1,7 @@
 import type { MapState } from "@evolum/economy/domain";
 import type { MouseEvent } from "react";
 import { dayHref } from "../../path/days";
-import { discoveryCaption, stopStateText, stopTitle, treasureName, type MapLabels } from "./labels";
+import { discoveryCaption, isComingSoon, stopStateText, stopTitle, treasureName, type MapLabels } from "./labels";
 
 /**
  * The accessible list of the Mapa (RF-42, RF-09 of Revisão 3): the same projection as the drawing, read in the order of
@@ -63,8 +63,14 @@ export function MapList({
                             onClick={open(region.path, stop.day)}
                             className="flex min-h-touch items-center rounded-lg px-2 text-primary underline underline-offset-4"
                           >
-                            {stopTitle(day)}: {stop.boss ? "Guardião, " : ""}
-                            {stopStateText(stop, day)}
+                            {isComingSoon(stop, day) ? (
+                              `${stopTitle(day)}${stop.boss ? ", Guardião" : ""}`
+                            ) : (
+                              <>
+                                {stopTitle(day)}: {stop.boss ? "Guardião, " : ""}
+                                {stopStateText(stop, day)}
+                              </>
+                            )}
                             {stop.suggested ? ", sugerida" : ""}
                           </a>
                           {stop.discovery ? <p className="pl-2 text-base">Descoberta: {discoveryCaption(labels, stop.discovery)}</p> : null}

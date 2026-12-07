@@ -74,9 +74,10 @@ export function MapScreen({ map, tree, labels, calm, onOpenStop }: MapScreenProp
 
   // The dive (A2): the camera goes into the tapped Parada, then the Day opens. Web Animations API, inside the content
   // container only, never on the help button (IJ-11). With Modo calmo or reduced motion the Day opens at once.
-  const dive = (path: string, day: number, event: MouseEvent<Element>) => {
+  // A Day not published yet opens its "Em breve" page (RF-09 CA2) with no dive: there is nothing to dive into.
+  const dive = (path: string, day: number, event: MouseEvent<Element>, soon: boolean) => {
     const target = event.currentTarget.closest<HTMLElement>("[data-part='trecho']");
-    if (!target || still() || typeof target.animate !== "function") return onOpenStop(path, day);
+    if (soon || !target || still() || typeof target.animate !== "function") return onOpenStop(path, day);
     const box = target.getBoundingClientRect();
     target.style.transformOrigin = `${event.clientX - box.left}px ${event.clientY - box.top}px`;
     const animation = target.animate(

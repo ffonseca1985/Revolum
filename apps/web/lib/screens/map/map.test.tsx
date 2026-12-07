@@ -183,3 +183,36 @@ describe("A2 look (FJ-20)", () => {
     expect(render([], tree, true)).not.toMatch(/map-(float|drift|twinkle)/);
   });
 });
+
+describe("Em breve (RF-09 CA2)", () => {
+  it("a Day not published reads 'em breve', dimmer with a dotted ring, and is never a lock", () => {
+    const markup = render([]);
+    const svg = drawings(markup)[0] ?? "";
+    // Day 3 has no pack in the labels: it is coming soon. Day 1 is published: it is nova.
+    const stops = svg.split('<g data-part="stop"').slice(1);
+    const soon = stops.filter((stop) => stop.includes('data-soon="true"'));
+    expect(soon.length).toBeGreaterThan(0);
+    for (const stop of soon) {
+      expect(stop).toMatch(/>(Guardião, )?em breve</);
+      expect(stop).not.toMatch(/nova</);
+      expect(stop).toContain('stroke-dasharray="2 5"');
+    }
+    expect(stops[0]).not.toContain("data-soon");
+    expect(stops[0]).toContain(">nova<");
+    expect(markup).not.toMatch(/\b(locked|lock|cadeado|bloquead\w*)\b/i);
+  });
+
+  it("a Day done or started keeps its state even without its pack (I38)", () => {
+    const svg = drawings(render([{ type: "day_done", path: "renovar-a-mente", day: 4 }, { type: "day_started", path: "renovar-a-mente", day: 5 }]))[0] ?? "";
+    expect(svg).toMatch(/data-state="done"(?![^>]*data-soon)/);
+    expect(svg).not.toMatch(/data-state="(done|in_progress)"[^>]*data-soon/);
+  });
+
+  it("the list says 'Em breve' alone, without a state", () => {
+    const markup = render([]);
+    const list = /<ul[^>]*data-testid="map-list"[\s\S]*<\/ul>/.exec(markup)?.[0] ?? "";
+    expect(list).toContain(">Em breve<");
+    expect(list).not.toContain("Em breve: nova");
+    expect(list).toContain("Em breve, Guardião");
+  });
+});

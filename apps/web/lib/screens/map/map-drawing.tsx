@@ -1,6 +1,6 @@
 import type { MapSegmentState, MapStop } from "@evolum/economy/domain";
 import type { MouseEvent } from "react";
-import { stopStateText, treasureName, type MapLabels, type MapPathLabel } from "./labels";
+import { isComingSoon, stopStateText, treasureName, type MapLabels, type MapPathLabel } from "./labels";
 
 /**
  * Drawing of the Mapa in the A2 direction ("Futuro de papel e luz", FJ-20 to be signed): each Região is a paper island
@@ -63,8 +63,16 @@ const Check = ({ x, y }: { x: number; y: number }) => (
 );
 
 /** Shape of a state: hollow ring (nova), half full (em andamento), full of sun light with a check (feita). */
-function StopShape({ stop, x, y, glow }: { stop: MapStop; x: number; y: number; glow: string }) {
+function StopShape({ stop, x, y, glow, soon }: { stop: MapStop; x: number; y: number; glow: string; soon: boolean }) {
   const r = stop.boss ? RADIUS + 4 : RADIUS;
+  // "Em breve": dimmer, with a dotted ring. Not a lock (RF-09 CA2): the Day simply is not published yet.
+  if (soon) {
+    return stop.boss ? (
+      <path d={`M ${x} ${y - r} L ${x + r} ${y} L ${x} ${y + r} L ${x - r} ${y} Z`} fill={NIGHT} stroke={glow} strokeOpacity={0.6} strokeWidth={2} strokeDasharray="2 5" strokeLinecap="round" />
+    ) : (
+      <circle cx={x} cy={y} r={r} fill={NIGHT} stroke={glow} strokeOpacity={0.6} strokeWidth={2} strokeDasharray="2 5" strokeLinecap="round" />
+    );
+  }
   const fill = stop.state === "done" ? SUN : NIGHT;
   const stroke = stop.state === "done" ? SUN : glow;
   const half = stop.boss ? `M ${x} ${y - r} L ${x - r} ${y} L ${x} ${y + r} Z` : `M ${x} ${y - r} A ${r} ${r} 0 0 0 ${x} ${y + r} Z`;
@@ -93,7 +101,8 @@ export interface MapTrechoDrawingProps {
   readonly labels: MapLabels;
   /** Modo calmo (RF-28): no glow and no animation (RNF-18 item 9). */
   readonly calm: boolean;
-  readonly onOpenStop: (path: string, day: number, event: MouseEvent<Element>) => void;
+  /** `soon`: the Day is not published; it opens its "Em breve" page directly, without the dive. */
+  readonly onOpenStop: (path: string, day: number, event: MouseEvent<Element>, soon: boolean) => void;
 }
 
 /** One Trecho: its title, its Paradas on a line of light, the Guardião at the end and the Treasure announced below it. */
@@ -122,7 +131,9 @@ export function MapTrechoDrawing({ path, segment, label, labels, calm, onOpenSto
         const right = x < WIDTH / 2;
         const textX = right ? x + RADIUS + 12 : x - RADIUS - 12;
         const anchor = right ? "start" : "end";
-        const state = stopStateText(stop, label?.days[stop.day]);
+        const day = label?.days[stop.day];
+        const soon = isComingSoon(stop, day);
+        const state = stopStateText(stop, day);
         return (
           <g
             key={stop.day}
@@ -130,13 +141,14 @@ export function MapTrechoDrawing({ path, segment, label, labels, calm, onOpenSto
             data-state={stop.state}
             data-suggested={stop.suggested || undefined}
             data-boss={stop.boss || undefined}
-            className="cursor-pointer"
-            onClick={(event) => onOpenStop(path, stop.day, event)}
+            data-soon={soon || undefined}
+            className={soon ? "cursor-pointer opacity-70" : "cursor-pointer"}
+            onClick={(event) => onOpenStop(path, stop.day, event, soon)}
           >
             {/* RF-42 CA2: the one suggested Parada has a soft glow; Modo calmo turns it off (glossary). */}
             {stop.suggested && !calm ? <circle className="map-glow" cx={x} cy={y} r={RADIUS + 14} fill={NEON} opacity={0.35} /> : null}
             <circle data-part="hit" cx={x} cy={y} r={HIT} fill="transparent" />
-            <StopShape stop={stop} x={x} y={y} glow={glow} />
+            <StopShape stop={stop} x={x} y={y} glow={glow} soon={soon} />
             <Pill x={textX} y={y + 5} text={stop.boss ? `Guardião, ${state}` : state} anchor={anchor} />
             {stop.suggested ? <Pill x={textX} y={y + 31} text="Sugerida" anchor={anchor} bold /> : null}
           </g>

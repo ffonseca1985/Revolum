@@ -131,6 +131,16 @@ test("A2: tapping a Parada in the drawing dives into it and opens the Day", asyn
   await expect(page).toHaveURL(/\/day\/1$/);
 });
 
+test("RF-09 CA2: a Parada of a Day not yet published reads 'em breve' and opens its page, with no dive and no lock", async ({ page }) => {
+  await page.goto("/learn");
+  const soon = page.getByTestId("map-drawing").first().locator('[data-part="stop"][data-soon="true"]').first();
+  await expect(soon).toContainText("em breve");
+  await expect(soon).not.toContainText("nova");
+  await soon.click();
+  await expect(page).toHaveURL(/\/day\/\d+$/);
+  await expect(page.getByText("Este Dia ainda está sendo preparado.")).toBeVisible();
+});
+
 /** Bounding boxes intersect. */
 const intersects = (a: { x: number; y: number; width: number; height: number }, b: { x: number; y: number; width: number; height: number }) =>
   a.x < b.x + b.width && b.x < a.x + a.width && a.y < b.y + b.height && b.y < a.y + a.height;
