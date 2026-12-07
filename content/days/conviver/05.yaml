@@ -1,0 +1,102 @@
+# Licença: TBD (F-11).
+# Conviver, Dia 5: o dinheiro que chega na mão. Guardar, escolher, querer × precisar. RASCUNHO sem assinatura.
+# Regime techne (habilidade verificável), Eixos $ e M. topics: [dinheiro], permitido a menor; nunca golpe (RN-128).
+# Itens numéricos de autor, simples, dentro do teto de child_6_9 em RN-143 (a Faixa mais baixa da Trilha manda):
+#   inteiros até 1.000, só reais inteiros (",00"), nenhuma multiplicação com dois fatores de dois algarismos, e
+#   nenhum contexto de boleto, multa, crédito, parcelamento ou golpe. Contas de nível N1 (RN-136, Dificuldade 1):
+#   R$ 20 − R$ 8 = R$ 12; R$ 15 ÷ R$ 5 = 3 semanas. [p: conferir o nível das duas contas.]
+# Cuidados de h (analista social):
+# - Muita criança de família com pouco dinheiro não tem mesada. A cena usa dinheiro de presente, e a tela s2 diz que
+#   mesada, presente ou troco que sobrou valem igual, e que nem todo mundo recebe, e tudo bem.
+# - Querer não é errado: o Dia não envergonha desejo (Item 4). Nada de marca, celular caro ou tênis de marca.
+# - Nada de dívida, conta de casa ou problema de dinheiro de adulto (h: parentificação). Sem trabalho infantil para
+#   ganhar dinheiro.
+#
+# invitation (RN-129; até lá, content/missions/d05.conviver_quero_ou_preciso.yaml):
+#   text: "Faça duas colunas num papel: \"Quero\" e \"Preciso\". Invente uma lista de seis coisas para a Nina levar à escola e separe nas duas colunas."
+#   costs_money: false
+#   leaves_home: false
+id: conviver-d05
+path: conviver
+day_number: 5
+kind: lesson
+status: draft
+title: "O dinheiro na mão"
+regime: techne
+axes: [$, M]
+confessional: false
+tradition: evolum
+layer: aplicacao
+references: []
+review_domains: [finance, math_education, plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+promise_disclaimer: false
+topics: [dinheiro]
+purpose: "Separar o que se quer do que se precisa, e guardar um pouco, ajuda a escolher bem o que fazer com o dinheiro."
+microlesson:
+  screens:
+    - id: conviver-d05-s1
+      text: "Nina ganhou R$ 20 de aniversário da madrinha. O caderno dela acabou. E na banca tem um pacote de figurinhas que ela quer muito. Dá para fazer as duas coisas? Pense antes de seguir."
+      alt_text: "Nina tem R$ 20. Ela precisa de um caderno novo e quer figurinhas. O dinheiro dá para tudo?"
+    - id: conviver-d05-s2
+      text: "Às vezes chega um dinheiro na mão: mesada, presente ou um troco que sobrou. Nem todo mundo recebe, e tudo bem. Quando chega, dá para pensar antes de gastar."
+    - id: conviver-d05-s3
+      text: "Preciso é o que faz falta de verdade, como o caderno que acabou. Quero é o que seria bom ter, como as figurinhas. Querer não é errado. Só ajuda saber qual é qual."
+    - id: conviver-d05-s4
+      text: "Guardar um pouco de cada vez também funciona: R$ 5 por semana viram R$ 15 em 3 semanas. Assim dá para ter o que se quer sem ficar sem o que se precisa."
+  short_screens:
+    - id: conviver-d05-c1
+      text: "Preciso é o que faz falta. Quero é o que seria bom ter. Guardar um pouco por semana ajuda a ter os dois."
+items:
+  - slot: 1
+    source: authored
+    id: conviver.d05.caderno_troco
+    activity_kind: knowledge
+    item_type: numeric
+    competency: dinheiro.guardar
+    prompt: "Nina tem R$ 20. Ela compra o caderno, que custa R$ 8. Quantos reais sobram?"
+    answer: 12
+    explanation: "R$ 20 − R$ 8 = R$ 12. Confira: R$ 8 + R$ 12 = R$ 20."
+  - slot: 2
+    source: authored
+    id: conviver.d05.semanas_pipa
+    activity_kind: knowledge
+    item_type: numeric
+    competency: dinheiro.guardar
+    prompt: "Caio quer uma pipa nova que custa R$ 15. Ele consegue guardar R$ 5 por semana. Em quantas semanas ele junta R$ 15?"
+    answer: 3
+    explanation: "R$ 5 na primeira semana, R$ 10 na segunda, R$ 15 na terceira. São 3 semanas."
+  - slot: 3
+    source: authored
+    id: conviver.d05.quero_ou_preciso
+    activity_kind: knowledge
+    item_type: choice
+    competency: dinheiro.desejo_necessidade
+    prompt: "Qual destas coisas é \"preciso\", e não só \"quero\"?"
+    options:
+      - "Um chinelo novo, porque o da escola arrebentou."
+      - "Um boné de outra cor, porque o meu está bom, mas enjoei."
+      - "Mais um pacote de figurinhas repetidas."
+    answer: 0
+    explanation: "Sem chinelo, falta algo para ir à escola. O boné e as figurinhas seriam bons de ter, mas não fazem falta agora."
+  - slot: 4
+    source: authored
+    id: conviver.d05.querer_errado
+    activity_kind: knowledge
+    item_type: true_false_reason
+    competency: dinheiro.desejo_necessidade
+    prompt: "\"Querer uma coisa que a gente não precisa é errado.\" Isso está certo?"
+    answer: false
+    reasons:
+      - "Querer é normal. Ajuda saber o que é querer e o que é precisar, e escolher quando comprar."
+      - "Toda vontade tem que ser atendida na hora."
+      - "Só adulto pode querer coisas."
+    reason_answer: 0
+    explanation: "Querer figurinha não é defeito. O truque é cuidar primeiro do que faz falta e, se der, guardar para o que se quer."
+short_slots: [1, 3]
+mission: d05.conviver_quero_ou_preciso
+discovery:
+  id: conviver-d05-pote-de-vidro
+  caption: "Um pote de vidro na prateleira, com um papel colado: \"Pote da pipa.\" Guardar um pouco de cada vez enche o pote devagar."

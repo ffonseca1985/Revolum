@@ -1,0 +1,121 @@
+# Licença: TBD (F-11).
+# Conviver, Dia 2: amizade e chegar num grupo novo. RASCUNHO sem assinatura.
+# Base: q §3.2, Unidade 3 (escuta: perguntar sobre o outro) e Unidade 4 (pedir com clareza); r rodada §2.2 e §5.
+# Abertura: um enigma de cena na quadra da vila, antes da explicação.
+# Cuidados:
+# - Tudo em terceira pessoa (Davi, a turma). Nenhum Item pergunta da escola, da casa ou dos amigos de quem joga (I43).
+# - Um "não" do grupo não é tratado como defeito da criança, e há sempre outra porta (o menino sozinho no banco).
+# - Item protetor contra pressão de grupo: amizade não pede que alguém faça o que machuca ou o que não quer (r §5).
+#   Sem a palavra "segredo" e sem tema de golpe (proibido para child_6_9, RN-128).
+# - Cenário barato e de rua (h): quadra, bola emprestada, recreio de escola pública. Ninguém precisa ter nada.
+# topics: [relacao] declarado com honestidade: veja a PENDÊNCIA no cabeçalho de content/paths/conviver.yaml.
+#
+# invitation (RN-129; até lá, content/missions/d02.conviver_brincadeira_antiga.yaml):
+#   text: "Pergunte a alguém da sua casa: \"Do que você mais gostava de brincar quando tinha a minha idade?\" Escute até o fim antes de contar a sua."
+#   costs_money: false
+#   leaves_home: false
+id: conviver-d02
+path: conviver
+day_number: 2
+kind: lesson
+status: draft
+title: "A turma da quadra"
+regime: ethos
+axes: [E]
+confessional: false
+tradition: evolum
+layer: aplicacao
+references: []
+review_domains: [mental_health, plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+promise_disclaimer: false
+topics: [relacao]
+purpose: "Saber chegar num grupo e perguntar sobre o outro ajuda a fazer amigos em qualquer lugar novo."
+microlesson:
+  screens:
+    - id: conviver-d02-s1
+      text: "Davi acabou de mudar para a vila. Na quadra, uma turma joga bola. Davi quer jogar. Ele entra correndo e pega a bola? Fica parado esperando alguém chamar? Ou faz outra coisa? Pense antes de seguir."
+      alt_text: "Davi é novo na rua. A turma está no meio do jogo. Ele quer entrar. Qual é um bom jeito?"
+    - id: conviver-d02-s2
+      text: "Um jeito que costuma dar certo: olhar o jogo um pouco, esperar uma pausa e perguntar: \"Posso entrar na próxima?\""
+    - id: conviver-d02-s3
+      text: "Amizade cresce com perguntas sobre o outro: \"Do que você gosta?\", \"Como se joga isso?\". E com escutar a resposta até o fim."
+    - id: conviver-d02-s4
+      text: "Se a turma disser \"agora não\", não quer dizer que Davi é ruim. Ele pode tentar depois, ou chamar quem está sozinho no banco."
+  short_screens:
+    - id: conviver-d02-c1
+      text: "Para chegar num grupo: olhe, espere uma pausa e pergunte \"Posso entrar?\". Amizade cresce com perguntas e escuta."
+items:
+  - slot: 1
+    source: authored
+    id: conviver.d02.quadra
+    activity_kind: knowledge
+    item_type: choice
+    competency: conviver.chegar_no_grupo
+    prompt: "A turma está no meio do jogo. Qual jeito de Davi chegar tem mais chance de dar certo?"
+    options:
+      - "Entrar correndo e pegar a bola."
+      - "Esperar uma pausa e perguntar: \"Posso entrar na próxima?\""
+      - "Ficar longe, quieto, esperando alguém adivinhar que ele quer jogar."
+    answer: 1
+    explanation: "Pegar a bola atrapalha o jogo de quem já estava ali. Ficar quieto deixa a turma sem saber. Perguntar na pausa mostra respeito e deixa claro o que Davi quer."
+  - slot: 2
+    source: authored
+    id: conviver.d02.pergunta_boa
+    activity_kind: knowledge
+    item_type: choice
+    competency: conviver.chegar_no_grupo
+    prompt: "No recreio, Davi senta perto de um colega que está desenhando. Qual frase ajuda a começar uma amizade?"
+    options:
+      - "\"Esse desenho está torto.\""
+      - "\"O que você está desenhando?\""
+      - "\"Eu desenho melhor que você.\""
+    answer: 1
+    explanation: "Perguntar sobre o que o outro faz mostra interesse e abre a conversa. Criticar ou comparar fecha."
+  - slot: 3
+    source: authored
+    id: conviver.d02.agora_nao
+    activity_kind: knowledge
+    item_type: choice
+    competency: conviver.chegar_no_grupo
+    prompt: "A turma disse a Davi: \"Agora não, o time já está fechado.\" O que ele pode fazer?"
+    options:
+      - "Pensar que ninguém nunca vai querer brincar com ele."
+      - "Perguntar se pode entrar no próximo jogo, ou chamar o menino que está sozinho no banco."
+      - "Esconder a bola da turma para ninguém jogar."
+    answer: 1
+    explanation: "Um \"agora não\" fala do jogo de agora, não de quem Davi é. Tentar depois ou chamar outra pessoa abre outra porta."
+  - slot: 4
+    source: authored
+    id: conviver.d02.fazer_qualquer_coisa
+    activity_kind: knowledge
+    item_type: true_false_reason
+    competency: conviver.chegar_no_grupo
+    prompt: "\"Para entrar numa turma, vale fazer qualquer coisa que a turma mandar.\" Isso está certo?"
+    answer: false
+    reasons:
+      - "Amizade de verdade não pede que alguém faça o que machuca, o que é perigoso ou o que a pessoa não quer."
+      - "Quem manda na turma sempre tem razão."
+      - "Ninguém precisa de amigos."
+    reason_answer: 0
+    explanation: "Uma turma boa aceita um \"não\". Se para entrar é preciso machucar alguém ou fazer algo perigoso, vale procurar outra turma e contar para um adulto em quem você confia."
+short_slots: [1, 3]
+mission: d02.conviver_brincadeira_antiga
+editorial_checklist:
+  respectful_to_poorest:
+    answer: sim
+    justification: "A cena é na quadra da rua e no recreio; ninguém precisa ter brinquedo, roupa ou celular para entrar no grupo."
+  acknowledges_limits:
+    answer: sim
+    justification: "Diz que nem sempre o grupo aceita na hora e que isso não é culpa de quem chega."
+  collective_path:
+    answer: sim
+    justification: "Aponta para outras pessoas (quem está sozinho no banco) e para um adulto de confiança quando o grupo pede algo perigoso."
+  flour_and_torah:
+    answer: sim
+    justification: "Lição de habilidade social, sem promessa nem moral religiosa."
+discovery:
+  id: conviver-d02-bola-remendada
+  caption: "Uma bola remendada com fita, no canto da quadra. Na vila, a bola é de quem chega primeiro e de todo mundo que quer jogar."

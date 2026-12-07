@@ -1,0 +1,35 @@
+# Licença: TBD (F-11).
+# Trilha Conviver (social, 8 a 13 anos). Decisão do fundador de 06/12/2026, "Mais conteúdo espiritual e social", item 2
+# (rodadas/2026-12-06-jogo-trilhas-criancas/00-pergunta-e-decisoes.md). RASCUNHO sem assinatura: o build de produção
+# não publica nada daqui, e nada roda com Perfil de menor antes de FJ-01 assinada e do portão de J14 (RN-146).
+#
+# Código neutro, sem idade nem dígito (RN-111).
+# audience: 8 a 13 anos, como pediu o fundador. teen_13_17 entra porque a sobrinha de 13 é público desta decisão e r
+#   (rodada, §2.2) aceita nomear emoções para 13–17 com CRP. Para 13 anos o tom pode soar infantil: observar no teste
+#   familiar [H]. Se soar, a resposta é outra Trilha, nunca um Dia por Faixa (RN-128, linha "Template").
+# Símbolo e cor: a reserva "Conversa" de c (rodada, §3.6): dois balões, #0b5f6b (matiz perto de 187°, longe da faixa
+#   0–40° de RN-138; contraste medido por c contra #f7f5f0 e com texto branco; cor Noite de partida #7fd6e0). Contrasta
+#   com o broto verde (#1f5f3f), o triângulo azul (#2f45a3) e a lamparina roxa (#6b3e91). A cor final depende de FJ-20.
+# Guia: nenhum. Sem personagem histórico inventado. As cenas usam crianças de ficção (Maju, Caio, Davi, Rafa, Nina, Téo,
+#   Lu), sempre em terceira pessoa (I43). O Protagonista (E-27, ainda sem nome) pode atravessar a Região quando J7
+#   existir; até lá, fala o narrador.
+#
+# PENDÊNCIA DE ESPECIFICAÇÃO (bloqueia o uso com criança, não o rascunho): I37 e RN-128 recusam `topics` `emocao` e
+#   `relacao` em Dia de Trilha com Faixa de menor ("reabrir emocao exige FJ-24 e CRP"). A decisão do fundador de
+#   06/12/2026 pede emoções básicas, amizade e briga e acordo para 8 a 13 anos, e r (rodada, §2.2) aceita "nomear
+#   emoções" para 6–12 e 13–17 com CRP. Os Dias 1 a 4 declaram os temas com honestidade (emocao, relacao): quando a
+#   regra de J11 entrar no content:check, eles falham até n incorporar a decisão (FJ-24 e assinatura mental_health de
+#   Revisor com child_specialist). Não troque o tema só para passar no check.
+#
+# Convite (RN-129): até J11, cada Dia aponta para um arquivo de content/missions/ que é um Convite disfarçado (sem custo,
+#   sem sair de casa, sem contato obrigatório), com o mesmo texto num bloco `invitation:` comentado no Dia.
+code: conviver
+title: "Conviver"
+subject: convivencia # content/subjects.yaml chega em J9.
+audience: [child_6_9, child_10_12, teen_13_17]
+difficulty: 1
+symbol: speech-bubbles # Dois balões de conversa (c §3.6, reserva "Conversa"). O Mapa ainda não desenha este símbolo (J12).
+color: "#0b5f6b"
+day_count: 6
+segments:
+  - { id: rua-da-vila, title: "A rua da vila", days: [1, 6], boss_day: 6, treasure: combinar-sem-gritar }

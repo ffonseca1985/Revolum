@@ -22,3 +22,13 @@ competencies:
   - { code: pergunta.fato_opiniao, axis: E, label: "Fato, opinião ou palpite" }
   - { code: pergunta.conferir_palpite, axis: M, label: "Conferir antes de acreditar" }
   - { code: pergunta.sentido_da_palavra, axis: E, label: "O que você quer dizer com…?" }
+  # Trilha Conviver (decisão do fundador de 06/12/2026). Eixos E (emoções e comunicação) e $ (dinheiro) [H].
+  # Rótulos de partida: confirmar com a revisão de linguagem simples e com o Revisor mental_health (child_specialist).
+  - { code: conviver.nomear_emocao, axis: E, label: "Dar nome ao que se sente" }
+  - { code: conviver.sentir_agir, axis: E, label: "Sentir não é fazer" }
+  - { code: conviver.chegar_no_grupo, axis: E, label: "Chegar num grupo novo" }
+  - { code: conviver.pedir_combinar, axis: E, label: "Pedir com clareza e combinar" }
+  - { code: conviver.ajudar, axis: E, label: "Ajudar sem esperar troca" }
+  - { code: dinheiro.desejo_necessidade, axis: $, label: "Quero ou preciso?" }
+  - { code: dinheiro.guardar, axis: $, label: "Guardar um pouco" }
+  - { code: conviver.razao_e_grito, axis: E, label: "Razão não é volume" }
