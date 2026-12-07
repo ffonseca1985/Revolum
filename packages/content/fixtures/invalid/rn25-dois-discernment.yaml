@@ -4,7 +4,7 @@
   "description": "Lição com 2 discernment",
   "patches": [
     {
-      "file": "content/days/03.yaml",
+      "file": "content/days/renovar-a-mente/03.yaml",
       "set": {
         "items.5": {
           "slot": 6,

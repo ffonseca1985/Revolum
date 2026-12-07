@@ -1,0 +1,11 @@
+# Fixture de teste (J3). JSON é YAML válido.
+{
+  "rule": "RF-36",
+  "description": "Dia no layout antigo, direto em content/days/",
+  "message": "fora da pasta da Trilha",
+  "files": {
+    "content/days/05.yaml": {
+      "id": "d05"
+    }
+  }
+}

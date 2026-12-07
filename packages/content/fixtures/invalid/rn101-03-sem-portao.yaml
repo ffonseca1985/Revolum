@@ -4,7 +4,7 @@
   "description": "perdão sem safety_gate",
   "patches": [
     {
-      "file": "content/days/16.yaml",
+      "file": "content/days/renovar-a-mente/16.yaml",
       "set": {
         "safety_gate": false
       }

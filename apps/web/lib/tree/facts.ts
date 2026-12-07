@@ -12,11 +12,11 @@ export interface TreeSources {
   readonly donePacks: readonly LessonPack[];
   /** Current status of each mission (progress_cache). */
   readonly missionStatus: Readonly<Record<string, MissionMark | null>>;
-  /** Every status ever marked, oldest first (queued mission_status events). Keeps a root after a later "Não deu". */
+  /** Every Fiz or Tentei ever kept on the device (`readMissionHistory`). Keeps a root after a later "Não deu". */
   readonly missionHistory: readonly { readonly missionCode: string; readonly status: MissionMark }[];
   /** Competencies that reached mastery (RN-20), with what the leaf needs. */
   readonly mastered: readonly { readonly code: string; readonly reviewable: boolean }[];
-  /** Ids of faith blocks ever opened (faith_seen). */
+  /** Ids of faith blocks ever opened (`readFaithSeen`). */
   readonly faithSeen: readonly string[];
 }
 

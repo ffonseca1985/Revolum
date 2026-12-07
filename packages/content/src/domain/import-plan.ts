@@ -51,7 +51,8 @@ export interface LessonVersionImport {
 }
 
 export interface ImportPlan {
-  readonly path: { readonly code: string; readonly title: string };
+  /** Every Trilha: code and title only. subject, audience, difficulty and segments stay out of the server (§8.1). */
+  readonly paths: { readonly code: string; readonly title: string }[];
   readonly competencies: { readonly code: string; readonly axis: string; readonly label_pt: string; readonly reviewable: boolean }[];
   readonly templates: { readonly code: string; readonly version: number; readonly competency_code: string; readonly level: string }[];
   readonly lessons: LessonVersionImport[];
@@ -116,7 +117,7 @@ export function planImport(model: ContentModel, options: BuildOptions): ImportPl
     };
   });
   return {
-    path: { code: model.path?.value.code ?? "", title: model.path?.value.title ?? "" },
+    paths: [...model.paths.values()].map(({ value }) => ({ code: value.code, title: value.title })).sort((a, b) => a.code.localeCompare(b.code)),
     competencies: [...model.competencies.values()].map((c) => ({ code: c.code, axis: c.axis, label_pt: c.label, reviewable: reviewable.has(c.code) })),
     templates: [...model.templates.values()]
       .filter((t) => options.includeDraft || t.value.status === "published")

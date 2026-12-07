@@ -83,7 +83,7 @@ export async function importContent(
 ): Promise<{ inserted: number; skipped: number }> {
   if (hasErrors(check.issues)) throw new Error("content:check tem erros; nada foi importado");
   const plan = planImport(check.model, { includeDraft: options.includeDraft, forgivenessEnabled: check.model.config?.forgiveness_enabled ?? false });
-  await store.upsertPath(plan.path);
+  for (const path of plan.paths) await store.upsertPath(path);
   await store.upsertCompetencies(plan.competencies);
   await store.insertMissingTemplates(plan.templates);
   let inserted = 0;

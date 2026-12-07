@@ -1,0 +1,14 @@
+# Fixture de teste (J3). JSON é YAML válido.
+{
+  "rule": "RN-115",
+  "description": "Trecho com Guardião e sem Tesouro",
+  "message": "treasure",
+  "patches": [
+    {
+      "file": "content/paths/renovar-a-mente.yaml",
+      "set": {
+        "segments.0.boss_day": 8
+      }
+    }
+  ]
+}

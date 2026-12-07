@@ -1,0 +1,14 @@
+# Fixture de teste (J3). JSON é YAML válido.
+{
+  "rule": "RN-136",
+  "description": "Trilha de Dificuldade 1 com slot de Template N2 (BJ-4)",
+  "message": "Dificuldade 1",
+  "patches": [
+    {
+      "file": "content/paths/renovar-a-mente.yaml",
+      "set": {
+        "difficulty": 1
+      }
+    }
+  ]
+}

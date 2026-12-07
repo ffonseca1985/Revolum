@@ -21,13 +21,19 @@ export function committed(tx: IDBTransaction): Promise<void> {
   });
 }
 
-/** Opens (once per page) a database at `version`; `upgrade` creates the stores. */
-export function openDatabase(name: string, version: number, upgrade: (db: IDBDatabase) => void): Promise<IDBDatabase> {
+/**
+ * Runs inside `onupgradeneeded`: creates or migrates the stores. `oldVersion` is 0 for a new database; `tx` is the
+ * `versionchange` transaction, the only one in which a migration may read old records and rewrite them (MJ-2).
+ */
+export type Upgrade = (db: IDBDatabase, oldVersion: number, tx: IDBTransaction) => void;
+
+/** Opens (once per page) a database at `version`; `upgrade` creates or migrates the stores. */
+export function openDatabase(name: string, version: number, upgrade: Upgrade): Promise<IDBDatabase> {
   const open = connections.get(name);
   if (open) return open;
   const opening = new Promise<IDBDatabase>((resolve, reject) => {
     const req = indexedDB.open(name, version);
-    req.onupgradeneeded = () => upgrade(req.result);
+    req.onupgradeneeded = (event) => upgrade(req.result, event.oldVersion, req.transaction!);
     req.onsuccess = () => {
       const db = req.result;
       // Another tab upgrading the database: let it, and reopen on the next call.

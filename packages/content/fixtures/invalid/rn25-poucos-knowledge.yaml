@@ -4,7 +4,7 @@
   "description": "Lição com 2 Itens knowledge",
   "patches": [
     {
-      "file": "content/days/12.yaml",
+      "file": "content/days/renovar-a-mente/12.yaml",
       "unset": [
         "items.2"
       ]

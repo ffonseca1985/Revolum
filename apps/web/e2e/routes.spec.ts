@@ -2,7 +2,8 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { expect, test } from "@playwright/test";
 
-const DAYS = Array.from({ length: 21 }, (_, index) => `/day/${index + 1}`);
+// MJ-3: /day/1 to /day/30 (MAX_DAY_NUMBER), whatever the day_count of the Trilha ativa.
+const DAYS = Array.from({ length: 30 }, (_, index) => `/day/${index + 1}`);
 const LEARN_PAGES = ["/today", "/learn", "/tree", "/me", ...DAYS];
 
 test.describe("learner routes (§8.6, RF-09)", () => {
@@ -18,7 +19,14 @@ test.describe("learner routes (§8.6, RF-09)", () => {
     for (const route of LEARN_PAGES) {
       expect((await request.get(route)).status(), route).toBe(200);
     }
-    expect((await request.get("/day/22")).status()).toBe(404);
+    expect((await request.get("/day/31")).status()).toBe(404);
+  });
+
+  test("MJ-3: a Day above the day_count of the Trilha ativa answers 200 and says how many Paradas it has", async ({ page }) => {
+    const response = await page.goto("/day/30");
+    expect(response?.status()).toBe(200);
+    await expect(page.getByText("Este caminho tem 21 Paradas.")).toBeVisible();
+    await expect(page.getByRole("link", { name: "Ver Aprender" })).toHaveAttribute("href", "/learn");
   });
 
   test("build: no page of (learn) is dynamic", () => {

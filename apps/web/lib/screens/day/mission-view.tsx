@@ -18,13 +18,25 @@ const REPLIES: Record<MissionStatus, string> = {
  * Missão do Dia (RF-15): what, when and how long, with the no-cost variant just below and the same prominence (I21).
  * [Fiz] [Tentei] [Não deu desta vez]: nothing recorded but the mission status (CA3, I48), no loss, no guilt (CA2). The person may also mark it later.
  */
-export function MissionView({ profileId, dayNumber, mission, onNext }: { profileId: string; dayNumber: number; mission: PackMission; onNext: () => void }) {
+export function MissionView({
+  profileId,
+  path,
+  dayNumber,
+  mission,
+  onNext,
+}: {
+  profileId: string;
+  path: string;
+  dayNumber: number;
+  mission: PackMission;
+  onNext: () => void;
+}) {
   const [status, setStatus] = useState<MissionStatus | null>(null);
   const details = [mission.when, mission.duration_minutes ? `Leva uns ${mission.duration_minutes} minutos.` : null].filter(Boolean).join(" · ");
 
   const mark = async (choice: MissionStatus) => {
     setStatus(choice);
-    await markMission(profileId, mission.code, dayNumber, choice);
+    await markMission(profileId, mission.code, path, dayNumber, choice);
   };
 
   return (

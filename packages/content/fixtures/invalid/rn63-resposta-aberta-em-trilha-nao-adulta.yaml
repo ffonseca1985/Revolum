@@ -1,0 +1,27 @@
+# Fixture de teste (J3). JSON é YAML válido.
+{
+  "rule": "RN-63",
+  "description": "resposta aberta do Dia 1 numa Trilha que não é só de adultos",
+  "patches": [
+    {
+      "file": "content/paths/renovar-a-mente.yaml",
+      "set": {
+        "audience": [
+          "teen_13_17",
+          "adult"
+        ]
+      }
+    },
+    {
+      "file": "content/days/renovar-a-mente/01.yaml",
+      "set": {
+        "microlesson.screens.3": {
+          "id": "d01-s9",
+          "text": "O que você quer aprender?",
+          "input": "free_text",
+          "free_text_kind": "day1_open_answer"
+        }
+      }
+    }
+  ]
+}

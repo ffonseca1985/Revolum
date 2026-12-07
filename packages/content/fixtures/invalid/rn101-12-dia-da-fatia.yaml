@@ -4,7 +4,7 @@
   "description": "Lição de perdão num Dia da fatia",
   "patches": [
     {
-      "file": "content/days/16.yaml",
+      "file": "content/days/renovar-a-mente/16.yaml",
       "set": {
         "day_number": 2
       }

@@ -1,10 +1,13 @@
-import type { LessonPack, PackItem, PackManifest } from "@evolum/content/domain";
+import type { LessonPack, ManifestPath, PackItem, PackManifest } from "@evolum/content/domain";
 import type { BrowserContext } from "@playwright/test";
 
 /*
  * Synthetic packs for the E6 tests that need Days the slice does not have yet (3, 7, 8, a Day with a content
  * warning). Served with page routes; the service worker is blocked in these tests so the routes see every request.
  */
+
+/** Code of the synthetic second Trilha of the J3 tests. */
+export const SECOND_PATH = "segunda-trilha";
 
 const mission = (day: number): LessonPack["mission"] => ({
   code: `d${day}.fixture`,
@@ -34,7 +37,7 @@ const choice = (slot: number, competency: string, id: string): PackItem => ({
 
 function lesson(day: number, items: PackItem[], competencies: LessonPack["competencies"], contentWarning = false): LessonPack {
   return {
-    format: 1,
+    format: 2,
     draft: true,
     path: "renovar-a-mente",
     day_number: day,
@@ -95,14 +98,44 @@ const day7: LessonPack = {
 
 const PACKS: Record<number, LessonPack> = { 3: day3, 7: day7, 8: plain(8), 10: plain(10, true), 11: plain(11), 12: plain(12) };
 
-/** Serves a manifest with `days` and their packs; `packsOnline()` false makes every /packs request fail. */
-export async function servePacks(context: BrowserContext, days: number[]) {
+const manifestPath = (title: string, dayCount: number, days: Record<string, string>): ManifestPath => ({
+  title,
+  subject: "vida_pratica",
+  audience: ["adult"],
+  difficulty: 1,
+  symbol: "sprout",
+  color: "#1f5f3f",
+  guide: null,
+  day_count: dayCount,
+  segments: [{ id: "trecho", title: "Trecho", days: [1, dayCount], boss_day: null, treasure: null }],
+  days,
+});
+
+/** Day 1 of the second, synthetic Trilha (J3): a draft visible only through these test routes. */
+const otherDay1: LessonPack = { ...plain(1), path: SECOND_PATH, title: "Dia de teste da segunda Trilha" };
+
+/**
+ * Serves a manifest v2 with `days` of Renovar a Mente and their packs; `packsOnline()` false makes every /packs
+ * request fail. `secondPath` adds a second draft Trilha with only a Day 1, as in the J3 "ready when".
+ */
+export async function servePacks(context: BrowserContext, days: number[], options: { secondPath?: boolean } = {}) {
   let online = true;
-  const manifest: PackManifest = { format: 1, path: "renovar-a-mente", draft: true, days: Object.fromEntries(days.map((d) => [String(d), `fixture-${d}`])) };
+  const manifest: PackManifest = {
+    format: 2,
+    draft: true,
+    paths: {
+      "renovar-a-mente": manifestPath("Renovar a Mente", 21, Object.fromEntries(days.map((d) => [String(d), `fixture-${d}`]))),
+      ...(options.secondPath ? { [SECOND_PATH]: manifestPath("Segunda Trilha", 5, { "1": "fixture-second-1" }) } : {}),
+    },
+    treasures: {},
+    guides: {},
+    art: {},
+  };
   await context.route(/\/packs\/.*\.json$/, async (route) => {
     if (!online) return route.abort("internetdisconnected");
     const url = new URL(route.request().url());
     if (url.pathname === "/packs/manifest.json") return route.fulfill({ json: manifest });
+    if (url.pathname === "/packs/fixture-second-1.json") return route.fulfill({ json: otherDay1 });
     const day = Number(/fixture-(\d+)\.json$/.exec(url.pathname)?.[1]);
     const pack = PACKS[day];
     return pack ? route.fulfill({ json: pack }) : route.fulfill({ status: 404 });

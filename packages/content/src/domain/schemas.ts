@@ -1,5 +1,6 @@
 import { z } from "zod";
 import {
+  AGE_BANDS,
   ASSESSMENT_ROLES,
   AXES,
   CONTENT_STATUSES,
@@ -7,6 +8,7 @@ import {
   FREE_TEXT_KINDS,
   ITEM_TYPES,
   LAYERS,
+  MAX_DAY_NUMBER,
   REVIEW_DOMAINS,
   SEFIROT_NODES,
   SEFIROT_RELATIONS,
@@ -333,7 +335,32 @@ export type Circle = z.infer<typeof circleSchema>;
 
 // ---------------------------------------------------------------- catalogs and configuration
 
-export const pathSchema = z.strictObject({ code: slug, title: text, day_count: z.int().min(1) });
+/** Trecho (RN-115): consecutive Days `[first, last]` of a Trilha, optionally ending in a Guardião (J6). */
+const segmentSchema = z.strictObject({
+  id: slug,
+  title: text,
+  days: z.tuple([z.int().min(1), z.int().min(1)]),
+  boss_day: z.int().min(1).optional(),
+  treasure: slug.optional(),
+});
+
+/**
+ * Trilha (§8.3 of Revisão 3). The matrix age × subject × difficulty is catalog metadata: each cell that exists is
+ * one Trilha with its own code. `subject`, `audience` and `difficulty` never go to the server (§8.1).
+ */
+export const pathSchema = z.strictObject({
+  code: slug,
+  title: text,
+  subject: slug,
+  audience: z.array(z.enum(AGE_BANDS)).min(1),
+  difficulty: z.int().min(1).max(3),
+  symbol: slug,
+  color: z.string().regex(/^#[0-9a-f]{6}$/, "cor em hexadecimal minúsculo, ex.: #1f5f3f"),
+  guide: slug.optional(),
+  day_count: z.int().min(1).max(MAX_DAY_NUMBER),
+  segments: z.array(segmentSchema).min(1),
+});
+export type Path = z.infer<typeof pathSchema>;
 
 export const booksSchema = z.strictObject({
   versification: text,

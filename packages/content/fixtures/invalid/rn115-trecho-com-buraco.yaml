@@ -1,0 +1,17 @@
+# Fixture de teste (J3). JSON é YAML válido.
+{
+  "rule": "RN-115",
+  "description": "Trechos com buraco (Dia 9 fora de qualquer Trecho)",
+  "message": "buraco",
+  "patches": [
+    {
+      "file": "content/paths/renovar-a-mente.yaml",
+      "set": {
+        "segments.1.days": [
+          10,
+          15
+        ]
+      }
+    }
+  ]
+}

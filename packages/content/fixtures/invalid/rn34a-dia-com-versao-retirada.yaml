@@ -5,7 +5,7 @@
   "message": "Template mult_decomposicao versão 1 foi retirado: aponte o Dia para a versão vigente",
   "patches": [
     {
-      "file": "content/days/01.yaml",
+      "file": "content/days/renovar-a-mente/01.yaml",
       "set": {
         "items.3.template.version": 1
       }

@@ -1,17 +1,18 @@
 import { isForgivenessDay } from "./forgiveness.ts";
 import { hashOf } from "./hash.ts";
-import { optionalBlockKey, templateKey, type ContentModel, type Located, type OptionalBlock } from "./model.ts";
+import { dayKey, optionalBlockKey, templateKey, type ContentModel, type Located, type OptionalBlock } from "./model.ts";
 import { displayReference } from "./references.ts";
-import type { Books, Day, Item, LessonDay, Mission, Reference, Review, Reviewer, Screen } from "./schemas.ts";
+import type { Books, Day, Item, LessonDay, Mission, Path, Reference, Review, Reviewer, Screen } from "./schemas.ts";
 import { isPublishable, type SignableBlock } from "./signatures.ts";
+import type { AgeBand } from "./vocabulary.ts";
 
 /**
  * Pack compiler (§7.3). A pack is identical for every person (I11): the build takes no preference, no profile and
- * no clock. Production includes only blocks marked `published` with valid signatures; `includeDraft` (preview
+ * no clock. Format 2 (J3): one manifest for every device lists every Trilha and its Days (RN-113). Production includes only blocks marked `published` with valid signatures; `includeDraft` (preview
  * only, RF-37) includes everything and marks the pack `draft: true`.
  */
 
-export const PACK_FORMAT = 1;
+export const PACK_FORMAT = 2;
 
 export interface PackReference extends Reference {
   /** "Gênesis 12:1-4", generated from the structure (RN-51). */
@@ -88,12 +89,41 @@ export interface LessonPack {
   readonly reviews: { readonly block: string; readonly domain: string; readonly name: string; readonly reviewed_at: string }[];
 }
 
-export interface PackManifest {
-  readonly format: typeof PACK_FORMAT;
-  readonly path: string;
-  readonly draft: boolean;
+/** A Trilha as the manifest lists it (§8.3 of Revisão 3). Catalog metadata, equal for every device. */
+export interface ManifestPath {
+  readonly title: string;
+  readonly subject: string;
+  readonly audience: AgeBand[];
+  readonly difficulty: number;
+  readonly symbol: string;
+  readonly color: string;
+  readonly guide: string | null;
+  readonly day_count: number;
+  readonly segments: {
+    readonly id: string;
+    readonly title: string;
+    readonly days: readonly [number, number];
+    readonly boss_day: number | null;
+    readonly treasure: string | null;
+  }[];
   /** day_number → content_hash of /packs/{content_hash}.json. A Day missing here shows "Em breve". */
   readonly days: Record<string, string>;
+}
+
+/**
+ * Manifest v2 (`/packs/manifest.json`, RN-113): one file, the same for every device, whatever the profile or its
+ * preferences. The device keeps every pack it lists, so the list of hashes it asks for says nothing about the Trilha
+ * or the age of whoever uses it.
+ */
+export interface PackManifest {
+  readonly format: typeof PACK_FORMAT;
+  readonly draft: boolean;
+  /** Path code → Trilha. Every Trilha of content/paths, published Days or not. */
+  readonly paths: Record<string, ManifestPath>;
+  /** id → content_hash. Empty until J6 (Tesouro), J7 (Guia) and J12 (arte). */
+  readonly treasures: Record<string, string>;
+  readonly guides: Record<string, string>;
+  readonly art: Record<string, string>;
 }
 
 export interface BuiltPack {
@@ -126,10 +156,13 @@ export function selectDays(model: ContentModel, options: BuildOptions): Selected
       return meta !== undefined && ok(meta);
     });
 
-  const numbers = [...new Set(model.days.map((d) => d.value.day_number))].sort((a, b) => a - b);
+  // Grouped by Trilha, then by Day: two Days 1 of different Trilhas never collide (J3).
+  const keys = [...new Map(model.days.map((d) => [dayKey(d.value.path, d.value.day_number), d.value] as const))]
+    .sort(([, a], [, b]) => a.path.localeCompare(b.path) || a.day_number - b.day_number)
+    .map(([key]) => key);
   const selected: SelectedDay[] = [];
-  for (const number of numbers) {
-    const candidates = model.days.filter((d) => d.value.day_number === number);
+  for (const key of keys) {
+    const candidates = model.days.filter((d) => dayKey(d.value.path, d.value.day_number) === key);
     const optionalOf = (day: Day) => (day.optional_block ? model.optionalBlocks.get(optionalBlockKey(day.optional_block.kind, day.optional_block.ref)) : undefined);
     const forgiveness = candidates.find((d) => d.value.kind === "lesson" && !d.value.forgiveness_substitute && isForgivenessDay(d.value as LessonDay, model.missions.get(d.value.mission)?.value, optionalOf(d.value)?.value));
     const substitute = candidates.find((d) => d.value.forgiveness_substitute);
@@ -274,15 +307,33 @@ function compileDay(selected: SelectedDay, model: ContentModel, reviewable: Set<
   return { content_hash: hashOf(pack), pack };
 }
 
+function manifestPath(path: Path, packs: readonly BuiltPack[]): ManifestPath {
+  return {
+    title: path.title,
+    subject: path.subject,
+    audience: [...path.audience],
+    difficulty: path.difficulty,
+    symbol: path.symbol,
+    color: path.color,
+    guide: path.guide ?? null,
+    day_count: path.day_count,
+    segments: path.segments.map((s) => ({ id: s.id, title: s.title, days: s.days, boss_day: s.boss_day ?? null, treasure: s.treasure ?? null })),
+    days: Object.fromEntries(packs.filter((p) => p.pack.path === path.code).map((p) => [String(p.pack.day_number), p.content_hash])),
+  };
+}
+
 /** Builds every pack and the manifest. Same content, same hashes, whatever the order of keys in the YAML. */
 export function buildPacks(model: ContentModel, options: BuildOptions): { packs: BuiltPack[]; manifest: PackManifest } {
   const reviewable = reviewableCompetencies(model, options);
   const packs = selectDays(model, options).map((selected) => compileDay(selected, model, reviewable));
+  const paths = [...model.paths.values()].map((p) => p.value).sort((a, b) => a.code.localeCompare(b.code));
   const manifest: PackManifest = {
     format: PACK_FORMAT,
-    path: model.path?.value.code ?? "",
     draft: packs.some((p) => p.pack.draft),
-    days: Object.fromEntries(packs.map((p) => [String(p.pack.day_number), p.content_hash])),
+    paths: Object.fromEntries(paths.map((path) => [path.code, manifestPath(path, packs)])),
+    treasures: {},
+    guides: {},
+    art: {},
   };
   return { packs, manifest };
 }
