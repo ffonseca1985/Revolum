@@ -10,3 +10,9 @@ export function manifestPackHashes(raw: unknown): string[] {
   lists.push(manifest.guides ?? {});
   return [...new Set(lists.flatMap((days) => Object.values(days)))].sort();
 }
+
+/** RN-113: every art file of manifest.art (J7b: the Guia poses), sorted, so the portrait opens offline too. */
+export function manifestArtHashes(raw: unknown): string[] {
+  if (raw === null || typeof raw !== "object") return [];
+  return [...new Set(Object.values((raw as { art?: Record<string, string> }).art ?? {}))].sort();
+}

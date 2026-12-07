@@ -1,0 +1,6 @@
+# Fixture de teste (J12). Matiz de laranja com saturação baixa (marrom acinzentado) não é cor da ajuda (RN-138).
+rule: RN-138
+description: matiz entre 0° e 40° com saturação até 40% passa
+patches:
+  - file: content/paths/renovar-a-mente.yaml
+    set: { color: "#5a4a3f" }

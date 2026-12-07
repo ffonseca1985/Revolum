@@ -107,9 +107,9 @@ export function DayScreen({ day }: { day: number }) {
   }, [day, profileId, activePath]);
 
   const header = (title?: string) => (
-    <div className="flex flex-col gap-1">
-      <h1 className="text-3xl font-semibold">Dia {day}</h1>
-      {title ? <p className="text-xl text-muted">{title}</p> : null}
+    <div className="day-copy flex min-w-0 flex-col gap-1 border-b border-[#ceddd3] pb-4">
+      {title ? <p className="text-sm font-bold text-primary">Dia {day}</p> : null}
+      <h1 className="editorial-title text-[#183c32]">{title ?? `Dia ${day}`}</h1>
     </div>
   );
 
@@ -134,9 +134,9 @@ export function DayScreen({ day }: { day: number }) {
 
   const { pack, hash } = loaded;
   const wrap = (body: ReactNode) => (
-    <div className="flex flex-col gap-5" data-path={pack.path}>
+    <div className="lesson-layout flex flex-col gap-5" data-path={pack.path}>
       {header(pack.title)}
-      {body}
+      <div className="day-content flex min-w-0 flex-col gap-5">{body}</div>
     </div>
   );
 

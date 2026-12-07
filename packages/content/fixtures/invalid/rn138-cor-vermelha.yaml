@@ -1,0 +1,7 @@
+# Fixture de teste (J12). Vermelho da ajuda como cor de Trilha (RN-138).
+rule: RN-138
+description: cor de Trilha igual ao vermelho da ajuda
+message: "matiz 4°"
+patches:
+  - file: content/paths/renovar-a-mente.yaml
+    set: { color: "#b42318" }

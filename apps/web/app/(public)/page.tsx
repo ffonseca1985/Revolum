@@ -1,4 +1,3 @@
-import { buttonClassName } from "@evolum/ui/button";
 import { SkyHero } from "@evolum/ui/sky-hero";
 import Link from "next/link";
 import { ENTRY_LINES } from "../../lib/copy/entry";
@@ -8,23 +7,23 @@ import { StartButton } from "../../lib/screens/start/start-button";
 export const dynamic = "error";
 
 export default function EntryPage() {
+  const [purpose, identity, ...commitments] = ENTRY_LINES;
   return (
-    <main className="ev-enter mx-auto flex max-w-xl flex-col gap-8 px-5 py-8">
+    <main className="entry-main ev-enter">
       <SkyHero>
-        <h1 className="text-3xl font-semibold leading-tight">Boas-vindas ao Evolum</h1>
-        <div className="flex flex-col gap-3 text-lg">
-          {ENTRY_LINES.map((line) => (
-            <p key={line}>{line}</p>
-          ))}
+        <h1 className="editorial-title text-[#183c32]">Boas-vindas ao Evolum</h1>
+        <div className="flex flex-col gap-2 leading-snug">
+          <p className="text-lg">{purpose}</p>
+          <p className="text-base text-muted">{identity}</p>
         </div>
-      </SkyHero>
-      <div className="flex flex-col gap-3">
         <StartButton />
-        {/* TODO(E7): "Já tenho conta" opens the sign-in. Until then it leads to "Eu", which says so. */}
-        <Link href="/me" className={buttonClassName("secondary", true)}>
+        <Link href="/me" className="inline-flex min-h-[48px] items-center justify-center self-center px-3 text-base font-semibold text-primary underline underline-offset-4">
           Já tenho conta
         </Link>
-      </div>
+        <ul className="flex flex-wrap gap-x-4 gap-y-1 border-t border-[#d8e3d9] pt-3 text-sm text-muted">
+          {commitments.map((line) => <li key={line}>{line}</li>)}
+        </ul>
+      </SkyHero>
     </main>
   );
 }

@@ -21,17 +21,16 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#ffffff",
+  themeColor: "#153a31",
 };
 
-/** Small static mark: a seed of light with one orbit (decorative; the name beside it is the text). */
+/** The seed of light, drawn in the same paper palette as the Mapa. */
 function BrandMark() {
   return (
-    <svg aria-hidden="true" viewBox="0 0 32 32" className="size-8 shrink-0">
-      <circle cx="16" cy="16" r="15" fill="#101a33" />
-      <ellipse cx="16" cy="16" rx="11" ry="5" fill="none" stroke="#6fe3ff" strokeWidth="1.5" transform="rotate(-24 16 16)" />
-      <circle cx="16" cy="16" r="5" fill="#ffb547" />
-      <circle cx="25" cy="12" r="1.6" fill="#86d1a8" />
+    <svg aria-hidden="true" viewBox="0 0 36 36" className="site-brand__mark">
+      <rect x=".5" y=".5" width="35" height="35" rx="11" fill="#21493d" stroke="#52786a" />
+      <path d="M18 27v-9m0 4C12 21 9 17 8 12c6 0 9 3 10 10Zm0-3c2-5 6-8 11-8-1 5-5 8-11 8Z" fill="none" stroke="#e0ebc9" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+      <circle cx="18.5" cy="9.5" r="2" fill="#f3d299" />
     </svg>
   );
 }
@@ -46,16 +45,14 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             {/* Calm mode on every screen, the entry and offline included (I28, RNF-18 item 9). */}
             <CalmMode />
             {/* Solid and still: the header never animates, and the help button lives outside the animated content (RNF-18 item 2). */}
-            <header className="sticky top-0 z-30 bg-surface shadow-[0_10px_24px_-18px_rgb(20_32_58/0.45)]">
-              <div className="mx-auto flex max-w-xl items-center justify-between gap-3 px-4 py-2">
-                {/* On a phone only the mark shows, so the help button keeps the room it needs with large text (A++). */}
-                <span className="flex items-center gap-2 text-xl font-bold text-ink">
+            <header className="site-header">
+              <div className="site-header__row">
+                <span className="site-brand">
                   <BrandMark />
-                  <span className="sr-only min-[26rem]:not-sr-only">Evolum</span>
+                  <span className="brand-name">Evolum</span>
                 </span>
                 <HelpButton />
               </div>
-              <div aria-hidden="true" className="h-0.5 bg-linear-to-r from-neon via-path-reason-glow to-path-ask-glow" />
               <DraftBanner />
             </header>
             {children}

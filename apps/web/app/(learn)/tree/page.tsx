@@ -10,11 +10,13 @@ export const dynamic = "error";
  */
 export default function TreePage() {
   return (
-    <>
-      <h1 className="text-3xl font-semibold">Minha Árvore</h1>
-      <p className="text-lg">Ela cresce com o que você aprende e com o que você faz fora da tela. Ela nunca perde nada.</p>
+    <div className="learn-columns flex flex-col gap-5">
+      <div className="flex flex-col gap-2 border-b border-[#ceddd3] pb-4">
+        <h1 className="editorial-title text-[#183c32]">Minha Árvore</h1>
+        <p className="max-w-[54ch] text-lg text-muted">Ela cresce com o que você aprende e com o que você faz fora da tela. Ela nunca perde nada.</p>
+      </div>
       <TreeScreen />
       <Practice />
-    </>
+    </div>
   );
 }

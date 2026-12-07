@@ -28,7 +28,7 @@ title: "Conviver"
 subject: convivencia # content/subjects.yaml chega em J9.
 audience: [child_6_9, child_10_12, teen_13_17]
 difficulty: 1
-symbol: speech-bubbles # Dois balões de conversa (c §3.6, reserva "Conversa"). O Mapa ainda não desenha este símbolo (J12).
+symbol: speech-bubbles # Dois balões de conversa (c §3.6, reserva "Conversa").
 color: "#0b5f6b"
 day_count: 6
 segments:

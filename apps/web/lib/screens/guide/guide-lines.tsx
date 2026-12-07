@@ -2,17 +2,31 @@
 
 import type { GuidePack, PackGuideLine } from "@evolum/content/domain";
 import { useEffect, useState } from "react";
+import { loadArt } from "../../packs/art-client";
 import { loadManifest, loadPack } from "../../packs/pack-client";
-import { GuideBalloon, GuideIntro } from "./guide-balloon";
+import { GuideBalloon, GuideIntro, type Portrait } from "./guide-balloon";
 
-/** The Guia packs of manifest.guides (same for everybody, no credentials, I11). A Guia that does not load is left out. */
-async function loadGuides(codes: readonly string[]): Promise<Record<string, GuidePack>> {
+interface LoadedGuide {
+  readonly guide: GuidePack;
+  readonly portrait: Portrait | null;
+}
+
+/**
+ * The Guia packs of manifest.guides and the drawing of each one's default pose, the first (RN-120 has no `pose` on a
+ * line). Same for everybody, no credentials (I11). A Guia that does not load is left out; a drawing that does not
+ * load leaves the initial in its place.
+ */
+async function loadGuides(codes: readonly string[]): Promise<Record<string, LoadedGuide>> {
   const manifest = await loadManifest();
   const entries = await Promise.all(
     codes.map(async (code) => {
       const hash = manifest?.guides[code];
-      const file = hash ? ((await loadPack(hash).catch(() => null)) as unknown as GuidePack | null) : null;
-      return file?.kind === "guide" ? ([code, file] as const) : null;
+      const guide = hash ? ((await loadPack(hash).catch(() => null)) as unknown as GuidePack | null) : null;
+      if (guide?.kind !== "guide") return null;
+      const pose = guide.poses[0];
+      const art = pose?.art ? manifest?.art?.[pose.art] : undefined;
+      const src = art ? await loadArt(art) : null;
+      return [code, { guide, portrait: pose && src ? { src, alt: pose.alt } : null }] as const;
     }),
   );
   return Object.fromEntries(entries.filter((entry) => entry !== null));
@@ -23,7 +37,7 @@ async function loadGuides(codes: readonly string[]): Promise<Record<string, Guid
  * on the Guia's first Day in the Trilha (`first`) and stays one tap away on the others. Nothing here is saved.
  */
 export function GuideLines({ lines, first }: { lines: readonly PackGuideLine[]; first: readonly string[] }) {
-  const [guides, setGuides] = useState<Record<string, GuidePack> | null>(null);
+  const [guides, setGuides] = useState<Record<string, LoadedGuide> | null>(null);
   const codes = [...new Set(lines.map((line) => line.guide))];
   const key = codes.join(",");
 
@@ -39,15 +53,16 @@ export function GuideLines({ lines, first }: { lines: readonly PackGuideLine[]; 
   return (
     <section aria-label="Fala do Guia" className="flex flex-col gap-4">
       {codes.map((code) => {
-        const guide = guides[code];
-        if (!guide) return null;
+        const loaded = guides[code];
+        if (!loaded) return null;
+        const { guide, portrait } = loaded;
         return (
           <div key={code} className="flex flex-col gap-3">
-            <GuideIntro guide={guide} open={first.includes(code)} />
+            <GuideIntro guide={guide} portrait={portrait} open={first.includes(code)} />
             {lines
               .filter((line) => line.guide === code)
               .map((line) => (
-                <GuideBalloon key={line.text} name={guide.name} line={line} />
+                <GuideBalloon key={line.text} name={guide.name} portrait={portrait} line={line} />
               ))}
           </div>
         );

@@ -3,8 +3,8 @@
 import { defaultCache } from "@serwist/turbopack/worker";
 import type { PrecacheEntry, SerwistGlobalConfig } from "serwist";
 import { Serwist } from "serwist";
-import { MANIFEST_URL, PACK_CACHE, packUrl } from "./lib/packs/cache-name";
-import { manifestPackHashes } from "./lib/packs/pack-hashes";
+import { artUrl, MANIFEST_URL, PACK_CACHE, packUrl } from "./lib/packs/cache-name";
+import { manifestArtHashes, manifestPackHashes } from "./lib/packs/pack-hashes";
 
 /*
  * Service worker (Serwist). Precaches the app shell: every static page of the shell, including the
@@ -41,17 +41,17 @@ const serwist = new Serwist({
   },
 });
 
-/** RF-30: keeps the manifest and every published pack. Without network the app fetches them later. */
+/** RF-30: keeps the manifest, every published pack and the art it lists (J7b). Without network the app fetches them later. */
 async function keepPublishedPacks(): Promise<void> {
   try {
     const cache = await caches.open(PACK_CACHE);
     const response = await fetch(MANIFEST_URL, { credentials: "omit", cache: "no-cache" });
     if (!response.ok) return;
-    const hashes = manifestPackHashes(await response.clone().json());
+    const raw: unknown = await response.clone().json();
+    const urls = [...manifestPackHashes(raw).map(packUrl), ...manifestArtHashes(raw).map(artUrl)];
     await cache.put(MANIFEST_URL, response);
     await Promise.all(
-      hashes.map(async (hash) => {
-        const url = packUrl(hash);
+      urls.map(async (url) => {
         if (await cache.match(url)) return;
         const pack = await fetch(url, { credentials: "omit" });
         if (pack.ok) await cache.put(url, pack);

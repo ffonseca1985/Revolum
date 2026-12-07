@@ -11,13 +11,18 @@
 # promise_disclaimer: a grade de §9.2 marca o Dia 2; a marca aparece na tela da História de José, que é onde o texto
 # narra provisão. Aqui fica true para seguir a grade.
 #
-# Guia (fundador, 06/12, P1-8): Pitágoras nos Dias de conta, só com fala `source` ou `biographical` (I42). O Dia ainda
-# não tem o campo `guide_lines` (RN-120, J7). Proposta para quando o schema existir, a conferir por d3 e LS:
-# guide_lines:
+# Guia (fundador, 06/12, P1-8): Pitágoras nos Dias de conta, só com fala `source` ou `biographical` (I42). As falas
+# estão em `guide_lines`, no fim do arquivo (J7b), a partir desta proposta de antes de J7, a conferir por d3 e LS:
 #   - layer: biographical
 #     text: "Eu vivi na Grécia, há uns 2.500 anos. Na minha escola, a gente gostava de contar as coisas para entender o mundo." [V d3]
 #   - layer: biographical
 #     text: "Hoje a conta é sua, e é de dinheiro de verdade. Comece pelo fim: o que sobrou e o que saiu contam a história."
+# O que mudou (J7b): (1) a primeira fala foi para a terceira pessoa, como as falas biographical das outras Trilhas: "Eu
+# vivi" na boca do desenho já é voz inventada, e a Trilha de adultos não tem fala imaginada; "contar as coisas para
+# entender o mundo" saiu, porque encosta em "tudo é número" (RN-121). (2) A segunda fala não é fato (é conselho):
+# como biographical seria falsa, e imagined não entra aqui. No lugar, um fato sobre "começar pelo fim": a análise de
+# Pappus ("Papo de Alexandria" em parte dos livros em português; "Pappus" é a forma das aulas de geometria, como no
+# teorema de Pappus) [V LS]. O [V d3] continua nas duas.
 id: d02
 path: renovar-a-mente
 day_number: 2
@@ -30,7 +35,7 @@ confessional: false
 tradition: evolum
 layer: metodo
 references: []
-review_domains: [finance, math_education, plain_language]
+review_domains: [finance, math_education, plain_language, history]
 reviews: []
 review_due_at: 2027-12-01
 sensitive_flags: []
@@ -138,3 +143,19 @@ optional_block: { kind: story, ref: jose }
 discovery:
   id: d02-caderneta-do-fiado
   caption: "Repare na caderneta pendurada no balcão da venda. Por anos, o dono anotou a lápis o fiado de meio bairro, nome por nome. Ele não tinha calculadora, mas sabia para onde ia cada real."
+# Falas do Guia (RN-120, I42; J7b). Só fatos: na Trilha de adultos não há fala imaginada (P1-8).
+# fact_ref (registro em content/guides/pitagoras.yaml):
+#   pitagoras.vida  nasceu em Samos e viveu em Crotona, cidade grega do sul da Itália, no século VI a.C. (Diógenes
+#                   Laércio, Vidas, livro VIII; Porfírio e Jâmblico, Vida de Pitágoras); os pitagóricos ligados à
+#                   matemática (Aristóteles, Metafísica I.5, 985b23-26) [V d3, history: datas e a frase "números e formas"]
+guide_lines:
+  - guide: pitagoras
+    speech_kind: biographical
+    fact_ref: pitagoras.vida
+    # [V d3] (veio da proposta de antes de J7).
+    text: "Pitágoras nasceu em Samos, uma ilha grega, há uns 2.500 anos, e foi viver em Crotona, no sul da Itália. Os seguidores dele ficaram conhecidos por estudar números e formas."
+  - guide: pitagoras
+    speech_kind: source
+    # [V d3] Conferir o passo e a paráfrase: o prefácio do livro VII define análise e síntese.
+    reference: "Pappus de Alexandria, Coleção, livro VII, prefácio"
+    text: "Pappus, um matemático grego que viveu séculos depois de Pitágoras, chamou de análise este caminho: começar pelo que se procura e voltar, passo a passo, até o que já se sabe."

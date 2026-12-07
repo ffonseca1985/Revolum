@@ -2,6 +2,10 @@ import { parse } from "yaml";
 import {
   buildPacks,
   checkContent,
+  guideArtIssues,
+  svgArtIssues,
+  type ArtSource,
+  type BuiltArt,
   hasErrors,
   planImport,
   type BuiltGuide,
@@ -45,13 +49,16 @@ export interface ContentRunInput {
   readonly ui: readonly UiSourceFile[];
   readonly today: string;
   readonly contentChanged: boolean;
+  /** Files of content/art/ (J7b). When given, the Guia poses and the SVG rules are checked and the poses are built. */
+  readonly art?: readonly ArtSource[];
 }
 
 /** `pnpm content:check`. */
 export function runContentCheck(input: ContentRunInput): CheckResult {
   const { parsed, issues } = parseContentFiles(input.content);
   const result = checkContent({ files: parsed, ui: input.ui, today: input.today, contentChanged: input.contentChanged });
-  return { ...result, issues: [...issues, ...result.issues] };
+  const art = input.art ? [...svgArtIssues(input.art), ...guideArtIssues([...result.model.guides.values()], input.art)] : [];
+  return { ...result, issues: [...issues, ...result.issues, ...art] };
 }
 
 export interface ContentBuildResult {
@@ -61,6 +68,8 @@ export interface ContentBuildResult {
   readonly treasures: BuiltTreasure[];
   /** Guia packs, written next to the others (J7, RF-46). */
   readonly guides: BuiltGuide[];
+  /** Guia poses, written as /packs/{content_hash}.svg and listed in manifest.art (J7b). */
+  readonly art: BuiltArt[];
   readonly manifest: PackManifest | null;
 }
 
@@ -70,12 +79,13 @@ export interface ContentBuildResult {
  */
 export function runContentBuild(input: ContentRunInput & { readonly includeDraft: boolean }): ContentBuildResult {
   const check = runContentCheck(input);
-  if (hasErrors(check.issues)) return { issues: check.issues, packs: [], treasures: [], guides: [], manifest: null };
-  const { packs, treasures, guides, manifest } = buildPacks(check.model, {
-    includeDraft: input.includeDraft,
-    forgivenessEnabled: check.model.config?.forgiveness_enabled ?? false,
-  });
-  return { issues: check.issues, packs, treasures, guides, manifest };
+  if (hasErrors(check.issues)) return { issues: check.issues, packs: [], treasures: [], guides: [], art: [], manifest: null };
+  const { packs, treasures, guides, art, manifest } = buildPacks(
+    check.model,
+    { includeDraft: input.includeDraft, forgivenessEnabled: check.model.config?.forgiveness_enabled ?? false },
+    input.art,
+  );
+  return { issues: check.issues, packs, treasures, guides, art, manifest };
 }
 
 /**

@@ -56,6 +56,29 @@ describe("Guia balloon (RF-46, I42)", () => {
   });
 });
 
+describe("the Guia's portrait (J7b)", () => {
+  const portrait = { src: "blob:evolum/pitagoras-neutral", alt: "Desenho de Pitágoras feito pelo Evolum." };
+
+  it("the balloon shows the drawing next to the name, decorative (the name is the text beside it)", () => {
+    const html = renderToStaticMarkup(<GuideBalloon name="Pitágoras" portrait={portrait} line={line("biographical")} />);
+    expect(html).toContain('src="blob:evolum/pitagoras-neutral"');
+    expect(html).toContain('alt=""');
+    expect(html).toContain("guide-mark--art");
+  });
+
+  it("without the drawing on the device the balloon keeps the initial", () => {
+    const html = renderToStaticMarkup(<GuideBalloon name="Pitágoras" line={line("biographical")} />);
+    expect(html).not.toContain("<img");
+    expect(html).toContain(">P</span>");
+  });
+
+  it("\"Quem é este guia?\" open shows the whole drawing with the pose's alt text", () => {
+    const html = renderToStaticMarkup(<GuideIntro guide={pitagoras} portrait={portrait} open />);
+    expect(html).toContain('alt="Desenho de Pitágoras feito pelo Evolum."');
+    expect(html).toContain("guide-mark--large");
+  });
+});
+
 describe("\"Quem é este guia?\" (RF-46)", () => {
   it("open on the first appearance: existed, when, and that the drawing is Evolum's", () => {
     const html = renderToStaticMarkup(<GuideIntro guide={pitagoras} open />);

@@ -5,7 +5,7 @@
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import { gzipSync } from "node:zlib";
-import { ART_ROOT, formatIssue, type ArtFile, type ContentModel, type Issue } from "@evolum/content/domain";
+import { ART_ROOT, formatIssue, type ArtFile, type ArtSource, type ContentModel, type Issue } from "@evolum/content/domain";
 import { parseContentFiles, type TextFile } from "@evolum/content";
 
 export const REPO_ROOT = path.resolve(import.meta.dirname, "..");
@@ -54,6 +54,16 @@ export function readArt(dir: string = path.join(REPO_ROOT, ART_ROOT)): ArtFile[]
           })
       : [];
   return walk(dir, ART_ROOT);
+}
+
+/** Art files with the text of each SVG (J7b: the Guia poses and the SVG rules). Documentation files are left out. */
+export function readArtSources(dir: string = path.join(REPO_ROOT, ART_ROOT)): ArtSource[] {
+  return readArt(dir)
+    .filter((file) => !file.path.endsWith(".md"))
+    .map((file) => ({
+      path: file.path,
+      text: file.path.endsWith(".svg") ? readFileSync(path.join(dir, file.path.slice(ART_ROOT.length + 1)), "utf8") : null,
+    }));
 }
 
 /** Trilha code → Guia code, from the `guide` field of content/paths/*.yaml (when a Trilha has one). */

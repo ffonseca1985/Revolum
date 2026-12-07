@@ -5,11 +5,12 @@
 # e sem grupo social; quem já caiu nunca é tratado como tolo (I24, I34, I39). topics: dinheiro, não golpe (IJ-17).
 # Ordem (RN-145; p, adendo 3 §2): Aquecimento "Duas contas antes do Guardião" (slots 1 e 2, pre, sem título nem telas
 # da moldura e sem Microlição antes deles) → Microlição (as três ferramentas) → moldura (título, telas, Tesouro anunciado)
-# → slots 3 a 5, com pista em três degraus. O player ainda não monta essa ordem (revisão m, P0-1, J6).
+# → slots 3 a 5, com pista em três degraus.
 # Itens: 5 knowledge (RN-25). O slot 5 é a revisão de decomposição, ligada ao "Leve 3, pague 2" (revisão m §4.1; p,
 # adendo 3 §3). O troco volta pela Revisão espaçada quando estiver devido. A moldura anuncia só o que os Itens praticam.
-# Guia (fundador, 06/12, P1-8): Pitágoras, só com fala `source` ou `biographical` (I42). Sem campo `guide_lines` no Dia
-# ainda (RN-120, J7): pendência registrada.
+# Guia (fundador, 06/12, P1-8): Pitágoras, só com fala `source` ou `biographical` (I42). As falas estão em
+# `guide_lines`, no fim do arquivo (J7b): aparecem na tela de início, antes do Aquecimento e fora da moldura. O Guia
+# pode apresentar o Guardião, nunca ser ele (RF-44 CA6); aqui ele fala só da conta (razão e porcentagem).
 # Bloco opcional: História de Isaque (§9.2) em content/stories/isaque.yaml, draft (EVG, E-20).
 id: d08
 path: renovar-a-mente
@@ -23,7 +24,7 @@ confessional: false
 tradition: evolum
 layer: metodo
 references: []
-review_domains: [math_education, finance, plain_language]
+review_domains: [math_education, finance, plain_language, history]
 reviews: []
 review_due_at: 2027-12-01
 sensitive_flags: []
@@ -118,3 +119,17 @@ boss_frame:
 discovery:
   id: d08-lupa-no-folheto
   caption: "Pela lupa, a etiqueta da prateleira mostra dois preços: o do pacote, em letra grande, e o do quilo, em letra miúda num canto. A conta que decide costuma vir no menor tamanho."
+# Falas do Guia (RN-120, I42; J7b). Só fatos: na Trilha de adultos não há fala imaginada (P1-8).
+# fact_ref (registro em content/guides/pitagoras.yaml):
+#   latim.per_centum  "por cento" vem do latim per centum, "por cem" [V history: dicionário etimológico]
+guide_lines:
+  - guide: pitagoras
+    speech_kind: source
+    # [V d3, history] Paráfrase de Elementos V, def. 3 ("razão é uma espécie de relação, quanto ao tamanho, entre duas
+    # grandezas do mesmo tipo").
+    reference: "Euclides, Elementos, livro V, definição 3"
+    text: "Euclides, um matemático grego que viveu depois de Pitágoras, escreveu assim: razão é a comparação de tamanho entre duas grandezas do mesmo tipo."
+  - guide: pitagoras
+    speech_kind: biographical
+    fact_ref: latim.per_centum
+    text: "Por cento vem do latim per centum, que quer dizer por cem. Dez por cento é dez de cada cem."

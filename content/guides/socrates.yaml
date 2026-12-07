@@ -3,7 +3,9 @@
 # A intro segue o texto de partida de r §5 ("viveu de verdade... este desenho é nosso") e d3 §2: Sócrates não deixou
 # nada escrito; o que sabemos vem de Platão e Xenofonte. [V] Revisor `history` confere período e intro antes do público.
 # imagined_allowed: só no teste familiar (RN-120). As falas de Perguntar usam source (Platão, com o passo) e biographical.
-# poses: os desenhos entram em J12 (content/art/guides/socrates/); até lá, nenhuma pose.
+# poses (J7b): desenhos em content/art/guides/socrates/<pose>.svg, vetor no visual A2, sem auréola nem símbolo religioso ou
+# numerológico. A primeira pose é a padrão: RN-120 não tem `pose` na fala, então o balão e "Quem é este guia?" usam neutral.
+# Desenho provisório, feito em código por agente: a política de IA no ateliê (FJ-16) e a arte final (FJ-20, J12) decidem.
 code: socrates
 status: draft
 review_domains: [plain_language, history]
@@ -16,4 +18,10 @@ period: "Atenas, século V a.C."
 existed: true
 imagined_allowed: true
 intro: "Sócrates viveu de verdade, há uns 2.400 anos, em Atenas, na Grécia. Ele não deixou nada escrito: o que sabemos dele veio de gente que conversou com ele, como Platão e Xenofonte. Este desenho é nosso. Inventamos o rosto e a voz dele para mostrar o jeito de perguntar que ele usava."
-poses: []
+poses:
+  - id: neutral
+    alt: "Desenho de Sócrates feito pelo Evolum: um senhor de Atenas, calvo, de barba cheia e nariz curto, de manto claro com uma faixa roxa, com o olhar calmo, sob um céu de noite."
+  - id: explaining
+    alt: "Desenho de Sócrates explicando: sobrancelhas erguidas e a mão aberta à altura do peito."
+  - id: thinking
+    alt: "Desenho de Sócrates pensando: olha para o alto, com a mão sob a barba."

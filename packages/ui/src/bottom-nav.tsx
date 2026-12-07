@@ -21,32 +21,29 @@ export interface BottomNavProps {
 }
 
 /**
- * Bottom bar with icon and label always visible and 48 px targets (RF-07). A2: solid bar under a line of light; the
- * current tab sits on a lit pill. Only a short press scale moves, and calm mode stops even that.
+ * Bottom bar with icon and label always visible and 48 px targets (RF-07).
  */
 export function BottomNav({ items, linkComponent: LinkComponent }: BottomNavProps) {
   return (
     <nav
       aria-label="Principal"
-      className="fixed inset-x-0 bottom-0 z-20 bg-surface pb-[env(safe-area-inset-bottom)] shadow-[0_-10px_24px_-18px_rgb(20_32_58/0.45)]"
+      className="fixed inset-x-0 bottom-0 z-20 border-t border-[#d9e2da] bg-[#fffdf8] pb-[env(safe-area-inset-bottom)] shadow-[0_-8px_20px_-18px_rgb(20_32_58/0.45)] min-[64rem]:inset-s-0 min-[64rem]:inset-e-auto min-[64rem]:top-[var(--site-header-row,4rem)] min-[64rem]:w-40 min-[64rem]:border-t-0 min-[64rem]:border-e min-[64rem]:shadow-none"
     >
-      <div aria-hidden="true" className="h-0.5 bg-linear-to-r from-path-ask-glow via-path-reason-glow to-neon" />
-      <ul className="mx-auto flex max-w-xl gap-1 px-1 py-1">
+      <ul className="mx-auto flex max-w-xl items-stretch gap-1 px-2 py-1.5 min-[64rem]:flex-col min-[64rem]:gap-2 min-[64rem]:px-2 min-[64rem]:pt-4">
         {items.map((item) => (
-          <li key={item.href} className="flex-1">
+          <li key={item.href} className="min-w-0 flex-1">
             <LinkComponent
               href={item.href}
               aria-current={item.current ? "page" : undefined}
               className={
-                "group flex min-h-touch flex-col items-center justify-center gap-0.5 rounded-2xl px-1 py-1.5 text-center text-sm leading-tight " +
-                (item.current ? "bg-mist font-bold text-primary" : "text-muted hover:bg-canvas hover:text-ink")
+                "flex h-full min-h-touch flex-col items-center justify-center gap-0.5 rounded-xl px-0.5 py-1 text-center text-xs leading-tight min-[64rem]:flex-row min-[64rem]:justify-start min-[64rem]:gap-2 min-[64rem]:px-2 min-[64rem]:text-start min-[64rem]:text-sm " +
+                (item.current ? "font-bold text-primary min-[64rem]:bg-primary-soft" : "font-medium text-muted hover:bg-canvas hover:text-ink")
               }
             >
               <span
                 aria-hidden="true"
                 className={
-                  "grid size-8 place-items-center rounded-full transition-transform duration-(--ev-dur-fast) ease-(--ev-ease) group-active:scale-90 " +
-                  (item.current ? "bg-surface shadow-[0_0_0_2px_var(--color-path-mind-glow),0_0_14px_2px_rgb(111_227_255/0.55)]" : "")
+                  "grid h-7 w-12 shrink-0 place-items-center rounded-full min-[64rem]:w-6 " + (item.current ? "bg-primary-soft" : "")
                 }
               >
                 <span className="size-6">{item.icon}</span>

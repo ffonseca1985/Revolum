@@ -34,9 +34,13 @@ export function LearnMap() {
     };
   }, [profileId, activePath]);
 
-  if (view === null) return null;
-  if (view.map.map.regions.length === 0) {
-    return <p className="text-lg">O Mapa aparece aqui quando o app se conectar pela primeira vez.</p>;
+  if (view === null || view.map.map.regions.length === 0) {
+    return (
+      <section className="map-empty">
+        <h1 className="map-title">Mapa</h1>
+        <p className="text-muted">{view === null ? "Carregando o Mapa…" : "O Mapa aparece aqui quando o app se conectar pela primeira vez."}</p>
+      </section>
+    );
   }
 
   const openStop = (path: string, day: number) => {

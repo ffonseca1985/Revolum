@@ -35,12 +35,14 @@ export const treeParts = (tree: TreeState): string[] => [
 
 export interface TreeDrawingProps {
   readonly tree: TreeState;
+  /** The Mapa supplies the sky and terrain behind the drawing. */
+  readonly landscape?: boolean;
   /** The Árvore's own screen: breath of light on, and growth of `fresh` parts once. The Mapa draws it still. */
   readonly alive?: boolean;
   readonly fresh?: ReadonlySet<string> | undefined;
 }
 
-export function TreeDrawing({ tree, alive = false, fresh }: TreeDrawingProps) {
+export function TreeDrawing({ tree, landscape = false, alive = false, fresh }: TreeDrawingProps) {
   const grow = (key: string, origin: string, delay: number, base = ""): { className?: string; style?: CSSProperties } =>
     alive && fresh?.has(key) ? { className: `${base} tree-grow`, style: { transformOrigin: origin, animationDelay: `${delay}ms` } } : base ? { className: base } : {};
   const n = tree.branches.length;
@@ -48,20 +50,32 @@ export function TreeDrawing({ tree, alive = false, fresh }: TreeDrawingProps) {
   const top = 200 - Math.min(n, 6) * 18;
   const w = 6 + Math.min(n, 6) * 1.4;
   return (
-    <svg viewBox={`0 40 ${W} 340`} className="tree mx-auto w-full max-w-sm rounded-2xl" aria-hidden="true" focusable="false" data-testid="tree-drawing">
+    <svg viewBox={landscape ? `0 ${Math.min(top - 48, 124)} ${W} ${378 - Math.min(top - 48, 124)}` : `0 40 ${W} 340`} className={`tree ${landscape ? "tree-landscape" : "mx-auto w-full max-w-sm rounded-2xl"}`} aria-hidden="true" focusable="false" data-testid="tree-drawing">
       <defs>
         <radialGradient id="tree-halo">
           <stop offset="0" className="tree-halo-in" />
           <stop offset="1" className="tree-halo-out" />
         </radialGradient>
       </defs>
-      <rect y="40" width={W} height="340" className="tree-sky" />
-      <path d={STARS} className="tree-stars" />
-      {/* Paper layers: each one has its shadow just under it. */}
-      <path d="M0 214L44 186L86 204L136 172L184 200L232 168L280 194L320 182V380H0Z" className="tree-far" />
-      <circle cx={MID} cy={top + 40} r="118" fill="url(#tree-halo)" className={alive ? "tree-halo tree-breath" : "tree-halo"} />
-      <path d={`M0 ${GROUND + 6}C90 ${GROUND - 14} 200 ${GROUND + 18} 320 ${GROUND - 2}V380H0Z`} className="tree-shade" />
-      <path d={`M0 ${GROUND}C90 ${GROUND - 20} 200 ${GROUND + 12} 320 ${GROUND - 8}V380H0Z`} className="tree-paper" />
+      {landscape ? (
+        <>
+          <circle cx="160" cy={top + 18} r="94" fill="url(#tree-halo)" opacity=".46" />
+          <path d="M12 303c42-13 53-42 102-43 43-1 56 13 98 13 34 0 61-16 96 24-45 4-63 37-117 47-60 11-113-5-179-41Z" fill="#10242b" />
+          <path d="M12 296c42-13 53-42 102-43 43-1 56 13 98 13 34 0 61-16 96 24-45 4-63 37-117 47-60 11-113-5-179-41Z" fill="#99b7a2" />
+          <path d="M12 294c42-13 53-42 102-43 43-1 56 13 98 13 34 0 61-16 96 24-45 4-64 23-117 27-55 4-111 0-179-21Z" fill="#dce8cc" />
+          <path d="M31 292c50-16 62-32 104-30m45 51c57-2 69-20 112-25M50 305c27 11 52 16 80 19" fill="none" stroke="#f6f0dc" strokeWidth="1.4" opacity=".7" />
+          <path d="M153 320c0 12 12 18 9 28m2-28c0 10 11 17 9 28" fill="none" stroke="#9de1dc" strokeWidth="3" strokeLinecap="round" opacity=".65" />
+        </>
+      ) : (
+        <>
+          <rect y="40" width={W} height="340" className="tree-sky" />
+          <path d={STARS} className="tree-stars" />
+          <path d="M0 214L44 186L86 204L136 172L184 200L232 168L280 194L320 182V380H0Z" className="tree-far" />
+          <circle cx={MID} cy={top + 40} r="118" fill="url(#tree-halo)" className={alive ? "tree-halo tree-breath" : "tree-halo"} />
+          <path d={`M0 ${GROUND + 6}C90 ${GROUND - 14} 200 ${GROUND + 18} 320 ${GROUND - 2}V380H0Z`} className="tree-shade" />
+          <path d={`M0 ${GROUND}C90 ${GROUND - 20} 200 ${GROUND + 12} 320 ${GROUND - 8}V380H0Z`} className="tree-paper" />
+        </>
+      )}
       {/* Água (RN-13): always there, from the first day. */}
       <g data-part="water">
         <ellipse cx={MID} cy="352" rx="96" ry="14" className="tree-water" />
@@ -84,7 +98,12 @@ export function TreeDrawing({ tree, alive = false, fresh }: TreeDrawingProps) {
       {/* Tronco: thicker with each Galho, never thinner. */}
       <path d={`M${MID - w} ${GROUND + 2}Q${MID - 3} ${GROUND - 50} ${MID - 2} ${top}h4Q${MID + 3} ${GROUND - 50} ${MID + w} ${GROUND + 2}Z`} className="tree-bark" />
       <path d={`M${MID} ${GROUND - 6}V${top + 4}`} className="tree-light" />
-      {n === 0 ? <circle cx={MID} cy={top - 4} r="5" className="tree-bud" /> : null}
+      {n === 0 ? (
+        <g>
+          <path d={`M${MID} ${top + 10}q-26-3-34-22 23-2 34 22Zm0-1q5-22 31-27-2 22-31 27Z`} className="tree-leaf" />
+          <circle cx={MID} cy={top - 4} r="4" className="tree-bud" />
+        </g>
+      ) : null}
       {/* Galhos (RN-14) with their Folhas (RN-15). No place is drawn for a leaf that does not exist (RF-16 CA5). */}
       {tree.branches.map((branch, i) => {
         const side = i % 2 ? 1 : -1;

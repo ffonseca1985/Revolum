@@ -20,6 +20,28 @@ const regionDrawings = (page: Page) =>
     .filter({ has: page.getByRole("heading", { level: 2, name: REGION_TITLE, exact: true }) })
     .getByTestId("map-drawing");
 
+test("the Mapa uses the desktop workspace and the Trilha shortcuts can move focus without changing route", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/learn");
+  const map = page.getByTestId("map");
+  const navigation = page.getByRole("navigation", { name: "Principal" });
+  await expect(map).toBeVisible();
+  const [mapBox, navBox] = await Promise.all([map.boundingBox(), navigation.boundingBox()]);
+  expect(mapBox!.width).toBeGreaterThan(1080);
+  expect(navBox!.x + navBox!.width).toBeCloseTo(mapBox!.x, 0);
+  const stage = await map.locator(".map-overview").boundingBox();
+  expect(stage!.y + stage!.height).toBeGreaterThanOrEqual(899);
+  expect(stage!.x + stage!.width).toBeGreaterThanOrEqual(1439);
+
+  await page.getByRole("list", { name: "Trilhas do Mapa" }).getByRole("button", { name: REGION_TITLE }).click();
+  const region = page.locator('section[data-part="region"]').filter({ has: page.getByRole("heading", { name: REGION_TITLE, exact: true }) });
+  await expect(region).toBeFocused();
+  await expect(page).toHaveURL(/\/learn$/);
+  await region.getByRole("button", { name: "Voltar ao centro" }).first().click();
+  await expect(page.getByRole("heading", { name: "Mapa", exact: true })).toBeInViewport();
+});
+
 /** Counts every call to requestAnimationFrame from the first script of the page (RNF-18 item 9). */
 async function countAnimationFrames(page: Page) {
   await page.addInitScript(() => {
@@ -149,6 +171,8 @@ async function checkMobileLayout(page: Page, name: string) {
   await page.screenshot({ path: `${dir}/${name}-island.png` });
   // No sideways scroll (RNF-04).
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  const mapBox = await page.getByTestId("map").boundingBox();
+  expect(mapBox!.x).toBeLessThanOrEqual(12);
   const drawings = page.getByTestId("map-drawing");
   const count = await drawings.count();
   for (let i = 0; i < count; i++) {

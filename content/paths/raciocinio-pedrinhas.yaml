@@ -38,7 +38,7 @@ title: "Raciocínio"
 subject: raciocinio # MJ-14: o mesmo subject das duas Trilhas de Raciocínio. content/subjects.yaml chega em J9.
 audience: [child_6_9, child_10_12]
 difficulty: 1 # Rótulo na interface: "Raciocínio · Primeiros passos" (§9.5).
-symbol: triangle-dots # Triângulo de três pontos (c §3.6). O Mapa ainda não desenha este símbolo (J12): mostra a marca simples.
+symbol: triangle-dots # Triângulo de três pontos (c §3.6).
 color: "#2f45a3" # Cor de partida (§9.5); a final depende de FJ-20 e de RN-138.
 guide: pitagoras
 day_count: 6

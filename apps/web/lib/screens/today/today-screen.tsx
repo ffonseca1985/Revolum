@@ -41,7 +41,7 @@ export function TodayScreen() {
   return (
     <>
       <SkyHero>
-        <h1 className="text-3xl font-semibold">Olá!</h1>
+        <h1 className="editorial-title text-[#183c32]">Olá!</h1>
         {overview === null ? null : suggested ? (
           <Link href={dayHref(suggested.dayNumber)} className={`${buttonClassName("primary", true)} ev-raised`}>
             {suggested.state === "in_progress" ? "Continuar" : "Ir para"} o Dia {suggested.dayNumber}
@@ -67,9 +67,6 @@ export function TodayScreen() {
           </Link>
         </Card>
       ) : null}
-      <Card title="Seu ritmo" className="ev-glass">
-        <p className="text-lg">Aqui você vai ver em quantos dias praticou nesta semana.</p>
-      </Card>
     </>
   );
 }

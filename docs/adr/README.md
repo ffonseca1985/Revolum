@@ -25,5 +25,6 @@ A especificação (`projects/conselho/n-especificacao-implementacao.md`) é a fo
 
 ## Aplicação
 
+- [Arte e movimento](arte-e-movimento.md) — identidade visual das Trilhas, retratos dos Guias e controles de movimento.
 - [Renderização do aprendiz](renderizacao-do-aprendiz.md): shell estático, telas sensíveis como estado de tela, ajuda sem histórico, proxy e offline.
 - [Observabilidade](observabilidade.md): Sentry desligado sem DSN e limpeza de eventos (§8.9).

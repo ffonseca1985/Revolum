@@ -12,14 +12,9 @@ export const dynamic = "error";
  */
 export default function MePage() {
   return (
-    <>
-      <div className="flex items-center gap-3">
-        <span aria-hidden="true" className="ev-sky grid size-12 shrink-0 place-items-center rounded-2xl">
-          <svg viewBox="0 0 24 24" className="size-7" fill="none" stroke="#6fe3ff" strokeWidth="2" strokeLinecap="round">
-            <path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0" />
-          </svg>
-        </span>
-        <h1 className="text-3xl font-semibold">Eu</h1>
+    <div className="learn-columns flex flex-col gap-5">
+      <div className="border-b border-[#ceddd3] pb-4">
+        <h1 className="editorial-title text-[#183c32]">Eu</h1>
       </div>
       <CheckIn />
       <NotebookSection />
@@ -27,6 +22,6 @@ export default function MePage() {
       <Card title="Sua conta" className="ev-glass">
         <p className="text-lg">Entrar com uma conta chega em breve. Por enquanto, tudo fica guardado só neste celular.</p>
       </Card>
-    </>
+    </div>
   );
 }

@@ -1,6 +1,7 @@
 /*
  * Guia balloon and "Quem é este guia?" in the A2 look (FJ-20, RNF-18): solid paper, a border of light in the Trilha's
- * color, one float-in when it appears; nothing loops. Modo calmo and prefers-reduced-motion stop it (tokens.css).
+ * color, one float-in when it appears, and the portrait breathes once, slowly; nothing loops. Modo calmo and
+ * prefers-reduced-motion stop it (tokens.css).
  * Text always sits on a solid surface (RNF-18 item 8).
  */
 .guide-balloon,
@@ -28,8 +29,8 @@
   display: inline-grid;
   flex: none;
   place-items: center;
-  width: 2.75rem;
-  height: 2.75rem;
+  width: 3.5rem;
+  height: 3.5rem;
   border-radius: 999px;
   background: var(--color-night, #101a33);
   color: #fff;
@@ -38,6 +39,34 @@
   box-shadow:
     0 0 0 2px #fff,
     0 0 0 4px var(--g-glow);
+}
+
+/* The drawing (J7b): the face fills the small ring; the whole bust shows in "Quem é este guia?". */
+.guide-mark--art {
+  overflow: hidden;
+  box-shadow:
+    0 0 0 2px #fff,
+    0 0 0 4px var(--g-glow),
+    0 0 14px 2px color-mix(in srgb, var(--g-glow) 45%, transparent);
+  animation: guide-breathe 4.8s ease-in-out both;
+}
+
+.guide-mark--art > img {
+  width: 100%;
+  height: 100%;
+  transform: scale(1.45);
+  transform-origin: 50% 40%;
+}
+
+.guide-mark--large {
+  align-self: center;
+  width: 7.5rem;
+  height: 7.5rem;
+  border-radius: 1.5rem;
+}
+
+.guide-mark--large > img {
+  transform: none;
 }
 
 .guide-balloon {
@@ -120,5 +149,18 @@
   to {
     opacity: 1;
     transform: none;
+  }
+}
+
+/* One slow breath of light, then rest (RNF-18: transform and opacity only, once). */
+@keyframes guide-breathe {
+  0%,
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+  50% {
+    opacity: 0.92;
+    transform: scale(1.03);
   }
 }

@@ -1,5 +1,6 @@
+import { artIdOf, guidePoseArtId, type ArtSource } from "./art.ts";
 import { isForgivenessDay } from "./forgiveness.ts";
-import { hashOf } from "./hash.ts";
+import { hashOf, sha256Hex } from "./hash.ts";
 import { dayKey, optionalBlockKey, templateKey, type ContentModel, type Located, type OptionalBlock } from "./model.ts";
 import { displayReference } from "./references.ts";
 import type { Books, BossFrame, Day, Discovery, Guide, HintStep, Item, LessonDay, Mission, Path, Reference, Review, Reviewer, Screen, Treasure } from "./schemas.ts";
@@ -147,13 +148,21 @@ export interface GuidePack {
   readonly period: string;
   readonly existed: boolean;
   readonly intro: string;
-  readonly poses: { readonly id: string; readonly alt: string }[];
+  /** Poses in content order; the first is the default (RN-120 has no `pose` on a line). `art`: id of manifest.art, or null. */
+  readonly poses: { readonly id: string; readonly alt: string; readonly art: string | null }[];
   readonly reviews: { readonly block: string; readonly domain: string; readonly name: string; readonly reviewed_at: string }[];
 }
 
 export interface BuiltGuide {
   readonly content_hash: string;
   readonly pack: GuidePack;
+}
+
+/** One art file to serve as /packs/{content_hash}.svg, listed in manifest.art (J7b: the Guia poses). */
+export interface BuiltArt {
+  readonly id: string;
+  readonly content_hash: string;
+  readonly text: string;
 }
 
 /**
@@ -211,7 +220,7 @@ export interface PackManifest {
   readonly treasures: Record<string, string>;
   /** Guia code → content_hash of its GuidePack (J7). Only published Guias (preview: drafts too). */
   readonly guides: Record<string, string>;
-  /** id → content_hash. Empty until J12 (arte). */
+  /** Art id → content_hash of /packs/{content_hash}.svg. J7b: the poses of the published Guias (preview: drafts too). */
   readonly art: Record<string, string>;
 }
 
@@ -432,7 +441,7 @@ function guideFields(day: LessonDay | undefined, guides: GuideIndex): Pick<Lesso
 }
 
 /** Guias to publish: production takes only `published` and signed ones; preview (RF-37) takes drafts too. */
-function compileGuides(model: ContentModel, options: BuildOptions): BuiltGuide[] {
+function compileGuides(model: ContentModel, options: BuildOptions, svgs: ReadonlyMap<string, string>): BuiltGuide[] {
   return [...model.guides.values()]
     .map((g) => g.value)
     .filter((g: Guide) => options.includeDraft || isPublishable(g, model.reviewers))
@@ -447,7 +456,10 @@ function compileGuides(model: ContentModel, options: BuildOptions): BuiltGuide[]
         period: g.period,
         existed: g.existed,
         intro: g.intro,
-        poses: g.poses.map((pose) => ({ id: pose.id, alt: pose.alt })),
+        poses: g.poses.map((pose) => {
+          const art = guidePoseArtId(g.code, pose.id);
+          return { id: pose.id, alt: pose.alt, art: svgs.has(art) ? art : null };
+        }),
         reviews: shortReviews("guide", g.reviews, model.reviewers),
       };
       return { content_hash: hashOf(pack), pack };
@@ -507,9 +519,18 @@ function manifestPath(path: Path, packs: readonly BuiltPack[]): ManifestPath {
 export function buildPacks(
   model: ContentModel,
   options: BuildOptions,
-): { packs: BuiltPack[]; treasures: BuiltTreasure[]; guides: BuiltGuide[]; manifest: PackManifest } {
+  artSources: readonly ArtSource[] = [],
+): { packs: BuiltPack[]; treasures: BuiltTreasure[]; guides: BuiltGuide[]; art: BuiltArt[]; manifest: PackManifest } {
   const reviewable = reviewableCompetencies(model, options);
-  const guides = compileGuides(model, options);
+  const svgs = new Map(
+    artSources.filter((a) => a.text !== null && a.path.endsWith(".svg")).map((a) => [artIdOf(a.path), a.text as string]),
+  );
+  const guides = compileGuides(model, options, svgs);
+  // Only the art a published pack names goes out (a draft Guia's drawing stays out of production).
+  const art = guides
+    .flatMap((g) => g.pack.poses.flatMap((pose) => (pose.art ? [pose.art] : [])))
+    .sort()
+    .map((id) => ({ id, content_hash: sha256Hex(svgs.get(id) as string), text: svgs.get(id) as string }));
   const selected = selectDays(model, options);
   const index = guideIndex(selected, new Set(guides.map((g) => g.pack.code)));
   const packs = selected.map((day) => compileDay(day, model, reviewable, index));
@@ -521,7 +542,7 @@ export function buildPacks(
     paths: Object.fromEntries(paths.map((path) => [path.code, manifestPath(path, packs)])),
     treasures: Object.fromEntries(treasures.map((t) => [t.pack.id, t.content_hash])),
     guides: Object.fromEntries(guides.map((g) => [g.pack.code, g.content_hash])),
-    art: {},
+    art: Object.fromEntries(art.map((a) => [a.id, a.content_hash])),
   };
-  return { packs, treasures, guides, manifest };
+  return { packs, treasures, guides, art, manifest };
 }

@@ -15,8 +15,178 @@ html[data-font-size="A++"] {
 }
 
 html {
-  scroll-padding-top: 5rem;
+  --site-header-row: max(60px, 3.45rem);
+  scroll-padding-top: 5.5rem;
   scroll-padding-bottom: 6rem;
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: #153a31;
+  color: #fffdf2;
+  box-shadow: inset 0 -1px #3c6253;
+}
+
+.site-header__row {
+  min-height: var(--site-header-row);
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .25rem;
+  padding: .23rem clamp(.5rem, 1.8vw, 1.5rem);
+}
+
+.site-brand {
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.45rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -.055em;
+}
+
+.site-brand__mark {
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+}
+
+.site-help {
+  grid-column: 3;
+  display: inline-flex;
+  max-width: min(62vw, 18rem);
+  min-width: 48px;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  gap: .36rem;
+  padding: .26rem .55rem;
+  border: 1px solid #ce958e;
+  border-radius: .65rem;
+  color: #fff2ed;
+  background: #254034;
+  font-size: .78rem;
+  font-weight: 650;
+  line-height: 1.2;
+  text-align: start;
+  cursor: pointer;
+}
+
+.site-help:hover { background: #4c3d34; }
+.site-help:focus-visible { outline-color: #ffdbcd; }
+.site-help svg { flex: none; width: 1.02rem; height: 1.02rem; color: #ffc7bc; }
+
+.site-header__preview {
+  padding: .16rem .5rem .22rem;
+  border-top: 1px solid #45675a;
+  color: #dfebdc;
+  text-align: center;
+  font-size: .71rem;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+@media (max-width: 420px) {
+  .site-brand { gap: .4rem; font-size: 1.28rem; }
+  .site-brand__mark { width: 1.8rem; height: 1.8rem; }
+  .site-help { gap: .3rem; padding-inline: .45rem; }
+}
+
+@media (min-width: 64rem) {
+  .site-header__preview {
+    position: absolute;
+    inset: 50% auto auto 50%;
+    transform: translate(-50%, -50%);
+    padding: .22rem .55rem;
+    border: 1px solid #52786a;
+    border-radius: .4rem;
+  }
+}
+
+@media (max-width: 340px) {
+  .brand-name {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+}
+
+@media (max-width: 420px) {
+  html[data-font-size="A+"] .brand-name,
+  html[data-font-size="A++"] .brand-name {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+}
+
+.editorial-title {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2.1rem, 8vw, 3.5rem);
+  font-weight: 600;
+  letter-spacing: -.05em;
+  line-height: .99;
+  text-wrap: balance;
+}
+
+.learn-main {
+  min-height: calc(100dvh - 4rem);
+  max-width: 42rem;
+  margin-inline: auto;
+  padding: .85rem clamp(.5rem, 2vw, 1.5rem) 7rem;
+}
+
+.entry-main {
+  min-height: calc(100dvh - 4rem);
+  padding: .65rem clamp(.5rem, 2vw, 1.5rem) 1.25rem;
+}
+
+.entry-main .sky-hero { max-width: 38rem; margin-inline: auto; }
+
+@media (min-width: 64rem) {
+  html { scroll-padding-bottom: 1.5rem; }
+
+  .learn-main {
+    max-width: none;
+    margin-inline-start: 10rem;
+    padding: 1.25rem clamp(1rem, 2.2vw, 2.25rem) 2rem;
+  }
+
+  .learn-columns {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 1.25rem;
+  }
+
+  .learn-columns > :first-child { grid-column: 1 / -1; }
+
+  .lesson-layout {
+    display: grid;
+    grid-template-columns: minmax(12rem, 1fr) minmax(0, 2.5fr);
+    align-items: start;
+    gap: clamp(1rem, 3vw, 3rem);
+  }
+
+  .lesson-layout > .day-copy { position: sticky; top: 7rem; }
+  .lesson-layout > .day-content { width: min(100%, 54rem); }
+
+  .entry-main { display: grid; align-items: center; }
+
+  .entry-main .sky-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.12fr) minmax(24rem, 1fr);
+    max-width: none;
+    min-height: calc(100dvh - 7rem);
+    margin-inline: 0;
+  }
+
+  .entry-main .sky-hero-art { height: auto; }
+  .entry-main .sky-hero-strip { display: none; }
+  .entry-main .sky-hero-landscape { display: block; }
+  .entry-main .sky-hero-body { align-self: center; width: min(100%, 36rem); padding: clamp(1.5rem, 4vw, 4rem); }
 }
 
 /*

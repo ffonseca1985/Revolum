@@ -12,7 +12,7 @@
 # [V FIN] devolução de Pix por golpe pelo banco (Mecanismo Especial de Devolução do Banco Central) e prazo para pedir;
 # boletim de ocorrência pela delegacia on-line do estado.
 # Guia: Pitágoras fala só nos Dias de conta (fundador, 06/12, P1-8); este Dia não recebe `guide_lines` (o Guia não
-# ensina golpe). Campo ainda inexistente no schema (RN-120, J7).
+# ensina golpe). Decisão mantida em J7b, com o campo já no schema (RN-120).
 id: d04
 path: renovar-a-mente
 day_number: 4

@@ -4,7 +4,14 @@
 # (p adendo §4.2). [V] Revisor `history` confere período e intro antes do público.
 # imagined_allowed: só no teste familiar (RN-120). Em Renovar a Mente (só adultos) ele fala só source ou biographical.
 # Os fact_ref das falas e as fontes a conferir estão no cabeçalho de raciocinio-pedrinhas.yaml.
-# poses: os desenhos entram em J12 (content/art/guides/pitagoras/); até lá, nenhuma pose.
+# fact_ref novos de Renovar a Mente (J7b), a conferir pelo Revisor `history` e por d3; o resto está no cabeçalho citado:
+#   pitagoras.vida     Samos e Crotona, século VI a.C. (Diógenes Laércio VIII; Porfírio e Jâmblico); pitagóricos e a
+#                      matemática (Aristóteles, Metafísica I.5, 985b23-26) [V]
+#   latim.calculus     calculus = pedrinha; contas romanas com pedrinhas num tabuleiro de contar [V]
+#   latim.per_centum   "por cento" vem do latim per centum, "por cem" [V]
+# poses (J7b): desenhos em content/art/guides/pitagoras/<pose>.svg, vetor no visual A2, sem auréola nem símbolo religioso ou
+# numerológico. A primeira pose é a padrão: RN-120 não tem `pose` na fala, então o balão e "Quem é este guia?" usam neutral.
+# Desenho provisório, feito em código por agente: a política de IA no ateliê (FJ-16) e a arte final (FJ-20, J12) decidem.
 code: pitagoras
 status: draft
 review_domains: [plain_language, history]
@@ -17,4 +24,10 @@ period: "Grécia antiga, século VI a.C."
 existed: true
 imagined_allowed: true
 intro: "Pitágoras viveu de verdade, há uns 2.500 anos, na Grécia antiga. Ele não deixou nada escrito: quase tudo o que se conta dele veio de gente que viveu séculos depois, e muita coisa é lenda. Este desenho é nosso. Inventamos o rosto e a voz dele para mostrar ideias que os antigos ligavam ao seu nome."
-poses: []
+poses:
+  - id: neutral
+    alt: "Desenho de Pitágoras feito pelo Evolum: um senhor grego de cabelo e barba brancos, de manto claro com uma faixa azul, com o olhar calmo, sob um céu de noite."
+  - id: explaining
+    alt: "Desenho de Pitágoras explicando: sobrancelhas erguidas e a mão aberta à altura do peito."
+  - id: thinking
+    alt: "Desenho de Pitágoras pensando: olha para o alto, com a mão sob a barba."

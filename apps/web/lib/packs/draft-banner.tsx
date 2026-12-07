@@ -14,5 +14,5 @@ export function DraftBanner() {
     };
   }, []);
   if (!draft) return null;
-  return <p className="border-y border-sun bg-sun-soft px-4 py-1 text-center text-base font-semibold tracking-wide text-attention">PREVIEW, conteúdo em revisão</p>;
+  return <p className="site-header__preview">PREVIEW, conteúdo em revisão</p>;
 }

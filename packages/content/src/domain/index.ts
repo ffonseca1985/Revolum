@@ -1,7 +1,7 @@
 /** Pure domain of @evolum/content: no I/O, no framework, no database, no other domain. */
 export const BOUNDED_CONTEXT = "content";
 
-export { ART_BUDGET, ART_ROOT, checkArtBudget, type ArtFile } from "./art.ts";
+export { ART_BUDGET, ART_ROOT, checkArtBudget, guideArtIssues, svgArtIssues, type ArtFile, type ArtSource } from "./art.ts";
 export { evaluateReviewApprovals, latestStates, type ChangedBlock, type PullRequestReview } from "./approvals.ts";
 export { contactsExpiringSoon, contactValidityIssues, daysBetween, expiresOn } from "./care.ts";
 export { checkContent, type CheckInput, type CheckResult } from "./check.ts";
@@ -14,6 +14,7 @@ export {
   PACK_FORMAT,
   selectDays,
   type BuildOptions,
+  type BuiltArt,
   type BuiltGuide,
   type BuiltPack,
   type BuiltTreasure,
@@ -31,6 +32,7 @@ export {
   type PackReference,
   type TreasurePack,
 } from "./pack.ts";
+export { contrastRatio, PATH_SYMBOLS, type PathSymbol } from "./path-look.ts";
 export { displayReference } from "./references.ts";
 export type { Contacts, Flags, HintStep, Reference, Reviewer, Screen } from "./schemas.ts";
 export { isPublishable, isSigned, requiredDomains } from "./signatures.ts";

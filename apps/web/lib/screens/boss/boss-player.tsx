@@ -8,6 +8,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import type { LessonOutcome } from "../../local/attempts";
 import type { FirstAnswer, LessonResume } from "../../local/profile-db";
 import { loadManifest, loadPack } from "../../packs/pack-client";
+import { DayGuideLines } from "../guide/lazy-guide-lines";
 import { GlowCard, LessonPhases, Voice } from "../lesson/lesson-chrome";
 import { OutsideIcon, Practiced } from "../lesson/lesson-end";
 import { bossSteps, canAskHint, frameStart, hintsOf, hintText, type BossStep } from "./boss-flow";
@@ -114,6 +115,9 @@ export function BossPlayer({ pack, contentHash, kit, resume: saved, replay, fram
     return (
       <div className="flex flex-col gap-5">
         {replay ? <p className="text-lg">Jogar de novo, pelo prazer. Nada do que você fizer agora muda o seu caminho.</p> : null}
+        {/* RF-44 CA6, RF-46: the Guia speaks on the start screen, before the Aquecimento and outside the moldura. It
+            may present the Guardião, never be it; the frame screens and the Itens show no Guia (lazy, RNF-01). */}
+        <DayGuideLines pack={pack} />
         <section className="flex flex-col gap-3">
           <h2 className="text-xl font-semibold">Para que serve isso na sua vida</h2>
           {narrated(pack) ? (

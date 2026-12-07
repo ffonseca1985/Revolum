@@ -4,16 +4,282 @@
  * Movement (RNF-18): transform and opacity only, inside the content container. Modo calmo and prefers-reduced-motion
  * stop everything (app/globals.css), and Modo calmo also hides the glow of the suggested Parada (glossary).
  */
+main:has(.map-root, .map-empty) {
+  max-width: none;
+  padding: 0;
+  background: #10252c;
+}
+
 .map-root {
-  overflow-x: clip;
+  --map-paper: #fffdf6;
+  --map-ink: #142e2a;
+  --map-line: #d4dfd6;
+  gap: 0;
+}
+
+.map-overview {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  min-height: max(26rem, calc(100svh - var(--site-header-row) - 6.5rem));
+  background: #10252c;
+}
+
+.map-title,
+.map-index h2,
+.map-region-header h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 600;
+  letter-spacing: -.045em;
+}
+
+.map-title {
+  font-size: clamp(2.6rem, 9vw, 4.6rem);
+  line-height: 1;
 }
 
 .map-sky {
-  background: linear-gradient(180deg, var(--night, #101a33) 0%, #1b2a63 45%, #2c4390 100%);
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  overflow: hidden;
+  scroll-margin-top: 1rem;
+  background: #10252c;
+  color: #fffdf6;
+  grid-template-rows: auto minmax(0, 1fr) auto;
 }
 
+.map-hero-copy {
+  position: relative;
+  align-self: start;
+  padding: clamp(.75rem, 4vw, 2.2rem) clamp(1rem, 5vw, 2.4rem) .35rem;
+}
+
+.map-hero-copy p {
+  margin-top: .55rem;
+  max-width: 27ch;
+  color: #e1eee3;
+  font-size: 1rem;
+  line-height: 1.44;
+}
+
+.map-hero-art {
+  position: relative;
+  min-width: 0;
+  min-height: clamp(8.25rem, 41vw, 13rem);
+  background: radial-gradient(ellipse at 70% 30%, #395764, transparent 65%), radial-gradient(ellipse at 44% 70%, #345f56, transparent 67%);
+  overflow: clip;
+}
+
+.map-hero-art > svg.tree-landscape { position: absolute; inset: 4%; width: 92%; height: 92%; }
+
+.map-hero-caption {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .15rem .65rem;
+  padding: .42rem clamp(1rem, 5vw, 2.4rem);
+  border-top: 1px solid #52716a;
+  background: #18363e;
+  font-size: .875rem;
+}
+
+.map-hero-caption h2 { font-weight: 700; }
+.map-hero-caption p { color: #d5e7da; }
+
+.map-controls {
+  display: grid;
+  gap: .45rem;
+  padding: .55rem clamp(.5rem, 2vw, 1.25rem) .7rem;
+  border-top: 1px solid #52716a;
+  background: #e8eee0;
+}
+
+.map-next-area {
+  padding: .55rem clamp(.5rem, 2vw, 1.25rem) 0;
+  background: #e8eee0;
+}
+
+.map-sky:has(.map-next-area) { grid-template-rows: auto minmax(0, 1fr) auto auto; }
+.map-overview:has(.map-next-area) .map-controls { border-top: 0; }
+
+.map-next {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: .8rem;
+  align-items: center;
+  width: 100%;
+  padding: .7rem .9rem;
+  border: 1px solid #325e4b;
+  border-radius: .85rem;
+  background: #214b3b;
+  color: #fffdf6;
+  text-align: start;
+  cursor: pointer;
+}
+
+.map-next:hover { background: #2d5d48; }
+
+.map-next-icon {
+  display: grid;
+  place-items: center;
+  width: 2.55rem;
+  height: 2.55rem;
+  border-radius: .7rem;
+  background: var(--map-paper);
+}
+
+.map-next-label { display: grid; line-height: 1.25; overflow-wrap: anywhere; }
+.map-next-label > span { font-size: .82rem; }
+.map-next-label strong { font-size: 1.16rem; }
+.map-next-arrow { font-size: 1.45rem; }
+
+.map-index { color: var(--map-ink); }
+
+.map-index-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 .8rem;
+}
+
+.map-index h2 { font-size: 1.45rem; }
+.map-index ul { display: flex; flex-wrap: wrap; gap: .45rem; }
+
+.map-index button,
+.map-list-link,
+.map-back {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  gap: .35rem;
+  cursor: pointer;
+}
+
+.map-index button {
+  max-width: 100%;
+  padding: .35rem .6rem;
+  border: 1px solid #a8bfb2;
+  border-radius: .65rem;
+  background: var(--map-paper);
+  font-size: .88rem;
+  font-weight: 650;
+  text-align: start;
+}
+
+.map-index button:hover { background: #e5eee6; }
+.map-list-link { color: #285943; font-size: .9rem; text-decoration: underline; text-underline-offset: .22em; }
+
+.map-regions { display: grid; gap: .85rem; align-items: start; padding: .85rem .5rem; }
+#lista-do-mapa { margin: 0 .5rem 6.25rem; }
+.map-empty { padding: 1.25rem; color: #fffdf6; }
+.map-empty p { color: #e1eee3; }
+
 .map-region {
-  background: linear-gradient(180deg, #1b2a63 0%, var(--night, #101a33) 18%, var(--night, #101a33) 100%);
+  overflow: hidden;
+  min-width: 0;
+  scroll-margin-top: 1rem;
+  padding: .7rem clamp(.3rem, 3vw, .95rem) .95rem;
+  border: 1px solid color-mix(in srgb, var(--region-glow) 38%, #142731);
+  border-radius: 1.25rem;
+  background: radial-gradient(ellipse at 10% 0%, color-mix(in srgb, var(--region-glow) 28%, #142731), transparent 54%), #142731;
+  box-shadow: 0 12px 32px -28px #192e2e;
+}
+
+.map-region-header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+  min-height: 4.7rem;
+  padding: 0 .6rem;
+}
+
+.map-region-header h2 { min-width: 0; color: #fffdf6; font-size: clamp(1.45rem, 5vw, 2.1rem); line-height: 1.13; overflow-wrap: anywhere; }
+.map-island { display: block; flex: none; width: clamp(4.2rem, 24vw, 6.25rem); height: auto; }
+
+.map-region [data-part="trecho"] {
+  margin-top: .5rem;
+  border-radius: .95rem;
+  overflow: clip;
+  background: radial-gradient(ellipse at 50% 0%, color-mix(in srgb, var(--region-glow) 14%, #152731), transparent 75%);
+}
+
+.map-stop-label {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  height: 100%;
+  justify-content: center;
+  font-size: 12px;
+  line-height: 1.15;
+}
+
+.map-stop-label--left { align-items: flex-end; text-align: end; }
+
+.map-stop-label__paper {
+  max-width: 100%;
+  border-radius: 7px;
+  padding: 4px 6px;
+  background: #fffdf6;
+  color: #142e2a;
+  overflow-wrap: anywhere;
+}
+
+.map-stop-label__paper strong {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.map-stop-label__state { display: flex; flex-wrap: wrap; gap: 0 6px; margin-top: 2px; color: #45584c; }
+.map-stop-label--left .map-stop-label__state { justify-content: flex-end; }
+.map-stop-label__suggested { color: #235f3c; font-weight: 700; }
+
+.map-back {
+  align-self: end;
+  padding-inline: .6rem;
+  border-radius: .6rem;
+  color: #ecfaf0;
+  font-size: .875rem;
+  font-weight: 650;
+}
+.map-back:hover { background: #28484b; }
+
+@media (min-width: 42rem) {
+  .map-sky { grid-template-columns: 1fr 1.25fr; grid-template-rows: minmax(0, 1fr) auto; }
+  .map-hero-copy { align-self: center; padding-bottom: 1.6rem; }
+  .map-hero-art { min-height: 14rem; }
+  .map-hero-art > div { mask-image: linear-gradient(90deg, transparent, black 24%); }
+  .map-hero-caption { grid-column: 1 / -1; }
+  .map-sky:has(.map-next-area) { grid-template-rows: minmax(0, 1fr) auto auto; }
+  .map-next-area { grid-column: 1 / -1; }
+}
+
+@media (min-width: 64rem) {
+  .map-overview { min-height: calc(100dvh - var(--site-header-row)); }
+  .map-sky { grid-template-columns: minmax(13rem, .72fr) minmax(0, 1.28fr); }
+  .map-hero-art { min-height: 20rem; }
+  .map-hero-copy { padding-inline: clamp(1.5rem, 5.5vw, 5.8rem) .75rem; }
+  .map-sky:has(.map-next-area) { grid-template-rows: minmax(0, 1fr) minmax(0, 1fr) auto; }
+  .map-sky:has(.map-next-area) .map-hero-copy { align-self: end; padding-bottom: 1rem; }
+  .map-sky:has(.map-next-area) .map-hero-art { grid-area: 1 / 2 / 3; }
+  .map-sky:has(.map-next-area) .map-hero-caption { grid-row: 3; }
+  .map-next-area {
+    grid-area: 2 / 1;
+    align-self: start;
+    padding: .3rem .75rem 0 clamp(1.5rem, 5.5vw, 5.8rem);
+    background: transparent;
+  }
+  .map-next { max-width: 24rem; background: #d7eccf; color: #17392e; }
+  .map-next:hover { background: #e3f5db; }
+  .map-controls { padding: .85rem clamp(1.5rem, 4vw, 4rem); }
+  .map-regions { gap: 1.2rem; padding: 1.2rem clamp(1rem, 2vw, 2rem); grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr)); }
+  #lista-do-mapa { margin: 0 clamp(1rem, 2vw, 2rem) 2rem; }
 }
 
 .map-layer {
@@ -23,32 +289,24 @@
   height: 100%;
 }
 
-.map-sun {
-  background: radial-gradient(closest-side, var(--sun-soft, #fff1d6), transparent);
-  opacity: 0.9;
-}
-
 .map-beam {
-  position: absolute;
-  top: 0;
-  left: 50%;
+  align-self: stretch;
   width: 3px;
-  height: 2.5rem;
-  transform: translateX(-50%);
-  background: linear-gradient(180deg, var(--neon, #6fe3ff), transparent);
-  opacity: 0.7;
+  flex: none;
+  margin-block: .65rem;
+  border-radius: 2px;
+  background: var(--region-glow, #6fe3ff);
 }
 
 .map-beam-lit {
-  background: linear-gradient(180deg, var(--sun, #ffb547), transparent);
-  opacity: 1;
+  background: var(--sun, #ffb547);
 }
 
 /* The camera comes down to the Mapa (A2 "Transição com profundidade"). */
 @keyframes map-enter {
   from {
-    opacity: 0;
-    transform: scale(0.94);
+    opacity: .55;
+    transform: translateY(5px);
   }
   to {
     opacity: 1;
@@ -84,7 +342,7 @@ html[data-calm="true"] .map-glow {
     transform: translateY(0);
   }
   to {
-    transform: translateY(-5px);
+    transform: translateY(-7px);
   }
 }
 
@@ -95,23 +353,23 @@ html[data-calm="true"] .map-glow {
 /* Parallax drift of the three sky layers: back slower, front faster (A2, at most three layers). */
 @keyframes map-drift {
   from {
-    transform: translate3d(-6px, 0, 0);
+    transform: translate3d(-5px, 1px, 0) scale(1.06);
   }
   to {
-    transform: translate3d(6px, 0, 0);
+    transform: translate3d(5px, -2px, 0) scale(1.06);
   }
 }
 
 .map-drift-slow {
-  animation: map-drift 60s ease-in-out infinite alternate;
+  animation: map-drift 35s ease-in-out infinite alternate;
 }
 
 .map-drift {
-  animation: map-drift 40s ease-in-out infinite alternate-reverse;
+  animation: map-drift 24s ease-in-out infinite alternate-reverse;
 }
 
 .map-drift-fast {
-  animation: map-drift 22s ease-in-out infinite alternate;
+  animation: map-drift 16s ease-in-out infinite alternate;
 }
 
 @keyframes map-twinkle {
@@ -125,4 +383,9 @@ html[data-calm="true"] .map-glow {
 
 .map-twinkle {
   animation: map-twinkle 4.4s ease-in-out infinite alternate;
+}
+
+/* Trilha symbols (path-symbols.tsx): the dots and the flame are filled with the line color. */
+.path-glyph [data-fill] {
+  fill: currentColor;
 }

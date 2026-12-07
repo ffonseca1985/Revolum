@@ -1,0 +1,7 @@
+# Fixture de teste (J12). O texto branco do símbolo sobre a cor da Trilha fica abaixo de 4,5:1 (RN-138).
+rule: RN-138
+description: texto sobre a cor de Trilha com contraste abaixo de 4,5:1
+message: "texto #ffffff sobre #5b8fd6"
+patches:
+  - file: content/paths/raciocinio-caminhos.yaml
+    set: { color: "#5b8fd6" }

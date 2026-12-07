@@ -9,6 +9,11 @@
   --tree-shade: #93a8de;
   background: var(--color-night, #101a33);
 }
+.tree.tree-landscape {
+  background: transparent;
+  width: 100%;
+  height: 100%;
+}
 .tree-sky {
   fill: var(--color-night, #101a33);
 }

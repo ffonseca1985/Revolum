@@ -1,0 +1,7 @@
+# Fixture de teste (J12). Símbolo de Trilha fora do catálogo de símbolos (RN-138).
+rule: RN-138
+description: símbolo de Trilha fora do catálogo
+message: "fora do catálogo de símbolos: estrela"
+patches:
+  - file: content/paths/renovar-a-mente.yaml
+    set: { symbol: estrela }

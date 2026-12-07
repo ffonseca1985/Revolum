@@ -1,0 +1,7 @@
+# Fixture de teste (J12). Verde claro: some sobre o cartão branco e o texto branco some sobre ele (RN-138, RNF-04).
+rule: RN-138
+description: cor de Trilha com contraste abaixo de 4,5:1 sobre a superfície
+message: "contraste de #7fc8a0 sobre surface"
+patches:
+  - file: content/paths/renovar-a-mente.yaml
+    set: { color: "#7fc8a0" }

@@ -4,6 +4,7 @@ import { effectiveSefirotMap, jewishBlockIssues, jewishReferenceIssues, sefirotL
 import { bossDayIssues, bossFrameIssues, bossLossFieldIssues, chanceFieldIssues, discoveryIssues, gameNameIssues } from "./game.ts";
 import { forgivenessIssues, isForgivenessDay } from "./forgiveness.ts";
 import { guideIssues } from "./guides.ts";
+import { pathLookIssues } from "./path-look.ts";
 import { dedupeSchemaIssues, type Issue } from "./issues.ts";
 import { loadModel, optionalBlockKey, type ContentModel, type ParsedFile, type UiSourceFile } from "./model.ts";
 import {
@@ -70,7 +71,7 @@ export function checkContent(input: CheckInput): CheckResult {
     issues.push(...domainIssues(file, value, kind, config), ...signatureIssues(file, value, reviewers), ...topicIssues(file, value.topics, model));
   };
 
-  issues.push(...pathIssues(model), ...dayLinkIssues(model), ...difficultyLevelIssues(model), ...gameNameIssues(model));
+  issues.push(...pathIssues(model), ...pathLookIssues(model), ...dayLinkIssues(model), ...difficultyLevelIssues(model), ...gameNameIssues(model));
   for (const day of model.days) {
     block(day.file, day.value, "day");
     if (day.value.kind !== "lesson") continue;

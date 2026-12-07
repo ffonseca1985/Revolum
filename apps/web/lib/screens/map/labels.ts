@@ -46,6 +46,9 @@ export function stopStateText(stop: MapStop, day: MapDayLabel | undefined): stri
 
 export const stopTitle = (day: MapDayLabel | undefined) => day?.title ?? "Em breve";
 
+/** RF-42 CA3: titles with numbers are read in the list, outside the drawing. */
+export const mapDayTitle = (day: MapDayLabel | undefined): string | undefined => day && !/\p{N}/u.test(day.title) ? day.title : undefined;
+
 export const treasureName = (labels: MapLabels, id: string) => labels.treasures[id] ?? id;
 
 export const discoveryCaption = (labels: MapLabels, id: string) => labels.discoveries[id] ?? id;

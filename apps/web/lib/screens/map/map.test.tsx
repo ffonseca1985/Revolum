@@ -1,3 +1,4 @@
+import { contrastRatio, PATH_SYMBOLS } from "@evolum/content/domain";
 import { projectMap, projectTree, type MapCatalog, type MapFact, type TreeState } from "@evolum/economy/domain";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
@@ -5,6 +6,8 @@ import { TreeDrawing } from "../tree/tree-drawing";
 import type { MapLabels } from "./labels";
 import { MapScreen } from "./map-screen";
 import { Notebook } from "./notebook";
+import { PathSymbolIcon } from "./path-symbols";
+import { glowOf } from "./region-look";
 
 const catalog: MapCatalog = {
   paths: [
@@ -41,20 +44,44 @@ const viewer = { band: "adult", garden: true } as const;
 const tree: TreeState = projectTree([{ type: "faith_seen", blockId: "h.rute" }, { type: "faith_seen", blockId: "h.davi" }]);
 const noop = () => undefined;
 
-const render = (facts: MapFact[], treeState: TreeState = tree, calm = false) =>
+const render = (facts: MapFact[], treeState: TreeState = tree, calm = false, mapLabels = labels) =>
   renderToStaticMarkup(
-    <MapScreen map={projectMap(catalog, facts, viewer, { path: "renovar-a-mente", day: 2 })} tree={treeState} labels={labels} calm={calm} onOpenStop={noop} />,
+    <MapScreen map={projectMap(catalog, facts, viewer, { path: "renovar-a-mente", day: 2 })} tree={treeState} labels={mapLabels} calm={calm} onOpenStop={noop} />,
   );
 
 const drawings = (markup: string) => markup.match(/<svg[^>]*data-testid="map-drawing"[\s\S]*?<\/svg>/g) ?? [];
 const gardenOf = (markup: string) => /<g data-part="garden">[\s\S]*?<\/g>/.exec(markup)?.[0];
 
 describe("Mapa drawing (RF-42)", () => {
+  it("RN-138: every catalog symbol has a drawing and its Trilha name remains readable", () => {
+    for (const symbol of PATH_SYMBOLS) {
+      const icon = renderToStaticMarkup(<PathSymbolIcon symbol={symbol} color="#1f5f3f" glow="#86d1a8" />);
+      expect(icon).toContain(`data-symbol="${symbol}"`);
+      expect(icon).toContain('aria-hidden="true"');
+    }
+    const markup = render([]);
+    expect(markup).toMatch(/<h2[^>]*>Renovar a Mente<\/h2>/);
+    expect(markup).toMatch(/<svg[^>]*data-part="island"[^>]*data-symbol="sprout"/);
+  });
+
+  it("keeps Trilha glows visible against the night sky", () => {
+    for (const color of ["#1f5f3f", "#2f45a3", "#6b3e91", "#0b5f6b", "#1d6a72", "#5a4a3f"]) {
+      expect(contrastRatio(glowOf(color), "#101a33")).toBeGreaterThanOrEqual(3);
+    }
+  });
+
   it("CA3: no digit, percentage or 'X de Y' in the drawing", () => {
-    const markup = render([{ type: "day_done", path: "renovar-a-mente", day: 1 }, { type: "day_started", path: "renovar-a-mente", day: 3 }]);
+    const trail = labels.paths["renovar-a-mente"]!;
+    const mapLabels = {
+      ...labels,
+      paths: { ...labels.paths, "renovar-a-mente": { ...trail, days: { ...trail.days, 9: { title: "Contas com 10", warning: false } } } },
+    };
+    const markup = render([{ type: "day_done", path: "renovar-a-mente", day: 1 }, { type: "day_started", path: "renovar-a-mente", day: 3 }], tree, false, mapLabels);
     const svgs = drawings(markup);
     // One drawing per Trecho.
     expect(svgs).toHaveLength(3);
+    expect(svgs[0]).toContain("Troco sem medo");
+    expect(markup).toContain("Contas com 10");
     for (const svg of svgs) {
       const visible = svg.replace(/<[^>]+>/g, " ");
       expect(visible).not.toMatch(/\d|%/);
@@ -175,7 +202,7 @@ describe("A2 look (FJ-20)", () => {
       { type: "day_done", path: "renovar-a-mente", day: 2 },
     ]);
     expect(markup.match(/data-part="light" data-lit="true"/g)).toHaveLength(1);
-    expect(markup).toMatch(/data-part="region" data-lit="true"/);
+    expect(markup).toMatch(/<section[^>]*data-part="region"[^>]*data-lit="true"/);
     expect(render([])).not.toMatch(/data-lit="true"/);
   });
 

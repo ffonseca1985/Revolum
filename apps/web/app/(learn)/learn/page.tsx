@@ -5,10 +5,5 @@ export const dynamic = "error";
 
 /** Mapa (RF-42): the Árvore at the center, one Região per Trilha around it. Every Parada opens (I1, I38). */
 export default function LearnPage() {
-  return (
-    <>
-      <h1 className="text-3xl font-semibold">Mapa</h1>
-      <LearnMap />
-    </>
-  );
+  return <LearnMap />;
 }

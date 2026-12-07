@@ -241,7 +241,8 @@ test("J6 pronto quando: from the Mapa, the Guardião with 'Não sei' only keeps 
   expect(sent).toEqual([]);
   const origin = new URL(page.url()).origin;
   for (const url of urls) {
-    expect(url.startsWith(origin), url).toBe(true);
+    // A blob: URL of the page's origin is the Guia's portrait read from the device's cache (J7b): it never leaves it.
+    expect(url.startsWith(origin) || url.startsWith(`blob:${origin}/`), url).toBe(true);
     expect(url, "RN-111").not.toContain(PATH_CODE);
   }
 });

@@ -1,14 +1,17 @@
 "use client";
 
-import { Button } from "@evolum/ui/button";
 import { useCare } from "./care-provider";
 
 /** "Preciso de ajuda agora": same place on every screen, no login, offline (I10, RF-07, RF-23). Never animates (`ev-still`, RNF-18). */
 export function HelpButton() {
   const { openHelp } = useCare();
   return (
-    <Button variant="help" className="ev-still shadow-[0_0_0_2px_#fff,0_4px_10px_-4px_rgb(180_35_24/0.6)]" onClick={() => openHelp()}>
-      Preciso de ajuda agora
-    </Button>
+    <button type="button" className="site-help ev-still" onClick={() => openHelp()}>
+      <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M17.5 9.5a7.5 7.5 0 0 1-7.5 7.5c-1.1 0-2.1-.2-3-.7L3 17l.7-3.6A7.5 7.5 0 1 1 17.5 9.5Z" />
+        <path d="M10 6.5v6m-3-3h6" />
+      </svg>
+      <span>Preciso de ajuda agora</span>
+    </button>
   );
 }

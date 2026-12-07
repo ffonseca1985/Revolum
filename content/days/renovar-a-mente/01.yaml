@@ -4,7 +4,7 @@
 # Ordem (p, adendo 3 §1): o pré-teste mede a frio. A tela d01-s0 só convida (não ensina); o marcador kind: items põe os
 # Itens antes da Microlição; os atalhos vêm depois, como explicação do que a pessoa acabou de tentar.
 # Guia (fundador, 06/12, P1-8): Pitágoras aparece nos Dias de conta, só com fala `source` ou `biographical` (I42).
-# O Dia ainda não tem o campo `guide_lines` (RN-120, J7); as falas entram quando o schema existir. Pendência registrada.
+# As falas estão em `guide_lines`, no fim do arquivo (J7b); por isso o domínio `history`.
 id: d01
 path: renovar-a-mente
 day_number: 1
@@ -17,7 +17,7 @@ confessional: false
 tradition: evolum
 layer: metodo
 references: []
-review_domains: [math_education, plain_language]
+review_domains: [math_education, plain_language, history]
 reviews: []
 review_due_at: 2027-12-01
 sensitive_flags: []
@@ -109,3 +109,18 @@ optional_block: { kind: story, ref: abraao }
 discovery:
   id: d01-placa-do-caminho
   caption: "Repare na gaveta do caixa antigo, no começo do caminho. O caixa não fazia conta de menos: ia entregando o troco e contando para cima, do preço até o valor da nota. Quem recebia conferia junto."
+# Falas do Guia (RN-120, I42; J7b). Só fatos, em terceira pessoa: na Trilha de adultos não há fala imaginada (P1-8).
+# fact_ref (registro em content/guides/pitagoras.yaml):
+#   numeracao.posicional  gregos escreviam números com letras ou sinais, sem valor de posição; o sistema de posição com
+#                         zero veio da Índia e chegou à Europa com Leonardo de Pisa (Liber Abaci, 1202) [V history]
+#   latim.calculus        "calculus", em latim, é pedrinha; as contas romanas se faziam com pedrinhas num tabuleiro
+#                         de contar (ábaco); daí "cálculo" [V history: dicionário etimológico]
+guide_lines:
+  - guide: pitagoras
+    speech_kind: biographical
+    fact_ref: numeracao.posicional
+    text: "Na Grécia antiga, os números se escreviam com letras ou sinais, e o valor de cada um não mudava com o lugar. O sistema de casas, com o zero, veio da Índia e chegou à Europa muitos séculos depois."
+  - guide: pitagoras
+    speech_kind: biographical
+    fact_ref: latim.calculus
+    text: "Em latim, calculus quer dizer pedrinha. Os antigos faziam conta mexendo pedrinhas num tabuleiro. É daí que vem a palavra cálculo."
