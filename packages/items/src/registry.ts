@@ -4,6 +4,7 @@ import { anchorPercentageV1 } from "./templates/anchor-percentage.v1.ts";
 import { changeByCompletingV1 } from "./templates/change-by-completing.v1.ts";
 import { conditionalConverseV1 } from "./templates/conditional-converse.v1.ts";
 import { estimationIntegersV1 } from "./templates/estimation-integers.v1.ts";
+import { figurateNumbersV1 } from "./templates/figurate-numbers.v1.ts";
 import { multiplicationByDecompositionV1 } from "./templates/multiplication-by-decomposition.v1.ts";
 import { multiplicationByDecompositionV2 } from "./templates/multiplication-by-decomposition.v2.ts";
 import { patternWithGivenRuleV1 } from "./templates/pattern-with-given-rule.v1.ts";
@@ -28,6 +29,7 @@ const PUBLISHED: readonly Template[] = [
   anchorPercentageV1,
   multiplicationByDecompositionV2,
   estimationIntegersV1,
+  figurateNumbersV1,
 ];
 
 /**
@@ -48,7 +50,10 @@ const ALL_BANDS: readonly AgeBand[] = ["child_6_9", "child_10_12", "teen_13_17",
  * property tests. Changing an audience changes neither the template file nor lock.json. Versions published before
  * J11 get theirs with the content rules of RN-137; until then they have none here.
  */
-const AUDIENCE: ReadonlyMap<string, readonly AgeBand[]> = new Map([["estimativa_inteiros@1", ALL_BANDS]]);
+const AUDIENCE: ReadonlyMap<string, readonly AgeBand[]> = new Map([
+  ["estimativa_inteiros@1", ALL_BANDS],
+  ["numeros_figurados@1", ALL_BANDS],
+]);
 
 /** Item reference as stored in `answer.item_ref`: "template_code@version". */
 export function templateKey(code: string, version: number): string {

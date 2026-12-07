@@ -25,6 +25,11 @@
       "sourceSha256": "2511da25740faffb10881e4ecd4d2f0d1c8f20bfa6fca0a8b78c1a6f0bfd4976",
       "outputSha256": "49dbaf14f4bcac6f381f90d19e35270eb7647604ec7b1d6fca28459d7df70397"
     },
+    "numeros_figurados@1": {
+      "source": "packages/items/src/templates/figurate-numbers.v1.ts",
+      "sourceSha256": "5f8b12b40262ae86d3db93781936a1dae0dd537a045ddf0a2597d57876e3b02a",
+      "outputSha256": "0bcb1b1d5053757c7bbb74c8ebc365e8032f328d766cfddc5901ba4b8f637184"
+    },
     "padrao_regra_dada@1": {
       "source": "packages/items/src/templates/pattern-with-given-rule.v1.ts",
       "sourceSha256": "f4fdb3b7e21ecc531cb3184b0aa91de9278080a4d73ee422ec082e9366e4a39b",

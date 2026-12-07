@@ -16,7 +16,10 @@ const SLICE = [
 
 const ALL_BANDS = ["child_6_9", "child_10_12", "teen_13_17", "adult"];
 /** Parecer p adendo §4.4 authoring order, with level, item type and audience (spec 3.1 §7.3). */
-const J11 = [["estimativa_inteiros", "N1", "choice", ALL_BANDS]] as const;
+const J11 = [
+  ["estimativa_inteiros", "N1", "choice", ALL_BANDS],
+  ["numeros_figurados", "N1", "numeric", ALL_BANDS],
+] as const;
 
 describe("template registry (RN-34a)", () => {
   it("holds the 9 templates of the slice (§9.2), version 1, then mult_decomposicao@2 at N2 (J1), then J11 in authoring order", () => {

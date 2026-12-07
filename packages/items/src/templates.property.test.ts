@@ -56,6 +56,10 @@ const ORACLES: Record<string, (item: ItemInstance) => string | number> = {
     const [a = 0, b = 0, told = 0] = wholes(prompt);
     return a + b === told ? "sim" : "nao";
   },
+  numeros_figurados: ({ prompt }) => {
+    const figure = wholes(prompt).at(-1) ?? 0;
+    return (prompt.includes("quadrado") ? figure * figure : (figure * (figure + 1)) / 2) * 100;
+  },
 };
 
 const centsOf = (canonical: string) => toCents(Number(canonical));
@@ -156,6 +160,8 @@ function checkInstance(seed: number, item: ItemInstance, again: ItemInstance): v
   // RN-143: the ceiling of each Faixa in the version's audience. MJ-13: "jardim" is the faith space, never a Template word.
   for (const band of templateAudience(item.templateCode, item.templateVersion) ?? []) expect(ceilingViolations(item, band)).toEqual([]);
   for (const text of texts) expect(text).not.toMatch(/jardim/i);
+  // p §7.2: no numerology, whatever the guide.
+  for (const text of texts) expect(text).not.toMatch(/perfeito|sagrad|seu número|da sorte/i);
 
   if (item.itemType === "numeric") {
     // The label the person reads grades the same as the canonical answer.

@@ -151,3 +151,30 @@ describe("examples of parecer p adendo (J11)", () => {
     expect(right.explanations.correct).toBe("Faz sentido. 48 + 31 fica perto de 50 + 30 = 80. 79 está perto disso.");
   });
 });
+
+describe("numeros_figurados (p §4.3 and adendo §2)", () => {
+  it("squares 1, 4, 9, 16: the figure 6 has 36 pebbles", () => {
+    const item = getTemplate("numeros_figurados", 1)!.generate(28);
+    expect(item.prompt).toBe(
+      "Figuras de pedrinhas em quadrado: 1, 4, 9, 16. Cada figura tem uma pedrinha a mais em cada lado. Quantas pedrinhas tem a figura 6?",
+    );
+    expect(item.answerLabel).toBe("36");
+    expect(Object.fromEntries(item.distractors.map((d) => [d.errorCode, d.label]))).toEqual({
+      contou_so_o_lado: "6",
+      somou_em_vez_de_multiplicar: "12",
+      parou_uma_figura_antes: "25",
+    });
+    expect(item.explanations.correct).toBe("A figura 6 tem 6 pedrinhas em cada lado: 6 × 6 = 36.");
+    expect(item.params).toEqual({ shape: "square", side: 6, shownFigures: 4 });
+  });
+
+  it("triangles 1, 3, 6: the figure 4 has 10 pebbles", () => {
+    const item = getTemplate("numeros_figurados", 1)!.generate(2);
+    expect(item.prompt).toBe(
+      "Figuras de pedrinhas em triângulo: 1, 3, 6. Cada figura ganha uma fileira nova, com uma pedrinha a mais. Quantas pedrinhas tem a figura 4?",
+    );
+    expect(item.answerLabel).toBe("10");
+    expect(Object.fromEntries(item.distractors.map((d) => [d.errorCode, d.label]))).toEqual({ contou_so_o_lado: "4", parou_uma_figura_antes: "6" });
+    expect(item.explanations.correct).toBe("A figura 4 tem 4 fileiras: 1 + 2 + 3 + 4 = 10.");
+  });
+});
