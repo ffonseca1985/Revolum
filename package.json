@@ -13,7 +13,7 @@
     "typecheck": "turbo run typecheck typecheck:root",
     "knip": "knip",
     "test:architecture": "vitest run --dir tests",
-    "lint:deps": "depcruise apps packages --config .dependency-cruiser.cjs",
+    "lint:deps": "depcruise apps packages scripts --config .dependency-cruiser.cjs",
     "typecheck:root": "tsc --noEmit -p tsconfig.json",
     "db:up": "pnpm --filter @evolum/db db:up",
     "db:migrate": "pnpm --filter @evolum/db db:migrate",
