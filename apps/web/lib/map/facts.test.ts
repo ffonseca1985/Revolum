@@ -25,7 +25,7 @@ const pack = (code: string, day: number, over: Record<string, unknown> = {}): Ma
   pack: { kind: "lesson", title: `Título ${day}`, lesson: { content_warning: false }, ...over } as unknown as LessonPack,
 });
 
-const packs = [pack("a", 1, { discovery: { id: "d-a1", caption: "Achei a primeira." } }), pack("a", 2, { discovery: { id: "d-a2", caption: "Achei a segunda." } }), pack("a", 3)];
+const packs = [pack("a", 1, { discovery: { id: "d-a1", caption: "Achei a primeira.", art: null } }), pack("a", 2, { discovery: { id: "d-a2", caption: "Achei a segunda.", art: null } }), pack("a", 3)];
 const catalog: MapCatalog = mapCatalog(manifest({ a: path(), b: path({ segments: [] }) }), packs);
 
 const done = (p: string, day: number, doneAt: string | null, via: DoneDay["via"] = "lesson"): DoneDay => ({ path: p, day, doneAt, via });

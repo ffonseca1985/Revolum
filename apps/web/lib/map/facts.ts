@@ -9,10 +9,10 @@ import type { MapLabels, MapPathLabel } from "../screens/map/labels";
  */
 
 /**
- * Fields of J6 that the content half adds to the pack (RN-117). Read defensively: a pack built before them has none.
- * Typed here, not in @evolum/content, until the content half lands in the integration.
+ * The Discovery the content half of J6 adds to the pack (RN-117), same shape as `LessonPack.discovery` there. Read
+ * defensively: a pack built before it has none. Typed here, not in @evolum/content, until that half is integrated.
  */
-type DayPack = LessonPack & { readonly discovery?: { readonly id?: unknown; readonly caption?: unknown } | null };
+type DayPack = LessonPack & { readonly discovery?: { readonly id: string; readonly caption: string; readonly art: string | null } | null };
 
 export interface MapDayPack {
   readonly path: string;
