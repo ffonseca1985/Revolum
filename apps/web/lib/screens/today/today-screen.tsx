@@ -2,6 +2,7 @@
 
 import { buttonClassName } from "@evolum/ui/button";
 import { Card } from "@evolum/ui/card";
+import { SkyHero } from "@evolum/ui/sky-hero";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { learnerOverview, type LearnerOverview } from "../../local/day-states";
@@ -39,30 +40,34 @@ export function TodayScreen() {
 
   return (
     <>
-      <h1 className="text-3xl font-semibold">Olá!</h1>
-      {overview === null ? null : suggested ? (
-        <Link href={dayHref(suggested.dayNumber)} className={buttonClassName("primary", true)}>
-          {suggested.state === "in_progress" ? "Continuar" : "Ir para"} o Dia {suggested.dayNumber}
-          {suggested.pack ? `: ${suggested.pack.title}` : ""}
-        </Link>
-      ) : overview.days.length === 0 ? (
-        <Card title="Os Dias estão sendo preparados">
-          <p className="text-lg">Quando o primeiro Dia ficar pronto, ele aparece aqui.</p>
-        </Card>
-      ) : (
-        <Card title="Você fez todos os Dias publicados">
-          <p className="text-lg">Novos Dias aparecem aqui quando ficarem prontos. Enquanto isso, você pode praticar na sua árvore.</p>
-        </Card>
-      )}
+      <SkyHero>
+        <h1 className="text-3xl font-semibold">Olá!</h1>
+        {overview === null ? null : suggested ? (
+          <Link href={dayHref(suggested.dayNumber)} className={`${buttonClassName("primary", true)} ev-raised`}>
+            {suggested.state === "in_progress" ? "Continuar" : "Ir para"} o Dia {suggested.dayNumber}
+            {suggested.pack ? `: ${suggested.pack.title}` : ""}
+          </Link>
+        ) : overview.days.length === 0 ? (
+          <section className="flex flex-col gap-2">
+            <h2 className="text-xl font-semibold leading-snug">Os Dias estão sendo preparados</h2>
+            <p className="text-lg">Quando o primeiro Dia ficar pronto, ele aparece aqui.</p>
+          </section>
+        ) : (
+          <section className="flex flex-col gap-2">
+            <h2 className="text-xl font-semibold leading-snug">Você fez todos os Dias publicados</h2>
+            <p className="text-lg">Novos Dias aparecem aqui quando ficarem prontos. Enquanto isso, você pode praticar na sua árvore.</p>
+          </section>
+        )}
+      </SkyHero>
       {pending && pendingText ? (
-        <Card title="Missão em andamento">
+        <Card title="Missão em andamento" className="ev-glass">
           <p className="text-lg">{pendingText}</p>
           <Link href={dayHref(pending[1].day_number)} className="text-lg text-primary underline underline-offset-4">
             Contar como foi
           </Link>
         </Card>
       ) : null}
-      <Card title="Seu ritmo">
+      <Card title="Seu ritmo" className="ev-glass">
         <p className="text-lg">Aqui você vai ver em quantos dias praticou nesta semana.</p>
       </Card>
     </>

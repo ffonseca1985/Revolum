@@ -12,7 +12,7 @@ export function StartButton() {
   const active = useActiveProfile();
   const declared = active.status === "ready" && Boolean(active.profile?.adult_declared_at);
   return (
-    <Link href={declared ? "/today" : "/day/1"} className={buttonClassName("primary", true)}>
+    <Link href={declared ? "/today" : "/day/1"} className={`${buttonClassName("primary", true)} ev-raised`}>
       Começar agora
     </Link>
   );

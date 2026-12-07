@@ -6,7 +6,7 @@ import { useActiveProfile } from "../local/use-active-profile";
 /**
  * Modo calmo on the page (RF-28, RNF-18 item 9): `html[data-calm="true"]` exists only while the active profile has
  * `calm_mode` on, and it is computed again whenever the profile or its preference changes (MJ-17). CSS in
- * app/globals.css then stops every animation, with the same effect as `prefers-reduced-motion: reduce`.
+ * packages/ui/src/tokens.css then stops every animation, with the same effect as `prefers-reduced-motion: reduce`.
  */
 export function CalmMode() {
   const active = useActiveProfile();

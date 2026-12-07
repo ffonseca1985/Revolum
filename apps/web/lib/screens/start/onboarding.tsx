@@ -29,7 +29,7 @@ export function OnboardingStart({ profileId, prefs, onDone }: { profileId: strin
   const preview = SIZES.find((s) => s.value === size)?.className ?? "text-lg";
 
   return (
-    <div className="flex flex-col gap-5">
+    <div className="ev-glass flex flex-col gap-5 rounded-3xl p-5">
       <h2 className="text-2xl font-semibold">Como prefere aprender?</h2>
       <div role="group" aria-label="Como prefere aprender?" className="flex flex-col gap-2">
         <Option selected={mode === "listen_and_read"} onClick={() => setMode("listen_and_read")}>
