@@ -1,0 +1,14 @@
+# Fixture de teste (revisão m, P2-2). JSON é YAML válido.
+{
+  "rule": "RN-141",
+  "description": "título de Trecho com \"Reino de Deus\"",
+  "message": "Trecho: \"Reino de Deus\"",
+  "patches": [
+    {
+      "file": "content/paths/renovar-a-mente.yaml",
+      "set": {
+        "segments.2.title": "Rumo ao Reino de Deus"
+      }
+    }
+  ]
+}

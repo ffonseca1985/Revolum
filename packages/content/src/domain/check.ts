@@ -106,7 +106,10 @@ export function checkContent(input: CheckInput): CheckResult {
 
   if (model.terms) {
     const segments = [...contentSegments(input.files), ...uiSegments(input.ui)];
-    issues.push(...termIssues(model.terms.value, segments, input.ui, input.files, reviewers));
+    const adultDayFiles = new Set(
+      model.days.filter((day) => model.paths.get(day.value.path)?.value.audience.every((band) => band === "adult")).map((day) => day.file),
+    );
+    issues.push(...termIssues(model.terms.value, segments, input.ui, input.files, reviewers, { adultDayFiles }));
   }
 
   return { model, issues: dedupeSchemaIssues(issues), sefirotMapEnabled: sefirot.enabled };

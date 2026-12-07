@@ -1,0 +1,14 @@
+# Fixture de teste (revisão m, P1-4). JSON é YAML válido.
+{
+  "rule": "RN-58a",
+  "description": "\"ouro\" na legenda da Descoberta (campo de jogo)",
+  "message": "não é moeda",
+  "patches": [
+    {
+      "file": "content/days/renovar-a-mente/08.yaml",
+      "set": {
+        "discovery.caption": "Uma pepita de ouro escondida no folheto."
+      }
+    }
+  ]
+}

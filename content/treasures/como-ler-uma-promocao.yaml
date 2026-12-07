@@ -1,6 +1,7 @@
 # Licença: TBD (F-11).
 # Tesouro do Guardião do Trecho 1 de Renovar a Mente (§9.5, RN-115, RN-116). Texto de partida em DRAFT: o texto real
 # é a pendência editorial E-25 (MAT, FIN, LS). Igual para todos, entregue por conclusão, nunca por acerto (I40).
+# As três frases são as três ferramentas que o Dia 8 praticou (revisão m §3.2, P1-1).
 # Em Trilha adulta, outside_action é o texto principal da Missão do Dia 8 (d08.preco_quilo), conferido pelo content:check.
 id: como-ler-uma-promocao
 status: draft
@@ -13,7 +14,7 @@ name: "Como ler uma promoção"
 page:
   title: "Como ler uma promoção"
   sentences:
-    - "Antes de pegar a oferta, ache o preço de 1 quilo de cada opção e compare."
-    - "\"Leve 3, pague 2\" só vale se o preço por quilo cair de verdade."
-    - "Desconto se mede sobre o preço de antes, não sobre um preço que subiu na véspera."
+    - "Pacote grande nem sempre sai mais barato: ache o preço de 1 quilo de cada opção e compare."
+    - "\"Leve 3, pague 2\": faça a conta do total, de cabeça. Só é vantagem se você ia usar os 3."
+    - "Desconto de 10%: divida o preço por 10 e tire esse pedaço. Confira o preço final, não só o selo."
 outside_action: "Na próxima ida ao mercado, compare o preço por quilo de dois itens antes de escolher."

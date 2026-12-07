@@ -1,0 +1,13 @@
+# Fixture de teste (revisão m, P1-4). JSON é YAML válido.
+{
+  "rule": "RN-58a",
+  "description": "\"bloqueada\" e \"seu número\" numa Microlição de golpe adulto (fora dos campos de jogo)",
+  "patches": [
+    {
+      "file": "content/days/renovar-a-mente/01.yaml",
+      "set": {
+        "microlesson.screens.3.text": "A mensagem diz: sua conta foi bloqueada, mande seu número do cartão. Isso é golpe."
+      }
+    }
+  ]
+}

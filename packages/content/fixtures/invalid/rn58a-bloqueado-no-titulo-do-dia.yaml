@@ -1,0 +1,14 @@
+# Fixture de teste (revisão m, P1-4). JSON é YAML válido.
+{
+  "rule": "RN-58a",
+  "description": "\"bloqueado\" no título de um Dia (campo de jogo)",
+  "message": "sem perda",
+  "patches": [
+    {
+      "file": "content/days/renovar-a-mente/01.yaml",
+      "set": {
+        "title": "Caminho bloqueado"
+      }
+    }
+  ]
+}

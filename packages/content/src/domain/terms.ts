@@ -46,6 +46,16 @@ function globMatch(glob: string, path: string): boolean {
   return new RegExp(`^${pattern}$`).test(path);
 }
 
+/** Dotted field glob (`boss_frame.**`, `segments.*.title`) against a segment field (`boss_frame.screens.0.text`). */
+function fieldMatch(glob: string, field: string | undefined): boolean {
+  return field !== undefined && globMatch(glob.replaceAll(".", "/"), field.replaceAll(".", "/"));
+}
+
+/** Files and context the lint needs beyond the text: Days of a Trilha whose audience is exactly [adult]. */
+export interface TermContext {
+  readonly adultDayFiles: ReadonlySet<string>;
+}
+
 /** Whole-word, whitespace-tolerant regex of a phrase, to test against normalized text. */
 export function phraseRegex(pattern: string): RegExp {
   const body = normalize(pattern)
@@ -148,10 +158,12 @@ function identifierHits(entry: TermEntry, ui: readonly UiSourceFile[], content: 
   return issues;
 }
 
-function exceptionApplies(entry: TermEntry, segment: TextSegment, reviewers: readonly Reviewer[]): boolean {
+function exceptionApplies(entry: TermEntry, segment: TextSegment, reviewers: readonly Reviewer[], context: TermContext): boolean {
   if (segment.scope !== "content") return false;
   return (entry.exceptions ?? []).some((exception) => {
     if (!globMatch(exception.path, segment.file)) return false;
+    if (exception.fields && !exception.fields.some((glob) => fieldMatch(glob, segment.field))) return false;
+    if (exception.adult_only && !context.adultDayFiles.has(segment.file)) return false;
     // RN-88: a co-occurrence exception is per block, so it must name the block_hash.
     if (entry.kind === "cooccurrence" && !exception.block_hash) return false;
     if (exception.block_hash && exception.block_hash !== segment.blockHash) return false;
@@ -174,10 +186,28 @@ function quote(text: string): string {
 
 function entryApplies(entry: TermEntry, segment: TextSegment): boolean {
   if (entry.scope !== "both" && entry.scope !== segment.scope) return false;
-  return !entry.paths || entry.paths.some((glob) => globMatch(glob, segment.file));
+  if (entry.paths && !entry.paths.some((glob) => globMatch(glob, segment.file))) return false;
+  // Field scope (content only): the term is read only in the listed fields of the listed files.
+  if (segment.scope === "content" && entry.content_fields) {
+    return entry.content_fields.some((scope) => globMatch(scope.path, segment.file) && scope.fields.some((glob) => fieldMatch(glob, segment.field)));
+  }
+  return true;
 }
 
-function segmentHits(entry: TermEntry, segment: TextSegment, reviewers: readonly Reviewer[]): Issue[] {
+/** An `adult_only` exception that points at a Day outside an adult-only Trilha fails (P2-1 of the content review). */
+function adultOnlyExceptionIssues(entry: TermEntry, content: readonly ParsedFile[], context: TermContext): Issue[] {
+  const issues: Issue[] = [];
+  for (const exception of entry.exceptions ?? []) {
+    if (!exception.adult_only) continue;
+    for (const { path } of content) {
+      if (!/^content\/days\//.test(path) || !globMatch(exception.path, path) || context.adultDayFiles.has(path)) continue;
+      issues.push(error(path, entry.rule, `exceção de "${entry.id}" só vale em Trilha só de adultos; este Dia é de Trilha com Faixa de menor`));
+    }
+  }
+  return issues;
+}
+
+function segmentHits(entry: TermEntry, segment: TextSegment, reviewers: readonly Reviewer[], context: TermContext): Issue[] {
   const found = (detail: string) => [error(segment.file, entry.rule, `${entry.message}: "${detail}" em "${quote(segment.text)}"`, segment.field)];
   const text = normalize(segment.text);
   switch (entry.kind) {
@@ -192,7 +222,7 @@ function segmentHits(entry: TermEntry, segment: TextSegment, reviewers: readonly
     case "restricted_names": {
       if (entry.kind === "restricted_names" && entry.allowed_paths?.some((glob) => globMatch(glob, segment.file))) return [];
       const hit = (entry.patterns ?? []).find((pattern) => phraseRegex(pattern).test(text));
-      if (!hit || exceptionApplies(entry, segment, reviewers)) return [];
+      if (!hit || exceptionApplies(entry, segment, reviewers, context)) return [];
       return found(hit);
     }
     case "cooccurrence": {
@@ -202,7 +232,7 @@ function segmentHits(entry: TermEntry, segment: TextSegment, reviewers: readonly
         for (const word of entry.with ?? []) {
           if (!phraseRegex(word).test(sentence)) continue;
           const exceptable = entry.exceptable_with?.includes(word) && globMatch("content/jewish/**", segment.file);
-          if (exceptable && exceptionApplies(entry, segment, reviewers)) continue;
+          if (exceptable && exceptionApplies(entry, segment, reviewers, context)) continue;
           return found(`${name} + ${word}`);
         }
       }
@@ -214,14 +244,22 @@ function segmentHits(entry: TermEntry, segment: TextSegment, reviewers: readonly
 }
 
 /** Runs every entry of terms.yaml over content and interface. */
-export function termIssues(terms: Terms, segments: readonly TextSegment[], ui: readonly UiSourceFile[], content: readonly ParsedFile[], reviewers: readonly Reviewer[]): Issue[] {
+export function termIssues(
+  terms: Terms,
+  segments: readonly TextSegment[],
+  ui: readonly UiSourceFile[],
+  content: readonly ParsedFile[],
+  reviewers: readonly Reviewer[],
+  context: TermContext,
+): Issue[] {
   const issues: Issue[] = [];
   for (const entry of terms.terms) {
     if (entry.kind === "identifier") {
       issues.push(...identifierHits(entry, ui, content));
       continue;
     }
-    for (const segment of segments) if (entryApplies(entry, segment)) issues.push(...segmentHits(entry, segment, reviewers));
+    issues.push(...adultOnlyExceptionIssues(entry, content, context));
+    for (const segment of segments) if (entryApplies(entry, segment)) issues.push(...segmentHits(entry, segment, reviewers, context));
   }
   return issues;
 }

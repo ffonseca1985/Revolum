@@ -1,0 +1,13 @@
+# Fixture de teste (revisão m, P1-4). JSON é YAML válido.
+{
+  "rule": "RN-58a",
+  "description": "\"ouro\", \"sorte\" e \"moeda\" no texto de uma História bíblica (fora dos campos de jogo)",
+  "patches": [
+    {
+      "file": "content/stories/abraao.yaml",
+      "set": {
+        "turn": "O povo fez um bezerro de ouro. Os marinheiros lançaram a sorte. A moeda do tributo tinha a imagem de César."
+      }
+    }
+  ]
+}

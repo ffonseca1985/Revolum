@@ -1,6 +1,8 @@
 # RN-58a: termos proibidos. Comparação sem diferenciar maiúsculas, acentos e apóstrofos, por palavra inteira.
 # scope: content (campos de texto de content/**), ui (texto de interface em apps/web/** e packages/ui/**) ou both.
 # kind: phrase | cooccurrence (mesma frase, RN-88) | unicode_range (RN-87) | identifier (RF-19) | restricted_names (RN-94).
+# content_fields (opcional): em conteúdo, o termo só é lido nesses campos desses arquivos; a interface é sempre lida.
+# Exceção com fields vale só nesses campos; com adult_only, só em Dia de Trilha só de adultos (e falha se apontar outro).
 # Exceções valem só em conteúdo, nunca na interface. Exceção a Nome divino, escrita hebraica ou coocorrência
 # de RN-88 exige assinatura jewish (exceptions_require). O editor revisa esta lista.
 terms:
@@ -152,10 +154,18 @@ terms:
     patterns: ["XP"]
     message: "XP não aparece em nenhuma tela nem em conteúdo (I48)"
 
+  # Escopo das três listas de jogo (revisão m §3.5, P1-4): interface e campos de jogo (títulos de Trilha, Trecho e Dia;
+  # boss_frame; discovery; Tesouro; falas de Guia). Microlição, Itens, Missão e História ficam com a revisão: uma aula
+  # de golpe precisa de "sua conta foi bloqueada", e uma História bíblica, de "bezerro de ouro" ou "lançaram sortes".
   - id: perda-e-tranca
     rule: RN-58a
     kind: phrase
     scope: both
+    content_fields: &campos-de-jogo
+      - { path: "content/paths/**", fields: ["title", "segments.*.title"] }
+      - { path: "content/days/**", fields: ["title", "boss_frame.**", "discovery.**", "guide_lines.**"] }
+      - { path: "content/treasures/**", fields: ["**"] }
+      - { path: "content/guides/**", fields: ["**"] }
     patterns: ["vidas", "game over", "derrota", "você perdeu", "bloqueado", "bloqueada", "trancado", "trancada"]
     message: "sem perda, derrota nem tranca no jogo (I1, I38, I39)"
 
@@ -163,6 +173,7 @@ terms:
     rule: RN-58a
     kind: phrase
     scope: both
+    content_fields: *campos-de-jogo
     patterns: ["moeda", "moedas", "moedinha", "moedinhas", "gema", "gemas", "ouro", "baú", "raro", "rara", "sorte", "surpresa!"]
     message: "Tesouro não é moeda nem prêmio de acaso (I33, I40)"
 
@@ -200,9 +211,28 @@ terms:
     rule: RN-58a
     kind: phrase
     scope: both
-    patterns: ["gênio", "melhor amigo", "senti sua falta", "segredo", "só entre nós", "número da sorte", "seu número", "número sagrado", "vibração"]
-    # Uma Microlição de golpe adulto pode ensinar "golpista pede segredo" (§1). Exceção por arquivo, só em conteúdo.
+    content_fields: *campos-de-jogo
+    patterns: ["gênio", "melhor amigo", "senti sua falta", "seu número", "vibração"]
+    message: "termo de apego ou misticismo numérico (I43, RN-121)"
+
+  # Misticismo numérico não tem uso legítimo em Microlição nem em Item: fica em todo conteúdo, sem exceção.
+  - id: misticismo-numerico
+    rule: RN-58a
+    kind: phrase
+    scope: both
+    patterns: ["número da sorte", "número sagrado"]
+    message: "misticismo numérico (I9, I43, RN-121)"
+
+  # "Segredo" fica em todo conteúdo (revisão m §4.3, P2-1): para criança, a lição "adulto que pede segredo" só entra com
+  # assinatura mental_health e child_specialist (RN-128). Exceção só em Microlição e Itens de Trilha só de adultos.
+  - id: segredo
+    rule: RN-58a
+    kind: phrase
+    scope: both
+    patterns: ["segredo", "só entre nós"]
     exceptions:
       - path: "content/days/renovar-a-mente/04.yaml"
+        fields: ["microlesson.**", "items.**"]
+        adult_only: true
         reason: "Microlição de golpe adulto (Dia 4) ensina que quem aplica o golpe pede segredo (§1, Acréscimos da Revisão 3)"
-    message: "termo de apego, segredo ou misticismo numérico (I43, RN-121)"
+    message: "termo de segredo entre a pessoa e alguém (I43, RN-121)"
