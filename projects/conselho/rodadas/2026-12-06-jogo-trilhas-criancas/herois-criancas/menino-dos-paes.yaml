@@ -1,0 +1,47 @@
+# "Heróis da fé" para crianças e jovens. RASCUNHO. Pendências comuns do lote: ver o cabeçalho de samuel.yaml.
+#
+# Escolha (hb, D2, r): pedido do fundador. Uma criança sem nome no centro de um milagre.
+# Tema: o pouco que se tem, posto à disposição.
+# Riscos e cortes: (1) prosperidade: nada de "dê e Deus multiplica para você" (hb §5.3; D2). Milagre de provisão leva
+# `promise_disclaimer` e o tópico `milagre_provisao` (RN-50); a virada repete a frase. (2) Fome: Jesus cuida da fome
+# real (Tg 2:15-16; regra "farinha e Torá", I25); o texto não espiritualiza a fome. (3) Comida não vira tema de corpo
+# nem de dieta (r §2.2): a ponte não usa comida. (4) Jo 6:14-15 (quererem fazê-lo rei) fica fora: pede mediação. (5) O texto não diz que o menino ofereceu os pães por conta própria; a virada não inventa isso.
+# Faixa: 8 a 13.
+# Voz judaica (t, FJ-21): João diz que era perto da Páscoa, a festa judaica (6:4). Fica no contexto como fato do
+# texto: Jesus era judeu, entre judeus. Nenhum grupo judeu como vilão.
+id: kids-menino-dos-paes
+status: draft
+regime: estudo_fe
+confessional: true
+tradition: biblia
+layer: texto
+references:
+  - { book: JHN, chapter: 6, verse_start: 1, verse_end: 13 }
+review_domains: [biblical_evangelical, plain_language, mental_health]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+promise_disclaimer: true
+topics: [milagre_provisao]
+# --- Campos propostos, fora do storySchema (pendência J11). Nenhum código lê isto.
+audience: [child_6_9, child_10_12, teen_13_17]
+child_faith: true # só com child_faith_enabled e prefs.faith_for_minor (RN-130)
+# ---
+title: "O menino que tinha cinco pães"
+context: "Era perto da Páscoa, a festa judaica. Jesus estava do outro lado do mar da Galileia, e uma multidão muito grande foi atrás dele."
+retold_text: |
+  Jesus olhou para toda aquela gente e perguntou a Filipe, um dos discípulos: "Onde vamos comprar pão para esse povo comer?"
+
+  Filipe fez a conta: nem duzentos dias de trabalho dariam para cada um comer um pedacinho.
+
+  André, outro discípulo, disse: "Aqui há um menino com cinco pães de cevada e dois peixinhos. Mas o que é isso para tanta gente?"
+
+  Jesus mandou o povo se sentar na grama. Só de homens, eram uns cinco mil. Jesus pegou os pães, agradeceu a Deus e repartiu. Fez o mesmo com os peixes. Todos comeram quanto quiseram. Depois, os discípulos recolheram o que sobrou: doze cestos cheios.
+key_verse:
+  reference: { book: JHN, chapter: 6, verse_start: 9 }
+  text: "Aqui há um menino com cinco pães de cevada e dois peixinhos. Mas o que é isso para tanta gente?"
+  adapted: true
+turn: "Os adultos fizeram a conta e acharam que não dava. O menino tinha pouco, e o pouco dele foi parar nas mãos de Jesus. Jesus se importou com a fome de verdade das pessoas. O texto narra um milagre; não é promessa de que, se você der alguma coisa, vai receber mais."
+conversation:
+  question: "Filipe e André acharam que cinco pães não serviam para nada. Por que vocês acham que o texto conta que foi um menino quem tinha os pães?"
+bridge: "Escolha uma coisa que você tem e pode emprestar hoje, como um lápis, um jogo ou um tempo para ajudar alguém em casa. Empreste."

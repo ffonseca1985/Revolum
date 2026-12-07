@@ -1,0 +1,47 @@
+# "Heróis da fé" para crianças e jovens. RASCUNHO. Pendências comuns do lote: ver o cabeçalho de samuel.yaml.
+#
+# Escolha (hb, D2, r): pedido do fundador. Tema: palavras que acendem inveja, e uma família em que mais de um errou.
+# Gn 37:1-11 só.
+# Cortes: (1) Gn 37:12-36 (o poço, a venda, a túnica com sangue, o luto de Jacó): violência entre irmãos e luto,
+# fora para menor (r §2.2; I37). A virada diz que a história continua, sem contar o resto. (2) Gn 50:20 e a
+# reconciliação: perdão fica fora para menor (I22, r §2.2), e Gn 50:20 nunca vira diagnóstico (hb §5.1). (3) A
+# frase "o pai amava José mais que os outros" fica, porque é o texto (37:3); a pergunta de conversa não pergunta da
+# casa de ninguém (I43, I12).
+# Faixa: 8 a 13. r confirma se o favoritismo do pai pede faixa 10+.
+# Voz judaica (t): José é patriarca de um povo vivo; sem caricatura e sem leitura cristã (José como "tipo") no corpo.
+id: kids-jose
+status: draft
+regime: estudo_fe
+confessional: true
+tradition: biblia
+layer: texto
+references:
+  - { book: GEN, chapter: 37, verse_start: 1, verse_end: 11 }
+review_domains: [biblical_evangelical, jewish, plain_language, mental_health]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+promise_disclaimer: false
+topics: []
+# --- Campos propostos, fora do storySchema (pendência J11). Nenhum código lê isto.
+audience: [child_6_9, child_10_12, teen_13_17]
+child_faith: true # só com child_faith_enabled e prefs.faith_for_minor (RN-130)
+# ---
+title: "José: os sonhos e os irmãos"
+context: "Jacó tinha doze filhos. José era um dos mais novos e tinha dezessete anos. Ele cuidava do rebanho junto com os irmãos."
+retold_text: |
+  Jacó gostava de José mais do que dos outros filhos e deu a ele uma túnica especial, comprida e bonita. Os irmãos viram isso e não conseguiam mais falar com José em paz.
+
+  José teve um sonho e contou aos irmãos: "Estávamos amarrando feixes no meio do campo. O meu feixe ficou de pé, e os feixes de vocês se curvaram diante dele." Os irmãos ficaram com mais raiva ainda: "Você acha que vai mandar em nós?"
+
+  José teve outro sonho e contou de novo, agora também ao pai: o sol, a lua e onze estrelas se curvavam diante dele. Desta vez, o próprio Jacó chamou a atenção do filho.
+
+  Os irmãos tinham inveja de José. Jacó, o pai, ficou pensando naquilo e guardou no coração.
+key_verse:
+  reference: { book: GEN, chapter: 37, verse_start: 11 }
+  text: "Os irmãos tinham inveja dele, mas o pai guardou aquilo no coração."
+  adapted: true
+turn: "Nesta parte, ninguém é só vilão nem só vítima. O pai preferiu um filho. José contou os sonhos de um jeito que machucou. Os irmãos deixaram a inveja crescer. O texto mostra gente comum, do jeito que ela é, sem esconder. A história de José é longa e continua por muitos capítulos; esta é só a primeira parte."
+conversation:
+  question: "Na história, o que vocês acham que fez a inveja dos irmãos crescer? O que alguém da família de Jacó poderia ter feito diferente?"
+bridge: "Desenhe um dos sonhos de José: os feixes no campo ou o sol, a lua e as onze estrelas. Mostre a quem leu a história com você."

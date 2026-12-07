@@ -1,0 +1,47 @@
+# "Heróis da fé" para crianças e jovens. RASCUNHO. Pendências comuns do lote: ver o cabeçalho de samuel.yaml.
+#
+# Escolha (hb, D2, r): D2 chama Mc 10:13-16 de "texto-guia" para o público infantil (d2-cristao rodada §1): a criança
+# recebe e não é medida. Entra no lugar de Daniel (ver o corte em samuel.yaml, "Lote").
+# Cuidados: (1) Sem apelo de conversão e sem pergunta sobre a fé da criança (D2 §5.1 regras 1 e 2). (2) O v. 15 ("quem
+# não receber o Reino como uma criança não entrará nele") é dito aos adultos; o recontar não o usa como ameaça.
+# (3) Jesus não é personagem animado nem fala além do texto (D2 §4.2); falas só onde o texto as tem, "(adaptado)".
+# (4) Toque físico de adulto (10:16) é o texto; r confere se a ilustração e o texto pedem cuidado de proteção.
+# (5) Os discípulos não são vilões, e o recontar não inventa o motivo deles (o texto não diz); a pergunta de conversa
+# deixa o porquê em aberto.
+# Faixa: 8 a 13.
+id: kids-jesus-e-as-criancas
+status: draft
+regime: estudo_fe
+confessional: true
+tradition: biblia
+layer: texto
+references:
+  - { book: MRK, chapter: 10, verse_start: 13, verse_end: 16 }
+review_domains: [biblical_evangelical, plain_language, mental_health]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+promise_disclaimer: false
+topics: []
+# --- Campos propostos, fora do storySchema (pendência J11). Nenhum código lê isto.
+audience: [child_6_9, child_10_12, teen_13_17]
+child_faith: true # só com child_faith_enabled e prefs.faith_for_minor (RN-130)
+# ---
+title: "As crianças que os adultos queriam mandar embora"
+context: "Jesus ensinava na região da Judeia, do outro lado do rio Jordão. Muita gente ia até ele para ouvir o que ele ensinava."
+retold_text: |
+  Algumas pessoas trouxeram crianças para perto de Jesus, para que ele tocasse nelas e as abençoasse.
+
+  Os discípulos repreenderam essas pessoas. O texto não diz por quê.
+
+  Jesus viu e ficou indignado. Disse aos discípulos: "Deixem as crianças virem a mim. Não as impeçam, porque o Reino de Deus é de quem é como elas."
+
+  Disse ainda aos adultos que precisavam receber o Reino de Deus como uma criança recebe. Depois, abraçou as crianças, pôs as mãos sobre elas e as abençoou.
+key_verse:
+  reference: { book: MRK, chapter: 10, verse_start: 14 }
+  text: "Deixem as crianças virem a mim. Não as impeçam, porque o Reino de Deus é de quem é como elas."
+  adapted: true
+turn: "Os discípulos tentaram afastar as crianças. Jesus fez o contrário. As crianças não precisaram fazer nada antes, nem provar nada, nem saber nada de cor. Foram recebidas. Quem recebeu uma lição foram os adultos."
+conversation:
+  question: "Por que vocês acham que os discípulos tentaram mandar as crianças embora? O que Jesus ensinou aos adultos naquele dia?"
+bridge: "Hoje, quando alguém menor que você quiser entrar numa brincadeira ou numa conversa, deixe entrar."
