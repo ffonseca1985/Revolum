@@ -139,6 +139,8 @@ async function measureLazy(appRoot: string, budget: LazyBudget): Promise<Measure
     define: { "process.env.NODE_ENV": '"production"' },
     // Shared with every route (framework chunks); the budget is the Moldura's own code.
     external: ["react", "react/*", "react-dom", "react-dom/*", "next", "next/*"],
+    // The budget is JavaScript: a stylesheet the entry imports (lesson.css) is CSS, measured with the first visit.
+    loader: { ".css": "empty" },
     logLevel: "silent",
   });
   const bytes = result.outputFiles.reduce((sum, file) => sum + gzipBytes(Buffer.from(file.contents)), 0);

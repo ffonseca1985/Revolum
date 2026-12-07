@@ -201,8 +201,7 @@ export function DayScreen({ day }: { day: number }) {
 
   // J6: the Guardião (RF-44); a done Day plays in replay (RF-55).
   if (pack.boss_frame) {
-    const listen = currentPrefs.learn_mode === "listen_and_read";
-    return wrap(<BossDay profileId={profile.profile_id} pack={pack} contentHash={hash} resume={loaded.resume} replay={loaded.done} frameOff={currentPrefs.frame_off} listen={listen} onMission={afterCore} />);
+    return wrap(<BossDay profileId={profile.profile_id} pack={pack} contentHash={hash} resume={loaded.resume} replay={loaded.done} frameOff={currentPrefs.frame_off} onMission={afterCore} />);
   }
 
   if (pack.kind === "rest") {

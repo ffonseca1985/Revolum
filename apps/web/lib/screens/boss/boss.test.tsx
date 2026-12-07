@@ -130,7 +130,6 @@ function render(step: number, options: { frameOff?: boolean; answers?: Record<nu
       steps={fullSteps(frameOn)}
       treasure={null}
       frameOn={frameOn}
-      listen={false}
       finishing={false}
       onSave={() => undefined}
       onNext={() => undefined}
@@ -214,7 +213,6 @@ describe("the frame (RF-44, I39)", () => {
         resume={resumeAt(indexOf(true, "item4"))}
         replay={false}
         frameOff={false}
-        listen={false}
         onMission={() => undefined}
       />,
     );
@@ -224,16 +222,7 @@ describe("the frame (RF-44, I39)", () => {
 
   it("a replay never resumes a saved point and starts at the beginning (RF-55)", () => {
     const html = renderToStaticMarkup(
-      <BossPlayer
-        pack={pack}
-        contentHash="h"
-        kit={makeKit()}
-        resume={resumeAt(indexOf(true, "item4"))}
-        replay
-        frameOff={false}
-        listen={false}
-        onMission={() => undefined}
-      />,
+      <BossPlayer pack={pack} contentHash="h" kit={makeKit()} resume={resumeAt(indexOf(true, "item4"))} replay frameOff={false} onMission={() => undefined} />,
     );
     expect(html).toContain("Começar a lição");
     expect(html).not.toContain("espera sem pressa");

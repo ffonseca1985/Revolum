@@ -3,13 +3,13 @@
 import type { HintStep, LessonPack, TreasurePack } from "@evolum/content/domain";
 import { Button, buttonClassName } from "@evolum/ui/button";
 import { Card } from "@evolum/ui/card";
-import { StepBar } from "@evolum/ui/step-bar";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { LessonOutcome } from "../../local/attempts";
 import type { FirstAnswer, LessonResume } from "../../local/profile-db";
 import { loadManifest, loadPack } from "../../packs/pack-client";
-import { Practiced } from "../lesson/lesson-end";
+import { GlowCard, LessonPhases, Voice } from "../lesson/lesson-chrome";
+import { OutsideIcon, Practiced } from "../lesson/lesson-end";
 import { bossSteps, canAskHint, frameStart, hintsOf, hintText, type BossStep } from "./boss-flow";
 import { attemptStore, type BossKit } from "./store";
 
@@ -20,7 +20,6 @@ export interface BossPlayerProps {
   readonly resume: LessonResume | undefined;
   readonly replay: boolean;
   readonly frameOff: boolean;
-  readonly listen: boolean;
   readonly onMission: () => void;
 }
 
@@ -29,6 +28,15 @@ async function loadTreasure(id: string): Promise<TreasurePack | null> {
   const hash = (await loadManifest())?.treasures[id];
   const file = hash ? ((await loadPack(hash)) as unknown as TreasurePack | null) : null;
   return file?.kind === "treasure" ? file : null;
+}
+
+/** Renovar a Mente speaks through the wise neighbor (A2), as in the lesson player. */
+const narrated = (pack: LessonPack) => pack.path === "renovar-a-mente";
+
+/** Name of the phase on the bar of light, outside the frame: the Aquecimento first, then the lesson's own names. */
+function phaseOf(step: BossStep | undefined, start: number | null): string {
+  if (start !== null) return "Aquecimento";
+  return step?.type === "screen" ? "Entender" : step?.type === "review" ? "Revisar" : "Praticar";
 }
 
 const WAITING = "O Guardião espera sem pressa. Seu caminho até aqui está guardado.";
@@ -64,7 +72,7 @@ function useEntrance<T extends HTMLElement>(enabled: boolean, key: unknown) {
  * "Não sei" is always there; "Pular o Guardião" goes back to the Mapa and loses nothing (CA4, CA8). A done Day plays
  * in replay and writes nothing (RF-55, RN-119). With `frameOff` it is a common Parada (RF-56).
  */
-export function BossPlayer({ pack, contentHash, kit, resume: saved, replay, frameOff, listen, onMission }: BossPlayerProps) {
+export function BossPlayer({ pack, contentHash, kit, resume: saved, replay, frameOff, onMission }: BossPlayerProps) {
   const frame = pack.boss_frame;
   const frameOn = !frameOff;
   const store = useMemo(() => attemptStore(kit, pack, replay), [kit, pack, replay]);
@@ -106,10 +114,20 @@ export function BossPlayer({ pack, contentHash, kit, resume: saved, replay, fram
     return (
       <div className="flex flex-col gap-5">
         {replay ? <p className="text-lg">Jogar de novo, pelo prazer. Nada do que você fizer agora muda o seu caminho.</p> : null}
-        <section className="flex flex-col gap-3 rounded-2xl bg-primary-soft p-5">
+        <section className="flex flex-col gap-3">
           <h2 className="text-xl font-semibold">Para que serve isso na sua vida</h2>
-          <p className="text-xl leading-relaxed">{lesson.purpose}</p>
-          {listen ? <kit.Listen text={lesson.purpose} /> : null}
+          {narrated(pack) ? (
+            <Voice>
+              <p className="text-xl leading-relaxed">{lesson.purpose}</p>
+            </Voice>
+          ) : (
+            <GlowCard>
+              <p className="text-xl leading-relaxed">{lesson.purpose}</p>
+            </GlowCard>
+          )}
+          <div className="flex">
+            <kit.Listen text={lesson.purpose} />
+          </div>
         </section>
         <Button fullWidth onClick={() => void store.start("full").then(save)}>
           Começar a lição
@@ -164,18 +182,7 @@ export function BossPlayer({ pack, contentHash, kit, resume: saved, replay, fram
   }
 
   return (
-    <BossStage
-      pack={pack}
-      kit={kit}
-      resume={resume}
-      steps={steps}
-      treasure={treasure}
-      frameOn={frameOn}
-      listen={listen}
-      finishing={finishing}
-      onSave={save}
-      onNext={next}
-    />
+    <BossStage pack={pack} kit={kit} resume={resume} steps={steps} treasure={treasure} frameOn={frameOn} finishing={finishing} onSave={save} onNext={next} />
   );
 }
 
@@ -190,7 +197,6 @@ export function BossStage({
   steps,
   treasure,
   frameOn,
-  listen,
   finishing,
   onSave,
   onNext: next,
@@ -201,7 +207,6 @@ export function BossStage({
   steps: readonly BossStep[];
   treasure: TreasurePack | null;
   frameOn: boolean;
-  listen: boolean;
   finishing: boolean;
   onSave: (resume: LessonResume) => void;
   onNext: () => void;
@@ -220,7 +225,7 @@ export function BossStage({
       <FrameScreen key={screen.id} title={frame.title} text={screen.text} treasure={last ? treasure : null} animate={frameOn} onNext={next} />
     ) : null;
   } else if (current?.type === "screen") {
-    body = <kit.MicrolessonScreen key={current.screen.id} screen={current.screen} listen={listen} onNext={next} />;
+    body = <kit.MicrolessonScreen key={current.screen.id} screen={current.screen} narrated={narrated(pack)} onNext={next} />;
   } else if (current) {
     const playable =
       current.type === "item"
@@ -238,21 +243,26 @@ export function BossStage({
         </div>
       );
     } else if (playable.kind === "discernment") {
-      body = <kit.DiscernmentView key={playable.slot} item={playable.item} onNext={next} />;
+      body = (
+        <GlowCard key={playable.slot}>
+          <kit.DiscernmentView item={playable.item} onNext={next} />
+        </GlowCard>
+      );
     } else {
       const answered = playable.slot in resume.answers;
       const hints = inFrame ? hintsOf(pack, playable.slot) : null;
       body = (
         <>
-          {playable.purpose === "review" ? <p className="text-lg font-semibold text-primary">Revisão: para não esquecer</p> : null}
-          <kit.ItemView
-            key={playable.slot}
-            item={playable}
-            answered={answered}
-            onFirstAnswer={onFirstAnswer}
-            onNext={next}
-            {...(inFrame ? { incorrectTitle: "Ainda não. Quer uma pista?" } : {})}
-          />
+          <GlowCard key={playable.slot}>
+            {playable.purpose === "review" ? <p className="mb-3 text-lg font-semibold text-primary">Revisão: para não esquecer</p> : null}
+            <kit.ItemView
+              item={playable}
+              answered={answered}
+              onFirstAnswer={onFirstAnswer}
+              onNext={next}
+              {...(inFrame ? { incorrectTitle: "Ainda não. Quer uma pista?" } : {})}
+            />
+          </GlowCard>
           {hints ? <HintPanel key={`hints-${playable.slot}`} steps={hints} answered={answered} explanation={kit.explanationOf(playable)} /> : null}
         </>
       );
@@ -261,7 +271,7 @@ export function BossStage({
 
   return (
     <div className="flex flex-col gap-5" data-testid="boss-player">
-      {inFrame ? null : <StepBar current={resume.step + 1} total={steps.length} />}
+      {inFrame ? null : <LessonPhases current={resume.step + 1} total={steps.length} phase={phaseOf(current, start)} />}
       {inFrame && current?.type !== "frame" && treasure ? <Announcement name={treasure.name} /> : null}
       {finishing ? <p role="status">Guardando neste celular…</p> : body}
       {frameOn && !finishing ? <SkipLink /> : null}
@@ -431,21 +441,28 @@ function BossEnd({
   onMission: () => void;
 }) {
   return (
-    <div className="flex flex-col gap-5">
-      <h2 className="text-2xl font-semibold">{replay ? "Você jogou de novo" : "Lição concluída"}</h2>
+    <div className="lesson-end flex flex-col gap-5">
+      <div className="flex items-center gap-3">
+        <span aria-hidden="true" className="lesson-end__light shrink-0" />
+        <h2 className="text-2xl font-semibold">{replay ? "Você jogou de novo" : "Lição concluída"}</h2>
+      </div>
       {replay ? <p className="text-lg">Nada mudou no seu caminho: o que você guardou continua guardado.</p> : <Practiced practiced={practiced} />}
       {treasure ? <TreasurePage treasure={treasure} replay={replay} animate={animate} /> : null}
       {pack.discovery && !replay ? <p className="text-lg">Descoberta: {pack.discovery.caption}</p> : null}
       {replay ? null : (
         <>
-          {treasure ? null : (
-            <Card title="Agora, fora da tela" headingLevel={3}>
-              <p className="text-xl">{pack.mission.main.text}</p>
-            </Card>
-          )}
-          <Button fullWidth onClick={onMission}>
-            Ver a missão
-          </Button>
+          <section className="lesson-mission">
+            <p className="lesson-mission__tag text-lg">
+              <OutsideIcon />
+              Missão do Dia
+            </p>
+            <h3 className="text-xl font-semibold leading-snug">Agora, fora da tela</h3>
+            {/* With a Tesouro its page already says it: "Para levar lá para fora" is this Mission (RN-116). */}
+            {treasure ? null : <p className="text-xl">{pack.mission.main.text}</p>}
+            <Button fullWidth onClick={onMission}>
+              Ver a missão
+            </Button>
+          </section>
         </>
       )}
       <Link href="/learn" className={buttonClassName("secondary", true)}>

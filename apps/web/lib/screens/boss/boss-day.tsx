@@ -25,7 +25,6 @@ export interface BossDayProps {
   readonly replay: boolean;
   /** RF-56. */
   readonly frameOff: boolean;
-  readonly listen: boolean;
   /** "Ver a missão" on the Fim natural. */
   readonly onMission: () => void;
 }
