@@ -1,0 +1,72 @@
+# Licença: TBD (F-11).
+# Raciocínio · Primeiros passos, Dia 5 (§9.5; p adendo §4.2): "Voltar pelo caminho". DRAFT (E-26), sem assinatura.
+# Slots: raciocinio_inverso ×2 (Competência nova) + estimativa_inteiros ×1 (nova, prepara o Guardião). Todos N1.
+# raciocinio_inverso usa feira e mercado, múltiplos de R$ 5, sempre ",00" (RN-143); topics: dinheiro, nunca golpe.
+#
+# guide_lines (RN-120; comentadas até J7):
+#   - guide: pitagoras
+#     speech_kind: imagined
+#     text: "Hoje a gente anda de costas: começa pelo fim e volta até o começo."
+#
+# invitation (RN-129; até lá, content/missions/d05.pedrinhas_copo.yaml):
+#   text: "Ponha 20 feijões num copo e tire alguns sem contar. Conte os que ficaram e descubra quantos você tirou. Depois confira."
+#   costs_money: false
+#   leaves_home: false
+id: pedrinhas-d05
+path: raciocinio-pedrinhas
+day_number: 5
+kind: lesson
+status: draft
+title: "Voltar pelo caminho"
+regime: techne
+axes: [M]
+confessional: false
+tradition: evolum
+layer: metodo
+references: []
+review_domains: [math_education, plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+promise_disclaimer: false
+topics: [dinheiro]
+purpose: "Começar pelo fim ajuda a descobrir quanto havia antes, e conferir ajuda a ver se a resposta faz sentido."
+microlesson:
+  screens:
+    - id: pedrinhas-d05-s1
+      text: "Desafio: você chegou em casa com 3 pedrinhas no bolso. No caminho, deu 5 para alguém. Com quantas saiu de casa?"
+    - id: pedrinhas-d05-s2
+      text: "Saiu com 8. As pedrinhas do começo viraram duas partes: as que foram embora e as que ficaram. Para voltar, junte as duas."
+    - id: pedrinhas-d05-s3
+      text: "Com dinheiro é igual. Gastou R$ 20 na feira e ficou com R$ 35? Antes tinha R$ 35 + R$ 20 = R$ 55."
+    - id: pedrinhas-d05-s4
+      text: "Depois, confira se faz sentido. 48 + 31 fica perto de 50 + 30, que é 80. Se alguém achou 709, a conta saiu do caminho."
+  short_screens:
+    - id: pedrinhas-d05-c1
+      text: "Quanto tinha antes? Junte o que ficou com o que foi gasto: R$ 35 + R$ 20 = R$ 55."
+    - id: pedrinhas-d05-c2
+      text: "Confira arredondando: 48 + 31 fica perto de 50 + 30 = 80."
+items:
+  - slot: 1
+    source: template
+    activity_kind: knowledge
+    item_type: numeric
+    competency: raciocinio.inverso
+    template: { code: raciocinio_inverso, version: 1 }
+  - slot: 2
+    source: template
+    activity_kind: knowledge
+    item_type: numeric
+    competency: raciocinio.inverso
+    template: { code: raciocinio_inverso, version: 1 }
+  - slot: 3
+    source: template
+    activity_kind: knowledge
+    item_type: choice
+    competency: estimativa.ordem_de_grandeza
+    template: { code: estimativa_inteiros, version: 1 }
+short_slots: [1, 3]
+mission: d05.pedrinhas_copo
+discovery:
+  id: pedrinhas-pegadas
+  caption: "Pegadas na areia, indo e voltando. Quem segue as pegadas ao contrário acha o lugar onde a caminhada começou."

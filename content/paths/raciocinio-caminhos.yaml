@@ -1,0 +1,22 @@
+# Licença: TBD (F-11).
+# Raciocínio · "Caminhando" (§9.5; p adendo §4.1 e §4.3). Trilha de Dificuldade 2 para 10 a 12 anos por escolha, 13 a 17
+# e adulto, com Pitágoras como Guia (RN-120). É a "versão adulta" de Raciocínio: o texto não pode soar infantil para uma
+# jovem de 13 nem para um adulto (RN-139 item 10). Conteúdo de PARTIDA em DRAFT (E-26): o build de produção não publica.
+#
+# As mesmas pendências de schema de raciocinio-pedrinhas.yaml valem aqui (leia o cabeçalho de lá):
+# - RN-129: Convite no lugar da Missão. O adulto não ganha Raiz nesta Trilha; ganha em Renovar a Mente.
+# - RN-120 e I42: falas de Pitágoras comentadas no formato `guide_lines`, até J7. A ficha do Guia e a lista de fact_ref
+#   estão no cabeçalho de raciocinio-pedrinhas.yaml.
+# - RN-136: Dificuldade 2 usa N0 a N3; os slots vão de N0 (valor posicional, troco) a N2 (porcentagem, preço por quilo,
+#   estimativa com decimais, decomposição com centavos). Nenhum slot pre/post (RF-34).
+code: raciocinio-caminhos
+title: "Raciocínio"
+subject: raciocinio # MJ-14: o mesmo subject das duas Trilhas de Raciocínio.
+audience: [child_10_12, teen_13_17, adult]
+difficulty: 2 # Rótulo na interface: "Raciocínio · Caminhando" (§9.5).
+symbol: triangle-dots
+color: "#2f45a3" # Cor de partida; J12 pode variar o tom dentro de RN-138 (§9.5).
+guide: pitagoras
+day_count: 6
+segments:
+  - { id: trecho-da-feira, title: "Trecho da feira", days: [1, 6], boss_day: 6, treasure: conferir-antes-de-aceitar }

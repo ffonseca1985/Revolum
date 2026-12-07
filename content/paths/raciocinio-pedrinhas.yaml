@@ -1,0 +1,46 @@
+# Licença: TBD (F-11).
+# Raciocínio · "Primeiros passos" (§9.5; p adendo §4.1 e §4.2). Trilha de Dificuldade 1 para 8 a 12 anos, com Pitágoras
+# como Guia (RN-120). Conteúdo de PARTIDA em DRAFT (E-26): sem assinatura, o build de produção não publica nada daqui.
+# Só entra em sessão com criança depois de FJ-01 assinada e do portão de J14 (RN-146).
+#
+# Regras que este arquivo segue sem que o content:check ainda as confira (J7, J8, J11 a fazer):
+# - RN-128 ⊇: todo Template dos Dias serve child_6_9 e child_10_12 (conferido pela regra de J11b).
+# - RN-136: Dificuldade 1 usa só Nm a N1; todos os slots são N1.
+# - RN-129: o Dia de Trilha com Faixa de menor tem Convite, não Missão. O schema ainda exige `mission` e não aceita
+#   `invitation`; por isso cada Dia aponta para um arquivo de content/missions/ que é um Convite disfarçado (sem custo,
+#   sem sair de casa, sem contato obrigatório) e traz o mesmo texto num bloco `invitation:` comentado. Quando o schema
+#   aceitar `invitation` (J11, depois de FJ-01), apague a Missão e descomente o bloco.
+# - RN-120 e I42: as falas de Pitágoras ficam comentadas em cada Dia, no formato `guide_lines` de RN-120, porque o
+#   schema ainda não tem o campo nem content/guides/ (J7). Camadas usadas: `imagined` (rótulo "fala imaginada",
+#   permitido a Pitágoras só no teste familiar), `biographical` (com fact_ref) e `source` (com reference).
+#   Nenhuma numerologia, nenhum "tudo é número", nenhum número sagrado ou pessoal (RN-121, p §7.2, D2-G2).
+#
+# Ficha do Guia, para content/guides/pitagoras.yaml quando J7 existir (RN-120). Rascunho, [V] Revisor `history`:
+#   code: pitagoras
+#   name: "Pitágoras"
+#   period: "Grécia antiga, século VI a.C."
+#   existed: true
+#   imagined_allowed: true   # só no teste familiar (RN-120)
+#   intro: "Pitágoras viveu de verdade, há uns 2.500 anos, na Grécia antiga. Ele não deixou nada escrito: quase tudo
+#     o que se conta dele veio de gente que viveu séculos depois, e muita coisa é lenda. Este desenho é nosso.
+#     Inventamos o rosto e a voz dele para mostrar ideias que os antigos ligavam ao seu nome."
+#   fact_ref usados nas Trilhas de Raciocínio (fontes a conferir pelo Revisor `history` antes do público):
+#     pitagoras.vida            Samos e Crotona, século VI a.C. (tradição antiga; Diógenes Laércio, Vidas, livro VIII) [V datas]
+#     pitagoras.sem_escritos    não deixou escritos; biografias de Porfírio, Jâmblico e Diógenes Laércio, séculos depois [V]
+#     pitagoricos.figurados     números figurados com pedrinhas atribuídos aos pitagóricos (Aristóteles, Física III.4,
+#                               203a10-15; Nicômaco de Gerasa, Introdução à Aritmética II.8-12) [V]
+#     latim.calculus            "calculus", em latim, é pedrinha; dela vem "cálculo" [V dicionário etimológico]
+#     babilonia.tabuas          tábuas de multiplicar e Plimpton 322, Babilônia, por volta de 1800 a.C. [V]
+#     numeracao.posicional      gregos escreviam números com letras ou sinais, sem valor de posição; o sistema com zero veio
+#                               da Índia e chegou à Europa com Leonardo de Pisa (Liber Abaci, 1202) [V]
+code: raciocinio-pedrinhas
+title: "Raciocínio"
+subject: raciocinio # MJ-14: o mesmo subject das duas Trilhas de Raciocínio. content/subjects.yaml chega em J9.
+audience: [child_6_9, child_10_12]
+difficulty: 1 # Rótulo na interface: "Raciocínio · Primeiros passos" (§9.5).
+symbol: triangle-dots # Triângulo de três pontos (c §3.6). O Mapa ainda não desenha este símbolo (J12): mostra a marca simples.
+color: "#2f45a3" # Cor de partida (§9.5); a final depende de FJ-20 e de RN-138.
+guide: pitagoras
+day_count: 6
+segments:
+  - { id: trecho-das-pedrinhas, title: "Trecho das pedrinhas", days: [1, 6], boss_day: 6, treasure: tres-jeitos-de-conferir }

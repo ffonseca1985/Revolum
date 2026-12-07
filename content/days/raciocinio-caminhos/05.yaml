@@ -1,0 +1,76 @@
+# Licença: TBD (F-11).
+# Raciocínio · Caminhando, Dia 5 (§9.5; p adendo §4.3): "Partes de um todo". DRAFT (E-26), sem assinatura.
+# Slots: porcentagem_ancora ×1 + preco_por_unidade ×1 (N2) + raciocinio_inverso ×1 (N1). Três Competências, um Item cada.
+# porcentagem_ancora só usa 10% (dentro do teto de child_10_12, RN-143). topics: dinheiro, nunca golpe.
+#
+# guide_lines (RN-120; comentadas até J7):
+#   - guide: pitagoras
+#     speech_kind: source
+#     reference: "Aristóteles, Metafísica, livro I, capítulo 5 (985b31-986a2)"
+#     text: "Aristóteles escreveu que os chamados pitagóricos viam nas notas da música razões entre números."
+#   - guide: pitagoras
+#     speech_kind: imagined
+#     text: "Parte de um todo é razão. Metade, um décimo, um quilo dentro de cinco: é sempre comparar pedaços."
+#
+# invitation (RN-129; até lá, content/missions/d05.caminhos_quilo.yaml):
+#   text: "Na despensa ou num folheto, ache dois tamanhos do mesmo produto e calcule quanto sai 1 quilo, ou 1 litro, de cada."
+#   costs_money: false
+#   leaves_home: false
+id: caminhos-d05
+path: raciocinio-caminhos
+day_number: 5
+kind: lesson
+status: draft
+title: "Partes de um todo"
+regime: techne
+axes: [M]
+confessional: false
+tradition: evolum
+layer: metodo
+references: []
+review_domains: [math_education, plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+promise_disclaimer: false
+topics: [dinheiro]
+purpose: "Dividir o todo em partes iguais é o que permite comparar pacotes, calcular desconto e saber quanto havia antes."
+microlesson:
+  screens:
+    - id: caminhos-d05-s1
+      text: "Desafio: arroz de 5 kg por R$ 30 ou arroz de 1 kg por R$ 5,50. Qual sai mais barato por quilo? Escolha antes de passar."
+    - id: caminhos-d05-s2
+      text: "R$ 30 dividido por 5 dá R$ 6 o quilo. O pacote pequeno, a R$ 5,50, sai mais barato. Pacote grande nem sempre compensa."
+    - id: caminhos-d05-s3
+      text: "10% é a décima parte: divida por 10. 10% de R$ 80 é R$ 8. Com 10% de desconto, você paga R$ 80 − R$ 8 = R$ 72."
+    - id: caminhos-d05-s4
+      text: "E de trás para a frente: alguém gastou R$ 25 e ficou com R$ 40. Antes tinha as duas partes juntas: R$ 65."
+  short_screens:
+    - id: caminhos-d05-c1
+      text: "Preço por quilo: divida o preço pelo peso e compare."
+    - id: caminhos-d05-c2
+      text: "10% é dividir por 10. Com 10% de desconto, tire esse pedaço do preço."
+items:
+  - slot: 1
+    source: template
+    activity_kind: knowledge
+    item_type: choice
+    competency: preco.por_unidade
+    template: { code: preco_por_unidade, version: 1 }
+  - slot: 2
+    source: template
+    activity_kind: knowledge
+    item_type: numeric
+    competency: porcentagem.ancora
+    template: { code: porcentagem_ancora, version: 1 }
+  - slot: 3
+    source: template
+    activity_kind: knowledge
+    item_type: numeric
+    competency: raciocinio.inverso
+    template: { code: raciocinio_inverso, version: 1 }
+short_slots: [1, 2]
+mission: d05.caminhos_quilo
+discovery:
+  id: caminhos-corda
+  caption: "Uma corda esticada sobre uma tábua, com uma marca no meio. Prenda a corda na marca e toque: a nota sobe uma oitava. Metade da corda, som mais agudo."

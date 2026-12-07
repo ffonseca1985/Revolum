@@ -1,0 +1,114 @@
+# Licença: TBD (F-11).
+# Raciocínio · Primeiros passos, Dia 6: Guardião-enigma do Trecho (§9.5; p adendo §4.2; RN-115). Moldura "A horta que
+# não fecha a conta" (era "O jardim…"; MJ-13, RN-141). DRAFT (E-26), sem assinatura.
+# Enigma, nunca golpe (FJ-22): um caderno com contas para conferir, sem vilão, sem pessoa culpada (I39). Sem vidas,
+# tempo, derrota nem bônus; pode ser pulado e repetido; o Tesouro é guardado por concluir, mesmo só com "Não sei" (I40).
+# Só Competências já vistas no Trecho, num cenário novo (p §8): estimativa, figuras, repartir, voltar pelo caminho.
+# Sem slot pre/post (RF-34), então não há Aquecimento: a moldura começa no slot 1 (RN-145).
+# A moldura anuncia exatamente as quatro contas que os Itens pedem (m §3.2: o Guardião desmonta o que anuncia).
+#
+# guide_lines (RN-120; comentadas até J7):
+#   - guide: pitagoras
+#     speech_kind: imagined
+#     text: "Até quem sabe muito erra conta. O jeito é conferir, uma de cada vez."
+#   - guide: pitagoras
+#     speech_kind: biographical
+#     fact_ref: pitagoras.sem_escritos
+#     text: "Pitágoras não deixou nada escrito. O que se conta dele veio de gente que viveu séculos depois, e parte é lenda. Por isso quem estuda história confere as fontes, como você confere uma conta."
+#
+# invitation (RN-129; também a ação fora da tela do Tesouro, RN-116; até lá, content/missions/d06.pedrinhas_conferir.yaml):
+#   text: "Ache 3 números em casa (no calendário, numa embalagem, num livro). Some de cabeça, arredondando, e depois confira no papel."
+#   costs_money: false
+#   leaves_home: false
+id: pedrinhas-d06
+path: raciocinio-pedrinhas
+day_number: 6
+kind: lesson
+status: draft
+title: "Conferir a conta"
+regime: techne
+axes: [M]
+confessional: false
+tradition: evolum
+layer: metodo
+references: []
+review_domains: [math_education, plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+promise_disclaimer: false
+topics: [dinheiro]
+purpose: "Conferir uma conta antes de acreditar nela é o que separa um palpite de uma resposta."
+microlesson:
+  screens:
+    - id: pedrinhas-d06-s1
+      text: "Antes de entrar na horta, lembre do que você já sabe: arredondar, contar figuras, repartir e voltar pelo caminho."
+    - id: pedrinhas-d06-s2
+      text: "Para conferir uma soma, arredonde. 29 + 42 fica perto de 30 + 40, que é 70. Uma resposta perto de 70 faz sentido."
+  short_screens:
+    - id: pedrinhas-d06-c1
+      text: "Para conferir uma soma, arredonde: 29 + 42 fica perto de 30 + 40 = 70."
+    - id: pedrinhas-d06-c2
+      text: "Você já sabe contar figuras, repartir e voltar pelo caminho. É só usar."
+items:
+  - slot: 1
+    source: template
+    activity_kind: knowledge
+    item_type: choice
+    competency: estimativa.ordem_de_grandeza
+    template: { code: estimativa_inteiros, version: 1 }
+  - slot: 2
+    source: template
+    activity_kind: knowledge
+    item_type: numeric
+    competency: padrao.numeros_figurados
+    template: { code: numeros_figurados, version: 1 }
+  - slot: 3
+    source: template
+    activity_kind: knowledge
+    item_type: choice
+    competency: divisao.repartir
+    template: { code: repartir_igual, version: 1 }
+  - slot: 4
+    source: template
+    activity_kind: knowledge
+    item_type: numeric
+    competency: raciocinio.inverso
+    template: { code: raciocinio_inverso, version: 1 }
+# Versão curta (§9.5): sem Aquecimento, 2 Itens da moldura.
+short_slots: [1, 3]
+mission: d06.pedrinhas_conferir
+boss_frame:
+  title: "A horta que não fecha a conta"
+  screens:
+    - id: pedrinhas-d06-g1
+      text: "No galpão da horta há um caderno de contas. Alguém anotou uma soma, um canteiro de pedrinhas, uma partilha e um dinheiro gasto na feira."
+    - id: pedrinhas-d06-g2
+      text: "Este é o Guardião do trecho: um caderno com contas para conferir. Umas estão certas, outras não. Errar conta acontece com todo mundo."
+    - id: pedrinhas-d06-g3
+      text: "Confira uma conta de cada vez, com calma. No fim, você guarda a página \"Três jeitos de conferir\"."
+  starts_at_slot: 1
+  hints:
+    - slot: 1
+      steps:
+        - "Arredonde cada número para a dezena mais perto."
+        - "Some os números redondos e veja se a conta anotada fica perto disso."
+        - { template_explanation: true }
+    - slot: 2
+      steps:
+        - "Leia a regra: o que cada figura ganha a mais?"
+        - "Em quadrado, faça lado vezes lado. Em triângulo, some as fileiras: 1 + 2 + 3 + …"
+        - { template_explanation: true }
+    - slot: 3
+      steps:
+        - "Dê uma para cada, de novo e de novo, até não dar mais uma volta."
+        - "Multiplique o que cada uma ganhou pelo número de pessoas. O que faltar para o total é a sobra."
+        - { template_explanation: true }
+    - slot: 4
+      steps:
+        - "Comece pelo fim: quanto sobrou?"
+        - "O dinheiro de antes virou duas partes: o que foi gasto e o que sobrou. Junte as duas."
+        - { template_explanation: true }
+discovery:
+  id: pedrinhas-conta-refeita
+  caption: "Na última folha do caderno, uma conta riscada e, ao lado, a mesma conta refeita. Quem confere não apaga o erro: escreve o certo junto."

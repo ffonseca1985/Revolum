@@ -1,0 +1,72 @@
+# Licença: TBD (F-11).
+# Raciocínio · Caminhando, Dia 2 (§9.5; p adendo §4.3): "Arredondar e devolver". DRAFT (E-26), sem assinatura.
+# Slots: adicao_compensacao ×2 (nova) + troco_completar ×1 (retomada). N1 e N0.
+# A Descoberta é a do tipo que m pediu (m §2.5): por que os caixas antigos contavam o troco para cima.
+#
+# guide_lines (RN-120; comentadas até J7):
+#   - guide: pitagoras
+#     speech_kind: imagined
+#     text: "Arredondar não é chutar. É fazer a conta fácil primeiro e acertar a diferença depois."
+#
+# invitation (RN-129; até lá, content/missions/d02.caminhos_arredondar.yaml):
+#   text: "Em embalagens ou etiquetas da casa, some dois valores de cabeça: arredonde, some e devolva a diferença. Confira no papel."
+#   costs_money: false
+#   leaves_home: false
+id: caminhos-d02
+path: raciocinio-caminhos
+day_number: 2
+kind: lesson
+status: draft
+title: "Arredondar e devolver"
+regime: techne
+axes: [M]
+confessional: false
+tradition: evolum
+layer: metodo
+references: []
+review_domains: [math_education, plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+promise_disclaimer: false
+topics: [dinheiro]
+purpose: "Somar arredondando é mais rápido e erra menos do que somar algarismo por algarismo de cabeça."
+microlesson:
+  screens:
+    - id: caminhos-d02-s1
+      text: "Desafio: 199 + 199, sem papel. Somar algarismo por algarismo dá trabalho. Tem um jeito de fazer quase sem conta."
+    - id: caminhos-d02-s2
+      text: "199 é quase 200. 200 + 200 = 400. Você pôs 1 a mais em cada um, 2 no total. Devolva os 2: 398."
+    - id: caminhos-d02-s3
+      text: "Serve para qualquer número perto de uma dezena. 48 + 29: arredonde 29 para 30. 48 + 30 = 78. Você somou 1 a mais, então tire 1: 77."
+    - id: caminhos-d02-s4
+      text: "Troco é a mesma ideia ao contrário: suba até um valor redondo e depois até a nota. De R$ 7,50 até R$ 10: 50 centavos e mais R$ 2. Troco: R$ 2,50."
+  short_screens:
+    - id: caminhos-d02-c1
+      text: "48 + 29: some 30, que dá 78, e devolva o 1 a mais. Dá 77."
+    - id: caminhos-d02-c2
+      text: "Troco: suba até um valor redondo, depois até a nota."
+items:
+  - slot: 1
+    source: template
+    activity_kind: knowledge
+    item_type: numeric
+    competency: soma.compensacao
+    template: { code: adicao_compensacao, version: 1 }
+  - slot: 2
+    source: template
+    activity_kind: knowledge
+    item_type: numeric
+    competency: soma.compensacao
+    template: { code: adicao_compensacao, version: 1 }
+  - slot: 3
+    source: template
+    activity_kind: knowledge
+    item_type: numeric
+    competency: troco.completar
+    template: { code: troco_completar, version: 1 }
+short_slots: [1, 3]
+mission: d02.caminhos_arredondar
+discovery:
+  id: caminhos-troco-para-cima
+  caption: "Um caixa antigo põe o troco na mão do cliente, contando para cima até o valor da nota. Assim a conta é só de somar, e o cliente vê o dinheiro fechar."

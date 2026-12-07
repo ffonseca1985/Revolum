@@ -1,0 +1,24 @@
+# Licença: TBD (F-11).
+# CONVITE do Dia 1 de raciocinio-caminhos (RN-129: a Trilha tem Faixas de menor, então não tem Missão nem Raiz),
+# guardado como Missão só porque o schema ainda exige `mission` e não aceita `invitation` (J11, depois de FJ-01).
+# Tudo falso: sem custo, sem sair de casa, sem contato. Some quando o Dia passar a ter `invitation:`.
+code: d01.caminhos_algarismos
+day_number: 1
+status: draft
+review_domains: [plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+topics: []
+main:
+  text: "Com os algarismos da data de hoje, escreva o maior e o menor número possível. Diga quanto vale cada algarismo em cada um."
+  costs_money: false
+  leaves_home: false
+  requires_contact: false
+variants:
+  no_cost:
+    text: "Escolha 4 algarismos quaisquer. Escreva o maior e o menor número possível e diga quanto vale cada algarismo."
+    costs_money: false
+    leaves_home: false
+    requires_contact: false
+religious_component: none

@@ -1,0 +1,23 @@
+# Licença: TBD (F-11).
+# CONVITE do Dia 5 de raciocinio-caminhos (RN-129), guardado como Missão até o schema aceitar `invitation` (J11).
+# Leia o cabeçalho de content/missions/d01.caminhos_algarismos.yaml.
+code: d05.caminhos_quilo
+day_number: 5
+status: draft
+review_domains: [plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+topics: [dinheiro]
+main:
+  text: "Na despensa ou num folheto, ache dois tamanhos do mesmo produto e calcule quanto sai 1 quilo, ou 1 litro, de cada."
+  costs_money: false
+  leaves_home: false
+  requires_contact: false
+variants:
+  no_cost:
+    text: "Sem embalagem à mão? Compare de cabeça: 2 kg por R$ 9 ou 1 kg por R$ 4,80. Qual sai mais barato por quilo?"
+    costs_money: false
+    leaves_home: false
+    requires_contact: false
+religious_component: none

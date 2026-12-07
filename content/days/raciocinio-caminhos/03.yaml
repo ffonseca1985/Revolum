@@ -1,0 +1,74 @@
+# Licença: TBD (F-11).
+# Raciocínio · Caminhando, Dia 3 (§9.5; p adendo §4.3): "Quebrar para multiplicar". DRAFT (E-26), sem assinatura.
+# Slots: mult_decomposicao_inteiros ×2 (nova) + adicao_compensacao ×1 (retomada). Todos N1.
+# Substituto sem Template novo (p adendo §4.3): mult_decomposicao@2 no lugar de mult_decomposicao_inteiros.
+#
+# guide_lines (RN-120; comentadas até J7):
+#   - guide: pitagoras
+#     speech_kind: biographical
+#     fact_ref: babilonia.tabuas
+#     text: "Mais de mil anos antes de Pitágoras, na Babilônia, já havia tábuas de barro com tabelas de multiplicar. Conta grande não começou na Grécia."
+#
+# invitation (RN-129; até lá, content/missions/d03.caminhos_quebrar.yaml):
+#   text: "Faça de cabeça 8 × 19, 6 × 29 e 9 × 49: use o número redondo e tire a diferença. Confira no papel."
+#   costs_money: false
+#   leaves_home: false
+id: caminhos-d03
+path: raciocinio-caminhos
+day_number: 3
+kind: lesson
+status: draft
+title: "Quebrar para multiplicar"
+regime: techne
+axes: [M]
+confessional: false
+tradition: evolum
+layer: metodo
+references: []
+review_domains: [math_education, plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+promise_disclaimer: false
+topics: []
+purpose: "Quebrar um número para multiplicar transforma uma conta difícil em duas fáceis."
+microlesson:
+  screens:
+    - id: caminhos-d03-s1
+      text: "Desafio: 7 × 99. Parece pesado. Antes de passar, pense em 7 × 100."
+    - id: caminhos-d03-s2
+      text: "7 × 100 = 700. Mas 99 é 100 menos 1, então você contou 1 a mais em cada um dos 7. Tire 7: 693."
+    - id: caminhos-d03-s3
+      text: "O erro mais comum é tirar só 1. O 1 a mais aparece em cada parte. Com 6 caixas de 49: 6 × 50 = 300, e tire 6. Dá 294."
+      alt_text: "Seis caixas de 50, cada uma com um espaço vazio. 300 menos os 6 espaços vazios: 294."
+    - id: caminhos-d03-s4
+      text: "Somar também quebra: 56 + 39 é 56 + 40 = 96, menos 1. Dá 95."
+  short_screens:
+    - id: caminhos-d03-c1
+      text: "6 × 49: faça 6 × 50 = 300 e tire 1 de cada um dos 6. Dá 294."
+    - id: caminhos-d03-c2
+      text: "Tire a diferença de cada parte, não só uma vez."
+items:
+  - slot: 1
+    source: template
+    activity_kind: knowledge
+    item_type: numeric
+    competency: multiplicacao.decomposicao
+    template: { code: mult_decomposicao_inteiros, version: 1 }
+  - slot: 2
+    source: template
+    activity_kind: knowledge
+    item_type: numeric
+    competency: multiplicacao.decomposicao
+    template: { code: mult_decomposicao_inteiros, version: 1 }
+  - slot: 3
+    source: template
+    activity_kind: knowledge
+    item_type: numeric
+    competency: soma.compensacao
+    template: { code: adicao_compensacao, version: 1 }
+short_slots: [1, 2]
+mission: d03.caminhos_quebrar
+discovery:
+  id: caminhos-tabua-de-barro
+  caption: "Uma tábua de barro da Babilônia, de uns 3.800 anos atrás, com uma tabela de multiplicar. Gente já fazia conta grande muito antes de Pitágoras."
