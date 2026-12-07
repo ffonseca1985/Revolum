@@ -30,10 +30,17 @@ export interface MapLabels {
   readonly discoveries: Readonly<Record<string, string>>;
 }
 
+/**
+ * RF-09 CA2: a Day not published yet is "Em breve". It is not locked: it does not exist yet, and its page answers
+ * with "Em breve" too. A Day already done or started keeps its state, even without its pack on this device (I38).
+ */
+export const isComingSoon = (stop: MapStop, day: MapDayLabel | undefined) => day === undefined && stop.state === "new";
+
 /** RF-42 CA2: state always in words, never only by color. */
 export function stopStateText(stop: MapStop, day: MapDayLabel | undefined): string {
   if (stop.state === "done") return "feita";
   if (stop.state === "in_progress") return "em andamento";
+  if (isComingSoon(stop, day)) return "em breve";
   return day?.warning ? "pode fazer quando quiser" : "nova";
 }
 

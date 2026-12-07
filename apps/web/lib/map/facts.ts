@@ -8,16 +8,10 @@ import type { MapLabels, MapPathLabel } from "../screens/map/labels";
  * stored (I38): the Mapa is always derived from the same facts the Árvore reads.
  */
 
-/**
- * The Discovery the content half of J6 adds to the pack (RN-117), same shape as `LessonPack.discovery` there. Read
- * defensively: a pack built before it has none. Typed here, not in @evolum/content, until that half is integrated.
- */
-type DayPack = LessonPack & { readonly discovery?: { readonly id: string; readonly caption: string; readonly art: string | null } | null };
-
 export interface MapDayPack {
   readonly path: string;
   readonly dayNumber: number;
-  readonly pack: DayPack | null;
+  readonly pack: LessonPack | null;
 }
 
 /** A Day done on the device: a lesson done by RN-02 (`progress_cache.lessons`) or a Day of pause by RN-27 (`days_done`). */
@@ -43,7 +37,8 @@ export const ADULT_VIEWER: MapViewer = { band: "adult", garden: true };
 
 const key = (path: string, day: number) => `${path}:${day}`;
 
-const discoveryId = (pack: DayPack | null): string | null => (typeof pack?.discovery?.id === "string" ? pack.discovery.id : null);
+/** RN-117: a pack built before J6, or a Day with no Discovery, has none. */
+const discoveryId = (pack: LessonPack | null): string | null => pack?.discovery?.id ?? null;
 
 /** `MapCatalog` from the manifest v2, in its order (the catalog order of RF-42 CA6), with the Discoveries of the packs. */
 export function mapCatalog(manifest: PackManifest | null, packs: readonly MapDayPack[]): MapCatalog {
@@ -90,7 +85,7 @@ export function mapLabels(manifest: PackManifest | null, packs: readonly MapDayP
     packs.flatMap(({ pack }) => {
       const id = discoveryId(pack);
       const caption = pack?.discovery?.caption;
-      return id && typeof caption === "string" ? [[id, caption]] : [];
+      return id && caption ? [[id, caption]] : [];
     }),
   );
   return { paths, treasures: treasureNames, discoveries };
