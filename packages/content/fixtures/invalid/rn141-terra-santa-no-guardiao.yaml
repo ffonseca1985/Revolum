@@ -1,0 +1,14 @@
+# Fixture de teste (revisão m, P2-2). JSON é YAML válido.
+{
+  "rule": "RN-141",
+  "description": "título do Guardião com \"Terra Santa\"",
+  "message": "Guardião: \"Terra Santa\"",
+  "patches": [
+    {
+      "file": "content/days/renovar-a-mente/08.yaml",
+      "set": {
+        "boss_frame.title": "A promoção da Terra Santa"
+      }
+    }
+  ]
+}

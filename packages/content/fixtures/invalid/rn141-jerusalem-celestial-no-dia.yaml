@@ -1,0 +1,14 @@
+# Fixture de teste (revisão m, P2-2). JSON é YAML válido.
+{
+  "rule": "RN-141",
+  "description": "título de Dia com \"Jerusalém celestial\"",
+  "message": "Dia: \"Jerusalém celestial\"",
+  "patches": [
+    {
+      "file": "content/days/renovar-a-mente/01.yaml",
+      "set": {
+        "title": "A Jerusalém celestial das contas"
+      }
+    }
+  ]
+}

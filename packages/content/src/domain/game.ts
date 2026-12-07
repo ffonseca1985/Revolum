@@ -205,9 +205,23 @@ export function bossLossFieldIssues(files: readonly ParsedFile[]): Issue[] {
 /**
  * RN-141: words no Região (Trilha title), Trecho, Guardião (boss_frame.title) or Day title may contain. Places of final
  * destination and "jardim" (MJ-13). "Terra Prometida", "Canaã" and "Sião" are read as biblical places of final
- * destination [D2].
+ * destination [D2]; "Reino de Deus", "Jerusalém celestial" and "Terra Santa" too (content review m §4.2, P2-2) [D2].
  */
-const FORBIDDEN_TITLE_WORDS = ["céu", "céus", "paraíso", "Éden", "Nova Jerusalém", "Terra Prometida", "Canaã", "Sião", "jardim", "jardins"] as const;
+const FORBIDDEN_TITLE_WORDS = [
+  "céu",
+  "céus",
+  "paraíso",
+  "Éden",
+  "Nova Jerusalém",
+  "Terra Prometida",
+  "Canaã",
+  "Sião",
+  "Reino de Deus",
+  "Jerusalém celestial",
+  "Terra Santa",
+  "jardim",
+  "jardins",
+] as const;
 
 /** The Sefirá names of RN-94, read from the `restricted_names` entry of content/lint/terms.yaml (one list, one place). */
 function sefiraNames(model: ContentModel): string[] {

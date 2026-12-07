@@ -1,0 +1,14 @@
+# Fixture de teste (revisão m, P2-1). JSON é YAML válido.
+{
+  "rule": "RN-58a",
+  "description": "\"segredo\" numa Microlição sem exceção (a lista de segredo vale em todo conteúdo)",
+  "message": "segredo",
+  "patches": [
+    {
+      "file": "content/days/renovar-a-mente/01.yaml",
+      "set": {
+        "microlesson.screens.3.text": "Quem pede segredo sobre um Pix quer que você não confira."
+      }
+    }
+  ]
+}

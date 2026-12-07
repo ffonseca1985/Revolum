@@ -1,0 +1,30 @@
+# Fixture de teste (revisão m, P2-1). JSON é YAML válido.
+{
+  "rule": "RN-58a",
+  "description": "\"segredo\" na Descoberta: a exceção vale só em Microlição e Itens",
+  "message": "segredo",
+  "patches": [
+    {
+      "file": "content/days/renovar-a-mente/01.yaml",
+      "set": {
+        "discovery.caption": "Uma caixa com um segredo."
+      }
+    },
+    {
+      "file": "content/lint/terms.yaml",
+      "set": {
+        "terms.20.exceptions": [
+          {
+            "path": "content/days/renovar-a-mente/01.yaml",
+            "fields": [
+              "microlesson.**",
+              "items.**"
+            ],
+            "adult_only": true,
+            "reason": "teste"
+          }
+        ]
+      }
+    }
+  ]
+}

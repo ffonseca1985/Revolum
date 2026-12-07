@@ -485,6 +485,10 @@ const termException = z.strictObject({
   block_hash: z.string().regex(/^[0-9a-f]{64}$/).optional(),
   reason: text,
   signature: z.strictObject({ domain: z.enum(REVIEW_DOMAINS), reviewer: text, reviewed_at: isoDate }).optional(),
+  /** The exception covers only these fields of the file (dotted globs, e.g. `microlesson.**`). */
+  fields: z.array(text).min(1).optional(),
+  /** The exception covers only Days of a Trilha whose audience is exactly [adult]; pointing at any other Day fails. */
+  adult_only: z.boolean().optional(),
 });
 
 /** content/lint/terms.yaml (RN-58a). */
@@ -505,6 +509,11 @@ export const termsSchema = z.strictObject({
       range: z.tuple([z.string().regex(/^[0-9A-F]{4}$/), z.string().regex(/^[0-9A-F]{4}$/)]).optional(),
       /** Only these paths are scanned (glob with **). */
       paths: z.array(text).optional(),
+      /**
+       * Content only: when present, the term is checked only in these fields of these files (file glob + dotted field
+       * globs), e.g. the game fields (title, boss_frame, discovery, Tesouro). Interface text is always checked.
+       */
+      content_fields: z.array(z.strictObject({ path: text, fields: z.array(text).min(1) })).min(1).optional(),
       /** These paths are allowed to use the term (restricted_names, RN-94). */
       allowed_paths: z.array(text).optional(),
       /** Content may use the term only in blocks that declare the `jewish` domain (RN-87). */
