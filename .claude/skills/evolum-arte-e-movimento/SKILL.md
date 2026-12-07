@@ -23,7 +23,7 @@ _Pendente [F]._ Até a escolha, não invista em arte final: protótipo funcional
 
 ## Inegociáveis (bloqueiam PR)
 
-1. **Sem bibliotecas de animação ou de jogo.** Proibidas: Motion (`motion`, `framer-motion`), GSAP, Phaser, Pixi, Three, Lottie, Rive, anime.js e afins. Use CSS (transitions, keyframes, `steps()`), SVG, Canvas 2D, Web Animations API e View Transitions API. Se algo parecer exigir biblioteca, abra ADR antes.
+1. **Sem bibliotecas de animação ou de jogo.** Proibidas: Motion (`motion`, `framer-motion`), GSAP, Phaser, Pixi, Three, Lottie, Rive, anime.js e afins. Use CSS (transitions, keyframes, `steps()`), SVG, Canvas 2D, Web Animations API. Não use a View Transitions API: ela congela a página durante a troca, inclusive "Preciso de ajuda agora" (IJ-11). Se algo parecer exigir biblioteca, abra ADR antes.
 2. **Nada pisca mais de 3 vezes por segundo** (WCAG 2.3.1). Nada de flash de tela inteira, nem alternância rápida de vermelho saturado.
    As telas de ajuda, crise e "Sair agora" não têm animação nenhuma.
 3. **Modo calmo e `prefers-reduced-motion` param tudo** sem perder função nem informação: o estado final aparece direto. O Modo calmo (I28) vem de `prefs.calm_mode` do Perfil; o sistema operacional vem da media query. Os dois têm o mesmo efeito.
@@ -61,7 +61,7 @@ Quando uma Parada é feita nesta sessão, a luz corre uma vez pelo caminho da Á
 
 ### Transição de tela com profundidade
 
-View Transitions API quando houver; senão, a tela nova entra com `translateZ`/`scale` e `opacity` (como aproximar a câmera de uma camada do mapa) por 250 a 400 ms. Nunca atrasa a ação: o conteúdo novo já está pronto e responde ao toque.
+A tela nova entra com `translateZ`/`scale` e `opacity` (como aproximar a câmera de uma camada do mapa) por 250 a 400 ms. Nunca atrasa a ação: o conteúdo novo já está pronto e responde ao toque.
 
 ### Luz e brilho
 
