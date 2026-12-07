@@ -114,5 +114,7 @@ describe("Trilhas on the device (J3)", () => {
     };
     expect(manifestPackHashes(manifest)).toEqual(["a", "b", "c"]);
     expect(manifestPackHashes({ format: 1, path: "renovar-a-mente", days: { "1": "z" } })).toEqual(["z"]);
+    // J7: the Guia packs too, so the balloon and "Quem é este guia?" open offline.
+    expect(manifestPackHashes({ ...manifest, guides: { pitagoras: "g", socrates: "a" } })).toEqual(["a", "b", "c", "g"]);
   });
 });

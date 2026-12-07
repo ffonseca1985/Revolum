@@ -1,0 +1,124 @@
+/*
+ * Guia balloon and "Quem é este guia?" in the A2 look (FJ-20, RNF-18): solid paper, a border of light in the Trilha's
+ * color, one float-in when it appears; nothing loops. Modo calmo and prefers-reduced-motion stop it (tokens.css).
+ * Text always sits on a solid surface (RNF-18 item 8).
+ */
+.guide-balloon,
+.guide-intro {
+  --g-glow: var(--color-neon, #6fe3ff);
+  --g-accent: var(--color-path-reason, #2f45a3);
+}
+
+[data-path^="raciocinio"] :is(.guide-balloon, .guide-intro) {
+  --g-glow: var(--color-path-reason-glow, #9fb2ff);
+  --g-accent: var(--color-path-reason, #2f45a3);
+}
+
+[data-path="perguntar"] :is(.guide-balloon, .guide-intro) {
+  --g-glow: var(--color-path-ask-glow, #d2aef0);
+  --g-accent: var(--color-path-ask, #6b3e91);
+}
+
+[data-path="renovar-a-mente"] :is(.guide-balloon, .guide-intro) {
+  --g-glow: var(--color-path-mind-glow, #86d1a8);
+  --g-accent: var(--color-path-mind, #1f5f3f);
+}
+
+.guide-mark {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 999px;
+  background: var(--color-night, #101a33);
+  color: #fff;
+  font-size: 1.25rem;
+  font-weight: 700;
+  box-shadow:
+    0 0 0 2px #fff,
+    0 0 0 4px var(--g-glow);
+}
+
+.guide-balloon {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin: 0;
+  animation: guide-float-in var(--ev-dur-slow, 420ms) var(--ev-ease, ease-out) both;
+}
+
+.guide-balloon__who {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--g-accent);
+}
+
+.guide-balloon__seal {
+  border: 1px solid var(--color-sun, #ffb547);
+  border-radius: 999px;
+  background: var(--color-sun-soft, #fff1d6);
+  padding: 0.125rem 0.625rem;
+  color: var(--color-attention, #7a4a00);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.guide-balloon__body {
+  border: 2px solid var(--g-glow);
+  border-radius: 0.4rem 1.25rem 1.25rem;
+  background: var(--color-surface, #fff);
+  padding: 1rem;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--g-glow) 18%, transparent);
+}
+
+.guide-balloon__ref {
+  margin-top: 0.5rem;
+  border-top: 1px solid var(--color-mist, #e6edfa);
+  padding-top: 0.5rem;
+  color: var(--color-muted, #4a5570);
+  font-size: 1rem;
+}
+
+.guide-intro {
+  border-radius: 1.25rem;
+  background: var(--color-surface, #fff);
+  box-shadow:
+    0 1px 0 rgb(20 32 58 / 5%),
+    0 6px 0 -2px #dde5f4;
+}
+
+.guide-intro__toggle {
+  display: flex;
+  width: 100%;
+  min-height: 3rem;
+  align-items: center;
+  gap: 0.75rem;
+  border-radius: 1.25rem;
+  padding: 0.75rem 1rem;
+  color: var(--g-accent);
+  font-size: 1.125rem;
+  font-weight: 600;
+  text-align: left;
+}
+
+.guide-intro__panel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  border-top: 2px solid var(--g-glow);
+  padding: 0.75rem 1rem 1rem;
+}
+
+@keyframes guide-float-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

@@ -7,6 +7,7 @@ import { useMemo, useState } from "react";
 import { completeLesson, startLessonAttempt, type LessonOutcome } from "../../local/attempts";
 import { writeResume, type FirstAnswer, type LessonResume } from "../../local/profile-db";
 import { Listen } from "../../speech/listen";
+import { DayGuideLines } from "../guide/lazy-guide-lines";
 import { DiscernmentView } from "./discernment-view";
 import { ItemView } from "./item-view";
 import { GlowCard, LessonPhases, Voice } from "./lesson-chrome";
@@ -51,6 +52,7 @@ export function LessonPlayer({ profileId, pack, contentHash, resume: saved, onCo
   if (!resume) {
     return (
       <div className="flex flex-col gap-5">
+        <DayGuideLines pack={pack} />
         <section className="flex flex-col gap-3">
           <h2 className="text-xl font-semibold">Para que serve isso na sua vida</h2>
           {narrated ? (
