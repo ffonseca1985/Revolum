@@ -1,0 +1,31 @@
+# Licença: TBD (F-11).
+# CONVITE do Dia 1 de antes-de-clicar (RN-129), guardado como Missão até o schema aceitar `invitation` (J11, depois de
+# FJ-01). O Dia tem o mesmo texto num bloco `invitation:` comentado; quando o schema aceitar, apague esta Missão.
+# Sem custo, sem sair de casa; contato com a família é permitido no Convite (RN-129), e a variante dispensa contato (I21).
+code: d01.antes_conferir_no_app
+day_number: 1
+status: draft
+review_domains: [finance, mental_health, plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+topics: [golpe]
+when: "Hoje ou amanhã, com alguém da casa"
+duration_minutes: 5
+main:
+  text: "Com um adulto da sua casa, abram pelo ícone oficial um jogo que você usa e vejam onde ficam as promoções de verdade."
+  costs_money: false
+  leaves_home: false
+  requires_contact: true
+variants:
+  no_cost:
+    text: "Abra pelo ícone oficial um jogo que você usa e ache onde ficam as promoções de verdade."
+    costs_money: false
+    leaves_home: false
+    requires_contact: false
+  solo:
+    text: "Abra pelo ícone oficial um jogo que você usa e ache onde ficam as promoções de verdade."
+    costs_money: false
+    leaves_home: false
+    requires_contact: false
+religious_component: none

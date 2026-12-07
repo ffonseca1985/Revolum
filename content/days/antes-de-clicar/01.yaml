@@ -1,0 +1,87 @@
+# Licença: TBD (F-11).
+# Antes de clicar, Dia 1 (13 a 17 anos). RASCUNHO sem assinatura (finance + mental_health + plain_language a pedir).
+# Golpe: link de skin ou item de jogo "de graça" que leva a uma página falsa de login e rouba a conta (h: dos golpes
+# mais citados por jovens e pais [H forte; V com SaferNet e relatórios de segurança de jogos]).
+# Sem nome de jogo nem de marca real: os endereços são inventados. Quem cai não é bobo (I24, I34; r).
+# Convite (RN-129) guardado em d01.antes_conferir_no_app até J11. O texto vai num bloco `invitation:` quando o schema
+# aceitar:
+#   invitation:
+#     text: "Com um adulto da sua casa, abram pelo ícone oficial um jogo que você usa e vejam onde ficam as promoções de verdade."
+#     costs_money: false
+#     leaves_home: false
+id: antes-d01
+path: antes-de-clicar
+day_number: 1
+kind: lesson
+status: draft
+title: "Grátis demais"
+regime: techne
+axes: [$, D]
+confessional: false
+tradition: evolum
+layer: aplicacao
+references: []
+review_domains: [finance, mental_health, plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+promise_disclaimer: false
+topics: [golpe]
+purpose: "Reconhecer o link falso de prêmio protege a sua conta do jogo e das redes."
+microlesson:
+  screens:
+    - id: antes-d01-s1
+      text: "Chega uma mensagem: \"Skin lendária de graça! Só hoje. Entre pelo link e faça login com a sua conta do jogo.\" Parece presente. É isca."
+    - id: antes-d01-s2
+      text: "Funciona assim: a página copia a do jogo. Você digita usuário e senha, e quem fez a página entra na sua conta. A skin nunca existiu."
+      alt_text: "Uma página falsa, igual à do jogo, pede usuário e senha. O que você digita vai para quem montou a página."
+    - id: antes-d01-s3
+      text: "Três sinais costumam vir juntos: coisa de graça que normalmente custa caro, pressa (\"só hoje\", \"últimas unidades\") e um link que pede login fora do app oficial."
+    - id: antes-d01-s4
+      text: "O que fazer: não clique. Abra o jogo pelo ícone oficial e procure a promoção lá dentro. Se não está lá, não existe. Quem cai nisso não é bobo: a página é feita por quem faz isso todo dia."
+  short_screens:
+    - id: antes-d01-c1
+      text: "Prêmio de graça, pressa e link que pede login: não clique. Confira dentro do app oficial."
+items:
+  - slot: 1
+    source: authored
+    id: antes.d01.qual_mensagem
+    activity_kind: knowledge
+    item_type: choice
+    competency: golpe.link_falso
+    prompt: "Qual destas situações tem mais sinais de golpe?"
+    options:
+      - "Dentro do próprio jogo aparece um evento: quem completar as missões ganha uma skin."
+      - "Um número desconhecido manda: \"Skin lendária grátis só nas próximas 2 horas. Faça login pelo link.\""
+      - "Um colega conta, na escola, que ganhou uma skin num evento do jogo."
+    answer: 1
+    explanation: "A mensagem do número desconhecido junta os três sinais: grátis, pressa e link que pede login. O evento dentro do jogo você confere no próprio app."
+  - slot: 2
+    source: authored
+    id: antes.d01.endereco
+    activity_kind: knowledge
+    item_type: choice
+    competency: golpe.link_falso
+    prompt: "O jogo se chama Jogo Exemplo. Qual destes endereços tem mais cara de página falsa?"
+    options:
+      - "jogoexemplo.com/eventos"
+      - "jogoexemplo-skins-gratis.xyz/login"
+      - "Os dois são igualmente seguros"
+    answer: 1
+    explanation: "Página falsa costuma copiar o nome do jogo e mudar o resto: \"grátis\", \"login\" e um final estranho. Mesmo assim, o caminho mais seguro é não entrar por link nenhum e abrir o app oficial."
+  - slot: 3
+    source: authored
+    id: antes.d01.aparencia
+    activity_kind: knowledge
+    item_type: true_false_reason
+    competency: golpe.link_falso
+    prompt: "Se a página do link é igualzinha à do jogo, com o logo e as cores certas, ela é segura."
+    answer: false
+    reasons:
+      - "Copiar logo e cores é fácil: a aparência não prova nada."
+      - "Página falsa sempre tem erro de português."
+      - "Se tem o logo, o jogo aprovou a página."
+    reason_answer: 0
+    explanation: "Qualquer pessoa copia um logo em segundos. O que prova é o caminho: entrar pelo app ou pela loja oficial, nunca pelo link da mensagem."
+short_slots: [1, 3]
+mission: d01.antes_conferir_no_app

@@ -1,0 +1,29 @@
+# Licença: TBD (F-11).
+# CONVITE do Dia 2 de antes-de-clicar (RN-129), guardado como Missão até J11 (ver d01.antes_conferir_no_app).
+code: d02.antes_duas_etapas
+day_number: 2
+status: draft
+review_domains: [finance, mental_health, plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+topics: [golpe]
+when: "Hoje ou amanhã, com alguém da casa"
+duration_minutes: 5
+main:
+  text: "Com um adulto, ativem a confirmação em duas etapas no app de mensagens de vocês."
+  costs_money: false
+  leaves_home: false
+  requires_contact: true
+variants:
+  no_cost:
+    text: "Abra as configurações do seu app de mensagens e ache onde fica a confirmação em duas etapas."
+    costs_money: false
+    leaves_home: false
+    requires_contact: false
+  solo:
+    text: "Ative a confirmação em duas etapas no seu app de mensagens e guarde a senha num lugar que só você e sua família conhecem."
+    costs_money: false
+    leaves_home: false
+    requires_contact: false
+religious_component: none

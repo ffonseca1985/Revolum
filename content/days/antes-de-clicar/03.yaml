@@ -1,0 +1,87 @@
+# Licença: TBD (F-11).
+# Antes de clicar, Dia 3 (13 a 17 anos). RASCUNHO sem assinatura (finance + mental_health + plain_language a pedir).
+# Golpes: "Pix de volta" (Pix "errado" com comprovante falso e história comovente) e troca ou venda de item de jogo em
+# que um lado paga primeiro e o outro some (h [H forte; V Banco Central e relatos]). Muitos jovens não têm conta: o
+# Convite tem variante sem banco.
+# [V FIN] Devolução de Pix recebido por engano: pelo próprio app do banco; Mecanismo Especial de Devolução (MED) para
+# fraude. A Microlição só diz "o banco tem um caminho próprio", sem nome técnico.
+# Convite (RN-129) guardado em d03.antes_onde_ver_o_pix até J11:
+#   invitation:
+#     text: "Com um adulto, vejam onde o app do banco da família mostra os Pix que entraram. Combinem: pedido de Pix de volta, eu falo com você antes."
+#     costs_money: false
+#     leaves_home: false
+id: antes-d03
+path: antes-de-clicar
+day_number: 3
+kind: lesson
+status: draft
+title: "Pix de volta"
+regime: techne
+axes: [$, D]
+confessional: false
+tradition: evolum
+layer: aplicacao
+references: []
+review_domains: [finance, mental_health, plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+promise_disclaimer: false
+topics: [golpe, dinheiro]
+purpose: "Conferir no extrato, e não na foto do comprovante, evita devolver dinheiro que nunca entrou."
+microlesson:
+  screens:
+    - id: antes-d03-s1
+      text: "Mensagem: \"Te mandei um Pix de R$ 150 sem querer! Devolve, por favor, é o dinheiro do remédio da minha mãe.\" Junto vem a foto de um comprovante."
+    - id: antes-d03-s2
+      text: "Foto de comprovante não prova nada: dá para montar uma em minutos. O que vale é o extrato no app do banco. E a história triste está ali para você agir antes de conferir."
+    - id: antes-d03-s3
+      text: "O mesmo truque aparece na troca de item de jogo: a pessoa diz que já pagou e pede que você mande primeiro. Ou pede que você pague primeiro e some."
+    - id: antes-d03-s4
+      text: "O que fazer: não devolva nada por pedido de mensagem. Mostre a um adulto e confiram juntos no app do banco. Se um Pix errado entrou mesmo, o banco tem um caminho próprio para devolver."
+  short_screens:
+    - id: antes-d03-c1
+      text: "Comprovante em foto não prova nada. Confira o extrato no app do banco, com um adulto."
+items:
+  - slot: 1
+    source: authored
+    id: antes.d03.o_que_prova
+    activity_kind: knowledge
+    item_type: choice
+    competency: golpe.pix_de_volta
+    prompt: "O que prova que um Pix entrou na conta?"
+    options:
+      - "A foto do comprovante que a pessoa mandou"
+      - "O extrato no app do banco"
+      - "A pessoa jurar que mandou"
+    answer: 1
+    explanation: "Foto se edita e promessa não é prova. Só o extrato do banco mostra o que entrou de verdade."
+  - slot: 2
+    source: authored
+    id: antes.d03.sinais
+    activity_kind: knowledge
+    item_type: choice
+    competency: golpe.pix_de_volta
+    prompt: "Na mensagem do \"Pix sem querer\", quais sinais de golpe aparecem?"
+    options:
+      - "Pressa e uma história para comover"
+      - "A pessoa escreveu com educação"
+      - "Nenhum: é só um engano"
+    answer: 0
+    explanation: "Pressa e emoção servem para você agir antes de pensar. Educação não prova nada: golpe bem-feito costuma ser educado."
+  - slot: 3
+    source: authored
+    id: antes.d03.troca
+    activity_kind: knowledge
+    item_type: true_false_reason
+    competency: golpe.pix_de_volta
+    prompt: "Numa troca de skin com alguém que você não conhece, é seguro mandar primeiro se a pessoa tem muitos seguidores."
+    answer: false
+    reasons:
+      - "Seguidor se compra: o número de seguidores não prova nada."
+      - "Quem tem muitos seguidores nunca engana."
+      - "Só é golpe quando o pagamento é por Pix."
+    reason_answer: 0
+    explanation: "Seguidores, elogios e perfil bonito não garantem a troca. Com desconhecido, quem manda primeiro corre o risco sozinho. Na dúvida, não troque."
+short_slots: [1, 2]
+mission: d03.antes_onde_ver_o_pix

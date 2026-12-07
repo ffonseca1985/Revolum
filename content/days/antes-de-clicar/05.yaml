@@ -1,0 +1,89 @@
+# Licença: TBD (F-11).
+# Antes de clicar, Dia 5 (13 a 17 anos). RASCUNHO sem assinatura (finance + mental_health + plain_language a pedir).
+# Dinheiro fácil: rifa online de desconhecido, aposta que "dobra" e "renda extra jogando" com taxa de entrada (h: bets e
+# rifas de perfil são parte do dia a dia de jovens [H forte; V dados recentes]).
+# ANTI-VÍCIO (fundador e r): aposta, rifa e cassino nunca aparecem como diversão; nenhuma tela mostra ganho, prêmio ou
+# sorteio como cena boa; nenhum nome de casa de aposta nem de jogo de aposta; nenhuma estratégia para apostar "melhor".
+# A conta do slot 1 mostra para onde vai o dinheiro, não a chance de ganhar.
+# [V jurídico] A lei brasileira de apostas de quota fixa (Lei 14.790/2023) proíbe a aposta de menor de 18 anos; a tela
+# s3 diz só "por lei, aposta não é para menor de 18 anos".
+# Convite (RN-129) guardado em d05.antes_quem_ganha até J11:
+#   invitation:
+#     text: "Mostre a um adulto uma propaganda de dinheiro fácil que você viu e conversem: quem ganha com ela?"
+#     costs_money: false
+#     leaves_home: false
+id: antes-d05
+path: antes-de-clicar
+day_number: 5
+kind: lesson
+status: draft
+title: "Dinheiro fácil"
+regime: techne
+axes: [$, D] # A conta da rifa é de apoio (multiplicação simples); sem Eixo M, sem revisão math_education (RN-54).
+confessional: false
+tradition: evolum
+layer: aplicacao
+references: []
+review_domains: [finance, mental_health, plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+promise_disclaimer: false
+topics: [golpe, dinheiro]
+purpose: "Perguntar quem ganha com a promessa de dinheiro fácil ajuda a não pagar para perder."
+microlesson:
+  screens:
+    - id: antes-d05-s1
+      text: "\"Rifa de celular por R$ 5, sorteio hoje!\" \"Aposte R$ 20 e dobre em uma hora.\" \"Ganhe R$ 300 por dia jogando.\" Três mensagens, a mesma isca: dinheiro fácil."
+    - id: antes-d05-s2
+      text: "Rifa online de quem você não conhece pode não ter prêmio nenhum. E aposta é feita para a casa ganhar: quem aposta sempre, no total, perde."
+    - id: antes-d05-s3
+      text: "Por lei, aposta não é para menor de 18 anos. Quem oferece aposta a você já está fazendo algo errado. É mais um sinal."
+    - id: antes-d05-s4
+      text: "O que fazer: não pague nem baixe nada. Se a promessa mexeu com você, mostre a um adulto. Se alguém da sua idade está apostando ou devendo escondido, contar a um adulto é cuidar dessa pessoa."
+  short_screens:
+    - id: antes-d05-c1
+      text: "Dinheiro fácil é isca. Pergunte: quem ganha com isso? Aposta não é para menor de 18 anos."
+items:
+  - slot: 1
+    source: authored
+    id: antes.d05.conta_da_rifa
+    activity_kind: knowledge
+    item_type: choice
+    competency: golpe.dinheiro_facil
+    prompt: "Uma rifa online vende 200 números a R$ 5 cada. O prêmio anunciado é um fone de R$ 150. Se vender tudo, quanto entra para quem organiza?"
+    options:
+      - "R$ 150"
+      - "R$ 1.000"
+      - "R$ 205"
+    answer: 1
+    explanation: "200 × R$ 5 = R$ 1.000. Mesmo se o fone existir, sobram R$ 850 para quem organiza, e 199 pessoas pagam sem levar nada. Se o fone não existir, ficam os R$ 1.000."
+  - slot: 2
+    source: authored
+    id: antes.d05.dobrar
+    activity_kind: knowledge
+    item_type: true_false_reason
+    competency: golpe.dinheiro_facil
+    prompt: "\"Aposte R$ 20 e dobre em uma hora\" é um jeito seguro de conseguir dinheiro."
+    answer: false
+    reasons:
+      - "Promessa de ganho rápido e certo é sinal de golpe, e aposta é feita para quem aposta perder no total."
+      - "É seguro se você parar assim que ganhar."
+      - "É seguro se um influenciador indicou."
+    reason_answer: 0
+    explanation: "Ninguém garante ganho em aposta; quem promete está vendendo a isca. E influenciador pode ser pago para anunciar."
+  - slot: 3
+    source: authored
+    id: antes.d05.taxa_de_entrada
+    activity_kind: knowledge
+    item_type: choice
+    competency: golpe.dinheiro_facil
+    prompt: "\"Ganhe R$ 300 por dia jogando. Para entrar, pague R$ 50 de cadastro.\" Qual é o sinal mais forte de golpe?"
+    options:
+      - "Pedir dinheiro para você começar a ganhar"
+      - "Falar de jogo"
+      - "O valor ser alto"
+    answer: 0
+    explanation: "Trabalho de verdade não cobra para você começar. Quando a promessa pede pagamento antes, quem ganha é quem recebe a taxa."
+short_slots: [1, 3]
+mission: d05.antes_quem_ganha

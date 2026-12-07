@@ -22,3 +22,10 @@ competencies:
   - { code: pergunta.fato_opiniao, axis: E, label: "Fato, opinião ou palpite" }
   - { code: pergunta.conferir_palpite, axis: M, label: "Conferir antes de acreditar" }
   - { code: pergunta.sentido_da_palavra, axis: E, label: "O que você quer dizer com…?" }
+  # Trilha antes-de-clicar (golpes para 13 a 17, decisão do fundador de 06/12). Rótulos de partida: revisão FIN e LS.
+  - { code: golpe.link_falso, axis: D, label: "Reconhecer link falso" }
+  - { code: golpe.codigo_de_verificacao, axis: D, label: "Não passar o código" }
+  - { code: golpe.pix_de_volta, axis: $, label: "Conferir o Pix no extrato" }
+  - { code: golpe.perfil_falso, axis: D, label: "Olhar o que o perfil pede" }
+  - { code: golpe.dinheiro_facil, axis: $, label: "Quem ganha com o dinheiro fácil?" }
+  - { code: golpe.sinais, axis: D, label: "Os sinais do golpe" }

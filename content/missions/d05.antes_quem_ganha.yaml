@@ -1,0 +1,30 @@
+# Licença: TBD (F-11).
+# CONVITE do Dia 5 de antes-de-clicar (RN-129), guardado como Missão até J11 (ver d01.antes_conferir_no_app).
+# Anti-vício: a ação é perguntar "quem ganha?", nunca experimentar, simular ou "testar" uma aposta.
+code: d05.antes_quem_ganha
+day_number: 5
+status: draft
+review_domains: [finance, mental_health, plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+topics: [golpe, dinheiro]
+when: "Na próxima propaganda que aparecer"
+duration_minutes: 5
+main:
+  text: "Mostre a um adulto uma propaganda de dinheiro fácil que você viu e conversem: quem ganha com ela?"
+  costs_money: false
+  leaves_home: false
+  requires_contact: true
+variants:
+  no_cost:
+    text: "Na próxima propaganda de dinheiro fácil que aparecer, pare e responda para si: quem ganha com isso?"
+    costs_money: false
+    leaves_home: false
+    requires_contact: false
+  solo:
+    text: "Na próxima propaganda de dinheiro fácil que aparecer, pare e responda para si: quem ganha com isso?"
+    costs_money: false
+    leaves_home: false
+    requires_contact: false
+religious_component: none

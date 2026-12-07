@@ -1,0 +1,20 @@
+# Licença: TBD (F-11).
+# Tesouro do Guardião do "Trecho das mensagens" de antes-de-clicar (RN-115, RN-116). RASCUNHO sem assinatura.
+# Fixo, igual para todos, anunciado antes e guardado por conclusão, nunca por acerto (I40). Não é moeda nem coleção.
+# As três frases são o que os Dias 1 a 6 praticaram: os sinais (pare), o outro caminho (confira) e o adulto (conte).
+# Em Trilha com menor, a ação fora da tela é um Convite (RN-116 CA3, RN-129): sem marcação e sem registro.
+id: pare-confira-conte
+status: draft
+review_domains: [finance, mental_health, plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+topics: [golpe]
+name: "Pare, confira, conte"
+page:
+  title: "Pare, confira, conte"
+  sentences:
+    - "Pare: pressa, coisa de graça e dinheiro fácil são isca."
+    - "Confira por outro caminho: o app oficial, o extrato do banco, a voz de quem você já conhece."
+    - "Conte: código e senha não se passam a ninguém, e pedido para esconder se mostra a um adulto de confiança."
+outside_action: "Mostre estas três palavras a alguém da sua casa e combinem a palavra-senha da família, se ainda não tiverem uma."

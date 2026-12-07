@@ -1,0 +1,133 @@
+# Licença: TBD (F-11).
+# Antes de clicar, Dia 6: Guardião do "Trecho das mensagens" (RN-115). RASCUNHO sem assinatura.
+# FORMA (a, c, r nesta tarefa): o Guardião é um ENIGMA, não um golpista. FJ-22 diz "o golpe, não o golpista, só no mundo
+# adulto; para criança, o chefe é um enigma", e §9.5 diz "para criança e jovem, o Guardião é sempre enigma, nunca golpe".
+# Aqui o enigma é decifrar uma mensagem-armadilha: achar nela os quatro sinais que os Dias 1 a 5 ensinaram. Sem rosto,
+# sem nome de pessoa, sem grupo social, sem vilão (I39). Quem joga não é vítima nem herói: é quem confere.
+# PENDÊNCIA DE DECISÃO: o pedido foi "Guardião-golpe" para 13+. Isto lê a mensagem como enigma, dentro da letra de
+# FJ-22 e de §9.5; confirmar com o fundador e com n (§9.5) antes de assinar.
+# A mensagem do Guardião traz "Não conta pra ninguém": é a fala da armadilha, para ser desmontada, nunca fala de Guia
+# nem do app (r, IM-6, proíbe isso em fala de personagem). r confirma na revisão.
+# Sem Aquecimento: Trilha sem slot pre/post (RF-34), a moldura começa no slot 1 (RN-145). Sem vidas, tempo, pontuação
+# nem derrota; Tesouro por conclusão, também só com "Não sei" (I39, I40).
+# Convite do Tesouro (RN-116, RN-129): outside_action de content/treasures/pare-confira-conte.yaml.
+# Convite do Dia guardado em d06.antes_mostrar_antes até J11:
+#   invitation:
+#     text: "Na próxima mensagem de prêmio, Pix ou código que chegar, mostre a um adulto antes de responder."
+#     costs_money: false
+#     leaves_home: false
+id: antes-d06
+path: antes-de-clicar
+day_number: 6
+kind: lesson
+status: draft
+title: "Decifrar a mensagem"
+regime: techne
+axes: [$, D]
+confessional: false
+tradition: evolum
+layer: aplicacao
+references: []
+review_domains: [finance, mental_health, plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+promise_disclaimer: false
+topics: [golpe]
+purpose: "Achar os sinais juntos numa mensagem só treina o olho para a próxima que chegar de verdade."
+microlesson:
+  screens:
+    - id: antes-d06-s1
+      text: "Golpe raramente vem com um sinal só. Pressa, link, pedido de código ou de Pix e pedido para esconder costumam chegar na mesma mensagem."
+    - id: antes-d06-s2
+      text: "Um sinal já basta para parar e conferir. Você não precisa ter certeza de que é golpe: precisa ter certeza de que é verdade."
+  short_screens:
+    - id: antes-d06-c1
+      text: "Um sinal já basta para parar e conferir."
+items:
+  - slot: 1
+    source: authored
+    id: antes.d06.pressa
+    activity_kind: knowledge
+    item_type: choice
+    competency: golpe.sinais
+    prompt: "Qual trecho da mensagem é o sinal de pressa?"
+    options:
+      - "\"Só até as 18h\""
+      - "\"Skin lendária\""
+      - "\"Parabéns\""
+    answer: 0
+    explanation: "\"Só até as 18h\" é a pressa: um prazo curto para você agir antes de conferir. \"Parabéns\" e \"skin lendária\" são a isca, o que faz a mensagem parecer boa."
+  - slot: 2
+    source: authored
+    id: antes.d06.conferir
+    activity_kind: knowledge
+    item_type: choice
+    competency: golpe.link_falso
+    prompt: "A mensagem manda fazer login pelo link. Qual é o jeito seguro de saber se a skin existe?"
+    options:
+      - "Entrar pelo link, mas sem digitar a senha"
+      - "Abrir o jogo pelo ícone oficial e procurar o evento lá dentro"
+      - "Perguntar na própria página do link se é verdade"
+    answer: 1
+    explanation: "Conferir é usar outro caminho, que você já sabe que é o certo. Entrar pelo link, mesmo sem digitar nada, já é ir aonde a armadilha quer."
+  - slot: 3
+    source: authored
+    id: antes.d06.codigo
+    activity_kind: knowledge
+    item_type: true_false_reason
+    competency: golpe.codigo_de_verificacao
+    prompt: "Mandar o código que chegar por SMS só serve para confirmar o prêmio."
+    answer: false
+    reasons:
+      - "O código é a chave da sua conta: com ele, quem pediu entra no seu lugar."
+      - "O código não serve para nada."
+      - "Só é perigoso mandar código de banco."
+    reason_answer: 0
+    explanation: "Nenhum prêmio precisa do seu código. O pedido do código é o terceiro sinal, e o mais perigoso."
+  - slot: 4
+    source: authored
+    id: antes.d06.nao_conta
+    activity_kind: knowledge
+    item_type: choice
+    competency: golpe.sinais
+    prompt: "\"Não conta pra ninguém, senão outras pessoas pegam a sua.\" O que fazer com esse pedido?"
+    options:
+      - "Obedecer, para não perder a skin"
+      - "Fazer o contrário: mostrar a mensagem a um adulto de confiança"
+      - "Contar só para um amigo"
+    answer: 1
+    explanation: "Pedido para esconder é o quarto sinal: armadilha precisa que ninguém confira. Mostrar a alguém de confiança desmonta a mensagem inteira."
+short_slots: [1, 4]
+mission: d06.antes_mostrar_antes
+boss_frame:
+  title: "A skin de graça"
+  screens:
+    - id: antes-d06-g1
+      text: "Chega uma mensagem: \"PARABÉNS! Você foi escolhido para uma skin lendária de graça. Só até as 18h. Entre no link, faça login e mande o código que vai chegar. Não conta pra ninguém, senão outras pessoas pegam a sua.\""
+    - id: antes-d06-g2
+      text: "Este é o Guardião deste trecho: uma mensagem que é armadilha. Não tem rosto nem nome. É um enigma: ela esconde quatro sinais, e você vai achar cada um."
+    - id: antes-d06-g3
+      text: "Use o que você já sabe: pressa, link, pedido de código, pedido para esconder. Pode pedir pista e pode tocar em \"Não sei\". Ao concluir, você guarda \"Pare, confira, conte\"."
+  starts_at_slot: 1
+  hints:
+    - slot: 1
+      steps:
+        - "Procure na mensagem uma hora ou um prazo."
+        - "Pressa é quando a mensagem dá pouco tempo para você agir."
+        - "\"Só até as 18h\" é o prazo curto: o sinal de pressa."
+    - slot: 2
+      steps:
+        - "Conferir é usar um caminho diferente do que a mensagem oferece."
+        - "Qual caminho você já sabe que leva ao jogo de verdade?"
+        - "O ícone oficial do jogo. Se o evento não estiver lá dentro, ele não existe."
+    - slot: 3
+      steps:
+        - "Lembre do Dia 2: para que serve o código que chega por SMS?"
+        - "O código deixa alguém entrar na conta ligada ao número do seu celular."
+        - "Por isso a frase é falsa: quem tem o código entra na sua conta no seu lugar."
+    - slot: 4
+      steps:
+        - "Por que uma armadilha pediria para você não contar a ninguém?"
+        - "Se alguém de confiança vir a mensagem, o que acontece com a armadilha?"
+        - "Ela é desmontada. Por isso o certo é mostrar a mensagem a um adulto de confiança."

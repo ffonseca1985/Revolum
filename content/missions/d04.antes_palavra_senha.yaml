@@ -1,0 +1,30 @@
+# Licença: TBD (F-11).
+# CONVITE do Dia 4 de antes-de-clicar (RN-129), guardado como Missão até J11 (ver d01.antes_conferir_no_app).
+# A palavra-senha é a mesma prática do Dia 4 adulto de Renovar a Mente (§9.2): a família pode combinar uma só.
+code: d04.antes_palavra_senha
+day_number: 4
+status: draft
+review_domains: [finance, mental_health, plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+topics: [golpe]
+when: "No próximo almoço ou jantar em família"
+duration_minutes: 5
+main:
+  text: "Combine com a sua família uma palavra-senha que não esteja em rede nenhuma. Pedido de dinheiro em nome da família só vale com ela."
+  costs_money: false
+  leaves_home: false
+  requires_contact: true
+variants:
+  no_cost:
+    text: "Escolha uma palavra-senha e anote num papel, para propor à sua família quando der."
+    costs_money: false
+    leaves_home: false
+    requires_contact: false
+  solo:
+    text: "Escolha uma palavra-senha e anote num papel, para propor à sua família quando der."
+    costs_money: false
+    leaves_home: false
+    requires_contact: false
+religious_component: none
