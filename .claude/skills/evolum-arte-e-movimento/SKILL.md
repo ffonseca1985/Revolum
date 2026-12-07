@@ -19,7 +19,10 @@ Regra-mãe: **movimento de vida, nunca de recompensa.** O que se mexe é o mundo
 
 ### Direção escolhida
 
-_Pendente [F]._ Até a escolha, não invista em arte final: protótipo funcional, marcado `fase0-instavel`.
+**A2, "Futuro de papel e luz, animada"** (`projects/propostas/visual-a2-futurista-animada.html`). O fundador respondeu "ok" em 06/12/2026 à pergunta "se você disser 'pode ser a A2', começo já", e pediu um time de agentes para implementar. Assinatura formal de FJ-20 pendente.
+- Paleta: tinta `#14203a`, texto suave `#4a5570`, papel `#f6f8fc`, cartão `#ffffff`, névoa `#e6edfa`, linha `#d5def0`, noite `#101a33`, neon `#6fe3ff`, sol `#ffb547` (acerto, luz acesa), sol suave `#fff1d6`, ajuda `#b42318`, foco `#3b5bdb`. Cores de Trilha: Mente `#1f5f3f`/`#86d1a8`, Raciocínio `#2f45a3`/`#9fb2ff`, Perguntar `#6b3e91`/`#d2aef0`.
+- Fonte: Lexend na proposta; no app, só se for servida do próprio domínio (nada de Google Fonts: privacidade e peso). Até lá, pilha do sistema arredondada.
+- Linguagem: camadas de papel recortado em profundidade, céu noturno com estrelas, linhas de luz da Árvore às regiões, brilho de holograma no cartão, pulso de luz no acerto (sem confete, moeda ou número).
 
 ## Inegociáveis (bloqueiam PR)
 

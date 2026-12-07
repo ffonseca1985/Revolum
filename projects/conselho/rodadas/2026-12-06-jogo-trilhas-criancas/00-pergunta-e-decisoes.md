@@ -106,3 +106,8 @@ O fundador confirmou a saída do XP com uma ressalva: **congelar, não remover**
   1. **Pausar E7 a E9** até P9. Construir antes o que se vê e roda só no aparelho: P1 a P7, com a fatia adulta e o mundo Raciocínio em paralelo.
   2. **5 a 8 adultos do público real** usam a mesma build no período do teste familiar. Sem eles, P9 não decide nada sobre o rumo do produto (g D-1). O parceiro, que o fundador espera ser provido, é procurado já: EJA, CRAS, ONG ou igreja de periferia, nunca funcionários do fundador.
   3. **Data de revisão: 06/03/2027.** Se nenhum adulto do público real tiver usado uma Lição até lá, o desenvolvimento novo pausa até isso acontecer (g D-5). D-2, D-3 e D-4 valem. D-6, o indicador de 60%, não vale, porque o fundador decidiu fazer os dois sem prioridade.
+
+
+## Estilo visual (FJ-20), 06/12/2026
+
+O fundador respondeu "ok" à proposta de seguir a A2 ("Futuro de papel e luz, animada") e pediu um time de agentes para implementar. Registrado como escolha provisória de FJ-20, a assinar. Detalhes na skill `evolum-arte-e-movimento`, seção "Direção escolhida".
