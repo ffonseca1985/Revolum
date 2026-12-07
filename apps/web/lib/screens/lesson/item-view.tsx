@@ -40,13 +40,15 @@ export interface ItemViewProps {
   /** The slot already has its first answer (resumed): a new answer is only local. */
   readonly answered: boolean;
   readonly onNext: () => void;
+  /** Title of a wrong answer; the Guardião asks "Ainda não. Quer uma pista?" (RF-44 CA2). */
+  readonly incorrectTitle?: string;
 }
 
 /**
  * One knowledge item (RF-11): answer, "Não sei", feedback announced politely (CA4), "Tentar de novo" with the same
  * instance and only locally (CA2), "Seguir". No timer (I27, CA5).
  */
-export function ItemView({ item, onFirstAnswer, answered, onNext }: ItemViewProps) {
+export function ItemView({ item, onFirstAnswer, answered, onNext, incorrectTitle = "Ainda não. Veja por quê:" }: ItemViewProps) {
   const [response, setResponse] = useState("");
   const [truth, setTruth] = useState<"true" | "false" | null>(null);
   const [reason, setReason] = useState<number | null>(null);
@@ -213,7 +215,7 @@ export function ItemView({ item, onFirstAnswer, answered, onNext }: ItemViewProp
         </LessonFeedback>
       ) : null}
       {outcome?.kind === "verdict" && !outcome.verdict.correct ? (
-        <LessonFeedback kind="incorrect" title="Ainda não. Veja por quê:">
+        <LessonFeedback kind="incorrect" title={incorrectTitle}>
           <p>{outcome.verdict.explanation}</p>
         </LessonFeedback>
       ) : null}

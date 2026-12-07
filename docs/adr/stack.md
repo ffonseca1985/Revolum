@@ -94,7 +94,7 @@ O CI mede o orçamento de RNF-01 antes da primeira peça de arte (Revisão 3, J4
 | Código próprio no JS inicial (fora de `next`, `react` e `react-dom`) | 40 KB | gzip | RNF-01, Revisão 3.1 | `pnpm budget` |
 | Primeira visita da rota de Lição (HTML + JS + CSS) | 500 KB | brotli | RNF-01, Revisão 3.1 | `pnpm budget` |
 | Pack de um Dia sem áudio (`public/packs/*.json`) | 100 KB | gzip | RNF-01 da 2.1 | `pnpm budget` |
-| JS da Moldura (`apps/web/lib/frame/index.ts`, carregado por `import()`) | 15 KB | gzip | RNF-01 da Revisão 3 | `pnpm budget` |
+| JS da Moldura (`apps/web/lib/screens/boss/boss-player.tsx`, o player do Guardião, carregado por `import()`) | 15 KB | gzip | RNF-01 da Revisão 3 | `pnpm budget` |
 | Arte de uma Trilha (Guia, símbolos e fundo da Região) | 150 KB | gzip | RNF-01 da Revisão 3 | `pnpm content:build` |
 | Uma pose de Guia | 12 KB | gzip | RNF-01 da Revisão 3 | `pnpm content:build` |
 
