@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-calm="false">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evolum · Proposta visual A2 · Futuro de papel e luz, animada</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#14203a; --muted:#4a5570; --paper:#f6f8fc; --card:#ffffff; --mist:#e6edfa; --line:#d5def0;
+  --night:#101a33; --neon:#6fe3ff; --sun:#ffb547; --sun-soft:#fff1d6;
+  --help:#b42318; --focus:#3b5bdb;
+  --mind:#1f5f3f; --mind-n:#86d1a8; --reason:#2f45a3; --reason-n:#9fb2ff; --ask:#6b3e91; --ask-n:#d2aef0;
+  --font:"Lexend", ui-rounded, "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0; font-family:var(--font); color:var(--ink); line-height:1.45;
+  background:radial-gradient(1200px 500px at 85% -10%,#dfe9ff 0%,transparent 60%),radial-gradient(900px 420px at -10% 10%,#fff0d9 0%,transparent 55%),radial-gradient(circle at 1px 1px,#d3dcef 1px,transparent 1.4px) 0 0/22px 22px,var(--paper)}
+button{font-family:inherit}
+.wrap{max-width:1180px; margin:0 auto; padding:56px 28px 24px}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:.9em}
+
+/* ---------- Modo calmo (fixo no topo) ---------- */
+.calm-toggle{position:fixed; top:14px; right:14px; z-index:100; display:inline-flex; align-items:center; gap:10px; min-height:44px; padding:0 16px 0 12px; border-radius:999px; border:1.5px solid #c3cde3; background:#fff; color:var(--ink); font:600 14px var(--font); cursor:pointer; box-shadow:0 8px 24px -14px rgba(20,32,58,.5)}
+.calm-toggle .sw{width:38px; height:22px; border-radius:22px; background:#dbe3f3; position:relative; flex:none}
+.calm-toggle .sw i{position:absolute; top:3px; left:3px; width:16px; height:16px; border-radius:50%; background:var(--ink); transition:transform .2s}
+.calm-toggle[aria-pressed="true"] .sw{background:var(--mind-n)}
+.calm-toggle[aria-pressed="true"] .sw i{transform:translateX(16px)}
+.calm-toggle:focus-visible{outline:3px solid var(--focus); outline-offset:3px}
+
+/* ---------- Cabeçalho ---------- */
+.kicker{display:inline-flex; gap:10px; align-items:center; font-size:13px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--reason)}
+.kicker b{display:inline-grid; place-items:center; min-width:34px; height:28px; padding:0 6px; border-radius:9px; background:var(--ink); color:#fff; letter-spacing:0}
+h1{font-size:clamp(34px,5vw,56px); line-height:1.05; margin:14px 0 18px; font-weight:700; letter-spacing:-.02em}
+h1 span{background:linear-gradient(90deg,var(--reason),#3a7bd5 45%,var(--ask)); -webkit-background-clip:text; background-clip:text; color:transparent}
+.intent{font-size:19px; max-width:780px; color:var(--muted); font-weight:300; margin:0}
+.intent strong{color:var(--ink); font-weight:500}
+.grid2{display:grid; grid-template-columns:1.25fr 1fr; gap:22px; margin-top:28px}
+@media (max-width:900px){.grid2{grid-template-columns:1fr}}
+.sheet{background:var(--card); border-radius:22px; padding:24px 24px 22px; position:relative; box-shadow:0 1px 0 rgba(20,32,58,.05),0 7px 0 -3px #e3e9f6,0 14px 0 -6px #edf1f9,0 22px 40px -26px rgba(20,32,58,.35)}
+.sheet h2{font-size:15px; text-transform:uppercase; letter-spacing:.08em; margin:0 0 16px; color:var(--muted); font-weight:600}
+.moves{margin-top:34px}
+.moves ul{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(3,1fr); gap:14px 22px}
+@media (max-width:900px){.moves ul{grid-template-columns:1fr}}
+.moves li{font-size:14px; color:var(--muted); padding-left:16px; border-left:3px solid var(--mist)}
+.moves li b{display:block; color:var(--ink); font-weight:600; font-size:14.5px}
+.moves li.still{border-left-color:var(--help)}
+.swatches{display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:10px}
+.sw{border-radius:14px; overflow:hidden; border:1px solid var(--line); background:#fff; font-size:12px}
+.sw i{display:block; height:46px; font-style:normal; padding:8px 10px; font-weight:600; font-size:13px}
+.sw div{padding:7px 10px 9px}
+.sw small{display:block; color:var(--muted); font-size:11px; margin-top:2px}
+.aa{display:inline-block; font-size:10px; font-weight:700; background:#e8f5ee; color:#1f5f3f; padding:1px 6px; border-radius:6px; margin-left:4px}
+.note{font-size:12.5px; color:var(--muted); margin:14px 0 0}
+.type-row{display:flex; align-items:baseline; gap:14px; border-bottom:1px dashed var(--line); padding:9px 0}
+.type-row:last-of-type{border-bottom:0}
+.type-row span{font-size:11px; color:var(--muted); width:92px; flex:none}
+.guides{display:grid; grid-template-columns:1fr 1fr; gap:18px}
+.guides figure{margin:0; display:flex; gap:14px; align-items:center}
+.guides .avatar{width:92px; height:92px}
+.guides figcaption{font-size:13px; color:var(--muted)}
+.guides figcaption b{display:block; color:var(--ink); font-size:15px}
+.pc{display:grid; grid-template-columns:1fr 1fr; gap:22px; margin-top:22px}
+@media (max-width:900px){.pc{grid-template-columns:1fr}}
+.pc ul{margin:0; padding:0; list-style:none; display:grid; gap:12px}
+.pc li{padding-left:30px; position:relative; font-size:14.5px}
+.pc li::before{content:""; position:absolute; left:0; top:2px; width:20px; height:20px; border-radius:7px}
+.pros li::before{background:#e8f5ee url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3 3 7-7' fill='none' stroke='%231f5f3f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
+.cons li::before{background:#fdf0e1 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 5v6M10 14.5v.5' fill='none' stroke='%237a4a00' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") center/16px no-repeat}
+.pc strong{font-weight:600}
+
+/* ---------- Galeria ---------- */
+.gallery-head{max-width:1180px; margin:52px auto 0; padding:0 28px; display:flex; justify-content:space-between; align-items:end; gap:20px; flex-wrap:wrap}
+.gallery-head h2{font-size:26px; margin:0; letter-spacing:-.01em}
+.gallery-head p{margin:0; color:var(--muted); font-size:14px; max-width:620px}
+.gallery{display:flex; gap:44px; overflow-x:auto; padding:34px 40px 40px; scroll-snap-type:x mandatory; scroll-padding:40px}
+.gallery::-webkit-scrollbar{height:10px}
+.gallery::-webkit-scrollbar-thumb{background:#c9d4ea; border-radius:10px}
+figure.shot{margin:0; flex:none; width:360px; scroll-snap-align:start}
+.shot-label{display:flex; align-items:center; gap:10px; margin:0 0 16px; font-weight:600; font-size:15px}
+.shot-label b{display:inline-grid; place-items:center; width:26px; height:26px; border-radius:50%; background:var(--ink); color:#fff; font-size:13px}
+.shot figcaption{margin-top:14px; font-size:13px; color:var(--muted)}
+.shot figcaption ul{margin:6px 0 0; padding-left:18px}
+.shot figcaption li{margin:3px 0}
+.reset{margin-top:18px; font:500 13px var(--font); color:var(--reason); background:#eef2ff; border:0; border-radius:10px; padding:8px 12px; cursor:pointer}
+
+/* ---------- Celular ---------- */
+.phone{width:360px; height:740px; border-radius:46px; position:relative; overflow:hidden; background:var(--paper); isolation:isolate; box-shadow:0 0 0 9px #0c1226,0 0 0 10px #2d3757,0 40px 70px -30px rgba(16,26,51,.55)}
+.phone::before{content:""; position:absolute; z-index:40; top:10px; left:50%; width:92px; height:24px; transform:translateX(-50%); background:#0c1226; border-radius:20px}
+.status{position:absolute; z-index:20; top:0; left:0; right:0; height:44px; display:flex; justify-content:space-between; align-items:end; padding:0 26px 4px; font-size:12px; font-weight:600}
+.status .bat{width:16px; height:9px; border:1.5px solid currentColor; border-radius:3px}
+.appbar{position:absolute; z-index:20; top:44px; left:0; right:0; height:52px; display:flex; align-items:center; justify-content:space-between; padding:0 14px 0 16px}
+.phone[data-tone="dark"] .status, .phone[data-tone="dark"] .brand, .phone[data-tone="dark"] .brand small{color:#e8eeff}
+.phone[data-tone="dark"] .iconbtn{background:#1c2a55; border-color:#43579a; color:#fff}
+.brand{display:flex; align-items:center; gap:8px; font-weight:600; font-size:15px}
+.brand small{display:block; font-weight:400; font-size:11px; color:var(--muted); line-height:1.1}
+.brand .ic{width:26px; height:26px}
+.iconbtn{width:40px; height:40px; display:grid; place-items:center; border-radius:12px; border:1px solid var(--line); background:#fff; color:var(--ink); cursor:pointer}
+.iconbtn .ic{width:20px; height:20px}
+/* "Preciso de ajuda agora": nunca se mexe, nunca entra em transição */
+.help{display:inline-flex; align-items:center; gap:6px; min-height:40px; padding:0 13px 0 10px; border-radius:999px; background:var(--help); color:#fff; font:600 12.5px/1 var(--font); border:0; white-space:nowrap; cursor:pointer; box-shadow:0 0 0 2px rgba(255,255,255,.55),0 4px 10px -4px rgba(180,35,24,.6); animation:none !important; transition:none !important}
+.help .ic{width:17px; height:17px; flex:none}
+.kidchip{display:flex; align-items:center; gap:8px; font-weight:600; font-size:14px}
+.kidchip i{width:30px; height:30px; border-radius:10px; background:#ffd27a; display:grid; place-items:center; font-style:normal; font-size:14px}
+.phone.kid .help{min-height:44px; font-size:13px}
+.stage{position:absolute; inset:0; z-index:1; overflow:hidden}
+.screen{position:absolute; inset:0; overflow-y:auto; overflow-x:hidden; background:var(--paper); scrollbar-width:none; outline:none}
+.screen::-webkit-scrollbar{display:none}
+.screen > .pad{position:relative; z-index:1; padding:100px 0 20px}
+canvas.fx{position:absolute; left:0; top:0; pointer-events:none; z-index:0}
+.ic{display:inline-block}
+
+.btn{display:flex; align-items:center; justify-content:center; gap:8px; width:100%; min-height:52px; border-radius:16px; font:600 16px/1.1 var(--font); border:0; cursor:pointer; padding:0 12px; text-align:center}
+.btn-primary{background:var(--reason); color:#fff; box-shadow:0 5px 0 -1px #1f2f78,0 12px 20px -12px rgba(47,69,163,.7)}
+.btn-ghost{background:#fff; color:var(--ink); border:1.5px solid #c3cde3}
+.btn-sun{background:var(--sun); color:var(--ink); box-shadow:0 5px 0 -1px #c98a1c}
+.btn-quiet{background:transparent; color:var(--reason); min-height:44px; font-size:14.5px; width:auto}
+.btn:focus-visible,.help:focus-visible,.opt:focus-visible,.copt:focus-visible,.iconbtn:focus-visible,.listen:focus-visible{outline:3px solid var(--focus); outline-offset:3px}
+.row2{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+.acts{padding:14px 14px 0; display:grid; gap:10px}
+.under{display:flex; justify-content:space-between; align-items:center; padding:6px 18px 0}
+.listen{display:inline-flex; align-items:center; gap:6px; font:500 13.5px var(--font); color:var(--reason); background:#eef2ff; border:0; border-radius:12px; padding:0 12px; min-height:40px; cursor:pointer}
+.listen .ic{width:18px; height:18px}
+.paper{background:var(--card); border-radius:20px; box-shadow:0 1px 0 rgba(20,32,58,.05),0 6px 0 -2px #dde5f4,0 14px 26px -16px rgba(20,32,58,.35)}
+
+/* Cartão holograma: fundo sólido, borda de luz, brilho que passa por trás do texto */
+.holo{position:relative; overflow:hidden; isolation:isolate}
+.holo::before{content:""; position:absolute; inset:0; border-radius:inherit; padding:1.6px; background:linear-gradient(120deg,#6fe3ff,#9fb2ff 30%,#d2aef0 62%,#ffd27a); -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0); -webkit-mask-composite:xor; mask-composite:exclude; pointer-events:none; z-index:3}
+.holo .sheen{position:absolute; top:-30%; bottom:-30%; left:0; width:45%; z-index:0; pointer-events:none; background:linear-gradient(100deg,transparent,rgba(111,227,255,.18) 45%,rgba(210,174,240,.16) 55%,transparent); transform:translateX(-140%) skewX(-14deg); animation:sheen 9s ease-in-out infinite}
+.holo > *{position:relative; z-index:1}
+.holo > .sheen{position:absolute; z-index:0}
+.holo > .pulse,.holo > .ring{position:absolute; z-index:2}
+.pulse{inset:0; pointer-events:none; opacity:0; background:linear-gradient(100deg,transparent 28%,rgba(111,227,255,.5) 47%,rgba(255,210,122,.55) 53%,transparent 72%)}
+.ring{inset:0; border-radius:inherit; pointer-events:none; opacity:0; box-shadow:inset 0 0 0 3px #6fe3ff,inset 0 0 26px rgba(111,227,255,.45)}
+
+/* Guia vivo */
+.avatar{width:66px; height:66px; flex:none; border-radius:50%; background:radial-gradient(circle at 50% 35%,#fff 0%,#dfe8ff 60%,#c6d4fb 100%); box-shadow:0 0 0 2px #fff,0 0 0 4px var(--reason-n),0 0 18px 2px rgba(111,227,255,.45); overflow:hidden}
+.avatar.socr{background:radial-gradient(circle at 50% 35%,#fff 0%,#f1e8fb 60%,#e1cff5 100%); box-shadow:0 0 0 2px #fff,0 0 0 4px var(--ask-n),0 0 18px 2px rgba(210,174,240,.5)}
+.avatar.mind{display:grid; place-items:center; background:var(--mind); box-shadow:0 0 0 2px #fff,0 0 0 4px var(--mind-n)}
+.avatar.mind .ic{width:34px; height:34px; color:#fff}
+.avatar svg.gd{width:100%; height:100%; display:block}
+.gd .bd{transform-box:fill-box; transform-origin:50% 100%; animation:breathe 4s ease-in-out infinite}
+.gd .hd{animation:headb 4s ease-in-out infinite}
+.gd .ey{transform-box:fill-box; transform-origin:50% 50%; animation:blink 5.3s linear infinite}
+.g-socr .ey{animation-duration:6.7s; animation-delay:-2s}
+.g-socr .bd,.g-socr .hd{animation-duration:4.6s}
+.gd .fl{animation:lamp 2.8s ease-in-out infinite}
+.phone.kid .gd .bd,.phone.kid .gd .hd{animation-duration:5.6s}
+.guide{display:flex; gap:10px; align-items:flex-end; padding:0 16px; margin-bottom:12px}
+.balloon{position:relative; flex:1; background:#fff; border:1.5px solid var(--reason-n); border-radius:16px 16px 16px 6px; padding:9px 12px 8px; font-size:13.5px; line-height:1.35; box-shadow:0 0 0 4px rgba(111,227,255,.14); animation:floaty 5s ease-in-out infinite}
+.balloon.socr{border-color:var(--ask-n)}
+.balloon.mind{border-color:var(--mind-n)}
+.balloon .who{display:block; font-size:10.5px; font-weight:600; color:var(--reason); margin-bottom:3px; letter-spacing:.02em}
+.balloon.socr .who{color:var(--ask)}
+.balloon.mind .who{color:var(--mind)}
+.balloon .who em{font-style:normal; font-weight:500; color:var(--muted); background:var(--mist); border-radius:6px; padding:1px 6px; margin-left:4px}
+
+/* Faixa de luz: da Árvore até a região */
+.strip{margin:0 14px 10px; padding:6px 10px 4px; border-radius:16px; background:#fff; border:1px solid var(--line)}
+.strip svg{display:block; width:100%; height:auto}
+.strip .sf{stroke:var(--n); stroke-width:2; stroke-dasharray:6 10; fill:none; stroke-linecap:round; animation:flow 1.9s linear infinite}
+.strip .sp{stroke:#ffb547; stroke-width:3.2; fill:none; stroke-linecap:round; stroke-dasharray:1 1; stroke-dashoffset:1; transition:stroke-dashoffset 1.1s cubic-bezier(.3,.6,.3,1)}
+.strip .sr{opacity:0; transition:opacity .5s .9s}
+.strip.lit .sp{stroke-dashoffset:0}
+.strip.lit .sr{opacity:1}
+.strip-l{display:flex; justify-content:space-between; font-size:11px; font-weight:600; color:var(--muted); padding:0 2px}
+.strip-l .on{color:#7a5200; display:none}
+.strip.lit .strip-l .on{display:inline}
+
+/* Pergunta */
+.q{margin:0 14px; padding:16px 16px 14px}
+.tag{font-size:11px; font-weight:600; color:var(--reason); letter-spacing:.06em; text-transform:uppercase}
+.q h3{font-size:19px; line-height:1.3; margin:6px 0 10px; font-weight:600}
+.money{display:flex; gap:10px; align-items:center; margin:8px 0 4px}
+.chip{display:inline-flex; align-items:center; gap:6px; font-size:11.5px; font-weight:500; padding:5px 10px; border-radius:999px; background:var(--mist); color:var(--ink)}
+.chip .ic{width:14px; height:14px}
+.field{position:relative; display:flex; align-items:center; gap:8px; border:2px solid #b9c6e4; border-radius:14px; padding:0 12px; height:56px; background:#fbfcff; transition:border-color .25s}
+.field::after{content:""; position:absolute; inset:-5px; border-radius:18px; pointer-events:none; box-shadow:0 0 0 3px rgba(111,227,255,.6),0 0 20px 3px rgba(111,227,255,.45); opacity:0; transition:opacity .3s}
+.field:focus-within{border-color:var(--focus)}
+.field:focus-within::after{opacity:1}
+.field b{font-size:20px; font-weight:600}
+.field input{border:0; background:transparent; font:600 22px var(--font); color:var(--ink); width:100%; padding:0; outline:none}
+.field input::placeholder{color:#8f9ab3}
+.err{margin:8px 2px 0; font-size:13px; color:#7a4a00}
+.copts{display:grid; gap:8px; margin-top:4px}
+.copt{text-align:left; min-height:52px; padding:10px 14px; border-radius:14px; border:2px solid #c3cde3; background:#fff; font:500 15px/1.3 var(--font); color:var(--ink); cursor:pointer}
+.copt[aria-pressed="true"]{border-color:var(--focus); background:#eef2ff}
+.sms{margin:8px 0 10px; padding:10px 12px; border-radius:14px 14px 14px 4px; background:#eef1f6; border:1px solid #d5dbe6; font-size:13.5px; line-height:1.35}
+.sms small{display:block; font-size:11px; color:var(--muted); margin-bottom:3px}
+.sms u{color:#2f45a3}
+.fb{margin:14px 14px 0; padding:14px 16px; border-radius:18px; background:#fff; border:1.5px solid var(--line); animation:rise .32s ease-out both}
+.fb.ok{border-color:#9ad4b3; background:#f3fbf6}
+.fb h4{margin:0 0 4px; font-size:17px}
+.fb p{margin:0 0 12px; font-size:14.5px; color:#2b3550}
+.fb .row2 .btn{min-height:48px; font-size:15px}
+
+/* Mapa */
+.sc-map{background:linear-gradient(180deg,#0f1833 0%,#1b2a63 34%,#4a66b8 58%,#c3d3f6 74%,var(--paper) 86%); overflow:hidden; perspective:900px}
+.sc-map .world{position:absolute; inset:0; transform-origin:50% 55%; will-change:transform}
+.ly{position:absolute; will-change:transform}
+.l1{left:0; top:0; width:360px; height:420px}
+.l2,.l3,.sc-map canvas.fx{left:0; top:84px; width:360px; height:446px}
+.ly > svg{position:absolute; inset:0; width:100%; height:100%; overflow:visible}
+.tw{animation:twinkle 4.4s ease-in-out infinite}
+.cst{fill:none; stroke:#bfe9ff; stroke-width:1; stroke-linecap:round; stroke-dasharray:1 1; stroke-dashoffset:0; opacity:.55; animation:constel 40s linear infinite}
+.cst.c2{animation-delay:-18s}
+.ln .lh{fill:none; stroke-width:7; opacity:.16}
+.ln .lf{fill:none; stroke-width:1.8; stroke-linecap:round; stroke-dasharray:6 10; animation:flow 2s linear infinite}
+.ln .lp{fill:none; stroke:#ffd27a; stroke-width:3; stroke-linecap:round; stroke-dasharray:1 1; stroke-dashoffset:1}
+.ln.lit .lp{stroke-dashoffset:0}
+.ln.lit.run .lp{animation:draw 1.5s cubic-bezier(.3,.6,.3,1) both}
+.ln.lit .lf{stroke:#fff}
+.tglow{animation:tglow 5s ease-in-out infinite}
+.tl circle{animation:tlight 3.6s ease-in-out infinite}
+.tl circle:nth-child(2){animation-delay:-.7s}.tl circle:nth-child(3){animation-delay:-1.4s}.tl circle:nth-child(4){animation-delay:-2.1s}.tl circle:nth-child(5){animation-delay:-2.8s}
+.rg{position:absolute; width:140px; height:160px; padding:0; border:0; background:none; cursor:pointer; color:inherit; animation:isl 7s ease-in-out infinite; -webkit-tap-highlight-color:transparent}
+.rg.ask{animation-duration:8.2s; animation-delay:-3s}
+.rg.mind{animation-duration:7.6s; animation-delay:-5s}
+.rg svg{display:block; width:140px; height:120px; overflow:visible}
+.rg .halo{opacity:.55; transition:opacity .8s}
+.rg .rring{opacity:0; transition:opacity .8s}
+.rg.lit .halo,.rg:hover .halo{opacity:1}
+.rg.lit .rring{opacity:1}
+.rl{display:block; width:max-content; margin:-2px auto 0; background:#fff; border-radius:11px; padding:4px 11px 5px; text-align:center; box-shadow:0 6px 14px -8px rgba(16,26,51,.6)}
+.rl b{display:block; font-size:12px; font-weight:700; color:var(--c)}
+.rl small{display:block; font-size:10px; color:var(--muted)}
+.rl .ac{display:none; font-style:normal; font-size:10px; font-weight:600; color:#7a5200}
+.rg.lit .rl .ac{display:block}
+.rg:focus-visible{outline:none}
+.rg:focus-visible .rl{outline:3px solid var(--focus); outline-offset:2px}
+.pin{position:absolute; pointer-events:none; display:flex; align-items:flex-end; gap:4px; animation:bob 3.2s ease-in-out infinite}
+.pin span{background:var(--ink); color:#fff; font-size:10.5px; font-weight:600; border-radius:11px; padding:4px 9px; margin-bottom:22px}
+.map-hint{position:absolute; z-index:3; top:102px; left:16px; display:inline-flex; align-items:center; gap:8px; color:#e8eeff; background:var(--night); border:1px solid #2f4486; border-radius:999px; padding:6px 12px 6px 10px; font-size:12.5px}
+.map-hint i{width:8px; height:8px; border-radius:50%; background:var(--neon); animation:tglow 2.4s ease-in-out infinite}
+.suggest{position:absolute; z-index:3; left:14px; right:14px; bottom:84px; padding:14px 14px 12px}
+.suggest .row{display:flex; gap:12px; align-items:center}
+.suggest .medal{width:46px; height:46px; border-radius:14px; display:grid; place-items:center; background:var(--reason); color:#fff; box-shadow:0 0 0 3px #e3e9ff; flex:none}
+.suggest .medal .ic{width:26px; height:26px}
+.suggest h3{margin:0; font-size:15.5px; line-height:1.2}
+.suggest p{margin:2px 0 0; font-size:12px; color:var(--muted)}
+.suggest .sacts{display:flex; gap:8px; margin-top:12px}
+.suggest .btn{min-height:46px; font-size:14.5px}
+.nav{position:absolute; z-index:3; left:0; right:0; bottom:0; height:72px; padding:8px 10px 14px; display:flex; justify-content:space-around; background:#fff; border-top:1px solid var(--line)}
+.nav a{display:flex; flex-direction:column; align-items:center; gap:3px; font-size:11px; color:var(--muted); text-decoration:none; width:70px}
+.nav .ic{width:24px; height:24px}
+.nav a.on{color:var(--reason); font-weight:600}
+.listpanel{position:absolute; z-index:4; left:14px; right:14px; bottom:84px; padding:14px; display:grid; gap:8px; animation:rise .25s ease-out both}
+.listpanel h3{margin:0 0 4px; font-size:15px}
+.listpanel button{display:flex; gap:12px; align-items:center; text-align:left; min-height:52px; border:1.5px solid var(--line); border-radius:14px; background:#fff; padding:6px 12px; font:500 14px var(--font); color:var(--ink); cursor:pointer}
+.listpanel button .ic{width:26px; height:26px; color:#fff; border-radius:9px; padding:4px; flex:none}
+.listpanel small{display:block; font-size:11.5px; color:var(--muted)}
+
+/* Guardião */
+.sc-guard{background:linear-gradient(180deg,#0e1630 0%,#17245a 34%,#2a3f8f 55%,#dfe7fb 74%,var(--paper) 84%)}
+.portal svg{display:block; width:360px; height:176px; overflow:visible}
+.seg .sd{fill:none; stroke:#2c3f86; stroke-width:6; stroke-linecap:round}
+.seg .sh{fill:none; stroke:#6fe3ff; stroke-width:12; stroke-linecap:round; opacity:.22; stroke-dasharray:1 1; stroke-dashoffset:1; transition:stroke-dashoffset 1s cubic-bezier(.3,.6,.3,1)}
+.seg .sl{fill:none; stroke:#c9f4ff; stroke-width:3.5; stroke-linecap:round; stroke-dasharray:1 1; stroke-dashoffset:1; transition:stroke-dashoffset 1s cubic-bezier(.3,.6,.3,1)}
+.seg.on .sh,.seg.on .sl{stroke-dashoffset:0}
+.pfill{opacity:0; transition:opacity 1s .6s}
+.pring{opacity:0; transition:opacity 1s .9s; transform-origin:180px 106px}
+.key{opacity:.35; transition:opacity .8s 1s}
+.portal.done .pfill{opacity:.95}
+.portal.done .pring{opacity:1; animation:spin 30s linear infinite}
+.portal.done .key{opacity:1}
+.portal.done .scan{display:none}
+.scan{animation:scan 4.6s ease-in-out infinite}
+.pidle{animation:tglow 4s ease-in-out infinite}
+.gt{margin:-6px 14px 0; padding:12px 16px; border-radius:18px; background:var(--night); border:1px solid #33478c; color:#fff; text-align:center}
+.gt .ey{font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--neon); font-weight:600}
+.gt h3{margin:2px 0 4px; font-size:20px}
+.gt p{margin:0; font-size:13px; color:#d6defa}
+.rules{display:flex; gap:6px; justify-content:center; margin-top:8px; flex-wrap:wrap}
+.rules span{font-size:11px; color:#e8eeff; border:1px solid #5b6fb5; border-radius:999px; padding:3px 9px}
+.tann{margin:10px 14px 0; display:flex; gap:10px; align-items:center; padding:9px 12px; border-radius:16px; background:var(--sun-soft); border:1.5px solid #f3cf8c}
+.tann .ic{width:32px; height:32px; flex:none}
+.tann p{margin:0; font-size:12.5px; line-height:1.3}
+.enigma{margin:10px 14px 0; padding:13px 14px 12px; animation:rise .3s ease-out both}
+.pedra{display:flex; justify-content:space-between; align-items:center; font-size:11.5px; color:var(--muted)}
+.pedra .st{display:flex; gap:5px}
+.pedra .st i{width:20px; height:8px; border-radius:4px; background:#dbe3f3}
+.pedra .st i.on{background:var(--sun)}
+.pedra .st i.now{background:#fff; outline:1.5px solid var(--reason)}
+.enigma h4{margin:8px 0 10px; font-size:17px; line-height:1.3}
+.opts{display:grid; grid-template-columns:repeat(3,1fr); gap:8px}
+.opt{min-height:52px; border-radius:14px; border:2px solid #c3cde3; background:#fff; font:600 19px var(--font); color:var(--ink); cursor:pointer}
+.gacts{padding:10px 14px 0; display:grid; grid-template-columns:.8fr 1.5fr; gap:8px}
+
+/* Tesouro */
+.sc-treasure{background:linear-gradient(180deg,#fff6e6 0%,#fdf3ea 28%,var(--paper) 60%)}
+.fold{margin:4px 16px 0}
+.pn{position:relative; overflow:hidden; background:#fff; padding:14px 16px; transform-origin:50% 0; border-left:1px solid #efe3cb; border-right:1px solid #efe3cb}
+.pn.p1{border-radius:20px 20px 0 0; border-top:1px solid #efe3cb}
+.pn.p2{border-top:1.5px dashed #e7d3ad}
+.pn.p3{border-radius:0 0 20px 20px; border-top:1.5px dashed #e7d3ad; border-bottom:1px solid #efe3cb; display:flex; gap:12px; align-items:center; box-shadow:0 14px 26px -16px rgba(20,32,58,.35)}
+.pn .lg{position:absolute; inset:0; pointer-events:none; opacity:0; background:linear-gradient(180deg,rgba(255,181,71,.55),rgba(255,226,166,.18) 40%,transparent 75%)}
+.pn > *:not(.lg){position:relative}
+.lbl{font-size:10.5px; letter-spacing:.12em; text-transform:uppercase; color:#7a5200; font-weight:600}
+.pn h3{margin:4px 0 0; font-size:23px; line-height:1.2; letter-spacing:-.01em}
+.pn h3 small{display:block; font-size:13px; font-weight:600; color:#7a5200; margin-top:6px}
+.pn p{margin:6px 0 0; font-size:13.5px; color:var(--muted)}
+.pn.p3 .ic{width:38px; height:38px; flex:none}
+.pn.p3 b{display:block; font-size:15px}
+.pn.p3 span{font-size:12.5px; color:var(--muted)}
+.saved{display:flex; align-items:center; gap:8px; padding:12px 20px 0; font-size:12.5px; color:var(--mind)}
+.saved .ic{width:18px; height:18px}
+
+/* Criança 6–9 */
+.sc-kq{background:linear-gradient(180deg,#eaf6ff 0%,#f3f7ff 40%,var(--paper) 70%)}
+.kid-guide{display:flex; gap:12px; align-items:center; padding:2px 16px 0}
+.kid-guide .avatar{width:84px; height:84px}
+.kid-guide .balloon{font-size:17px; padding:10px 14px}
+.kid-q{margin:12px 14px 0; padding:14px 16px}
+.kid-q h3{margin:0; font-size:25px; line-height:1.25; font-weight:600}
+.kid-q h3 mark{background:linear-gradient(180deg,transparent 55%,#ffe2a6 55%); color:inherit; padding:0 2px}
+.kid-opts{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:14px 14px 0}
+.kid-opts .opt{min-height:84px; font-size:34px; border-radius:20px; border-width:2.5px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px}
+.kid-opts .opt small{display:flex; gap:3px}
+.kid-opts .opt small i{width:9px; height:9px; border-radius:50%; background:var(--sun); display:block}
+.kid-row{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:12px 14px 0}
+.kid-row .btn{min-height:60px; font-size:18px; border-radius:18px}
+.phone.kid .fb h4{font-size:21px}
+.phone.kid .fb p{font-size:17px}
+.phone.kid .strip-l{font-size:13px}
+
+/* Ajuda: sem animação nenhuma, sem guia */
+.helpsheet{position:absolute; z-index:30; left:0; right:0; top:96px; bottom:0; background:#fff; padding:18px 16px; overflow:auto; border-top:1px solid var(--line); animation:none !important}
+.helpsheet h3{margin:0 0 4px; font-size:20px}
+.helpsheet p{margin:0 0 12px; color:var(--muted); font-size:14px}
+.helpsheet a{display:block; padding:12px 14px; margin-bottom:8px; border-radius:14px; border:1.5px solid var(--line); color:var(--ink); text-decoration:none}
+.helpsheet a.first{border-color:var(--help); background:#fdf1f0}
+.helpsheet a b{display:block; font-size:16px}
+.helpsheet a span{font-size:13px; color:var(--muted)}
+
+/* Rodapé */
+.never{max-width:1180px; margin:10px auto 0; padding:0 28px 60px}
+.never .sheet{display:grid; grid-template-columns:1fr 1fr 1fr; gap:22px}
+@media (max-width:900px){.never .sheet{grid-template-columns:1fr}}
+.never h3{margin:0 0 8px; font-size:15px}
+.never p,.never li{font-size:13.5px; color:var(--muted)}
+.never ul{margin:0; padding-left:18px}
+.foot{font-size:12px; color:var(--muted); text-align:center; padding:0 28px 40px}
+.sr{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
+
+/* Movimento: só transform, opacity e stroke. Nada pisca mais que 1 vez a cada 2 s. */
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.018,1.026)}}
+@keyframes headb{0%,100%{transform:translateY(0)}50%{transform:translateY(-.9px)}}
+@keyframes blink{0%,93%,100%{transform:scaleY(1)}95.5%{transform:scaleY(.12)}}
+@keyframes lamp{0%,100%{opacity:1}50%{opacity:.72}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes isl{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes flow{to{stroke-dashoffset:-32}}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes twinkle{0%,100%{opacity:.9}50%{opacity:.3}}
+@keyframes constel{0%{stroke-dashoffset:1; opacity:0}4%{opacity:.6}32%{stroke-dashoffset:0}86%{opacity:.6}100%{stroke-dashoffset:0; opacity:0}}
+@keyframes tglow{0%,100%{opacity:.35}50%{opacity:.85}}
+@keyframes tlight{0%,100%{opacity:1}50%{opacity:.55}}
+@keyframes sheen{0%,55%{transform:translateX(-140%) skewX(-14deg)}85%,100%{transform:translateX(300%) skewX(-14deg)}}
+@keyframes scan{0%{transform:translateY(0); opacity:0}15%{opacity:.7}85%{opacity:.7}100%{transform:translateY(-78px); opacity:0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes rise{from{opacity:0; transform:translateY(8px)}to{opacity:1; transform:none}}
+/* Pausa: celular fora de vista ou aba escondida */
+.phone.off *,html[data-hidden="true"] *{animation-play-state:paused !important}
+/* Modo calmo e reduzir movimento: tudo para no estado final */
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none !important; transition:none !important}}
+html[data-calm="true"] *,html[data-calm="true"] *::before,html[data-calm="true"] *::after{animation:none !important; transition:none !important}
+</style>
+</head>
+<body>
+
+<button class="calm-toggle" id="calm" type="button" aria-pressed="false"><span class="sw" aria-hidden="true"><i></i></span><span id="calm-l">Modo calmo: desligado</span></button>
+
+<!-- Biblioteca de desenhos e luzes (fica sempre no documento) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <radialGradient id="dawn" cx="50%" cy="100%" r="70%"><stop offset="0" stop-color="#ffcf7a" stop-opacity=".55"/><stop offset="1" stop-color="#ffcf7a" stop-opacity="0"/></radialGradient>
+    <radialGradient id="hb" r="50%"><stop offset="0" stop-color="#6fe3ff" stop-opacity=".55"/><stop offset="1" stop-color="#6fe3ff" stop-opacity="0"/></radialGradient>
+    <radialGradient id="hv" r="50%"><stop offset="0" stop-color="#d2aef0" stop-opacity=".55"/><stop offset="1" stop-color="#d2aef0" stop-opacity="0"/></radialGradient>
+    <radialGradient id="hg" r="50%"><stop offset="0" stop-color="#86d1a8" stop-opacity=".6"/><stop offset="1" stop-color="#86d1a8" stop-opacity="0"/></radialGradient>
+    <radialGradient id="hs" r="50%"><stop offset="0" stop-color="#ffb547" stop-opacity=".75"/><stop offset="1" stop-color="#ffb547" stop-opacity="0"/></radialGradient>
+    <radialGradient id="pg" cx="50%" cy="60%" r="60%"><stop offset="0" stop-color="#fff3d6"/><stop offset=".45" stop-color="#9fe9ff" stop-opacity=".75"/><stop offset="1" stop-color="#2f45a3" stop-opacity=".15"/></radialGradient>
+    <symbol id="sym-broto" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-8.5"/><path d="M12 13.5C12 9.6 9 7.5 4.8 7.6c0 4 3 6 7.2 5.9z"/><path d="M12 13.5c0-3.9 3-6 7.2-5.9 0 4-3 6-7.2 5.9z"/><path d="M12 10.2c-2.1-2.1-2.1-5.1 0-7.2 2.1 2.1 2.1 5.1 0 7.2z"/></g></symbol>
+    <symbol id="sym-tri" viewBox="0 0 24 24"><path d="M12 4.2 20.2 19H3.8Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><g fill="currentColor"><circle cx="12" cy="4.2" r="2.1"/><circle cx="20.2" cy="19" r="2.1"/><circle cx="3.8" cy="19" r="2.1"/></g></symbol>
+    <symbol id="sym-lamp" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 14.5c3.2 3.4 11.3 3.4 15-.8l2.3-2.2h-5.4c-3.3 1.2-8.6 1.3-11.9 3z"/><path d="M8 19.5h8"/><path d="M10.6 10.4c-1.1-1.8-.3-3.9 1.4-5.9 1.7 2 2.5 4.1 1.4 5.9-.8.9-2 .9-2.8 0z"/></g></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.6"/><path d="M5.6 5.6l3.9 3.9M14.5 14.5l3.9 3.9M18.4 5.6l-3.9 3.9M9.5 14.5l-3.9 3.9"/></g></symbol>
+    <symbol id="i-sound" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18.3 6.5a7.8 7.8 0 0 1 0 11"/></g></symbol>
+    <symbol id="i-tree" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-7"/><path d="M12 14c-4.4 0-7.5-2.4-7.5-5.8S7.7 2.5 12 2.5s7.5 2.3 7.5 5.7S16.4 14 12 14z"/><path d="M12 17.5l-3-2M12 16.5l3-2"/></g></symbol>
+    <symbol id="i-map" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 6.5 9 4l6 2.5L20.5 4v13.5L15 20l-6-2.5L3.5 20z"/><path d="M9 4v13.5M15 6.5V20"/></g></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10 4.8 7 4.3 3.5 4.8v13.5c3.5-.5 6.5 0 8.5 1.7 2-1.7 5-2.2 8.5-1.7V4.8C17 4.3 14 4.8 12 6.5z"/><path d="M12 6.5V20"/></g></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20.5c1.2-3.8 4-5.5 7.5-5.5s6.3 1.7 7.5 5.5"/></g></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6.5h11M9 12h11M9 17.5h11"/><circle cx="4.5" cy="6.5" r=".9" fill="currentColor"/><circle cx="4.5" cy="12" r=".9" fill="currentColor"/><circle cx="4.5" cy="17.5" r=".9" fill="currentColor"/></g></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.3l2.7 2.7L16.2 9.5"/></g></symbol>
+    <symbol id="i-cart" viewBox="0 0 24 24"><g fill="none" stroke="#2f45a3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 4h2.6l2.2 10.5h10.4l2-7.5H6.3"/><circle cx="9" cy="19" r="1.6"/><circle cx="16.5" cy="19" r="1.6"/></g><path d="M13 2.5l.8 1.7 1.7.8-1.7.8-.8 1.7-.8-1.7-1.7-.8 1.7-.8z" fill="#ffb547"/></symbol>
+    <symbol id="i-page" viewBox="0 0 34 34"><rect x="6" y="4" width="22" height="26" rx="4" fill="#fff" stroke="#c98a1c" stroke-width="1.8"/><path d="M11 11h12M11 16h12M11 21h7" stroke="#e3b765" stroke-width="1.8" stroke-linecap="round"/><circle cx="25" cy="25" r="6" fill="#ffb547" stroke="#fff" stroke-width="2"/><path d="M22.5 25.2l1.7 1.7 3.3-3.4" fill="none" stroke="#14203a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<!-- ===================== Cabeçalho da proposta ===================== -->
+<header class="wrap">
+  <div class="kicker"><b>A2</b> Proposta de direção visual · Evolum · 06/12/2026 · evolução da A</div>
+  <h1>Futuro de <span>papel e luz</span>, animada</h1>
+  <p class="intent">
+    <strong>O mesmo livro de papel recortado da A, agora vivo.</strong> As camadas de papel flutuam em profundidade, o céu desenha constelações devagar e a energia corre em linhas de luz da Árvore até cada região.
+    Tocar numa região é <strong>mergulhar nela</strong>. Os guias respiram e piscam. <strong>A recompensa continua sendo luz que acende e fica acesa</strong>, nunca confete, moeda ou número.
+    Os celulares abaixo funcionam: toque, responda, erre, pule.
+  </p>
+
+  <section class="sheet moves" aria-labelledby="mv">
+    <h2 id="mv">O que se mexe</h2>
+    <ul>
+      <li><b>Mapa com profundidade</b>Três camadas de papel em parallax. Inclinam de leve com o mouse ou o dedo e derivam sozinhas, bem devagar.</li>
+      <li><b>Céu</b>Estrelas cintilam devagar (ciclos de 3 a 6 s). Duas constelações originais, um triângulo 3-4-5 e um broto, se desenham ao longo de 40 s.</li>
+      <li><b>Energia</b>Linhas de luz correm da Árvore até cada região (<code>stroke-dashoffset</code> contínuo). Região acertada ganha linha dourada, que fica acesa.</li>
+      <li><b>Árvore e ilhas</b>A Árvore respira luz. As três regiões são ilhas de papel que flutuam no céu, cada uma no seu ritmo.</li>
+      <li><b>Mergulho</b>Tocar numa região faz a câmera mergulhar nela (380 ms). A tela nova já responde ao toque desde o primeiro quadro.</li>
+      <li><b>Guias</b>Pitágoras e Sócrates respiram, piscam a cada 5 a 7 s, e o balão entra flutuando. A lamparina de Sócrates oscila.</li>
+      <li><b>Cartão holograma</b>Borda de luz e um brilho que passa por trás do texto a cada 9 s. O campo acende ao focar.</li>
+      <li><b>Acerto</b>Um pulso de luz cruza o cartão uma vez e a linha até a região acende de vez. Sem som, sem confete, sem tremor.</li>
+      <li><b>Guardião e tesouro</b>O portal se completa a cada conta certa. A descoberta se desdobra como papel, com luz na dobra.</li>
+      <li><b>Partículas</b>No máximo 12 pontos de luz por cena, num único laço de Canvas que para fora da tela.</li>
+      <li class="still"><b>O que nunca se mexe</b>"Preciso de ajuda agora", a tela de ajuda e todo texto de leitura. Ficam fora de qualquer transição.</li>
+      <li class="still"><b>Modo calmo</b>O botão no topo (e o "reduzir movimento" do aparelho) para tudo no estado final. Nada some, nada se perde.</li>
+    </ul>
+  </section>
+
+  <div class="grid2">
+    <section class="sheet" aria-labelledby="pal">
+      <h2 id="pal">Paleta · contraste WCAG medido</h2>
+      <div class="swatches">
+        <div class="sw"><i style="background:#14203a;color:#fff">Tinta</i><div><code>#14203a</code><small>Texto. Sobre papel 15,2:1 <span class="aa">AAA</span></small></div></div>
+        <div class="sw"><i style="background:#f6f8fc;color:#14203a">Papel</i><div><code>#f6f8fc</code><small>Fundo de leitura. Cartões em <code>#ffffff</code></small></div></div>
+        <div class="sw"><i style="background:#4a5570;color:#fff">Tinta suave</i><div><code>#4a5570</code><small>Texto de apoio. 7,0:1 <span class="aa">AAA</span></small></div></div>
+        <div class="sw"><i style="background:#101a33;color:#6fe3ff">Noite</i><div><code>#101a33</code><small>Céu e cartões escuros. Papel sobre ela 16,2:1</small></div></div>
+        <div class="sw"><i style="background:#6fe3ff;color:#101a33">Luz fria</i><div><code>#6fe3ff</code><small>Energia e brilho. Só decorativa, nunca letra</small></div></div>
+        <div class="sw"><i style="background:#ffb547;color:#14203a">Luz quente</i><div><code>#ffb547</code><small>Região acesa, você está aqui, tesouro. Tinta 9,2:1</small></div></div>
+        <div class="sw"><i style="background:#2f45a3;color:#fff">Raciocínio</i><div><code>#2f45a3</code><small>Vidro e luz azul. Branco 8,4:1</small></div></div>
+        <div class="sw"><i style="background:#6b3e91;color:#fff">Perguntar</i><div><code>#6b3e91</code><small>Pedra clara, céu violeta. Branco 7,7:1</small></div></div>
+        <div class="sw"><i style="background:#1f5f3f;color:#fff">Renovar a Mente</i><div><code>#1f5f3f</code><small>Madeira e folhas. Branco 7,6:1</small></div></div>
+        <div class="sw"><i style="background:#b42318;color:#fff">Ajuda</i><div><code>#b42318</code><small>Só ajuda. Branco 6,6:1 <span class="aa">AA</span>. Nunca anima</small></div></div>
+        <div class="sw"><i style="background:#3b5bdb;color:#fff">Foco</i><div><code>#3b5bdb</code><small>Anel de foco 3 px. Sobre papel 5,3:1</small></div></div>
+        <div class="sw"><i style="background:#e6edfa;color:#14203a">Névoa</i><div><code>#e6edfa</code><small>Segunda camada de papel. Tinta 13,8:1</small></div></div>
+      </div>
+      <p class="note">Toda Trilha é <strong>símbolo + nome + cor</strong>. Texto de leitura fica sempre em cartão sólido; o céu animado nunca fica atrás de letra. O neon é luz, não letra.</p>
+    </section>
+
+    <section class="sheet" aria-labelledby="typ">
+      <h2 id="typ">Tipografia · Lexend</h2>
+      <div class="type-row"><span>Título 28/700</span><b style="font-size:28px;letter-spacing:-.01em">Você descobriu</b></div>
+      <div class="type-row"><span>Pergunta 19/600</span><b style="font-size:19px;font-weight:600">Quanto volta de troco?</b></div>
+      <div class="type-row"><span>Criança 25/600</span><b style="font-size:25px;font-weight:600">Quanto volta?</b></div>
+      <div class="type-row"><span>Texto 15/400</span><span style="width:auto;font-size:15px;color:var(--ink)">Frases curtas. Voz ativa. Sem jargão.</span></div>
+      <div class="type-row"><span>Rótulo 11/600</span><b style="font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--reason)">Raciocínio · Parada 4</b></div>
+      <p class="note">Uma família, geométrica e redonda, feita para reduzir esforço de leitura. Sem a fonte, cai para a do sistema sem quebrar nada.</p>
+      <h2 style="margin-top:22px">Guias · vivos, em vetor</h2>
+      <div class="guides">
+        <figure><div class="avatar" data-guide="pita"></div><figcaption><b>Pitágoras</b>Raciocínio. Barbante de 12 nós (3-4-5), objeto de medir.</figcaption></figure>
+        <figure><div class="avatar socr" data-guide="socr"></div><figcaption><b>Sócrates</b>Perguntar. Lamparina que oscila devagar.</figcaption></figure>
+      </div>
+      <p class="note">Desenhos originais, "como os imaginamos". Respiram (escala de 1 a 1,02 em 4 s) e piscam a cada 5 a 7 s, em ordem fixa. Nunca tristes, nunca cobram. Toda fala leva o selo "fala imaginada". Nenhum guia aparece na ajuda.</p>
+    </section>
+  </div>
+
+  <div class="pc">
+    <section class="sheet pros" aria-labelledby="pros">
+      <h2 id="pros">3 prós</h2>
+      <ul>
+        <li><strong>Encanta pelo mundo, não pelo prêmio.</strong> O que se mexe é céu, luz, papel e guia. O acerto só faz a luz chegar à região e ficar lá. Não há nada para perder, sortear ou acumular.</li>
+        <li><strong>Leve e sem biblioteca.</strong> CSS, SVG, um Canvas pequeno e a Web Animations API. A página inteira, com as cinco telas interativas, pesa <span data-weight>cerca de 95 KB (28 KB comprimida)</span> sem a fonte. Tudo é vetor: nítido em qualquer tela e cabe no cache offline.</li>
+        <li><strong>Vira componentes reutilizáveis.</strong> Parallax, Linha de luz, Revelar com luz, Transição com profundidade e Guia vivo. Uma Trilha nova custa uma ilha de papel e um símbolo, não um cenário animado novo.</li>
+      </ul>
+    </section>
+    <section class="sheet cons" aria-labelledby="cons">
+      <h2 id="cons">3 contras honestos</h2>
+      <ul>
+        <li><strong>Gasta bateria.</strong> Animação contínua (estrelas, linhas, ilhas, guias) mantém a tela redesenhando o tempo todo, mesmo pausando fora de vista e com a aba escondida. Para quem carrega o celular uma vez por dia, isso pesa. Mitigação: Modo calmo ligado sozinho quando a bateria estiver baixa e laço parado depois de 30 s sem toque.</li>
+        <li><strong>Celular fraco pode engasgar.</strong> Animar <code>stroke-dashoffset</code> não é só GPU: o navegador repinta o SVG a cada quadro. Com parallax de três camadas e inclinação, um Android de 2 GB pode perder quadros e travar a rolagem. Precisa medir num aparelho de entrada; o plano B é só uma linha de luz correndo por vez e o mapa sem inclinação.</li>
+        <li><strong>Pode lembrar cassino para o adulto.</strong> Céu noturno, neon, energia correndo e um pulso de luz no acerto são a gramática visual de máquina de aposta. Para quem já caiu em golpe ou em bet, isso é gatilho. Mitigação: Renovar a Mente em "papel de dia", sem neon nem pulso; testar "jornada sóbria" × "jogo vivo" com adultos na fase 0.</li>
+      </ul>
+    </section>
+  </div>
+</header>
+
+<!-- ===================== Telas ===================== -->
+<div class="gallery-head">
+  <h2>Cinco celulares, 360 × 740, interativos</h2>
+  <p>Toque nas regiões, responda o troco (aceita 6,50, 6,5 ou R$ 6,50), erre de propósito, pule o Guardião. O que acende num celular aparece aceso nos outros. Textos de exemplo, a revisar pelos Revisores.</p>
+</div>
+
+<div class="gallery">
+  <figure class="shot">
+    <p class="shot-label"><b>1</b> Mapa: a Árvore e as regiões</p>
+    <div class="phone" data-start="map" data-profile="adult"></div>
+    <button class="reset" type="button" data-reset>Recomeçar esta tela</button>
+    <figcaption>Mova o mouse (ou arraste o dedo) sobre o mapa e toque numa ilha.
+      <ul><li>Três regiões abertas, cada uma com símbolo, cor e material. Nenhum cadeado.</li><li>O Jardim é um cantinho de descanso perto da Árvore: sem objetivo.</li><li>"Ver como lista" sempre ao lado do mapa.</li></ul>
+    </figcaption>
+  </figure>
+  <figure class="shot">
+    <p class="shot-label"><b>2</b> Pergunta do troco · adulto</p>
+    <div class="phone" data-start="q" data-profile="adult"></div>
+    <button class="reset" type="button" data-reset>Recomeçar esta tela</button>
+    <figcaption>Acerte e veja a luz cruzar o cartão e chegar à região.
+      <ul><li>Erro: explicação calma, sem cor de alerta.</li><li>"Não sei" do mesmo tamanho de "Responder".</li><li>Sem cronômetro, sem vidas, sem pontos.</li></ul>
+    </figcaption>
+  </figure>
+  <figure class="shot">
+    <p class="shot-label"><b>3</b> Guardião do Raciocínio</p>
+    <div class="phone" data-start="guard" data-profile="adult"></div>
+    <button class="reset" type="button" data-reset>Recomeçar esta tela</button>
+    <figcaption>Cada conta certa acende uma parte do portal.
+      <ul><li>Tesouro anunciado antes de começar.</li><li>Sem vidas, sem relógio. "Pular sem perder nada" volta ao mapa; o que acendeu continua aceso.</li><li>Ninguém é derrotado: o portal é um lugar.</li></ul>
+    </figcaption>
+  </figure>
+  <figure class="shot">
+    <p class="shot-label"><b>4</b> Tesouro: uma descoberta fixa</p>
+    <div class="phone" data-start="treasure" data-profile="adult"></div>
+    <button class="reset" type="button" data-reset>Ver de novo</button>
+    <figcaption>A página se desdobra com luz na dobra. Sem baú, sem suspense.
+      <ul><li>Igual para todos. Não desbloqueia nada.</li><li>Termina numa ação fora da tela e num fim natural: "Por hoje, chega".</li></ul>
+    </figcaption>
+  </figure>
+  <figure class="shot">
+    <p class="shot-label"><b>5</b> A mesma pergunta · perfil criança 6–9</p>
+    <div class="phone kid" data-start="kq" data-profile="kid"></div>
+    <button class="reset" type="button" data-reset>Recomeçar esta tela</button>
+    <figcaption>Mesmo motor, outra leitura, animações mais lentas.
+      <ul><li>Letra de 25 px, desenho, alvos de 84 px, bolinhas para contar.</li><li>Sem placar entre irmãos. Só o mundo que acende.</li><li>Ajuda abre primeiro "Chame um adulto de confiança".</li></ul>
+    </figcaption>
+  </figure>
+</div>
+
+<section class="never" aria-labelledby="never-h">
+  <div class="sheet">
+    <div>
+      <h3 id="never-h">O que esta direção nunca desenha</h3>
+      <ul>
+        <li>Pixel art, 8/16-bit, voxel, blocos ou estética retrô.</li>
+        <li>Cadeado, névoa, mundo cinza; coração de vida, relógio, contagem regressiva.</li>
+        <li>Baú, "?", roleta, raridade, moeda, número ou palavra "XP".</li>
+        <li>Sequência de dias, ranking, placar entre Perfis.</li>
+        <li>Mapa de 10 nós em 3 colunas. Fé como fase de jogo.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Movimento e peso</h3>
+      <p>Só <code>transform</code>, <code>opacity</code>, <code>stroke</code> e Canvas. Um único laço <code>requestAnimationFrame</code> para a página inteira, pausado com a aba escondida e para cada celular fora de vista (as animações CSS também pausam). Nenhum brilho mais rápido que um ciclo a cada 2 s. Sem filtro ao vivo. Peso: <span data-weight>cerca de 95 KB (28 KB comprimida)</span> sem a fonte, zero bibliotecas.</p>
+      <p>A troca de tela usa <code>transform</code> e <code>opacity</code>, não a View Transitions API: ela congela a página inteira durante a troca, inclusive o botão de ajuda.</p>
+    </div>
+    <div>
+      <h3>Personagens</h3>
+      <p>Pitágoras e Sócrates são desenhos originais. Expressão só de calma, curiosidade e alegria. Elogiam o caminho, nunca a pessoa. Renovar a Mente não tem guia histórico: fala a voz do app, sem selo de fala imaginada. Nada copiado de jogo, personagem, cenário ou paleta existente.</p>
+    </div>
+  </div>
+</section>
+<p class="foot">Proposta A2 · protótipo interativo (HTML, CSS, SVG, Canvas 2D) para comparação · textos de exemplo, a revisar · dados sintéticos.</p>
+
+<script>
+(() => {
+"use strict";
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const RM = matchMedia("(prefers-reduced-motion: reduce)");
+let calm = false;
+const still = () => calm || RM.matches;
+function prng(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const ic = (id, st = "") => `<svg class="ic" aria-hidden="true"${st ? ` style="${st}"` : ""}><use href="#${id}"/></svg>`;
+const fala = n => `<span class="who">${n} <em>fala imaginada</em></span>`;
+
+/* ===================== Guias (vetor, grupos separados: corpo, cabeça, olhos) ===================== */
+const G = {
+  pita: `<g class="bd"><path d="M16 120c3-25 20-39 44-39s41 14 44 39z" fill="#eef2fd"/><path d="M60 81c-9 10-11 25-9 39h-7c-2-15 3-31 16-39z" fill="#d6dff6"/><path d="M33 89c15 4 32 16 42 31h13C78 100 57 85 40 83z" fill="#2f45a3"/><path d="M52 69h16v13c-5 3-11 3-16 0z" fill="#b57650"/><g transform="translate(66 93)"><path d="M0 0V18H24Z" fill="none" stroke="#ffb547" stroke-width="2.2" stroke-linejoin="round"/><g fill="#7a5200"><circle r="1.5"/><circle cy="6" r="1.5"/><circle cy="12" r="1.5"/><circle cy="18" r="1.5"/><circle cx="6" cy="18" r="1.5"/><circle cx="12" cy="18" r="1.5"/><circle cx="18" cy="18" r="1.5"/><circle cx="24" cy="18" r="1.5"/><circle cx="19.2" cy="14.4" r="1.5"/><circle cx="14.4" cy="10.8" r="1.5"/><circle cx="9.6" cy="7.2" r="1.5"/><circle cx="4.8" cy="3.6" r="1.5"/></g></g></g>
+<g class="hd"><circle cx="39.5" cy="55" r="4.2" fill="#b57650"/><circle cx="80.5" cy="55" r="4.2" fill="#b57650"/><circle cx="60" cy="52" r="21" fill="#c98d62"/><path d="M39.5 51c-2-15 8-25 20.5-25s22.5 10 20.5 25c-3-7-6-10-9.5-11-3 3-7.5 4-11 4s-8-1-11-4c-3.5 1-6.5 4-9.5 11z" fill="#efe9e0"/><path d="M41.5 57c1 15 8.5 25 18.5 25s17.5-10 18.5-25c-3 4-6 6-9 6-2 3-5.5 4.5-9.5 4.5s-7.5-1.5-9.5-4.5c-3 0-6-2-9-6z" fill="#efe9e0"/><path d="M53 62.5c3-2 5-2 7 0 2-2 4-2 7 0-2 2.4-5 2.4-7 1.2-2 1.2-5 1.2-7-1.2z" fill="#d9d0c2"/><path d="M56 67.5q4 2.8 8 0" stroke="#7a4a33" stroke-width="1.7" fill="none" stroke-linecap="round"/><path d="M47.5 45.5q4-3 8.5-1M64 44.5q4.5-2 8.5 1" stroke="#d2c9bb" stroke-width="2.2" fill="none" stroke-linecap="round"/><g class="ey"><ellipse cx="52" cy="52" rx="2.1" ry="2.5" fill="#14203a"/><ellipse cx="68" cy="52" rx="2.1" ry="2.5" fill="#14203a"/><circle cx="52.8" cy="51" r=".75" fill="#fff"/><circle cx="68.8" cy="51" r=".75" fill="#fff"/></g><circle cx="46" cy="58" r="3" fill="#e39a74" opacity=".45"/><circle cx="74" cy="58" r="3" fill="#e39a74" opacity=".45"/></g>`,
+  socr: `<g class="bd"><path d="M16 120c3-25 20-39 44-39s41 14 44 39z" fill="#f4eefa"/><path d="M86 88c-15 4-31 16-40 32H33c10-20 30-34 47-37z" fill="#6b3e91"/><path d="M52 69h16v13c-5 3-11 3-16 0z" fill="#a8704f"/><g transform="translate(30 96)"><path d="M0 8c4 4 16 4 22-1l3-3h-7c-4 1-12 1-18 4z" fill="#d9a44a"/><path class="fl" d="M5 4c-1-3 0-6 3-8 3 2 4 5 3 8-1 1.5-5 1.5-6 0z" fill="#ffb547"/></g></g>
+<g class="hd"><circle cx="38.5" cy="55" r="4.4" fill="#a8704f"/><circle cx="81.5" cy="55" r="4.4" fill="#a8704f"/><circle cx="60" cy="52" r="22" fill="#bb8261"/><path d="M38.5 56c-2-7 0-13 4-16 1 5 2 8 3 10zM81.5 56c2-7 0-13-4-16-1 5-2 8-3 10z" fill="#ddd6ca"/><path d="M43 59c1 12 8 20 17 20s16-8 17-20c-3 3-6 5-9 5-2 2-5 3-8 3s-6-1-8-3c-3 0-6-2-9-5z" fill="#ddd6ca"/><path d="M55.5 66q4.5 3 9 0" stroke="#6d4030" stroke-width="1.7" fill="none" stroke-linecap="round"/><path d="M46.5 44q4.5-4 9.5-2M64 42q5-2 9.5 2" stroke="#cfc7b9" stroke-width="2.2" fill="none" stroke-linecap="round"/><g class="ey"><ellipse cx="51.5" cy="51.5" rx="2.1" ry="2.6" fill="#14203a"/><ellipse cx="68.5" cy="51.5" rx="2.1" ry="2.6" fill="#14203a"/><circle cx="52.3" cy="50.5" r=".75" fill="#fff"/><circle cx="69.3" cy="50.5" r=".75" fill="#fff"/></g><circle cx="45" cy="58" r="3" fill="#d98a69" opacity=".4"/><circle cx="75" cy="58" r="3" fill="#d98a69" opacity=".4"/></g>`,
+};
+const guide = (id, at = "") => `<svg class="gd g-${id}" viewBox="0 0 120 120" aria-hidden="true" ${at}>${G[id]}</svg>`;
+$$("[data-guide]").forEach(el => { el.innerHTML = guide(el.dataset.guide); });
+
+/* ===================== Regiões ===================== */
+const lit = { reason: false, ask: false, mind: false }; // aceso fica aceso (I5)
+const REG = {
+  reason: { name: "Raciocínio", sub: "com Pitágoras", c: "#2f45a3", n: "#9fb2ff", sym: "sym-tri", x: 22, y: 112, line: "M146 288C162 262 170 236 150 206", stroke: "#9fe9ff", halo: "#6fe3ff" },
+  ask: { name: "Perguntar", sub: "com Sócrates", c: "#6b3e91", n: "#d2aef0", sym: "sym-lamp", x: 192, y: 54, line: "M160 296c34-50 82-84 100-136", stroke: "#e7d3fb", halo: "#d2aef0" },
+  mind: { name: "Renovar a Mente", sub: "dinheiro e golpes", c: "#1f5f3f", n: "#86d1a8", sym: "sym-broto", x: 214, y: 230, line: "M174 322c40 10 66 2 90-10", stroke: "#c8f0d9", halo: "#86d1a8" },
+};
+const avatarIn = (id, tx, ty, bg, st) => `<g transform="translate(${tx} ${ty})"><circle cx="17" cy="17" r="18" fill="${bg}" stroke="${st}" stroke-width="1.5"/>${guide(id, 'x="0" y="0" width="34" height="34"')}</g>`;
+const ISLAND = {
+  reason: `<circle class="halo" r="62" fill="url(#hb)"/><ellipse cy="30" rx="60" ry="18" fill="#1c2a66"/><ellipse cy="25" rx="60" ry="18" fill="#d9e3ff" stroke="#9fb2ff" stroke-width="1.5"/><g fill="#b7c8ff" opacity=".9"><path d="M-46 22l8-22 8 22z"/><path d="M34 24l6-16 6 16z"/><path d="M-36 24l4-11 4 11z"/></g><circle class="rring" cy="-8" r="31" fill="none" stroke="#ffb547" stroke-width="2.4"/><circle cy="-8" r="24" fill="#2f45a3" stroke="#9fb2ff" stroke-width="2"/><use href="#sym-tri" x="-13" y="-21" width="26" height="26" style="color:#fff"/>${avatarIn("pita", -68, -62, "#e9efff", "#9fb2ff")}`,
+  ask: `<circle class="halo" r="58" fill="url(#hv)"/><ellipse cy="28" rx="56" ry="16" fill="#3d2458"/><ellipse cy="23" rx="56" ry="16" fill="#f1ebf8" stroke="#d2aef0" stroke-width="1.5"/><g fill="#fff" stroke="#c7b4dc"><rect x="-44" y="2" width="7" height="22" rx="1.5"/><rect x="-32" y="7" width="7" height="17" rx="1.5"/><rect x="30" y="4" width="7" height="20" rx="1.5"/></g><circle class="rring" cy="-8" r="29" fill="none" stroke="#ffb547" stroke-width="2.4"/><circle cy="-8" r="22" fill="#6b3e91" stroke="#d2aef0" stroke-width="2"/><use href="#sym-lamp" x="-12" y="-21" width="24" height="24" style="color:#fff"/>${avatarIn("socr", 26, -62, "#f4eefa", "#d2aef0")}`,
+  mind: `<circle class="halo" r="56" fill="url(#hg)"/><ellipse cy="24" rx="52" ry="14" fill="#5b4330"/><ellipse cy="19" rx="52" ry="14" fill="#e6f2e8" stroke="#86d1a8" stroke-width="1.5"/><g fill="#3a9466"><path d="M-40 16c0-8 6-12 12-12 0 7-5 12-12 12z"/><path d="M30 16c0-7 5-10 10-10 0 6-4 10-10 10z"/></g><circle class="rring" cy="-6" r="28" fill="none" stroke="#ffb547" stroke-width="2.4"/><circle cy="-6" r="21" fill="#1f5f3f" stroke="#86d1a8" stroke-width="2"/><use href="#sym-broto" x="-12" y="-18" width="24" height="24" style="color:#fff"/>`,
+};
+const regionBtn = id => { const r = REG[id];
+  return `<button class="rg ${id}${lit[id] ? " lit" : ""}" type="button" data-act="region:${id}" data-reg="${id}" style="left:${r.x}px;top:${r.y}px;--c:${r.c}" aria-label="${r.name}, ${r.sub}. Entrar.">
+    <svg viewBox="-70 -64 140 120" aria-hidden="true">${ISLAND[id]}</svg>
+    <span class="rl"><b>${r.name}</b><small>${r.sub}</small><i class="ac">acesa</i></span></button>`; };
+
+/* Céu: estrelas em ordem fixa (nunca sorteio para o usuário) */
+const STARS = (() => { const r = prng(41), s = [];
+  for (let i = 0; i < 22; i++) { const x = (r() * 360).toFixed(0), y = (r() * 250).toFixed(0), rr = (.7 + r() * .8).toFixed(1);
+    s.push(`<circle class="tw" cx="${x}" cy="${y}" r="${rr}" style="animation-duration:${(3 + r() * 3.4).toFixed(1)}s;animation-delay:-${(r() * 5).toFixed(1)}s"/>`); }
+  return s; })();
+const SKY = STARS.join("");
+
+/* ===================== Telas ===================== */
+function strip(ph, id) { const r = REG[id];
+  return `<div class="strip${lit[id] ? " lit" : ""}" data-strip style="--n:${r.n}" aria-hidden="true">
+    <svg viewBox="0 0 328 38"><use href="#i-tree" x="4" y="6" width="26" height="26" style="color:#1f5f3f"/>
+      <path class="sf" d="M40 19H282"/><path class="sp" d="M40 19H282" pathLength="1"/>
+      <circle class="sr" cx="306" cy="19" r="17" fill="none" stroke="#ffb547" stroke-width="2.4"/><circle cx="306" cy="19" r="13" style="fill:${r.c}"/><use href="#${r.sym}" x="297" y="10" width="18" height="18" style="color:#fff"/></svg>
+    <div class="strip-l"><span>Sua Árvore</span><span><span class="on">acesa · </span>${r.name}</span></div></div>`; }
+
+const SCREENS = {
+  map: ph => `<canvas class="fx" data-fx width="360" height="446"></canvas>
+    <div class="world">
+      <div class="ly l1"><svg viewBox="0 0 360 420" aria-hidden="true"><g fill="#cfe0ff">${SKY}</g>
+        <path class="cst" pathLength="1" d="M40 70L40 118L104 118Z"/><g fill="#eaf6ff"><circle cx="40" cy="70" r="1.8"/><circle cx="40" cy="118" r="1.8"/><circle cx="104" cy="118" r="1.8"/></g>
+        <path class="cst c2" pathLength="1" d="M300 108L288 80L276 52M288 80L262 70M288 80L316 66"/><g fill="#eaf6ff"><circle cx="300" cy="108" r="1.6"/><circle cx="288" cy="80" r="1.8"/><circle cx="276" cy="52" r="1.6"/><circle cx="262" cy="70" r="1.5"/><circle cx="316" cy="66" r="1.5"/></g></svg></div>
+      <div class="ly l2"><svg viewBox="0 0 360 446" aria-hidden="true"><ellipse cx="180" cy="470" rx="320" ry="160" fill="url(#dawn)"/>
+        <path d="M-40 300L20 262L60 284L112 246L160 280L210 240L262 276L312 250L400 290V446H-40z" fill="#3a54a6" opacity=".45"/>
+        <path d="M-40 324c100-30 150-14 210-29 70-18 130 2 230-14v165H-40z" fill="#93a8de" transform="translate(0 5)"/><path d="M-40 324c100-30 150-14 210-29 70-18 130 2 230-14v165H-40z" fill="#c4d3f4"/></svg></div>
+      <div class="ly l3">
+        <svg viewBox="0 0 360 446" aria-hidden="true">
+          <path d="M-40 378c110-22 180-8 240-18 70-12 120 4 200-6v92H-40z" fill="#b7c7ec" transform="translate(0 5)"/><path d="M-40 378c110-22 180-8 240-18 70-12 120 4 200-6v92H-40z" fill="#e4ebfb"/>
+          ${Object.keys(REG).filter(id => !(ph.kid && id === "mind")).map(id => { const r = REG[id];
+            return `<g class="ln${lit[id] ? " lit" : ""}" data-ln="${id}"><path class="lh" d="${r.line}" stroke="${r.halo}"/><path class="lf" d="${r.line}" stroke="${r.stroke}"/><path class="lp" d="${r.line}" pathLength="1"/></g>`; }).join("")}
+          <g transform="translate(152 318)"><circle class="tglow" cy="-12" r="52" fill="url(#hs)"/><ellipse cy="44" rx="46" ry="9" fill="#9fb3e3"/><path d="M-5 44c2-16 1-30-2-44h11c-3 14-3 28-1 44z" fill="#6d4a31"/><path d="M0 18c-8-6-14-8-22-8M2 10c8-4 14-5 20-3" stroke="#6d4a31" stroke-width="3" stroke-linecap="round" fill="none"/><circle cx="-22" cy="-6" r="20" fill="#2c7a52"/><circle cx="20" cy="-8" r="21" fill="#2c7a52"/><circle cy="-26" r="24" fill="#3a9466"/><circle cx="-12" cy="-10" r="18" fill="#4aa775"/><circle cx="12" cy="-14" r="17" fill="#5cb887"/>
+            <g class="tl" fill="#ffd27a"><circle cx="-18" cy="-14" r="2.4"/><circle cx="6" cy="-30" r="2.4"/><circle cx="22" cy="-4" r="2.4"/><circle cx="-4" cy="-6" r="2"/><circle cx="14" cy="-22" r="1.8"/></g>
+            <g transform="translate(-37 54)"><rect width="74" height="22" rx="11" fill="#fff"/><text x="37" y="15" text-anchor="middle" font-size="11" font-weight="600" fill="#14203a">Sua Árvore</text></g></g>
+          <g transform="translate(52 386)"><ellipse cy="10" rx="34" ry="7" fill="#cfdcf6"/><path d="M-14 2h22M-12 2v7M6 2v7M-15 -3h24" stroke="#8a6a4e" stroke-width="2.2" stroke-linecap="round"/><g fill="#86d1a8"><circle cx="-24" cy="4" r="3"/><circle cx="18" cy="5" r="3"/></g><g transform="translate(-30 16)"><rect width="60" height="20" rx="10" fill="#fff"/><text x="30" y="14" text-anchor="middle" font-size="10" font-weight="600" fill="#1f5f3f">Jardim</text></g></g>
+        </svg>
+        ${regionBtn("reason")}${regionBtn("ask")}${ph.kid ? "" : regionBtn("mind")}
+        <div class="pin" style="left:150px;top:222px" aria-hidden="true"><svg width="22" height="30" viewBox="-11 -30 22 30"><path d="M0 0c-7-8-11-13-11-19a11 11 0 0 1 22 0c0 6-4 11-11 19z" fill="#ffb547" stroke="#14203a" stroke-width="1.6"/><circle cy="-19" r="4" fill="#14203a"/></svg><span>Você está aqui</span></div>
+      </div>
+    </div>
+    <div class="map-hint"><i aria-hidden="true"></i>${ph.kid ? "Toque num lugar para começar." : "Comece por onde quiser."}</div>
+    <div class="suggest paper"><div class="row"><div class="medal">${ic("sym-tri")}</div><div><h3>${ph.kid ? "Contar o troco" : "Parada 4 · Troco no mercado"}</h3><p>Raciocínio · Sugestão para hoje</p></div></div>
+      <div class="sacts"><button class="btn btn-primary" type="button" data-act="region:reason">Continuar</button><button class="btn btn-ghost" type="button" data-act="list" style="width:auto;flex:none;white-space:nowrap">${ic("i-list", "width:18px;height:18px")}Ver como lista</button></div></div>
+    <nav class="nav" aria-label="Navegação"><a href="#" data-act="noop">${ic("i-tree")}Casa</a><a href="#" class="on" aria-current="page" data-act="noop">${ic("i-map")}Mapa</a><a href="#" data-act="noop">${ic("i-book")}Caderno</a><a href="#" data-act="noop">${ic("i-user")}Eu</a></nav>`,
+
+  q: ph => `<canvas class="fx" data-fx width="360" height="740"></canvas><div class="pad">
+    ${strip(ph, "reason")}
+    <div class="guide"><div class="avatar">${guide("pita")}</div><div class="balloon" data-bal>${fala("Pitágoras")}<span data-say>Tente contar para cima: de 13,50 até 20.</span></div></div>
+    <div class="q paper holo" data-card><i class="sheen"></i><i class="pulse"></i><i class="ring"></i>
+      <span class="tag">Raciocínio · Troco no mercado</span>
+      <div class="money" aria-hidden="true"><svg width="148" height="62" viewBox="0 0 148 62"><rect x="2" y="6" width="80" height="48" rx="7" fill="#eef3ff" stroke="#2f45a3" stroke-width="1.6"/><circle cx="42" cy="30" r="13" fill="none" stroke="#9fb2ff" stroke-width="1.6"/><text x="42" y="35" text-anchor="middle" font-size="14" font-weight="700" fill="#2f45a3">20</text><text x="10" y="20" font-size="8.5" fill="#4a5570">R$</text><path d="M96 4h44v52l-5-4-5 4-5-4-5 4-5-4-5 4-5-4-4 4z" fill="#fff" stroke="#9aa7c6" stroke-width="1.4"/><path d="M103 15h30M103 23h22" stroke="#cdd6ea" stroke-width="2" stroke-linecap="round"/><text x="118" y="41" text-anchor="middle" font-size="11" font-weight="700" fill="#14203a">13,50</text></svg><span class="chip">${ic("i-cart")}No caixa</span></div>
+      <h3>Você pagou R$ 20,00 numa compra de R$ 13,50. Quanto volta de troco?</h3>
+      <label class="field"><b>R$</b><input type="text" inputmode="decimal" autocomplete="off" placeholder="0,00" aria-label="Seu troco, em reais" data-input></label>
+      <p class="err" data-err hidden>Escreva um valor, ou toque em "Não sei".</p>
+    </div>
+    <div data-zone><div class="acts"><button class="btn btn-primary" type="button" data-act="answer">Responder</button><button class="btn btn-ghost" type="button" data-act="dontknow">Não sei</button></div>
+      <div class="under"><button class="listen" type="button" data-act="speak:Você pagou 20 reais numa compra de 13 reais e 50 centavos. Quanto volta de troco?">${ic("i-sound")}Ouvir</button><button class="btn btn-quiet" type="button" data-act="hint">Me dá uma pista</button></div></div></div>`,
+
+  ask: ph => choice(ph, "ask"),
+  mind: ph => choice(ph, "mind"),
+
+  guard: ph => `<canvas class="fx" data-fx width="360" height="740"></canvas><div class="pad" style="padding-top:92px">
+    <div class="portal${ph.g.step >= 3 ? " done" : ""}" data-portal aria-hidden="true"><svg viewBox="0 0 360 176">
+      <g fill="#cfe0ff">${STARS.slice(0, 12).join("")}</g>
+      <ellipse cx="180" cy="162" rx="92" ry="13" fill="#0d1530"/><ellipse cx="180" cy="158" rx="84" ry="11" fill="#22357a" stroke="#6fe3ff" stroke-opacity=".5"/>
+      <circle class="pidle" cx="180" cy="106" r="70" fill="url(#hb)"/>
+      <path class="pfill" d="M132 156V76A48 48 0 0 1 228 76V156Z" fill="url(#pg)"/>
+      <circle class="pring" cx="180" cy="106" r="30" fill="none" stroke="#fff3d6" stroke-width="1.6" stroke-dasharray="5 9"/>
+      <rect class="scan" x="136" y="150" width="88" height="2" rx="1" fill="#9fe9ff"/>
+      ${["M132 156V76", "M228 156V76", "M132 76A48 48 0 0 1 228 76"].map((d, i) => `<g class="seg${ph.g.step > i ? " on" : ""}"><path class="sd" d="${d}"/><path class="sh" d="${d}" pathLength="1"/><path class="sl" d="${d}" pathLength="1"/></g>`).join("")}
+      <path class="key" d="M180 10l8 10-8 10-8-10z" fill="#ffb547" stroke="#fff3d6" stroke-width="1.2"/></svg></div>
+    <div class="gt"><span class="ey">Guardião · Raciocínio</span><h3>O Portal das Três Luzes</h3><p>O portal não é inimigo. Cada conta certa acende uma parte.</p><div class="rules"><span>Sem vidas</span><span>Sem relógio</span><span>Pode sair e voltar</span></div></div>
+    <div class="tann">${ic("i-page")}<p><b>Ao completar o portal, você guarda:</b><br>o truque de completar o 10.</p></div>
+    <div data-zone>${ph.g.step >= 3 ? guardDone() : enigma(ph.g.step)}</div></div>`,
+
+  treasure: ph => `<canvas class="fx" data-fx width="360" height="740"></canvas><div class="pad">
+    <div class="fold" data-fold>
+      <section class="pn p1"><i class="lg"></i><span class="lbl">Página do Caderno</span><h3><small>Você descobriu:</small>o truque de completar o 10.</h3></section>
+      <section class="pn p2"><i class="lg"></i><svg viewBox="0 0 300 150" width="100%" aria-hidden="true" style="display:block">
+        <g transform="translate(10 14)"><rect x="-6" y="-6" width="182" height="82" rx="12" fill="#f3f6ff" stroke="#c9d6f6"/>
+          <g fill="#2f45a3"><rect width="30" height="30" rx="6"/><rect x="34" width="30" height="30" rx="6"/><rect x="68" width="30" height="30" rx="6"/><rect x="102" width="30" height="30" rx="6"/><rect x="136" width="30" height="30" rx="6"/><rect y="40" width="30" height="30" rx="6"/><rect x="34" y="40" width="30" height="30" rx="6"/></g>
+          <g stroke="#c98a1c" stroke-width="1.8" fill="#ffe2a6"><rect class="nw" x="68" y="40" width="30" height="30" rx="6"/><rect class="nw" x="102" y="40" width="30" height="30" rx="6"/><rect class="nw" x="136" y="40" width="30" height="30" rx="6"/></g>
+          <g fill="#ffb547"><circle class="nw" cx="83" cy="55" r="6"/><circle class="nw" cx="117" cy="55" r="6"/><circle class="nw" cx="151" cy="55" r="6"/></g></g>
+        <text x="204" y="40" font-size="22" font-weight="700" fill="#2f45a3">7</text><text x="222" y="40" font-size="22" font-weight="700" fill="#14203a">+</text><text x="242" y="40" font-size="22" font-weight="700" fill="#c98a1c">3</text><text x="204" y="74" font-size="22" font-weight="700" fill="#14203a">= 10</text>
+        <g transform="translate(16 118)" font-size="12.5" font-weight="600"><path d="M8 8h250" stroke="#d5def0" stroke-width="2"/><circle cx="8" cy="8" r="5" fill="#2f45a3"/><text x="8" y="-2" text-anchor="middle" fill="#2f45a3">13,50</text><circle cx="82" cy="8" r="5" fill="#ffb547" stroke="#c98a1c"/><text x="82" y="-2" text-anchor="middle" fill="#7a5200">14</text><circle cx="258" cy="8" r="5" fill="#2f45a3"/><text x="258" y="-2" text-anchor="middle" fill="#2f45a3">20</text><text x="45" y="26" text-anchor="middle" fill="#4a5570" font-weight="500">+ 0,50</text><text x="170" y="26" text-anchor="middle" fill="#4a5570" font-weight="500">+ 6,00</text></g></svg>
+        <p>Primeiro chegue ao número redondo. Depois some o resto. Troco: R$ 6,50.</p></section>
+      <section class="pn p3"><i class="lg"></i>${ic("i-cart")}<div><b>Experimente no mercado hoje.</b><span>Antes de pagar, conte o troco completando até o redondo.</span></div></section>
+    </div>
+    <div class="saved">${ic("i-check")}Guardado no seu Caderno. Não se gasta e não some.</div>
+    <div class="acts row2"><button class="btn btn-primary" type="button" data-act="back">Ver o Mapa</button><button class="btn btn-ghost" type="button" data-act="rest">Por hoje, chega</button></div></div>`,
+
+  kq: ph => { const g = ph.kg;
+    return `<canvas class="fx" data-fx width="360" height="740"></canvas><div class="pad">
+    ${strip(ph, ph.kreg)}
+    <div class="kid-guide"><div class="avatar${g === "socr" ? " socr" : ""}">${guide(g)}</div><div class="balloon${g === "socr" ? " socr" : ""}" data-bal>${fala(g === "socr" ? "Sócrates" : "Pitágoras")}<span data-say>${g === "socr" ? "Vamos pensar juntos?" : "Vamos contar juntos?"}</span></div></div>
+    <div class="kid-q paper holo" data-card><i class="sheen"></i><i class="pulse"></i><i class="ring"></i>
+      <svg viewBox="0 0 300 96" width="100%" aria-hidden="true" style="display:block;margin-bottom:10px"><g transform="translate(4 14)"><rect width="104" height="60" rx="10" fill="#e9f7ef" stroke="#1f5f3f" stroke-width="2"/><circle cx="52" cy="30" r="19" fill="#fff" stroke="#86d1a8" stroke-width="2"/><text x="52" y="38" text-anchor="middle" font-size="22" font-weight="700" fill="#1f5f3f">10</text></g><path d="M120 44h26M140 36l8 8-8 8" fill="none" stroke="#9aa7c6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(160 10)"><path d="M8 44c0-20 18-32 44-32s44 12 44 32z" fill="#ffe2a6" stroke="#c98a1c" stroke-width="2"/><path d="M8 44h88v10c0 4-3 6-6 6H14c-3 0-6-2-6-6z" fill="#ffcf7a" stroke="#c98a1c" stroke-width="2"/><g fill="#c98a1c"><circle cx="36" cy="28" r="2"/><circle cx="52" cy="22" r="2"/><circle cx="68" cy="28" r="2"/></g><rect x="62" y="-4" width="40" height="26" rx="8" fill="#14203a"/><text x="82" y="14" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">7</text></g></svg>
+      <h3>Você deu <mark>10 reais</mark>. O lanche custou <mark>7</mark>. Quanto volta?</h3>
+    </div>
+    <div data-zone><div class="kid-opts">${[2, 3, 4].map(n => `<button class="opt" type="button" data-act="kopt:${n}" aria-label="${n}">${n}<small aria-hidden="true">${"<i></i>".repeat(n)}</small></button>`).join("")}</div>
+      <div class="kid-row"><button class="btn btn-ghost" type="button" data-act="speak:Você deu 10 reais. O lanche custou 7. Quanto volta?">${ic("i-sound", "width:24px;height:24px")}Ouvir</button><button class="btn btn-ghost" type="button" data-act="kopt:0">Não sei</button></div></div></div>`; },
+};
+
+const CHOICE = {
+  ask: { who: "Sócrates", g: "socr", tag: "Perguntar · Antes de comprar", say: "Antes de responder, que tal uma pergunta?",
+    pre: "", q: "A placa diz: \"Só hoje: 70% de desconto!\". Qual pergunta ajuda mais a decidir?",
+    opts: ["Quanto custava antes da promoção?", "Ainda tem na cor azul?", "Quantas pessoas já compraram?"], right: 0,
+    ok: "Desconto só faz sentido comparado ao preço de antes. Se o preço subiu na véspera, os 70% podem ser ilusão.",
+    why: "Cor e fila não dizem se o preço é bom. O que mostra se o desconto é real é o preço de antes.", sayOk: "Perguntar antes de decidir é um bom caminho." },
+  mind: { who: "Renovar a Mente", g: null, tag: "Renovar a Mente · Golpes", say: "Leia com calma. Aqui ninguém tem pressa.",
+    pre: `<div class="sms"><small>Mensagem de número desconhecido</small>AVISO: seu CPF será bloqueado hoje. Regularize agora por R$ 49,90 neste link: <u>[link]</u></div>`,
+    q: "Chegou esta mensagem. O que você faz?",
+    opts: ["Não clico. Confiro no app ou site oficial que eu mesmo abro.", "Clico só para ver do que se trata.", "Pago logo, para não ter problema."], right: 0,
+    ok: "Pressa, link e cobrança na mesma mensagem são o desenho do golpe. Confira sempre por um caminho que você mesmo abre.",
+    why: "Essa mensagem foi feita para dar pressa. O jeito seguro é não clicar e conferir pelo app ou site oficial que você mesmo abre.", sayOk: "Desconfiar da pressa protege você e sua família." },
+};
+function choice(ph, id) { const c = CHOICE[id];
+  const av = c.g ? `<div class="avatar socr">${guide(c.g)}</div>` : `<div class="avatar mind">${ic("sym-broto")}</div>`;
+  const who = c.g ? fala(c.who) : `<span class="who">${c.who}</span>`;
+  return `<canvas class="fx" data-fx width="360" height="740"></canvas><div class="pad">
+    ${strip(ph, id)}
+    <div class="guide">${av}<div class="balloon ${c.g ? "socr" : "mind"}" data-bal>${who}<span data-say>${c.say}</span></div></div>
+    <div class="q paper holo" data-card><i class="sheen"></i><i class="pulse"></i><i class="ring"></i>
+      <span class="tag" style="color:${REG[id].c}">${c.tag}</span>${c.pre}<h3>${c.q}</h3>
+      <div class="copts">${c.opts.map((o, i) => `<button class="copt" type="button" data-act="pick:${i}" aria-pressed="false">${o}</button>`).join("")}</div></div>
+    <div data-zone><div class="acts row2"><button class="btn btn-ghost" type="button" data-act="pick:-1">Não sei</button><button class="btn btn-ghost" type="button" data-act="back">Voltar depois</button></div></div></div>`; }
+
+const STEPS = [
+  { q: "De 7, quanto falta para chegar a 10?", o: [2, 3, 4], a: 3, why: "Conte: 8, 9, 10. São 3 passos." },
+  { q: "De 17, quanto falta para chegar a 20?", o: [2, 3, 13], a: 3, why: "Conte: 18, 19, 20. São 3. É o mesmo truque do 7 até o 10." },
+  { q: "Compra de R$ 36, pago com R$ 50. Quanto volta?", o: [14, 16, 24], a: 14, why: "De 36 até 40: 4. De 40 até 50: 10. Juntos: R$ 14." },
+];
+function enigma(s) { const st = STEPS[s];
+  return `<div class="enigma paper"><div class="pedra"><span>Luz ${s + 1} de 3</span><span class="st">${[0, 1, 2].map(i => `<i class="${i < s ? "on" : i === s ? "now" : ""}"></i>`).join("")}</span></div>
+    <h4>${st.q}</h4><div class="opts">${st.o.map(v => `<button class="opt" type="button" data-act="gopt:${v}">${v}</button>`).join("")}</div></div>
+    <div class="gacts"><button class="btn btn-ghost" type="button" data-act="gopt:0">Não sei</button><button class="btn btn-ghost" type="button" data-act="back" style="border-color:#9fb2ff;color:#2f45a3;font-size:15px;white-space:nowrap">Pular sem perder nada</button></div>`; }
+const fb = (ok, t, b, btns) => `<div class="fb ${ok ? "ok" : "no"}" role="status"><h4>${t}</h4><p>${b}</p><div class="row2">${btns}</div></div>`;
+const guardDone = () => fb(true, "O portal se completou.", "Três vezes o mesmo truque: chegar ao redondo e depois somar o resto.",
+  `<button class="btn btn-sun" type="button" data-act="go:treasure">Ver o que você descobriu</button><button class="btn btn-ghost" type="button" data-act="back">Ver o Mapa</button>`);
+
+const LEFT = {
+  map: ph => `<div class="brand">${ic("i-tree", "color:#9fe9ff")}<div>Mapa<small>Tudo aberto</small></div></div>`,
+  back: () => `<button class="iconbtn" type="button" data-act="back" aria-label="Voltar ao Mapa">${ic("i-close")}</button>`,
+  treasure: () => `<div class="brand">${ic("i-book", "color:#c98a1c")}<div>Caderno<small>Raciocínio</small></div></div>`,
+  kq: () => `<div class="kidchip"><i aria-hidden="true">★</i>Bia</div>`,
+};
+
+/* ===================== Partículas (Canvas, no máximo 12 por cena) ===================== */
+const FX = { map: [12, "#ffd27a", "#9fe9ff", .9], q: [6, "#9fb2ff", "#6fe3ff", .35], ask: [6, "#d2aef0", "#9fb2ff", .35], mind: [5, "#86d1a8", "#ffd27a", .3],
+  guard: [10, "#9fe9ff", "#ffd27a", .85], treasure: [8, "#ffb547", "#ffd27a", .45], kq: [6, "#ffd27a", "#9fb2ff", .3] };
+const SPR = {};
+function mote(col) { if (SPR[col]) return SPR[col]; const c = document.createElement("canvas"); c.width = c.height = 48; const x = c.getContext("2d");
+  const g = x.createRadialGradient(24, 24, 0, 24, 24, 24); g.addColorStop(0, "#ffffff"); g.addColorStop(.2, col); g.addColorStop(1, col + "00");
+  x.fillStyle = g; x.fillRect(0, 0, 48, 48); return SPR[col] = c; }
+
+/* ===================== Celular ===================== */
+class Phone {
+  constructor(el) {
+    this.el = el; this.kid = el.dataset.profile === "kid"; this.start = el.dataset.start;
+    this.g = { step: 0 }; this.seen = {}; this.visible = false; this.px = this.py = this.cx = this.cy = 0; this.kg = "pita"; this.kreg = "reason"; this.origin = "50% 40%";
+    el.innerHTML = `<div class="status" aria-hidden="true"><span>${this.kid ? "16:10" : "9:41"}</span><span class="bat"></span></div>
+      <div class="appbar"><div data-left></div><button class="help" type="button" data-act="help">${ic("i-help")}Preciso de ajuda agora</button></div>
+      <div class="stage" data-stage></div>`;
+    this.left = $("[data-left]", el); this.stage = $("[data-stage]", el);
+    el.addEventListener("click", e => this.onClick(e));
+    el.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.matches("[data-input]")) { e.preventDefault(); this.answer(); } });
+    this.stage.addEventListener("pointermove", e => { if (this.name !== "map") return; const r = this.stage.getBoundingClientRect();
+      this.px = ((e.clientX - r.left) / r.width - .5) * 2; this.py = ((e.clientY - r.top) / r.height - .5) * 2; });
+    this.stage.addEventListener("pointerleave", () => { this.px = this.py = 0; });
+    this.show(this.start);
+  }
+  show(name, mode, origin) {
+    const old = this.cur, s = document.createElement("div"), hadFocus = this.el.contains(document.activeElement);
+    s.className = "screen sc-" + name; s.tabIndex = -1; s.innerHTML = SCREENS[name](this);
+    this.stage.appendChild(s); this.cur = s; this.name = name;
+    this.el.dataset.tone = name === "map" || name === "guard" ? "dark" : "light";
+    this.left.innerHTML = (LEFT[name] || LEFT.back)(this);
+    this.world = $(".world", s); this.L = $$(".ly", s); this.cx = this.cy = 0;
+    this.setupFx(s, name);
+    if (name === "map") this.mapLit(s);
+    if (name === "treasure") { this.pendUnfold = true; if (this.visible) this.unfold(); }
+    if (old) {
+      old.inert = true;
+      if (still() || !mode) old.remove();
+      else {
+        const D = 380, inE = "cubic-bezier(.55,0,.8,.3)", outE = "cubic-bezier(.15,.75,.25,1)";
+        let a, b;
+        if (mode === "dive") { old.style.transformOrigin = s.style.transformOrigin = origin;
+          a = [{ transform: "scale(1)", opacity: 1 }, { transform: "scale(2.6)", opacity: 0 }];
+          b = [{ transform: "scale(.82)", opacity: 0 }, { transform: "scale(1)", opacity: 1 }]; }
+        else if (mode === "back") { s.style.transformOrigin = this.origin; old.style.transformOrigin = "50% 50%";
+          a = [{ transform: "scale(1)", opacity: 1 }, { transform: "scale(.86)", opacity: 0 }];
+          b = [{ transform: "scale(2.2)", opacity: 0 }, { transform: "scale(1)", opacity: 1 }]; }
+        else { a = [{ transform: "scale(1)", opacity: 1 }, { transform: "scale(1.12)", opacity: 0 }];
+          b = [{ transform: "scale(.92) translateY(14px)", opacity: 0 }, { transform: "none", opacity: 1 }]; }
+        const an = old.animate(a, { duration: D, easing: inE, fill: "forwards" });
+        an.onfinish = an.oncancel = () => old.remove();
+        s.animate(b, { duration: D, easing: outE });
+      }
+    }
+    if (hadFocus) s.focus({ preventScroll: true });
+    this.drawFx(performance.now()); kick();
+  }
+  mapLit(s) {
+    for (const id in lit) { if (!lit[id]) continue;
+      const ln = $(`[data-ln="${id}"]`, s), rg = $(`[data-reg="${id}"]`, s);
+      if (ln && !this.seen[id] && !still()) ln.classList.add("run"); // a luz corre uma vez; depois aparece direto
+      this.seen[id] = true; }
+  }
+  setupFx(s, name) {
+    const c = $("[data-fx]", s); this.fx = null; if (!c) return;
+    const [n, c1, c2, al] = FX[name], w = +c.getAttribute("width"), h = +c.getAttribute("height"), dpr = Math.min(2, devicePixelRatio || 1);
+    c.style.width = w + "px"; c.style.height = h + "px"; c.width = w * dpr; c.height = h * dpr;
+    const ctx = c.getContext("2d"); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const r = prng(name.length * 97 + 7), motes = [];
+    const k = this.kid ? .6 : 1; // criança: mais lento
+    for (let i = 0; i < Math.min(12, n); i++) motes.push({ x: r() * w, y: r() * h, v: (5 + r() * 9) * k, a: 6 + r() * 10, p: (2600 + r() * 2600) / k, q: (2200 + r() * 3000) / k, ph: r() * 6.28, s: 10 + r() * 14, al: al * (.5 + r() * .5), spr: mote(i % 3 ? c1 : c2) });
+    this.fx = { ctx, w, h, motes };
+  }
+  drawFx(now) {
+    const f = this.fx; if (!f) return; const t = still() ? 0 : now, { ctx, w, h } = f;
+    ctx.clearRect(0, 0, w, h);
+    for (const m of f.motes) {
+      const y = ((m.y - t * m.v / 1000) % (h + 30) + h + 30) % (h + 30) - 15, x = m.x + Math.sin(t / m.p + m.ph) * m.a;
+      ctx.globalAlpha = m.al * (.55 + .45 * Math.sin(t / m.q + m.ph)); ctx.drawImage(m.spr, x - m.s / 2, y - m.s / 2, m.s, m.s);
+    }
+    ctx.globalAlpha = 1;
+  }
+  frame(now) {
+    if (this.world) { // parallax: alvo do ponteiro + deriva lenta própria
+      const k = this.kid ? .6 : 1, tx = this.px * .8 + Math.sin(now / 9000) * .35, ty = this.py * .8 + Math.cos(now / 12000) * .3;
+      this.cx += (tx - this.cx) * .05; this.cy += (ty - this.cy) * .05;
+      const X = this.cx * k, Y = this.cy * k;
+      this.world.style.transform = `rotateX(${(-Y * 3).toFixed(2)}deg) rotateY(${(X * 4).toFixed(2)}deg)`;
+      [[4, 3], [9, 6], [15, 9]].forEach(([a, b], i) => { if (this.L[i]) this.L[i].style.transform = `translate3d(${(-X * a).toFixed(2)}px,${(-Y * b).toFixed(2)}px,0)`; });
+    }
+    this.drawFx(now);
+  }
+  rest() { if (this.world) { this.world.style.transform = ""; this.L.forEach(l => l.style.transform = ""); } this.drawFx(0); }
+  unfold() {
+    this.pendUnfold = false; if (still() || this.name !== "treasure") return;
+    $$(".pn", this.cur).forEach((p, i) => {
+      p.animate([{ transform: "perspective(700px) rotateX(-92deg)", opacity: 0 }, { transform: "perspective(700px) rotateX(0deg)", opacity: 1 }], { duration: 560, delay: 150 + i * 420, easing: "cubic-bezier(.2,.7,.2,1)", fill: "backwards" });
+      $(".lg", p).animate([{ opacity: 0 }, { opacity: 1, offset: .35 }, { opacity: 0 }], { duration: 1300, delay: 220 + i * 420 });
+    });
+    $$(".nw", this.cur).forEach((n, i) => n.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 420, delay: 900 + (i % 3) * 260, fill: "backwards" }));
+  }
+  glow(id) { // acerto: um pulso de luz cruza o cartão e a linha até a região acende de vez
+    lit[id] = true; const st = $("[data-strip]", this.cur); st && st.classList.add("lit");
+    if (still()) return; const card = $("[data-card]", this.cur), soft = this.kid;
+    $(".pulse", card).animate([{ transform: "translateX(-100%)", opacity: 0 }, { opacity: soft ? .6 : 1, offset: .25 }, { transform: "translateX(100%)", opacity: 0 }], { duration: soft ? 1400 : 950, easing: "ease-in-out" });
+    $(".ring", card).animate([{ opacity: 0 }, { opacity: soft ? .6 : 1, offset: .3 }, { opacity: 0 }], { duration: soft ? 1800 : 1300 });
+  }
+  say(t) { const b = $("[data-bal]", this.cur); if (!b) return; $("[data-say]", b).textContent = t;
+    if (!still()) b.animate([{ opacity: 0, transform: "translateY(6px)" }, { opacity: 1, transform: "none" }], { duration: 400, easing: "ease-out" }); }
+  zone(html) { const z = $("[data-zone]", this.cur); z.innerHTML = html; }
+  onClick(e) {
+    const b = e.target.closest("[data-act]"); if (!b || b.closest("[inert]")) return; e.preventDefault();
+    const [act, arg] = b.dataset.act.split(/:(.*)/s);
+    if (act === "help") return this.help();
+    if (act === "closehelp") { $(".helpsheet", this.el)?.remove(); return $(".help", this.el).focus(); }
+    if (act === "region") return this.enter(arg, b);
+    if (act === "back") return this.show("map", "back");
+    if (act === "go") return this.show(arg, "fwd");
+    if (act === "list") return this.list();
+    if (act === "answer") return this.answer();
+    if (act === "dontknow") return this.explain("Tudo bem não saber. Veja como pensar:", "");
+    if (act === "hint") return this.say("Primeiro chegue a 14. Depois vá de 14 até 20.");
+    if (act === "retry") return this.show(this.name);
+    if (act === "pick") return this.pick(+arg);
+    if (act === "gopt") return this.guard(+arg);
+    if (act === "gretry") return this.zone(enigma(this.g.step));
+    if (act === "kopt") return this.kidAnswer(+arg);
+    if (act === "rest") return this.zone(fb(true, "Até a próxima.", "Sua Árvore e o Caderno ficam como estão. Nada se perde enquanto você descansa.", `<button class="btn btn-primary" type="button" data-act="back" style="grid-column:1/-1">Ver o Mapa</button>`));
+    if (act === "speak") return speak(arg);
+  }
+  enter(id, btn) {
+    const sr = this.stage.getBoundingClientRect(), r = btn.closest(".rg") ? btn.getBoundingClientRect() : null;
+    this.origin = r ? `${(r.left + r.width / 2 - sr.left).toFixed(0)}px ${(r.top + r.height * .4 - sr.top).toFixed(0)}px` : "50% 40%";
+    const target = this.kid ? "kq" : id === "reason" ? "q" : id;
+    if (this.kid) { this.kg = id === "ask" ? "socr" : "pita"; this.kreg = id; }
+    this.show(target, "dive", this.origin);
+  }
+  answer() {
+    const inp = $("[data-input]", this.cur), err = $("[data-err]", this.cur); if (!inp || inp.disabled) return;
+    const s = inp.value.trim().replace(/^r\$/i, "").replace(/\s/g, "");
+    if (!s) { err.hidden = false; inp.focus(); return; }
+    err.hidden = true;
+    const valid = /^\d+([.,]\d{1,2})?$/.test(s), v = valid ? parseFloat(s.replace(",", ".")) : NaN;
+    if (Math.abs(v - 6.5) < 1e-9) {
+      inp.disabled = true; this.glow("reason"); this.say("Você contou para cima. Bom caminho.");
+      return this.zone(fb(true, "Isso mesmo.", "De 13,50 até 14: 0,50. De 14 até 20: 6. Troco: R$ 6,50.",
+        `<button class="btn btn-primary" type="button" data-act="go:guard">Ir ao Guardião</button><button class="btn btn-ghost" type="button" data-act="back">Ver o Mapa</button>`));
+    }
+    let pre = "";
+    if (v === 7.5) pre = "Parece que entrou um real a mais. ";
+    else if (v === 6) pre = "Faltaram os 50 centavos de 13,50 até 14. ";
+    else if (v === 33.5) pre = "Você somou os dois. O troco é o que falta para chegar a 20. ";
+    else if (!valid) pre = "Não entendi esse valor. ";
+    this.explain("Ainda não. Veja por quê:", pre);
+  }
+  explain(t, pre) {
+    this.zone(fb(false, t, `${pre}De 13,50 até 14 faltam 0,50. De 14 até 20 faltam 6. Juntos: R$ 6,50.`,
+      `<button class="btn btn-primary" type="button" data-act="retry">Tentar de novo</button><button class="btn btn-ghost" type="button" data-act="go:guard">Seguir</button>`));
+  }
+  pick(i) {
+    const id = this.name, c = CHOICE[id];
+    $$(".copt", this.cur).forEach((o, k) => { o.setAttribute("aria-pressed", k === i); o.disabled = true; });
+    if (i === c.right) { this.glow(id); this.say(c.sayOk);
+      return this.zone(fb(true, "Boa escolha.", c.ok, `<button class="btn btn-primary" type="button" data-act="back">Ver o Mapa</button><button class="btn btn-ghost" type="button" data-act="retry">Ver de novo</button>`)); }
+    this.zone(fb(false, i < 0 ? "Tudo bem não saber. Veja como pensar:" : "Ainda não. Veja por quê:", c.why,
+      `<button class="btn btn-primary" type="button" data-act="retry">Tentar de novo</button><button class="btn btn-ghost" type="button" data-act="back">Ver o Mapa</button>`));
+  }
+  guard(v) {
+    const s = this.g.step, st = STEPS[s]; if (!st) return;
+    if (v === st.a) {
+      this.g.step++; const segs = $$(".seg", this.cur); segs[s] && segs[s].classList.add("on");
+      if (this.g.step >= 3) { $("[data-portal]", this.cur).classList.add("done"); lit.reason = true; return this.zone(guardDone()); }
+      return this.zone(enigma(this.g.step));
+    }
+    this.zone(fb(false, v ? "Ainda não. Veja por quê:" : "Tudo bem não saber. Veja como pensar:", st.why,
+      `<button class="btn btn-primary" type="button" data-act="gretry">Tentar esta de novo</button><button class="btn btn-ghost" type="button" data-act="back">Pular sem perder nada</button>`));
+  }
+  kidAnswer(v) {
+    $$(".kid-opts .opt", this.cur).forEach(o => o.disabled = true);
+    if (v === 3) { this.glow(this.kreg); this.say("Você contou 8, 9, 10. Três passos!");
+      return this.zone(fb(true, "Isso mesmo!", "Do 7 até o 10: 8, 9, 10. Voltam 3 reais.", `<button class="btn btn-primary" type="button" data-act="back" style="grid-column:1/-1;min-height:60px;font-size:19px">Ver o Mapa</button>`)); }
+    this.zone(fb(false, v ? "Quase! Vamos ver juntos:" : "Vamos ver juntos:", "Comece no 7 e conte até o 10: 8, 9, 10. Foram 3 passos. Voltam 3 reais.",
+      `<button class="btn btn-primary" type="button" data-act="retry" style="grid-column:1/-1;min-height:60px;font-size:19px">Tentar de novo</button>`));
+  }
+  list() {
+    const ex = $(".listpanel", this.cur); if (ex) return ex.remove();
+    const p = document.createElement("div"); p.className = "paper listpanel";
+    p.innerHTML = `<h3>Regiões · todas abertas</h3>` + Object.keys(REG).filter(id => !(this.kid && id === "mind")).map(id => `<button type="button" data-act="region:${id}"><span style="background:${REG[id].c};border-radius:9px;display:grid">${ic(REG[id].sym)}</span><span><b>${REG[id].name}</b><small>${REG[id].sub}${lit[id] ? " · acesa" : ""}</small></span></button>`).join("")
+      + `<button type="button" data-act="list" style="justify-content:center">Fechar a lista</button>`;
+    this.cur.appendChild(p); $("button", p).focus({ preventScroll: true });
+  }
+  help() {
+    if ($(".helpsheet", this.el)) return;
+    const h = document.createElement("div"); h.className = "helpsheet"; h.setAttribute("role", "dialog"); h.setAttribute("aria-label", "Ajuda agora");
+    h.innerHTML = this.kid
+      ? `<h3>Ajuda agora</h3><p>Você não está sozinho.</p><a href="#" class="first" data-act="noop"><b>Chame um adulto de confiança</b><span>Mãe, pai, avó, professora, alguém da igreja.</span></a><a href="tel:100"><b>Disque 100</b><span>Direitos Humanos. Grátis, 24 horas.</span></a><a href="tel:190"><b>190</b><span>Polícia, em perigo agora.</span></a><button class="btn btn-ghost" type="button" data-act="closehelp">Fechar</button>`
+      : `<h3>Ajuda agora</h3><p>Funciona sem conta e sem internet.</p><a href="tel:188"><b>188 · CVV</b><span>Conversar com alguém. Grátis, 24 horas.</span></a><a href="tel:192"><b>192 · SAMU</b><span>Emergência de saúde.</span></a><a href="tel:190"><b>190 · Polícia</b><span>Em perigo agora.</span></a><a href="tel:180"><b>180 · Central da Mulher</b><span>Violência contra a mulher.</span></a><button class="btn btn-ghost" type="button" data-act="closehelp">Fechar</button>`;
+    this.el.appendChild(h); $("a, button", h).focus({ preventScroll: true });
+  }
+}
+function speak(t) { if (!("speechSynthesis" in window)) return; speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = "pt-BR"; u.rate = .92; speechSynthesis.speak(u); }
+
+/* ===================== Laço único: pausa com a aba escondida e com o celular fora de vista ===================== */
+const phones = []; let raf = 0;
+const canRun = () => !still() && !document.hidden;
+function loop(now) { raf = 0; if (!canRun()) return; let any = false;
+  for (const p of phones) if (p.visible) { p.frame(now); any = true; }
+  if (any) raf = requestAnimationFrame(loop); }
+function kick() { if (!raf && canRun() && phones.some(p => p.visible)) raf = requestAnimationFrame(loop); }
+
+/* ===================== Modo calmo ===================== */
+const calmBtn = $("#calm"), calmL = $("#calm-l");
+function setCalm(v) {
+  calm = v; document.documentElement.dataset.calm = v ? "true" : "false";
+  calmBtn.setAttribute("aria-pressed", v); calmL.textContent = "Modo calmo: " + (v ? "ligado" : "desligado");
+  if (still()) { cancelAnimationFrame(raf); raf = 0;
+    document.getAnimations().forEach(a => { try { a.finish(); } catch (e) { a.cancel(); } });
+    phones.forEach(p => { p.rest(); $$(".ln.run", p.el).forEach(l => l.classList.remove("run")); }); }
+  else kick();
+}
+calmBtn.addEventListener("click", () => setCalm(!calm));
+RM.addEventListener?.("change", () => setCalm(calm));
+document.addEventListener("visibilitychange", () => { document.documentElement.dataset.hidden = document.hidden ? "true" : "false"; kick(); });
+
+const io = new IntersectionObserver(es => es.forEach(e => { const p = e.target._ph; p.visible = e.isIntersecting; e.target.classList.toggle("off", !p.visible);
+  if (p.visible) { if (p.pendUnfold) p.unfold(); p.drawFx(performance.now()); kick(); } }), { threshold: .15 });
+$$(".phone").forEach(el => { const p = new Phone(el); el._ph = p; phones.push(p); el.classList.add("off"); io.observe(el); });
+$$("[data-reset]").forEach(b => b.addEventListener("click", () => { const p = b.previousElementSibling._ph; $(".helpsheet", p.el)?.remove(); p.g = { step: 0 }; p.show(p.start, "fwd"); }));
+setCalm(false);
+})();
+</script>
+</body>
+</html>

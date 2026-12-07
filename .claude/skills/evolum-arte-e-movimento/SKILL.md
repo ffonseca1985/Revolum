@@ -57,7 +57,7 @@ Camadas com `transform: translate3d()` animadas por keyframes longos (20 a 60 s)
 
 ### Região acendendo (e ficando acesa)
 
-Quando uma Parada é feita nesta sessão, a luz corre uma vez pelo caminho da Árvore até ela (`stroke-dashoffset` de uma vez só, ou máscara com `transform`) e a região ganha brilho de dentro para fora (gradiente radial com `opacity`), em ordem fixa, nunca aleatória. Nada é gravado: ao reabrir, a projeção já diz que está acesa e ela aparece acesa, sem animar. O estado final "acesa" é guardado e, ao voltar, aparece direto, sem refazer a animação.
+Quando uma Parada é feita nesta sessão, a luz corre uma vez pelo caminho da Árvore até ela (`stroke-dashoffset` de uma vez só, ou máscara com `transform`) e a região ganha brilho de dentro para fora (gradiente radial com `opacity`), em ordem fixa, nunca aleatória. Nada é gravado: ao reabrir, a projeção já diz que está acesa e ela aparece acesa, sem animar.
 
 ### Transição de tela com profundidade
 
