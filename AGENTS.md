@@ -77,7 +77,7 @@ Texto integral de cada invariante: §2.2 da spec. Na dúvida, vale o texto da sp
 | `pnpm db:seed` | Grava a semente determinística de dev | a partir de E2 |
 | `pnpm db:test` | Testes de integração com Postgres real | a partir de E2 |
 | `pnpm content:check` | Valida `content/` contra schemas e regras | a partir de E4 |
-| `pnpm budget` | Orçamento de bundle de RNF-01 depois do build (a arte é medida em `pnpm content:build`) | a partir de J4 |
+| `pnpm budget` | Orçamento de bundle de RNF-01 depois do build: JS inicial em brotli, código próprio em gzip (a arte é medida em `pnpm content:build`) | a partir de J4 |
 
 ## O que não construir (§11 da spec)
 

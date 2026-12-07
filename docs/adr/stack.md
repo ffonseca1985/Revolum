@@ -77,22 +77,26 @@ O TypeScript 7.0 não expõe a API JavaScript do compilador. Duas consequências
 
 ### Orçamento de bundle e de arte (RNF-01, J4)
 
-O CI mede o orçamento de RNF-01 antes da primeira peça de arte (Revisão 3, J4; antecipado de E17). Sem dependência nova: Node nativo (`zlib`, gzip nível 9) e o `esbuild` que o app já usa.
+O CI mede o orçamento de RNF-01 antes da primeira peça de arte (Revisão 3, J4; antecipado de E17). Sem dependência nova: Node nativo (`zlib`) e o `esbuild` que o app já usa.
 
-| O que | Limite (gzip) | Fonte | Onde |
-|---|---|---|---|
-| JS inicial da rota de Lição (`/day/1`) | 150 KB | RNF-01 da 2.1 | `pnpm budget` |
-| Primeira visita da rota de Lição (HTML + JS + CSS) | 500 KB | RNF-01 da 2.1 | `pnpm budget` |
-| Pack de um Dia sem áudio (`public/packs/*.json`) | 100 KB | RNF-01 da 2.1 | `pnpm budget` |
-| JS da Moldura (`apps/web/lib/frame/index.ts`, carregado por `import()`) | 15 KB | RNF-01 da Revisão 3 | `pnpm budget` |
-| Arte de uma Trilha (Guia, símbolos e fundo da Região) | 150 KB | RNF-01 da Revisão 3 | `pnpm content:build` |
-| Uma pose de Guia | 12 KB | RNF-01 da Revisão 3 | `pnpm content:build` |
+**Medida (Revisão 3.1 §10).** O JS inicial e a primeira visita são medidos em **brotli**, a codificação que a produção serve: a meta existe para limitar bytes na rede em 3G. O CI comprime com brotli qualidade 11 (`BROTLI_QUALITY`) **[V: conferir o nível que a plataforma serve]** e publica também o número em gzip, sem falhar por ele. O custo de interpretar o JS no aparelho não depende da compressão; por isso há uma guarda para o código próprio, e o portão real é LCP ≤ 2,5 s e INP ≤ 200 ms em Android de entrada com 3G simulado (E17). Se esse portão falhar, emagrecer o player passa a ser obrigatório.
 
-- **`pnpm budget`** (`turbo run budget`, depende de `build`; `apps/web/scripts/check-bundle-budget.ts`, números em `BUDGET` de `apps/web/scripts/bundle-budget.ts`). Lê o HTML pré-renderizado de cada rota em `.next/server/app/`: os `<script src>` (sem os `noModule`) e as folhas de estilo são o que o navegador baixa primeiro. A Moldura é empacotada sozinha com esbuild, sem React e Next (que são de todas as rotas). Enquanto a entrada da Moldura não existe, e enquanto o build não publica pack, a linha sai como "pendente" e não falha. No CI, o job `verify` roda `pnpm budget` depois de `pnpm build`.
+| O que | Limite | Medida | Fonte | Onde |
+|---|---|---|---|---|
+| JS inicial da rota de Lição (`/day/1`) | 150 KB | brotli | RNF-01, Revisão 3.1 | `pnpm budget` |
+| JS inicial da rota de Lição (`/day/1`) | só informa | gzip | RNF-01, Revisão 3.1 | `pnpm budget` |
+| Código próprio no JS inicial (fora de `next`, `react` e `react-dom`) | 40 KB | gzip | RNF-01, Revisão 3.1 | `pnpm budget` |
+| Primeira visita da rota de Lição (HTML + JS + CSS) | 500 KB | brotli | RNF-01, Revisão 3.1 | `pnpm budget` |
+| Pack de um Dia sem áudio (`public/packs/*.json`) | 100 KB | gzip | RNF-01 da 2.1 | `pnpm budget` |
+| JS da Moldura (`apps/web/lib/frame/index.ts`, carregado por `import()`) | 15 KB | gzip | RNF-01 da Revisão 3 | `pnpm budget` |
+| Arte de uma Trilha (Guia, símbolos e fundo da Região) | 150 KB | gzip | RNF-01 da Revisão 3 | `pnpm content:build` |
+| Uma pose de Guia | 12 KB | gzip | RNF-01 da Revisão 3 | `pnpm content:build` |
+
+- **`pnpm budget`** (`turbo run budget`, depende de `build`; `apps/web/scripts/check-bundle-budget.ts`, números em `BUDGET` de `apps/web/scripts/bundle-budget.ts`). Lê o HTML pré-renderizado de cada rota em `.next/server/app/`: os `<script src>` (sem os `noModule`) e as folhas de estilo são o que o navegador baixa primeiro. **Código próprio** = JS inicial menos os `rootMainFiles` de `.next/build-manifest.json` (runtime do Next, React e React DOM, comuns a toda rota). É uma aproximação: componentes cliente do Next usados pelo app (como `Link`) contam como código próprio. A Moldura é empacotada sozinha com esbuild, sem React e Next. Enquanto a entrada da Moldura não existe, e enquanto o build não publica pack, a linha sai como "pendente" e não falha. No CI, o job `verify` roda `pnpm budget` depois de `pnpm build`.
 - **Arte** (`checkArtBudget` em `@evolum/content/domain`, chamada por `scripts/content-build.ts`). Layout de `content/art/`: `paths/<trilha>/**` (símbolos e fundo da Região), `guides/<guia>/<pose>.<ext>` (uma pose por arquivo), `LICENSES.md` (J12). Formatos aceitos: `.svg`, `.webp`, `.png`, `.avif`; outro formato ou arquivo fora do layout é erro. A arte de uma Trilha soma a pasta dela e todas as poses do Guia dela (campo `guide` de `content/paths/*.yaml`, quando existir). `content/art/` não passa pelos schemas de `content:check`; o pipeline de J12 (SVGO, hash, manifesto `art`) se apoia neste layout.
 - Todos os números são **[H]**: recalibrar na fase 0 e com a arte real (J12), mudando `BUDGET`, `ART_BUDGET` e esta tabela no mesmo PR.
 
-**Medição de 06/12/2026 (Next 16.4.6, React 19.3.1, Turbopack):** `/day/1` carrega 160,1 KB gzip de JS inicial (brotli: 138,9 KB). Next e React sozinhos ocupam cerca de 139 KB; o código do Evolum, cerca de 25 KB. **O orçamento de 150 KB estoura**, e `pnpm budget` falha até que o fundador recalibre o número de RNF-01 (é [H]) ou o código encolha. Primeira visita: 167,0 KB de 500 KB.
+**Medição de 06/12/2026 (Next 16.4.6, React 19.3.1, Turbopack), `/day/1`:** JS inicial 138,2 KB brotli (folga de cerca de 12 KB); 159,4 KB gzip; código próprio 30,6 KB gzip (folga de cerca de 9 KB); primeira visita 144,2 KB brotli. Next e React sozinhos ocupam cerca de 129 KB gzip.
 
 ### Offline (Serwist)
 

@@ -10,7 +10,10 @@ const KB = 1024;
 const work = mkdtempSync(path.join(tmpdir(), "evolum-budget-"));
 afterAll(() => rmSync(work, { recursive: true, force: true }));
 
-/** A fake .next with the prerendered /day/1 loading the given chunks (random bytes: gzip cannot shrink them). */
+/**
+ * A fake .next with the prerendered /day/1 loading the given chunks (random bytes: neither brotli nor gzip can shrink
+ * them). Chunks named `framework-*` are the build's root main files (next, react, react-dom).
+ */
 function fakeBuild(chunks: Record<string, number>): string {
   const nextDir = mkdtempSync(path.join(work, "next-"));
   mkdirSync(path.join(nextDir, "static/chunks"), { recursive: true });
@@ -20,6 +23,10 @@ function fakeBuild(chunks: Record<string, number>): string {
   const scripts = Object.keys(chunks).map((name) => `<script src="/_next/static/chunks/${name}" async=""></script>`);
   const html = `<html><head>${scripts.join("")}<script src="/_next/static/chunks/polyfill.js" noModule=""></script></head><body></body></html>`;
   writeFileSync(path.join(nextDir, "server/app/day/1.html"), html);
+  const rootMainFiles = Object.keys(chunks)
+    .filter((name) => name.startsWith("framework-"))
+    .map((name) => `static/chunks/${name}`);
+  writeFileSync(path.join(nextDir, "build-manifest.json"), JSON.stringify({ rootMainFiles }));
   return nextDir;
 }
 
@@ -34,20 +41,28 @@ describe("bundle budget (RNF-01, J4)", () => {
   });
 
   it("the budget is the one of the specification", () => {
-    expect(BUDGET.routes.find((r) => r.route === "/day/1")).toMatchObject({ initialJsBytes: 150 * KB, firstVisitBytes: 500 * KB });
+    expect(BUDGET.routes.find((r) => r.route === "/day/1")).toMatchObject({ initialJsBytes: 150 * KB, firstVisitBytes: 500 * KB, ownJsBytes: 40 * KB });
     expect(BUDGET.packBytes).toBe(100 * KB);
     expect(BUDGET.lazy).toEqual([{ name: "Moldura", entry: "lib/frame/index.ts", maxBytes: 15 * KB }]);
   });
 
   it("passes within budget; the Moldura is pending while its entry does not exist", async () => {
-    const measurements = await measureBudget({ nextDir: fakeBuild({ "a.js": 60 * KB, "b.js": 60 * KB }), packsDir: noPacks });
+    const measurements = await measureBudget({ nextDir: fakeBuild({ "framework-a.js": 90 * KB, "b.js": 30 * KB }), packsDir: noPacks });
     expect(overBudget(measurements)).toEqual([]);
     expect(measurements.find((m) => m.label.startsWith("Moldura"))?.pending).toBe("a entrada ainda não existe");
   });
 
-  it("fails with a fixture bundle above 150 KB gzip", async () => {
-    const measurements = await measureBudget({ nextDir: fakeBuild({ "a.js": 100 * KB, "b.js": 60 * KB }), packsDir: noPacks });
-    expect(overBudget(measurements).map((m) => m.label)).toEqual(["/day/1: JS inicial (2 arquivos)"]);
+  it("fails with a fixture bundle above 150 KB brotli, and reports gzip without failing for it", async () => {
+    const measurements = await measureBudget({ nextDir: fakeBuild({ "framework-a.js": 130 * KB, "b.js": 30 * KB }), packsDir: noPacks });
+    expect(overBudget(measurements).map((m) => `${m.label} ${m.encoding}`)).toEqual(["/day/1: JS inicial (2 arquivos) brotli"]);
+    const gzip = measurements.find((m) => m.encoding === "gzip" && m.label === "/day/1: JS inicial (2 arquivos)");
+    expect(gzip?.maxBytes).toBeNull();
+    expect(gzip?.bytes).toBeGreaterThan(150 * KB);
+  });
+
+  it("fails with the app's own code above 40 KB gzip, even when the total fits", async () => {
+    const measurements = await measureBudget({ nextDir: fakeBuild({ "framework-a.js": 60 * KB, "b.js": 41 * KB }), packsDir: noPacks });
+    expect(overBudget(measurements).map((m) => m.label)).toEqual(["/day/1: código próprio (1 arquivos, sem next, react e react-dom)"]);
   });
 
   it("fails with a pack above 100 KB gzip", async () => {
@@ -80,9 +95,9 @@ describe("bundle budget (RNF-01, J4)", () => {
         cwd: path.resolve(import.meta.dirname, ".."),
         encoding: "utf8",
       });
-    const over = cli(fakeBuild({ "a.js": 151 * KB }));
+    const over = cli(fakeBuild({ "framework-a.js": 151 * KB }));
     expect(over.status).toBe(1);
     expect(over.stdout).toContain("ESTOUROU  /day/1: JS inicial");
-    expect(cli(fakeBuild({ "a.js": 20 * KB })).status).toBe(0);
+    expect(cli(fakeBuild({ "framework-a.js": 20 * KB })).status).toBe(0);
   });
 });
