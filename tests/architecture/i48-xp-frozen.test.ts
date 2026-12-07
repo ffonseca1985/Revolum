@@ -14,9 +14,6 @@ const ALLOWED = [
   /^packages\/db\/migrations\//,
   // The role grants that keep the frozen ledger append-only (I16): protection, not a reader.
   /^packages\/db\/roles\.sql$/,
-  // PENDING (outside J2's scope): the development seed still inserts the 10 XP of Day 1. RN-135 item 2 asks for no
-  // XP row outside tests; delete that block of seed.sql in the next packages/db change, then this line.
-  /^packages\/db\/seed\.sql$/,
 ];
 const SKIP_DIRS = new Set(["node_modules", ".next", ".turbo", "dist", "coverage", "test-results", "playwright-report"]);
 const CODE_FILE = /\.(c|m)?[jt]sx?$|\.sql$|\.json$|\.ya?ml$/;

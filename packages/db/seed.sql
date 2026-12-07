@@ -115,22 +115,7 @@ INSERT INTO learning.learning_event (id, user_id, type, subject_id, regime, acti
   ('01930000-0000-7000-8000-000000000342', '01930000-0000-7000-8000-000000000002', 'mission_status', 'd01.troco', NULL, NULL, false, 'mission', '2026-11-04', '2026-11-04T18:00:00Z', '2026-11-04T18:00:00Z')
 ON CONFLICT DO NOTHING;
 
--- economy: the 10 XP of Day 1, through the ledger.
-INSERT INTO economy.reward_grant (id, user_id, rule_code, rule_version, subject_id, period_key, source_event_id, capped, created_at) VALUES
-  ('01930000-0000-7000-8000-000000000401', '01930000-0000-7000-8000-000000000002', 'lesson_completed', 1, 'renovar-a-mente:1', 'once', '01930000-0000-7000-8000-000000000341', false, '2026-11-03T22:06:00Z')
-ON CONFLICT DO NOTHING;
-
-INSERT INTO economy.ledger_entry (id, user_id, amount, kind, reward_grant_id, reverses_entry_id, created_at) VALUES
-  ('01930000-0000-7000-8000-000000000411', '01930000-0000-7000-8000-000000000002', 10, 'reward', '01930000-0000-7000-8000-000000000401', NULL, '2026-11-03T22:06:00Z')
-ON CONFLICT DO NOTHING;
-
-INSERT INTO economy.daily_xp (user_id, day, amount) VALUES
-  ('01930000-0000-7000-8000-000000000002', '2026-11-03', 10)
-ON CONFLICT DO NOTHING;
-
-INSERT INTO economy.xp_balance (user_id, amount, updated_at) VALUES
-  ('01930000-0000-7000-8000-000000000002', 10, '2026-11-03T22:06:00Z')
-ON CONFLICT DO NOTHING;
+-- economy: none. XP is frozen (I48, RN-135 item 2): no XP row outside tests.
 
 -- insights: anonymous counts only.
 INSERT INTO insights.app_event (id, type, day, payload, created_at) VALUES

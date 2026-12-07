@@ -22,7 +22,6 @@ O XP fica no repositório e fora do produto:
 3. Nenhum arquivo de `apps`, `packages` ou `scripts` cita `reward_grant`, `ledger_entry`, `xp_balance` ou `daily_xp` (nem os nomes Drizzle) fora de `packages/economy/src/infra/`, `packages/db/migrations/` e `packages/db/roles.sql`. Nenhuma migration cria view sobre essas tabelas. Não existe rota de cron nem de reconciliação (RN-10 não é construída). Teste: `tests/architecture/i48-xp-frozen.test.ts`.
 4. O texto "XP" não aparece em nenhuma tela, com ou sem Modo calmo. Teste: `apps/web/e2e/xp-frozen.spec.ts`.
 5. O campo de XP do aparelho tem tipo local em `apps/web` (`xp?: unknown`), sem import de `@evolum/economy`. Teste: `apps/web/lib/local/xp-frozen.test.ts`.
-6. Pendência conhecida: o seed de desenvolvimento (`packages/db/seed.sql`) ainda insere os 10 XP do Dia 1. Ele está fora do escopo de J2 e fica numa exceção nomeada do teste da regra 3, que deve sair na próxima mudança de `packages/db`.
 
 ## Como descongelar
 
