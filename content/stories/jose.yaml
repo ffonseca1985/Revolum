@@ -1,0 +1,69 @@
+# Licença: TBD (F-11).
+# História do Dia 2 (§9.2), coleção "Gente que voltou" (F-14). Texto recontado + Versículo-chave em redação própria,
+# marcado "(adaptado)" na tela (F-09, RN-53). Nenhum texto de tradução licenciada no repositório. Draft, sem EVG.
+# Versículo-chave "a definir" na grade: proposta do editor (Gn 41:34), decisão do EVG (E-20).
+# Base: hb1 §3.4. Cuidados (hb1, d2): não ensinar "fique fiel e você vira governador"; José recebe a interpretação de
+# Deus (Gn 41:16), não um método de ficar rico; a reserva é para os anos maus de todos, não para enriquecer.
+# A queda de José (Gn 37:2-11) é da juventude: ele provocou os irmãos com os sonhos. Não inventamos queda além disso.
+# Gn 47:13-26 (José concentra terras na fome) fica fora no nível iniciante; nota para o EVG e para a fase 2.
+# Voz judaica (FJ-21): "Outras vozes" ficam desligadas na fatia (m X2). O texto é da Torá e é contado como ela narra,
+# sem leitura cristológica no Antigo Testamento (hb, I29).
+id: jose
+status: draft
+regime: estudo_fe
+activity_kind: knowledge
+confessional: true
+tradition: biblia
+layer: texto
+references:
+  - { book: GEN, chapter: 37, verse_start: 2, verse_end: 11 }
+  - { book: GEN, chapter: 41, verse_start: 14, verse_end: 16 }
+  - { book: GEN, chapter: 41, verse_start: 25, verse_end: 36 }
+review_domains: [biblical_evangelical, plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+# O texto narra provisão na fome e um sonho que se cumpre; a marca evita ler como promessa de fartura (RN-50, §9.2).
+promise_disclaimer: true
+topics: [dinheiro]
+title: "José: guardar nos anos bons"
+context: "José era o filho preferido de Jacó. Vendido pelos irmãos, foi parar no Egito como escravo e depois na prisão, por um crime que não cometeu. Anos mais tarde, o rei do Egito, o faraó, teve dois sonhos que ninguém sabia explicar."
+retold_text: |
+  Quando jovem, José contava os próprios sonhos de um jeito que humilhava os irmãos. A família se partiu. Ele foi vendido e passou anos longe de casa, como escravo e como preso.
+
+  Um dia, o tiraram da prisão para ouvir os sonhos do faraó. José disse logo: "Isso não vem de mim. É Deus quem vai dar a resposta."
+
+  Os sonhos falavam de sete anos de colheita farta e, depois, sete anos de fome. José não parou na explicação. Propôs um plano: nos anos bons, separar uma parte de cada colheita e guardar nas cidades. Assim, quando a fome viesse, o povo teria o que comer.
+key_verse:
+  reference: { book: GEN, chapter: 41, verse_start: 34 }
+  text: "Que o faraó ponha administradores sobre a terra e separe a quinta parte das colheitas nos sete anos de fartura."
+  adapted: true
+turn: "José não começou bem: o rapaz que provocava os irmãos teve de aprender a servir. Na hora certa, ele não se gabou e disse que a resposta vinha de Deus. E o plano dele era simples: guardar um pouco quando há, para quando faltar. O texto não promete fartura a quem guarda. Mostra alguém que se preparou para os anos maus, pensando em todos."
+comprehension:
+  - slot: 1
+    source: authored
+    id: jose.q1
+    activity_kind: knowledge
+    item_type: choice
+    prompt: "O que José disse ao faraó antes de explicar os sonhos?"
+    options:
+      - "Que ele era o maior sábio do Egito."
+      - "Que a resposta não vinha dele, mas de Deus."
+      - "Que só explicaria se fosse solto."
+    answer: 1
+    explanation: "José disse: \"Isso não vem de mim. É Deus quem vai dar a resposta.\" Ele não se colocou no centro."
+  - slot: 2
+    source: authored
+    id: jose.q2
+    activity_kind: knowledge
+    item_type: choice
+    prompt: "Qual foi o plano de José para os sete anos de fartura?"
+    options:
+      - "Gastar tudo enquanto havia muito."
+      - "Separar uma parte de cada colheita e guardar."
+      - "Vender toda a colheita para outros países."
+    answer: 1
+    explanation: "Nos anos bons, José mandou separar a quinta parte das colheitas e guardar nas cidades, para os anos de fome."
+reflection:
+  question: "Se você pudesse separar um pouco, mesmo R$ 1, para um dia difícil, onde ele ficaria guardado?"
+bridge: "Na Lição de hoje, o primeiro passo não é guardar: é enxergar para onde vai o dinheiro. Se no fim do mês não sobra nada, isso não é falha sua. Anotar é o começo."

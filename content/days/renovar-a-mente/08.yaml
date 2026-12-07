@@ -10,7 +10,7 @@
 # adendo 3 §3). O troco volta pela Revisão espaçada quando estiver devido. A moldura anuncia só o que os Itens praticam.
 # Guia (fundador, 06/12, P1-8): Pitágoras, só com fala `source` ou `biographical` (I42). Sem campo `guide_lines` no Dia
 # ainda (RN-120, J7): pendência registrada.
-# Bloco opcional (História de Isaque, §9.2) ainda não escrito: sem texto bíblico neste arquivo (RN-53).
+# Bloco opcional: História de Isaque (§9.2) em content/stories/isaque.yaml, draft (EVG, E-20).
 id: d08
 path: renovar-a-mente
 day_number: 8
@@ -86,6 +86,7 @@ items:
 # Versão curta (§9.5): os 2 slots do Aquecimento + 2 Itens da moldura.
 short_slots: [1, 2, 3, 4]
 mission: d08.preco_quilo
+optional_block: { kind: story, ref: isaque }
 boss_frame:
   title: "A promoção que engana"
   screens:

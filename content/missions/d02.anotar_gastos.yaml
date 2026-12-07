@@ -1,0 +1,25 @@
+# Licença: TBD (F-11).
+# Missão do Dia 2 (§9.2). Texto de partida em draft (FIN, LS). Código estável (RN-39). Variante sem custo obrigatória
+# (I21, RN-35). Anotar não é se vigiar: a Missão não pede valor total nem mostra nada a ninguém.
+code: d02.anotar_gastos
+day_number: 2
+status: draft
+review_domains: [finance, plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+topics: [dinheiro]
+when: "Hoje, do café da manhã até a hora de dormir"
+duration_minutes: 5
+main:
+  text: "Anote todos os gastos de um dia, até os pequenos: café, passagem, recarga. Pode ser num papel ou no bloco de notas do celular. À noite, marque o que foi fixo e o que foi variável."
+  costs_money: false
+  leaves_home: false
+  requires_contact: false
+variants:
+  no_cost:
+    text: "Sem sair de casa, anote só os gastos de hoje que você lembrar. Se hoje não gastou nada, anote os de ontem."
+    costs_money: false
+    leaves_home: false
+    requires_contact: false
+religious_component: none

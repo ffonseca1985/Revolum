@@ -1,0 +1,31 @@
+# Licença: TBD (F-11).
+# Missão do Dia 4 (§9.2). Texto de partida em draft (FIN, LS). Código estável (RN-39). Variante sem custo obrigatória
+# (I21, RN-35); a Missão principal envolve outra pessoa, então tem Variante solitária explícita (RN-36).
+# Sem "segredo" aqui: a exceção do lint vale só na Microlição e nos Itens do Dia 4 (terms.yaml, revisão m §4.3).
+code: d04.palavra_senha
+day_number: 4
+status: draft
+review_domains: [finance, plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+topics: [dinheiro, golpe]
+when: "Nesta semana, numa conversa de família"
+duration_minutes: 10
+main:
+  text: "Combine com a sua família uma palavra-senha, fácil de lembrar e que não está nas redes. Se alguém pedir dinheiro por mensagem, pergunte a palavra antes de qualquer Pix."
+  costs_money: false
+  leaves_home: false
+  requires_contact: true
+variants:
+  no_cost:
+    text: "Escreva a sua regra e salve no celular: \"Nunca faço Pix pedido por mensagem sem antes ligar para o número que eu já tinha.\""
+    costs_money: false
+    leaves_home: false
+    requires_contact: false
+  solo:
+    text: "Escreva a sua regra e salve no celular: \"Nunca faço Pix pedido por mensagem sem antes ligar para o número que eu já tinha.\""
+    costs_money: false
+    leaves_home: false
+    requires_contact: false
+religious_component: none

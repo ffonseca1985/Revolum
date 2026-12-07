@@ -1,0 +1,68 @@
+# Licença: TBD (F-11).
+# História do Dia 4 (§9.2), coleção "Gente que voltou" (F-14). Texto recontado + Versículo-chave em redação própria,
+# marcado "(adaptado)" na tela (F-09, RN-53). Nenhum texto de tradução licenciada no repositório. Draft, sem EVG.
+# Versículo-chave "a definir" na grade: proposta do editor (Am 8:5), decisão do EVG (E-20).
+# Base: hb3 §2.8. Cuidado central (hb3, §9.2): o leitor é o defendido, não o acusado. Amós não tem queda pessoal
+# narrada: não inventamos uma (hb, checklist). A virada diz isso. §9.4 registra que Amós cabe mal em "Gente que
+# voltou" (E-01): aqui quem precisa voltar são os que enganavam.
+# FJ-21 (voz judaica sem concessão): o contexto ancora a denúncia na Lei de Moisés (Lv 19:35-36), Escritura comum de
+# judeus e cristãos, sem citação rabínica e sem "Outras vozes" (desligadas na fatia, m X2). Sem uso político-partidário.
+id: amos
+status: draft
+regime: estudo_fe
+activity_kind: knowledge
+confessional: true
+tradition: biblia
+layer: texto
+references:
+  - { book: LEV, chapter: 19, verse_start: 35, verse_end: 36 }
+  - { book: AMO, chapter: 7, verse_start: 1, verse_end: 6 }
+  - { book: AMO, chapter: 7, verse_start: 14, verse_end: 15 }
+  - { book: AMO, chapter: 8, verse_start: 4, verse_end: 6 }
+review_domains: [biblical_evangelical, plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+promise_disclaimer: false
+topics: [dinheiro, golpe]
+title: "Amós: a balança que enganava"
+context: "A Lei de Moisés já mandava: balança justa, peso justo, medida justa. Séculos depois, em Israel, o comércio ia bem para alguns e mal para muitos. Deus chamou para falar disso um homem que não era profeta de família: Amós cuidava de gado e de figueiras."
+retold_text: |
+  Amós disse com franqueza: "Eu não era profeta. Eu era boiadeiro. Foi Deus quem me tirou de trás do gado e me mandou falar."
+
+  Antes de denunciar, Amós pediu por aquele povo: "Perdoa! Como ele vai aguentar? Ele é tão pequeno."
+
+  Depois, falou aos comerciantes que pisavam nos pobres. Eles mal esperavam o dia de descanso acabar para voltar a vender. Diminuíam a medida, aumentavam o preço e usavam balança viciada. Vendiam até a sobra do trigo, a parte que se varre do chão. E compravam o pobre por um par de sandálias.
+key_verse:
+  reference: { book: AMO, chapter: 8, verse_start: 5 }
+  text: "Diminuímos a medida, aumentamos o preço e enganamos com balanças falsas."
+  adapted: true
+turn: "Amós não tem uma queda contada no texto, e por isso esta História é diferente: aqui, quem precisa voltar é quem enganava. Quem lê está do lado de quem Amós defendeu. Ser enganado não é vergonha; enganar é. E Amós mostra que defender o pequeno começa com compaixão, não com acusação."
+comprehension:
+  - slot: 1
+    source: authored
+    id: amos.q1
+    activity_kind: knowledge
+    item_type: choice
+    prompt: "Qual era o trabalho de Amós antes de Deus chamá-lo?"
+    options:
+      - "Sacerdote do templo"
+      - "Boiadeiro, que cuidava de gado e de figueiras"
+      - "Comerciante de trigo"
+    answer: 1
+    explanation: "Amós era um trabalhador do campo. Ele mesmo disse que não era profeta nem filho de profeta."
+  - slot: 2
+    source: authored
+    id: amos.q2
+    activity_kind: knowledge
+    item_type: choice
+    prompt: "Segundo Amós, como os comerciantes enganavam os pobres?"
+    options:
+      - "Com medida menor, preço maior e balança falsa"
+      - "Dando desconto demais"
+      - "Vendendo fiado e esquecendo de cobrar"
+    answer: 0
+    explanation: "Eles diminuíam a medida, aumentavam o preço e usavam balança viciada. O engano estava escondido no peso e na conta."
+reflection:
+  question: "Em que lugar da sua rotina vale a pena conferir a balança, o preço ou a mensagem antes de confiar?"
+bridge: "Na Lição de hoje, a balança falsa tem outra cara: uma mensagem com pressa e um pedido de Pix. Conferir não é desconfiar de todo mundo. É proteger você e quem você ama."

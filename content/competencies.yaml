@@ -10,6 +10,10 @@ competencies:
   - { code: logica.condicional, axis: M, label: "Se… então" }
   - { code: preco.por_unidade, axis: M, label: "Preço por quilo" }
   - { code: porcentagem.ancora, axis: M, label: "Desconto de 10%" }
+  # Dias 2 e 4 da fatia (§9.2): só Itens autorais, menos de 6 por Competência, então ficam fora da Revisão e sem Folha
+  # na fatia (RN-29, E-13). Rótulos de partida: confirmar com FIN e LS.
+  - { code: dinheiro.categorias_gasto, axis: $, label: "Para onde vai o dinheiro" }
+  - { code: golpe.sinais, axis: D, label: "Sinais de golpe" }
   # J11 (parecer p adendo-2 §3). Rótulos de partida: confirmar com FJ-08 e a revisão de linguagem simples.
   - { code: estimativa.ordem_de_grandeza, axis: M, label: "Isso faz sentido?" }
   - { code: padrao.numeros_figurados, axis: M, label: "Pedrinhas que formam figuras" }
