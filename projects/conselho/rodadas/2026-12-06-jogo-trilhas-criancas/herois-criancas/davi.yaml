@@ -1,0 +1,48 @@
+# "Heróis da fé" para crianças e jovens. RASCUNHO. Pendências comuns do lote: ver o cabeçalho de samuel.yaml.
+#
+# Escolha (hb, D2, r): pedido do fundador. Tema: confiar e usar o que se sabe, não a armadura de outro (1 Sm 17:38-40).
+# Cortes: (1) 1 Sm 17:46 (cadáveres às aves) e 17:51 (a espada e a cabeça): violência explícita, fora para menor
+# (r §2.2; I37). O texto diz só que a pedra o derrubou, sem espada na mão de Davi (17:50). (2) 17:37 ("o Senhor me livrará")
+# não vira Versículo-chave: lido sem contexto, vira promessa de livramento a quem lê (hb §5.1). (3) Nenhuma linguagem
+# de conquista: nada de "seu gigante vai cair" (hb §5.3, vocabulário de prosperidade); Golias não é metáfora do
+# problema da criança.
+# Faixa: só 10 a 13. Mesmo sem a cena da espada, é uma luta com morte. Para 8 e 9, r decide.
+# Voz judaica (t, D2 §4.2): filisteus e israelitas sem caricatura; Golias descrito só com o que o texto diz.
+# promise_disclaimer: true por 17:37 e 17:47 no corpo.
+id: kids-davi
+status: draft
+regime: estudo_fe
+confessional: true
+tradition: biblia
+layer: texto
+references:
+  - { book: 1SA, chapter: 17, verse_start: 17, verse_end: 20 }
+  - { book: 1SA, chapter: 17, verse_start: 32, verse_end: 50 }
+review_domains: [biblical_evangelical, jewish, plain_language, mental_health]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+promise_disclaimer: true
+topics: []
+# --- Campos propostos, fora do storySchema (pendência J11). Nenhum código lê isto.
+audience: [child_10_12, teen_13_17]
+child_faith: true # só com child_faith_enabled e prefs.faith_for_minor (RN-130)
+# ---
+title: "Davi: a armadura que não servia"
+context: "O exército de Israel e o exército dos filisteus estavam parados, um diante do outro, havia dias. Um soldado filisteu muito alto, Golias, desafiava alguém a lutar com ele. Ninguém ia."
+retold_text: |
+  Davi era o filho mais novo de uma família de Belém e cuidava das ovelhas do pai. Foi levar comida para os irmãos no acampamento e ouviu o desafio.
+
+  Davi disse ao rei Saul que iria. Saul respondeu: "Você é só um rapaz." Davi contou que, cuidando das ovelhas, já tinha enfrentado um leão e um urso, e disse que o Senhor, que o tinha protegido lá, estaria com ele também ali.
+
+  Saul vestiu Davi com a própria armadura: capacete de bronze, couraça e espada. Davi tentou andar e não conseguiu. Disse: "Não consigo andar com isto; não estou acostumado." E tirou tudo.
+
+  Pegou o cajado, escolheu cinco pedras lisas no riacho e levou a funda, que ele sabia usar. Disse a Golias: "Você vem com espada e lança; eu venho em nome do Senhor." E disse que a batalha era do Senhor. A pedra acertou Golias, e ele caiu. Davi não tinha espada na mão.
+key_verse:
+  reference: { book: 1SA, chapter: 17, verse_start: 39 }
+  text: "Não consigo andar com isto; não estou acostumado."
+  adapted: true
+turn: "Davi não ficou forte de repente. Ele recusou uma armadura que era de outro e foi com o que conhecia: uma funda e algumas pedras. A confiança dele não estava no tamanho, nem no dele nem no de Golias. A história não ensina a resolver briga no braço e não promete que todo problema grande cai com uma pedra. O texto narra o que aconteceu com Davi."
+conversation:
+  question: "Por que vocês acham que a armadura do rei não serviu para Davi, mesmo sendo do próprio rei? O que ele levou no lugar dela?"
+bridge: "Vista um casaco ou um sapato de adulto bem grande e tente andar pela casa. Depois, conversem: o que você sabe fazer bem do seu jeito?"

@@ -1,0 +1,59 @@
+# "Heróis da fé" para crianças e jovens (decisão do fundador de 06/12/2026, "Mais conteúdo espiritual e social").
+# RASCUNHO. Fica fora de content/ de propósito: o storySchema de hoje exige 2 Itens de compreensão com resposta
+# certa (acerto/erro, proibido aqui por I7) e não tem `audience` nem marca de fé para menor. Ver "Pendências" abaixo.
+#
+# Escolha (hb, D2, r): 1 Sm 3 está na lista de D2 para crianças (d2-cristao §5.1). Tema: escutar, e um adulto que
+# ajuda a entender. Serve a todas as Faixas de 8 a 13.
+# Cortes: 1 Sm 3:11-18 (a mensagem de juízo contra a casa de Eli) fica fora. Para criança, soa a "Deus castiga"
+# (D2 §4.2). A referência mostra só 3:1-10 e 3:19, para não fingir que o capítulo acaba no v. 10.
+# Cuidado de r e D2: "ouvir uma voz de noite" não pode virar modelo de orientação interior para criança (D2 §3, sobre
+# o daimonion). A virada diz que o texto chama isso de raro e põe a lição em escutar e procurar um adulto de confiança.
+# Voz judaica (t, FJ-21): é história do Tanakh, contada nos termos dela, sem leitura cristã sobreposta.
+#
+# Lote (6 Histórias, todas draft): samuel, jose, menino-dos-paes, jesus-e-as-criancas (8 a 13); rute, davi (10 a 13).
+# Corte do lote: Daniel. Dn 1 é sobre recusar comida, e comida/corpo fica fora para menor (r §2.2; hb: "a dieta de
+# Daniel não é nutrição"). Dn 6 tem ameaça de morte e termina com acusadores, mulheres e filhos jogados aos leões
+# (6:24): cortar o fim e manter a cova pede mediação que a tela não dá. Volta para teen_13_17 se r e D2 aceitarem
+# Dn 6:1-23 com o corte declarado. No lugar entrou Mc 10:13-16, o texto-guia de D2 para crianças.
+#
+# Pendências: (1) storySchema sem `audience` e sem marca de fé de menor (J11; código de menor só após FJ-01).
+# (2) Sem `comprehension` nem `reflection`; o lugar delas é `conversation` (proposto). (3) Revisores: biblical_evangelical,
+# jewish (Veto), plain_language e psicólogo com CRP de infância; "educador cristão de crianças" (FJ-08) e `theology`
+# ainda não existem em REVIEW_DOMAINS (J7). (4) Só aparece com as duas chaves de RN-130.
+id: kids-samuel
+status: draft
+regime: estudo_fe
+confessional: true
+tradition: biblia
+layer: texto
+references:
+  - { book: 1SA, chapter: 3, verse_start: 1, verse_end: 10 }
+  - { book: 1SA, chapter: 3, verse_start: 19, verse_end: 19 }
+review_domains: [biblical_evangelical, jewish, plain_language, mental_health]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+promise_disclaimer: false
+topics: []
+# --- Campos propostos, fora do storySchema (pendência J11). Nenhum código lê isto.
+audience: [child_6_9, child_10_12, teen_13_17]
+child_faith: true # conteúdo de fé para menor: só com child_faith_enabled e prefs.faith_for_minor (RN-130)
+# ---
+title: "Samuel: escutar até o fim"
+context: "Samuel era um menino que morava no santuário de Siló e ajudava Eli, um sacerdote já velho. O texto diz que, naquele tempo, era raro alguém ouvir uma palavra de Deus."
+retold_text: |
+  Era noite. Eli dormia no quarto dele, e Samuel dormia perto do lugar onde ficava a arca de Deus. A lâmpada ainda estava acesa.
+
+  Samuel ouviu alguém chamar o nome dele. Correu até Eli: "Estou aqui. O senhor me chamou?" Eli respondeu: "Não chamei. Volte a deitar."
+
+  Aconteceu de novo. E de novo. Na terceira vez, Eli entendeu que era Deus quem chamava o menino. Então ensinou: "Se chamar outra vez, diga: Fala, que o teu servo está ouvindo."
+
+  Samuel voltou, deitou e, quando ouviu o chamado, respondeu como Eli tinha ensinado. Samuel cresceu, e o texto diz que Deus estava com ele.
+key_verse:
+  reference: { book: 1SA, chapter: 3, verse_start: 10 }
+  text: "Fala, que o teu servo está ouvindo."
+  adapted: true
+turn: "Samuel errou três vezes de quem era a voz, e ninguém brigou com ele. Ele não sabia ainda, e um adulto mais velho o ajudou a entender. A história não ensina a seguir vozes de noite: o próprio texto diz que aquilo era raro. Ensina a escutar com calma e a procurar um adulto de confiança quando algo não está claro."
+conversation:
+  question: "Por que vocês acham que Samuel correu até Eli, e não ficou com dúvida sozinho? O que Eli fez de bom?"
+bridge: "Fiquem um minuto em silêncio, juntos, onde vocês estiverem. Depois, cada um diz um som que ouviu e que antes não tinha notado."

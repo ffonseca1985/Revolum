@@ -1,0 +1,51 @@
+# "Heróis da fé" para crianças e jovens. RASCUNHO. Pendências comuns do lote: ver o cabeçalho de samuel.yaml.
+#
+# Escolha (hb, D2, r): Rute e a bondade está na lista de D2 (§5.1). Tema: lealdade (hesed) e a lei que deixa
+# espigas para o pobre e o estrangeiro (Lv 19:9-10; Rt 2). hb a liga a "lealdade" e "direitos sociais".
+# Cortes: (1) Rt 1:1-5, as mortes de Elimeleque, Malom e Quiliom. Luto não entra para menor (r §2.2; I37). O texto
+# só diz que a família "passou por perdas grandes", sem narrar; r decide se até isso é luto demais. Se for, Rute sai do
+# lote de menor. (2) Rt 3 (a eira de noite): pede mediação adulta sobre costume e casamento; fica para jovem e adulto.
+# Faixa: só 10 a 13, pela perda de fundo. Sem sensitive_flags porque o luto não é narrado; se r pedir `luto`, I37
+# recusa o bloco para menor, e é isso mesmo que deve acontecer.
+# Voz judaica (t): Rute é lida em Shavuot e é, na tradição judaica, o modelo de quem abraça a Torá por escolha
+# (t-sabio-tora-talmud.md; hb1 "Voz do sábio"). O contexto diz só o fato da leitura em Shavuot [Verificar: jewish].
+# Nenhuma leitura cristã sobreposta no corpo; a genealogia até Davi (Rt 4:17) é do próprio livro.
+id: kids-rute
+status: draft
+regime: estudo_fe
+confessional: true
+tradition: biblia
+layer: texto
+references:
+  - { book: RUT, chapter: 1, verse_start: 6, verse_end: 22 }
+  - { book: RUT, chapter: 2, verse_start: 1, verse_end: 23 }
+  - { book: RUT, chapter: 4, verse_start: 13, verse_end: 17 }
+  - { book: LEV, chapter: 19, verse_start: 9, verse_end: 10 }
+review_domains: [biblical_evangelical, jewish, plain_language, mental_health]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+promise_disclaimer: false
+topics: []
+# --- Campos propostos, fora do storySchema (pendência J11). Nenhum código lê isto.
+audience: [child_10_12, teen_13_17]
+child_faith: true # só com child_faith_enabled e prefs.faith_for_minor (RN-130)
+# ---
+title: "Rute: ficar junto"
+context: "Rute era de Moabe, um povo vizinho de Israel. A família da sogra dela, Noemi, tinha passado por perdas grandes. O livro de Rute é lido até hoje nas sinagogas, numa festa chamada Shavuot."
+retold_text: |
+  Noemi decidiu voltar para Belém, a cidade dela. Disse às duas noras que voltassem para a casa das mães delas. Uma voltou. Rute ficou.
+
+  Rute disse a Noemi: "Aonde a senhora for, eu vou. Onde a senhora ficar, eu fico. O seu povo será o meu povo, e o seu Deus será o meu Deus."
+
+  Em Belém, as duas não tinham comida guardada. Era tempo de colheita de cevada. A lei de Israel mandava que o dono do campo não colhesse tudo: o que caía no chão ficava para o pobre e para o estrangeiro. Rute foi apanhar as espigas que sobravam.
+
+  O dono do campo, Boaz, soube quem ela era e do cuidado dela com Noemi. Mandou que os trabalhadores deixassem cair espigas de propósito, para ela levar mais. Tempos depois, Boaz e Rute se casaram. O bisneto deles foi o rei Davi.
+key_verse:
+  reference: { book: RUT, chapter: 1, verse_start: 16 }
+  text: "Aonde você for, eu vou; onde você ficar, eu fico. O seu povo será o meu povo, e o seu Deus será o meu Deus."
+  adapted: true
+turn: "Rute podia ter voltado para casa, e ninguém a culparia. Ela escolheu ficar com quem estava sozinha. Boaz também escolheu: cumpriu a lei que protege quem tem pouco e foi além dela. A história não tem herói que vence ninguém. Tem duas pessoas que foram leais."
+conversation:
+  question: "A lei mandava deixar espigas no campo para quem precisava. Por que vocês acham que Deus deu uma regra assim? Que regra parecida faria sentido hoje?"
+bridge: "Na próxima vez que dividirem alguma coisa em casa, deixem de propósito uma parte para quem chegar por último."
