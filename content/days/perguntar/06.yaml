@@ -1,0 +1,158 @@
+# Licença: TBD (F-11).
+# Perguntar, Dia 6: Guardião do Trecho "A praça das perguntas" (§9.5, RN-115). RASCUNHO sem assinatura.
+# O Guardião é uma AFIRMAÇÃO, não uma criatura nem uma pessoa (d3 §5.2, I39): "Coragem é nunca ter medo." Quem joga a
+# desmonta com as perguntas dos Dias 1 a 5: o que é? (Dia 1), tem um caso que derruba? (Dia 2), como você sabe?
+# (Dia 3), conferir (Dia 4), o que você quer dizer com…? (Dia 5). Contraexemplo, contradição e "não sei, e agora quero
+# saber" valem o mesmo (d3 §5.2): o Tesouro é guardado por conclusão, também só com "Não sei" (I40).
+# Sem vida, tempo, pontuação nem derrota (I39). Os casos são de terceiros e do mundo; nada pergunta sobre os medos de
+# quem joga (I43, I37: sem topics emocao). Fonte do exame: Platão, Laques (190d–e; 196e–197c; 199e–201c).
+# Sem Aquecimento: Trilha sem slot pre/post (RF-34), então a moldura começa no slot 1 (RN-145).
+# Falas de Sócrates (I42, RN-120). Bloco pronto para J7:
+#   guide_lines:
+#     - guide: socrates
+#       speech_kind: source
+#       reference: "Platão, Laques 190d–e; 199e–201c"
+#       text: "Vamos procurar juntos o que é coragem. Se não acharmos hoje, voltamos a procurar amanhã."
+#     - guide: socrates
+#       speech_kind: source
+#       reference: "Platão, Laques 196e–197c"
+#       text: "Um dos meus amigos, Nícias, dizia: quem não tem medo porque não vê o perigo não é corajoso. É só alguém sem medo."
+# Na Microlição e nas pistas o narrador conta o Laques sem aspas, com a fonte no texto.
+# Convite do Tesouro (RN-116, RN-129): outside_action de content/treasures/tres-perguntas-de-bolso.yaml.
+# Convite do Dia guardado em d06.examinar_uma_frase até J11 (ver o Dia 1).
+id: perguntar-d06
+path: perguntar
+day_number: 6
+kind: lesson
+status: draft
+title: "Coragem e medo"
+regime: techne
+axes: [M, E]
+confessional: false
+tradition: filosofia
+layer: metodo
+references: []
+review_domains: [plain_language, math_education, mental_health]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+promise_disclaimer: false
+topics: []
+purpose: "Examinar uma frase dita com muita certeza ajuda a não aceitar uma ideia só porque ela soa forte."
+microlesson:
+  screens:
+    - id: perguntar-d06-s1
+      text: "Num livro de Platão, o Laques, Sócrates e dois amigos tentam dizer o que é coragem. Cada resposta parece boa, até alguém achar um caso que não cabe nela."
+    - id: perguntar-d06-s2
+      text: "No fim, eles admitem que ainda não sabem o que é coragem. E combinam de continuar procurando juntos. Chegar a \"não sei, e agora quero saber\" também é chegar a algum lugar."
+  short_screens:
+    - id: perguntar-d06-c1
+      text: "No Laques, de Platão, a conversa sobre coragem termina sem resposta final, e os amigos combinam de continuar procurando."
+items:
+  - slot: 1
+    source: authored
+    id: perguntar.d06.apresentacao
+    activity_kind: knowledge
+    item_type: choice
+    competency: pergunta.contraexemplo
+    prompt: "Bia tem medo de falar na frente da turma. Mesmo com medo, ela apresenta o trabalho até o fim. Bia teve coragem?"
+    options:
+      - "Sim: ela sentiu medo e fez mesmo assim."
+      - "Não: quem sente medo não tem coragem."
+      - "Não dá para saber nada sobre isso."
+    answer: 0
+    explanation: "Sentir medo não é defeito: Bia sentiu medo e teve coragem. É um caso que derruba a faixa: se coragem fosse nunca ter medo, Bia não teria sido corajosa."
+  - slot: 2
+    source: authored
+    id: perguntar.d06.filhote
+    activity_kind: knowledge
+    item_type: choice
+    competency: pergunta.o_que_e
+    prompt: "Um filhote de gato chega perto de um cachorro bravo sem medo nenhum, porque não sabe que o cachorro morde. Isso é coragem?"
+    options:
+      - "Sim, porque ele não tem medo."
+      - "Não: ele não vê o perigo. Para ter coragem, é preciso saber do perigo."
+      - "Sim, todo filhote é corajoso."
+    answer: 1
+    explanation: "No Laques, Nícias, amigo de Sócrates, diz algo parecido: quem não tem medo porque não vê o perigo não é corajoso. É só alguém sem medo. Não ter medo e ter coragem são coisas diferentes."
+  - slot: 3
+    source: authored
+    id: perguntar.d06.quase_ninguem
+    activity_kind: knowledge
+    item_type: true_false_reason
+    competency: pergunta.contraexemplo
+    prompt: "Se fosse verdade que \"coragem é nunca ter medo\", quase ninguém teria coragem. Isso está certo?"
+    answer: true
+    reasons:
+      - "Quase todo mundo sente medo de alguma coisa, então quase ninguém caberia na frase."
+      - "Ninguém no mundo sente medo."
+      - "Coragem não existe."
+    reason_answer: 0
+    explanation: "A faixa entra em choque com o que a gente já sabe: muita gente tem medo e mesmo assim faz coisas corajosas, como Bia. Quando uma frase briga com casos que a gente aceita, ela precisa ser revista."
+  - slot: 4
+    source: authored
+    id: perguntar.d06.pergunta_melhor
+    activity_kind: knowledge
+    item_type: choice
+    competency: pergunta.o_que_e
+    prompt: "A faixa caiu. Qual destas é uma pergunta melhor para continuar procurando?"
+    options:
+      - "Coragem é fazer o que precisa ser feito, mesmo sentindo medo?"
+      - "Coragem é ser o mais forte?"
+      - "Coragem é nunca ter medo mesmo, não é?"
+    answer: 0
+    explanation: "A primeira pergunta cabe nos casos que achamos: Bia teve medo e fez; o filhote não tinha medo e não era coragem. E \"o que precisa ser feito\" importa: topar um desafio perigoso só para não parecer medroso não entra. A pergunta ainda pode cair com outro caso, e tudo bem: aí a gente procura de novo."
+  - slot: 5
+    source: authored
+    id: perguntar.d06.o_que_aprendi
+    activity_kind: discernment
+    item_type: choice
+    prompt: "Quem escreveu a faixa tinha muita certeza. O que dá para aprender com quem pensava diferente?"
+    options:
+      - "Que eu também posso estar enganado"
+      - "Que uma boa pergunta vale mais que uma resposta pronta"
+      - "Que dá para discordar sem brigar"
+    positions:
+      - text: "Que eu também posso estar enganado"
+        reasons: "Se uma frase tão segura caiu, as minhas também podem cair. Isso não é ruim: é como a gente aprende."
+      - text: "Que uma boa pergunta vale mais que uma resposta pronta"
+        reasons: "A faixa ajudou a achar uma pergunta melhor. Sem ela, a gente nem teria começado a procurar."
+      - text: "Que dá para discordar sem brigar"
+        reasons: "Examinar a frase não é derrotar quem a escreveu. Quem escreveu pode vir procurar junto."
+short_slots: [1, 3]
+mission: d06.examinar_uma_frase
+boss_frame:
+  title: "A faixa que tinha certeza"
+  screens:
+    - id: perguntar-d06-g1
+      text: "No fim da praça, uma faixa enorme balança no vento. Está escrito, em letras grossas: \"CORAGEM É NUNCA TER MEDO.\" Parece certo. Parece forte. Mas ninguém conferiu."
+    - id: perguntar-d06-g2
+      text: "Este é o Guardião deste trecho: uma afirmação. Não é uma pessoa e não é um monstro. É uma frase que precisa ser examinada."
+    - id: perguntar-d06-g3
+      text: "Use o que você já sabe: o que é? tem um caso que derruba? como você sabe? Pode pedir pista e pode tocar em \"Não sei\". Ao concluir, você guarda as Três perguntas de bolso."
+  starts_at_slot: 1
+  hints:
+    - slot: 1
+      steps:
+        - "A faixa diz que quem sente medo não tem coragem. Bia sentiu medo?"
+        - "Bia sentiu medo e mesmo assim fez. Isso parece coragem?"
+        - "Se Bia teve coragem com medo, a faixa não vale para ela. Bia é o caso que derruba a faixa."
+    - slot: 2
+      steps:
+        - "O filhote sabe que o cachorro morde?"
+        - "Ele não tem medo porque não vê o perigo. Não ter medo é o mesmo que ter coragem?"
+        - "Para ter coragem, é preciso saber do perigo. O filhote só está sem medo."
+    - slot: 3
+      steps:
+        - "Pense em quantas pessoas você conhece que nunca sentem medo de nada."
+        - "Quase todo mundo sente medo de alguma coisa. Quantas caberiam na frase da faixa?"
+        - "Quase ninguém caberia. Então, se a frase fosse verdade, quase ninguém teria coragem. A frase está certa."
+    - slot: 4
+      steps:
+        - "Uma boa pergunta nova precisa caber nos casos que já achamos: Bia e o filhote."
+        - "Qual pergunta aceita que Bia teve coragem, mesmo com medo?"
+        - "\"Coragem é fazer o que precisa ser feito, mesmo sentindo medo?\" cabe em Bia e deixa o filhote de fora."
+# Descoberta (RN-117). Fonte: Platão, Laques 199e–201c.
+discovery:
+  id: perguntar-d06-pergunta-aberta
+  caption: "Um cartão com uma pergunta ainda aberta: \"O que é coragem?\" No Laques, Sócrates e os amigos não acharam a resposta. Combinaram de continuar aprendendo, mesmo os mais velhos."

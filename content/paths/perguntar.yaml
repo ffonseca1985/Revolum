@@ -1,0 +1,21 @@
+# Licença: TBD (F-11).
+# Trilha Perguntar (§9.5, FJ-03), com Sócrates como Guia. RASCUNHO priorizado pelo fundador em 06/12/2026 (P1-6, E-33),
+# sob a regra de corte: entra no teste familiar só se estiver escrita e revisada no prazo. Tudo em draft, sem assinatura.
+# Código neutro, sem idade nem dígito (RN-111). Símbolo e cor de partida (c §3.6); a cor final depende de FJ-20 e de RN-138.
+# audience: 10 a 17 anos (§9.5). child_6_9 fica fora: o Guardião examina "coragem" e "medo", e isso já não é só
+# pergunta sobre o mundo (r, linha "Filosofia para crianças": 6–9 só com perguntas sobre o mundo).
+# Um Trecho só: 5 Paradas e o Guardião-afirmação no Dia 6 ("Coragem é nunca ter medo"), com Tesouro fixo (I40).
+# Guia: Sócrates (RN-120). content/guides/socrates.yaml e o campo guide_lines só existem a partir de J7; até lá as falas
+# ficam nas telas da Microlição, escritas pelo narrador com a fonte no próprio texto, e cada Dia traz em comentário
+# o bloco guide_lines pronto (camada, referência), para o editor mover quando J7 entrar.
+code: perguntar
+title: "Perguntar"
+subject: filosofia
+audience: [child_10_12, teen_13_17]
+difficulty: 1
+symbol: lamparina
+color: "#6b3e91"
+guide: socrates
+day_count: 6
+segments:
+  - { id: praca-das-perguntas, title: "A praça das perguntas", days: [1, 6], boss_day: 6, treasure: tres-perguntas-de-bolso }

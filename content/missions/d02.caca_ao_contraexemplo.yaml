@@ -1,0 +1,26 @@
+# Licença: TBD (F-11).
+# CONVITE do Dia 2 de Perguntar (RN-129), guardado como Missão até J11 (ver d01.pergunta_do_jantar).
+# Prática fora da tela de d3 §3 ("caça ao contraexemplo"), sem regra dita por alguém da casa: só frases do mundo,
+# para o método não virar arma contra irmãos ou adultos (erística, d3 §5.1).
+code: d02.caca_ao_contraexemplo
+day_number: 2
+status: draft
+review_domains: [plain_language, mental_health]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+topics: []
+when: "Hoje ou amanhã, quando lembrar"
+duration_minutes: 5
+main:
+  text: "Caça ao contraexemplo: ache uma frase com \"todo\" ou \"nunca\" num rótulo, num livro ou num desenho, e procure um caso que a derrube."
+  costs_money: false
+  leaves_home: false
+  requires_contact: false
+variants:
+  no_cost:
+    text: "Invente uma regra com \"todo\" sobre bichos ou números e tente derrubá-la você mesmo."
+    costs_money: false
+    leaves_home: false
+    requires_contact: false
+religious_component: none

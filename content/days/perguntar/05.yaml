@@ -1,0 +1,107 @@
+# Licença: TBD (F-11).
+# Perguntar, Dia 5 (§9.5, E-33). RASCUNHO sem assinatura: o build de produção não o publica.
+# Movimento do método: "o que você quer dizer com…?". Muita briga é sobre palavras. E perguntar para entender, não
+# para ganhar: a passagem do Górgias sobre gostar de ser corrigido é o antídoto contra a erística (d3 §5.1).
+# Falas de Sócrates (I42, RN-120). Bloco pronto para J7:
+#   guide_lines:
+#     - guide: socrates
+#       speech_kind: source
+#       reference: "Platão, Górgias 458a"
+#       text: "Eu gosto de ser corrigido tanto quanto de corrigir. Ser livrado de um engano é um ganho maior para quem estava enganado."
+# Na tela perguntar-d05-s2 a fala aparece pelo narrador, sem aspas, com a fonte no texto.
+# Convite (RN-129) guardado em d05.o_que_voce_quer_dizer até J11 (ver o Dia 1).
+id: perguntar-d05
+path: perguntar
+day_number: 5
+kind: lesson
+status: draft
+title: "Que banco?"
+regime: techne
+axes: [E]
+confessional: false
+tradition: filosofia
+layer: metodo
+references: []
+review_domains: [plain_language, mental_health]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+promise_disclaimer: false
+topics: []
+purpose: "Perguntar \"o que você quer dizer com…?\" evita desencontro e briga por causa de uma palavra."
+microlesson:
+  screens:
+    - id: perguntar-d05-s1
+      text: "Téo combinou: \"Te espero no banco às 3.\" Às 3, Téo espera no banco da praça. A amiga espera no banco da esquina, a agência. Os dois tinham razão: era a mesma palavra para duas coisas."
+      alt_text: "\"Banco\" pode ser o lugar de sentar ou a agência onde se guarda dinheiro. Cada um entendeu um."
+    - id: perguntar-d05-s2
+      text: "Platão conta, no Górgias, que Sócrates dizia gostar de ser corrigido tanto quanto de corrigir. Para ele, quem é livrado de um engano sai ganhando."
+    - id: perguntar-d05-s3
+      text: "Antes de discordar, pergunte: \"O que você quer dizer com essa palavra?\" Às vezes a briga acaba ali. E se alguém corrigir você, ninguém perdeu nada: é um engano a menos."
+  short_screens:
+    - id: perguntar-d05-c1
+      text: "Antes de discordar, pergunte o que a pessoa quer dizer com a palavra. Ser corrigido é um engano a menos."
+items:
+  - slot: 1
+    source: authored
+    id: perguntar.d05.pilha
+    activity_kind: knowledge
+    item_type: choice
+    competency: pergunta.sentido_da_palavra
+    prompt: "Ana pede: \"Me traz a pilha que está na mesa.\" Na mesa há uma pilha de livros e uma pilha de controle remoto. Qual pergunta evita o engano?"
+    options:
+      - "Qual pilha: a de livros ou a do controle?"
+      - "Por que você quer?"
+      - "Precisa ser agora?"
+    answer: 0
+    explanation: "A palavra \"pilha\" serve para duas coisas que estão na mesa. Perguntar qual é resolve antes de alguém voltar com a coisa errada."
+  - slot: 2
+    source: authored
+    id: perguntar.d05.filme_longo
+    activity_kind: knowledge
+    item_type: choice
+    competency: pergunta.sentido_da_palavra
+    prompt: "Duas amigas discutem se um filme de 2 horas é longo. As duas sabem que ele tem 2 horas. Sobre o que elas discordam de verdade?"
+    options:
+      - "Sobre quanto tempo o filme dura."
+      - "Sobre o que cada uma chama de longo."
+      - "Sobre o nome do filme."
+    answer: 1
+    explanation: "As duas concordam no fato: 2 horas. A diferença está na palavra \"longo\". Perguntar \"o que é longo para você?\" mostra isso."
+  - slot: 3
+    source: authored
+    id: perguntar.d05.corrigido
+    activity_kind: knowledge
+    item_type: true_false_reason
+    competency: pergunta.sentido_da_palavra
+    prompt: "\"Numa conversa, quem é corrigido perde.\" Isso está certo?"
+    answer: false
+    reasons:
+      - "Quem troca um engano por uma ideia melhor sai ganhando, como dizia Sócrates no Górgias."
+      - "Ninguém nunca se engana."
+      - "Só adulto pode corrigir alguém."
+    reason_answer: 0
+    explanation: "Ser corrigido custa um pouco na hora, mas a pessoa sai da conversa sabendo mais do que entrou."
+  - slot: 4
+    source: authored
+    id: perguntar.d05.o_que_importa
+    activity_kind: discernment
+    item_type: choice
+    prompt: "Numa conversa em que as pessoas discordam, o que importa mais?"
+    options:
+      - "Descobrir o que é verdade"
+      - "Tratar bem a outra pessoa"
+      - "As duas coisas juntas"
+    positions:
+      - text: "Descobrir o que é verdade"
+        reasons: "Se a conversa termina sem ninguém saber mais, ela serviu para pouco."
+      - text: "Tratar bem a outra pessoa"
+        reasons: "Sem respeito, ninguém escuta, e aí ninguém descobre nada."
+      - text: "As duas coisas juntas"
+        reasons: "Sócrates procurava a verdade junto com quem conversava. Os dois saem ganhando."
+short_slots: [1, 2]
+mission: d05.o_que_voce_quer_dizer
+# Descoberta (RN-117). Fonte: Platão, Teeteto 155d (o espanto como começo da filosofia).
+discovery:
+  id: perguntar-d05-lamparina-acesa
+  caption: "Uma lamparina acesa no fim da praça. No Teeteto, de Platão, Sócrates diz que a filosofia começa no espanto: alguém se admira com uma coisa e quer entender. Toda pergunta boa começa assim."

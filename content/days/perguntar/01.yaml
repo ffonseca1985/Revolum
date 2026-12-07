@@ -1,0 +1,116 @@
+# Licença: TBD (F-11).
+# Perguntar, Dia 1 (§9.5, E-33). RASCUNHO sem assinatura: o build de produção não o publica.
+# Movimento do método: perguntar "o que é?" e não se contentar com uma lista de exemplos (d3 §3, faixa 9 a 12).
+# Abertura: um enigma de praça, antes de qualquer explicação (x item 7: o primeiro minuto é jogo, não prova).
+# Falas de Sócrates (I42, RN-120). Até J7 elas ficam nas telas, ditas pelo narrador com a fonte no texto.
+# Bloco pronto para J7 (mover para guide_lines e tirar das telas):
+#   guide_lines:
+#     - guide: socrates
+#       speech_kind: source
+#       reference: "Platão, Mênon 72a–c"
+#       text: "Pedi uma coisa só e você me trouxe um enxame. Diga: o que todas as abelhas têm de igual, para serem abelhas?"
+#     - guide: socrates
+#       speech_kind: biographical
+#       fact_ref: "Platão, Apologia 17c; Xenofonte, Memoráveis I.1.10"
+#       text: "Sócrates viveu em Atenas há mais de 2.400 anos e conversava na praça do mercado."
+# A segunda fala aparece na tela d01-s2 sem aspas. A primeira, na d01-s3, sem aspas, como paráfrase com a fonte.
+# Convite (RN-129): Trilha com menor não tem Missão. O schema ainda exige `mission` (J11 não entrou): o arquivo
+# d01.pergunta_do_jantar tem o texto do Convite em main.text, sem custo e sem sair de casa, pronto para virar `invitation`.
+id: perguntar-d01
+path: perguntar
+day_number: 1
+kind: lesson
+status: draft
+title: "O que é, afinal?"
+regime: techne
+axes: [E]
+confessional: false
+tradition: filosofia
+layer: metodo
+references: []
+review_domains: [plain_language, mental_health]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+promise_disclaimer: false
+topics: []
+purpose: "Perguntar \"o que é?\" ajuda a entender do que as pessoas estão falando antes de concordar ou discordar."
+microlesson:
+  screens:
+    - id: perguntar-d01-s1
+      text: "Na praça, uma placa diz: \"Proibido jogar bola.\" Um menino chega com uma bolinha de gude. Pode ou não pode? Pense antes de seguir."
+      alt_text: "A placa proíbe bola. Bolinha de gude é bola? Depende do que a placa chama de bola. É aí que começa a pergunta deste Dia."
+    - id: perguntar-d01-s2
+      text: "Há mais de 2.400 anos, em Atenas, um homem chamado Sócrates passava o dia na praça do mercado. Ele não vendia nada. Ele fazia perguntas."
+    - id: perguntar-d01-s3
+      text: "No Mênon, livro de Platão, Sócrates pede uma resposta e ganha uma porção de exemplos. Ele brinca: pediu uma coisa só e recebeu um enxame. E pergunta: o que todas as abelhas têm de igual?"
+      alt_text: "Exemplo é um caso: pardal, pombo, beija-flor. Dizer o que é procura o que todos têm em comum: ave tem penas e bico."
+    - id: perguntar-d01-s4
+      text: "Exemplos ajudam a começar. Mas \"o que é?\" pede o que todos os casos têm de igual. Agora é com você. Vale tocar em \"Não sei\"."
+  short_screens:
+    - id: perguntar-d01-c1
+      text: "Exemplo é um caso. \"O que é?\" pede o que todos os casos têm de igual."
+items:
+  - slot: 1
+    source: authored
+    id: perguntar.d01.fruta
+    activity_kind: knowledge
+    item_type: choice
+    competency: pergunta.o_que_e
+    prompt: "Alguém pergunta: \"O que é uma fruta?\" Qual resposta tenta dizer o que é, e não só dar exemplos?"
+    options:
+      - "Banana, maçã e uva."
+      - "É a parte da planta que nasce da flor e guarda as sementes."
+      - "É uma coisa gostosa."
+    answer: 1
+    explanation: "Banana, maçã e uva são exemplos. \"Coisa gostosa\" serve também para bolo. A resposta do meio procura o que toda fruta tem."
+  - slot: 2
+    source: authored
+    id: perguntar.d01.cadeira
+    activity_kind: knowledge
+    item_type: true_false_reason
+    competency: pergunta.o_que_e
+    prompt: "\"Cadeira é uma coisa feita de madeira.\" Essa resposta diz bem o que é uma cadeira?"
+    answer: false
+    reasons:
+      - "Há cadeira de plástico e de ferro, e há coisa de madeira que não é cadeira, como uma mesa."
+      - "Cadeira nunca é feita de madeira."
+      - "Toda resposta curta está errada."
+    reason_answer: 0
+    explanation: "A resposta deixa de fora cadeiras que não são de madeira e põe dentro coisas que não são cadeiras. Uma boa resposta serve para todos os casos e só para eles."
+  - slot: 3
+    source: authored
+    id: perguntar.d01.bola
+    activity_kind: knowledge
+    item_type: choice
+    competency: pergunta.o_que_e
+    prompt: "Volte à placa \"Proibido jogar bola\". Qual pergunta ajuda a decidir se a bolinha de gude pode?"
+    options:
+      - "Quem colocou essa placa aqui?"
+      - "O que a placa chama de bola, e por que proíbe?"
+      - "Bolinha de gude é bonita?"
+    answer: 1
+    explanation: "Saber o que a placa chama de bola, e o motivo da regra, ajuda a decidir. Se a placa quer proteger as janelas de chutes, a bolinha de gude talvez não seja o problema."
+  - slot: 4
+    source: authored
+    id: perguntar.d01.amigo_bicho
+    activity_kind: discernment
+    item_type: choice
+    prompt: "Um cachorro pode ser amigo de alguém?"
+    options:
+      - "Sim"
+      - "Não"
+      - "Depende do que a gente chama de amigo"
+    positions:
+      - text: "Sim"
+        reasons: "Um cachorro fica perto, brinca e confia. Para muita gente, isso já é amizade."
+      - text: "Não"
+        reasons: "Para outras pessoas, amigo é quem conversa com a gente e entende o que a gente diz."
+      - text: "Depende do que a gente chama de amigo"
+        reasons: "As duas respostas usam a palavra \"amigo\" de jeitos diferentes. Perguntar \"o que é um amigo?\" ajuda a ver isso."
+short_slots: [1, 2]
+mission: d01.pergunta_do_jantar
+# Descoberta (RN-117): detalhe fixo do cenário, igual para todos (I40). Fonte: Platão, Apologia 17c.
+discovery:
+  id: perguntar-d01-banca-da-praca
+  caption: "Uma banca de feira na praça. Sócrates não tinha escola com paredes: conversava na praça do mercado, perto das bancas, no meio de quem comprava e vendia."

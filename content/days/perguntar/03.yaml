@@ -1,0 +1,107 @@
+# Licença: TBD (F-11).
+# Perguntar, Dia 3 (§9.5, E-33). RASCUNHO sem assinatura: o build de produção não o publica.
+# Movimento do método: "como você sabe?" (d3 §3, faixa 9 a 12). Vi, me contaram, pensei: três jeitos de saber.
+# Usa a versão fiel de Apologia 21d, nunca a fórmula tardia "só sei que nada sei" (d3 §2.2, citações falsas).
+# Falas de Sócrates (I42, RN-120). Bloco pronto para J7:
+#   guide_lines:
+#     - guide: socrates
+#       speech_kind: source
+#       reference: "Platão, Apologia 21d"
+#       text: "Eu não sei. Mas também não penso que sei. Talvez seja essa a minha pequena vantagem."
+# Na tela perguntar-d03-s2 a fala aparece pelo narrador, sem aspas, com a fonte no texto.
+# Convite (RN-129) guardado em d03.como_voce_sabe até J11 (ver o Dia 1).
+id: perguntar-d03
+path: perguntar
+day_number: 3
+kind: lesson
+status: draft
+title: "Como você sabe?"
+regime: techne
+axes: [E]
+confessional: false
+tradition: filosofia
+layer: metodo
+references: []
+review_domains: [plain_language, mental_health]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+promise_disclaimer: false
+topics: []
+purpose: "Perguntar \"como você sabe?\" ajuda a separar o que alguém viu do que só ouviu dizer."
+microlesson:
+  screens:
+    - id: perguntar-d03-s1
+      text: "Na praça, alguém sobe num caixote e grita: \"Amanhã a feira não vai abrir!\" Muita gente acredita e já começa a guardar as coisas. Uma menina pergunta baixinho: \"Como você sabe?\" O homem fica quieto. Ele só tinha ouvido dizer."
+      alt_text: "O homem não falou com quem cuida da feira nem viu nenhum aviso. Ele ouviu de alguém. A pergunta da menina mostrou isso sem brigar."
+    - id: perguntar-d03-s2
+      text: "Platão conta, na Apologia, que Sócrates achava ter só uma pequena vantagem sobre os outros: quando não sabia uma coisa, ele também não pensava que sabia."
+    - id: perguntar-d03-s3
+      text: "Há jeitos diferentes de saber. Eu vi. Alguém me contou. Eu pensei e cheguei lá. Quem só ouviu dizer pode estar certo, mas ainda precisa conferir."
+  short_screens:
+    - id: perguntar-d03-c1
+      text: "Eu vi, me contaram, eu pensei: três jeitos de saber. Ouvir dizer ainda pede conferência."
+items:
+  - slot: 1
+    source: authored
+    id: perguntar.d03.bolo
+    activity_kind: knowledge
+    item_type: choice
+    competency: pergunta.como_sabe
+    prompt: "Lia diz: \"O bolo já está no forno. Eu acabei de ver.\" Como Lia sabe?"
+    options:
+      - "Ela viu."
+      - "Alguém contou para ela."
+      - "Ela adivinhou."
+    answer: 0
+    explanation: "Lia diz que acabou de ver. Ver com os próprios olhos é um dos jeitos de saber."
+  - slot: 2
+    source: authored
+    id: perguntar.d03.ouviu_dizer
+    activity_kind: knowledge
+    item_type: choice
+    competency: pergunta.como_sabe
+    prompt: "Qual destas frases mostra que a pessoa só ouviu dizer?"
+    options:
+      - "Contei as cadeiras da sala: são 12."
+      - "Disseram que a praça vai fechar amanhã."
+      - "Medi a mesa com a fita: tem 2 metros."
+    answer: 1
+    explanation: "\"Disseram que\" mostra que a notícia veio de outra pessoa. Contar e medir são jeitos de conferir com as próprias mãos."
+  - slot: 3
+    source: authored
+    id: perguntar.d03.muita_gente
+    activity_kind: knowledge
+    item_type: true_false_reason
+    competency: pergunta.como_sabe
+    prompt: "\"Se muita gente repete uma coisa, ela é verdade.\" Isso está certo?"
+    answer: false
+    reasons:
+      - "Muita gente pode repetir o mesmo engano, sem ninguém ter conferido."
+      - "Só é verdade o que está escrito na internet."
+      - "Nada do que as pessoas dizem é verdade."
+    reason_answer: 0
+    explanation: "Uma frase não fica verdadeira porque é repetida. Fica mais forte quando alguém viu, mediu ou conferiu."
+  - slot: 4
+    source: authored
+    id: perguntar.d03.nao_sei
+    activity_kind: discernment
+    item_type: choice
+    prompt: "Dizer \"não sei\" numa conversa é bom ou ruim?"
+    options:
+      - "Bom"
+      - "Ruim"
+      - "Depende"
+    positions:
+      - text: "Bom"
+        reasons: "Quem diz \"não sei\" deixa espaço para descobrir. Sócrates achava isso uma vantagem."
+      - text: "Ruim"
+        reasons: "Às vezes a gente sente que devia saber, e dizer \"não sei\" parece pouco."
+      - text: "Depende"
+        reasons: "\"Não sei\" seguido de \"vamos descobrir?\" abre a conversa. \"Não sei\" para encerrar o assunto fecha."
+short_slots: [1, 2]
+mission: d03.como_voce_sabe
+# Descoberta (RN-117). Fonte: Diógenes Laércio II; Platão e Xenofonte como as fontes principais sobre Sócrates.
+discovery:
+  id: perguntar-d03-rolo-em-branco
+  caption: "Um rolo de papiro em branco. Sócrates nunca escreveu um livro. Tudo o que sabemos dele foi escrito por outras pessoas, como Platão e Xenofonte. Como você sabe o que Sócrates disse? Pelos livros deles."

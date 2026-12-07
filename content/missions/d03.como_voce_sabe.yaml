@@ -1,0 +1,29 @@
+# Licença: TBD (F-11).
+# CONVITE do Dia 3 de Perguntar (RN-129), guardado como Missão até J11 (ver d01.pergunta_do_jantar).
+code: d03.como_voce_sabe
+day_number: 3
+status: draft
+review_domains: [plain_language, mental_health]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+topics: []
+when: "Na próxima notícia ou novidade que você ouvir"
+duration_minutes: 2
+main:
+  text: "Quando alguém contar uma novidade, pergunte com calma e curiosidade: \"Que legal. Como você soube disso?\""
+  costs_money: false
+  leaves_home: false
+  requires_contact: true
+variants:
+  no_cost:
+    text: "Pense numa coisa que você ouviu esta semana e responda para você mesmo: eu vi, me contaram ou eu pensei?"
+    costs_money: false
+    leaves_home: false
+    requires_contact: false
+  solo:
+    text: "Pense numa coisa que você ouviu esta semana e responda para você mesmo: eu vi, me contaram ou eu pensei?"
+    costs_money: false
+    leaves_home: false
+    requires_contact: false
+religious_component: none
