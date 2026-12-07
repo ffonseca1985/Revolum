@@ -14,3 +14,22 @@ export {
   type TreeRegime,
   type TreeState,
 } from "./tree.ts";
+
+export {
+  mapContains,
+  projectMap,
+  type AgeBand,
+  type MapCatalog,
+  type MapCatalogPath,
+  type MapFact,
+  type MapRegion,
+  type MapSegment,
+  type MapSegmentState,
+  type MapState,
+  type MapStop,
+  type MapSuggestion,
+  type MapTreasure,
+  type MapViewer,
+  type NodeState,
+  type NotebookPage,
+} from "./map.ts";
