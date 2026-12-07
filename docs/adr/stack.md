@@ -81,6 +81,12 @@ O CI mede o orçamento de RNF-01 antes da primeira peça de arte (Revisão 3, J4
 
 **Medida (Revisão 3.1 §10).** O JS inicial e a primeira visita são medidos em **brotli**, a codificação que a produção serve: a meta existe para limitar bytes na rede em 3G. O CI comprime com brotli qualidade 11 (`BROTLI_QUALITY`) **[V: conferir o nível que a plataforma serve]** e publica também o número em gzip, sem falhar por ele. O custo de interpretar o JS no aparelho não depende da compressão; por isso há uma guarda para o código próprio, e o portão real é LCP ≤ 2,5 s e INP ≤ 200 ms em Android de entrada com 3G simulado (E17). Se esse portão falhar, emagrecer o player passa a ser obrigatório.
 
+**Unidades (padrão de IJ-16, verificação o-2).** Cada linha da tabela abaixo diz a sua medida, e a saída do `pnpm budget` repete a unidade em cada linha.
+- **brotli:** JS inicial e primeira visita, com a qualidade 11 do `zlib` do Node.
+- **gzip:** pack, Moldura e arte (nível 9), como na Revisão 3.
+- **Código próprio:** também em gzip, mas é só uma **aproximação** do custo de interpretar o JS no aparelho, que não depende da compressão. A medida de verdade desse custo é o LCP e o INP em aparelho (E17).
+- **Conferência pendente [V]:** fazer uma conferência única num preview, pelo `Content-Length` servido com `Accept-Encoding: br`, e registrar aqui a diferença para o número do CI. Se o servido passar da meta, vale o servido.
+
 | O que | Limite | Medida | Fonte | Onde |
 |---|---|---|---|---|
 | JS inicial da rota de Lição (`/day/1`) | 150 KB | brotli | RNF-01, Revisão 3.1 | `pnpm budget` |
