@@ -111,3 +111,10 @@ O fundador confirmou a saída do XP com uma ressalva: **congelar, não remover**
 ## Estilo visual (FJ-20), 06/12/2026
 
 O fundador respondeu "ok" à proposta de seguir a A2 ("Futuro de papel e luz, animada") e pediu um time de agentes para implementar. Registrado como escolha provisória de FJ-20, a assinar. Detalhes na skill `evolum-arte-e-movimento`, seção "Direção escolhida".
+
+## Respostas do fundador à revisão de conteúdo (m), 06/12/2026
+
+1. **Platão e Aristóteles:** fase 2. O piloto começa com Pitágoras e Sócrates; os dois entram depois do teste familiar (P1-5).
+2. **Perguntar (filosofia, Sócrates):** priorizar já, em rascunho, para não cair na regra de corte (P1-6, E-33).
+3. **Mochila:** ok como está. Adulto faz a Lição curta primeiro e a Mochila logo depois; criança faz a Mochila antes, montada pelo Responsável (P1-7).
+4. **Guia na Região adulta:** Pitágoras aparece nos Dias de conta de Renovar a Mente, só com falas de camada `source` ou `biographical` (P1-8, I42).
