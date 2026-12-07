@@ -3,16 +3,20 @@
 # sem assinatura de Revisor: o texto real é a pendência editorial E-25 (MAT, FIN, LS). O build de produção não o publica.
 # O Guardião é "a promoção que engana": o golpe como mecanismo, uma armadilha para desmontar, sem rosto, sem nome de pessoa
 # e sem grupo social; quem já caiu nunca é tratado como tolo (I24, I34, I39). topics: dinheiro, não golpe (IJ-17).
-# Ordem (RN-145): Aquecimento "Duas contas antes do Guardião" (slots 1 e 2, pre, sem título nem telas da moldura e sem
-# Microlição antes deles) → moldura (título, telas, Tesouro anunciado) → slots 3 a 5, com pista em três degraus.
-# Itens: 5 knowledge (RN-25). A grade pede ainda uma revisão de decomposição; ela ficou de fora para não passar de 5 (E-25).
+# Ordem (RN-145; p, adendo 3 §2): Aquecimento "Duas contas antes do Guardião" (slots 1 e 2, pre, sem título nem telas
+# da moldura e sem Microlição antes deles) → Microlição (as três ferramentas) → moldura (título, telas, Tesouro anunciado)
+# → slots 3 a 5, com pista em três degraus. O player ainda não monta essa ordem (revisão m, P0-1, J6).
+# Itens: 5 knowledge (RN-25). O slot 5 é a revisão de decomposição, ligada ao "Leve 3, pague 2" (revisão m §4.1; p,
+# adendo 3 §3). O troco volta pela Revisão espaçada quando estiver devido. A moldura anuncia só o que os Itens praticam.
+# Guia (fundador, 06/12, P1-8): Pitágoras, só com fala `source` ou `biographical` (I42). Sem campo `guide_lines` no Dia
+# ainda (RN-120, J7): pendência registrada.
 # Bloco opcional (História de Isaque, §9.2) ainda não escrito: sem texto bíblico neste arquivo (RN-53).
 id: d08
 path: renovar-a-mente
 day_number: 8
 kind: lesson
 status: draft
-title: "Porcentagem e desconto; preço por quilo"
+title: "Preço por quilo e desconto"
 regime: techne
 axes: [M, A, $]
 confessional: false
@@ -34,7 +38,8 @@ microlesson:
     - id: d08-s2
       text: "10% de um preço é o preço dividido por 10. Com 10% de desconto, você paga o preço menos esse pedaço."
     - id: d08-s3
-      text: "Agora é com você. Pode pedir pista, pode tocar em \"Não sei\" e pode pular o Guardião. Nada se perde."
+      text: "\"Leve 3, pague 2\" pede uma conta de vezes. Preço quebrado? Arredonde e acerte: 2 × R$ 4,90 é 2 × R$ 5, menos 20 centavos. Dá R$ 9,80 pelos 3."
+      alt_text: "Só é vantagem se você ia usar os 3. Se ia levar 1, você gastou R$ 9,80 em vez de R$ 4,90."
   short_screens:
     - id: d08-c1
       text: "Preço por quilo: divida o preço pelo peso e compare."
@@ -56,7 +61,7 @@ items:
     competency: porcentagem.ancora
     assessment_role: pre
     template: { code: porcentagem_ancora, version: 1 }
-  # Moldura do Guardião: Itens novos dos mesmos Templates e uma revisão de troco (§9.5).
+  # Moldura do Guardião: Itens novos dos mesmos Templates e a revisão de decomposição (§9.5; revisão m §4.1).
   - slot: 3
     source: template
     activity_kind: knowledge
@@ -75,9 +80,9 @@ items:
     source: template
     activity_kind: knowledge
     item_type: numeric
-    competency: troco.completar
+    competency: multiplicacao.decomposicao
     assessment_role: none
-    template: { code: troco_completar, version: 1 }
+    template: { code: mult_decomposicao, version: 2 }
 # Versão curta (§9.5): os 2 slots do Aquecimento + 2 Itens da moldura.
 short_slots: [1, 2, 3, 4]
 mission: d08.preco_quilo
@@ -85,7 +90,7 @@ boss_frame:
   title: "A promoção que engana"
   screens:
     - id: d08-g1
-      text: "No mural do mercado, um folheto diz: \"Leve 3, pague 2!\" e \"40% de desconto!\". Parece bom. Mas o folheto não faz a conta por você."
+      text: "No mural do mercado, um folheto grita: \"Pacote gigante!\", \"Leve 3, pague 2!\" e \"10% de desconto!\". Parece bom. Mas o folheto não faz a conta por você."
     - id: d08-g2
       text: "Este é o Guardião deste trecho: uma promoção que engana. Ela foi feita para parecer vantagem. Quem já caiu numa assim não é bobo."
     - id: d08-g3
@@ -104,9 +109,11 @@ boss_frame:
         - { template_explanation: true }
     - slot: 5
       steps:
-        - "Conte para cima, do preço até o valor da nota."
-        - "Primeiro chegue ao próximo real inteiro. Depois vá até o valor da nota."
+        - "É a conta do \"Leve 3, pague 2\": quantidade vezes preço. Arredonde o preço para o real de cima."
+        - "Multiplique pelo valor redondo. Depois tire 10 centavos de cada unidade."
         - { template_explanation: true }
+# Descoberta: algo que a pessoa percebe, não o resumo da lição (revisão m P1-10). [V FIN: etiqueta com preço por
+# unidade de medida nas prateleiras brasileiras.]
 discovery:
   id: d08-lupa-no-folheto
-  caption: "Uma lupa ao lado do folheto: quem faz a conta enxerga o que a oferta esconde."
+  caption: "Pela lupa, a etiqueta da prateleira mostra dois preços: o do pacote, em letra grande, e o do quilo, em letra miúda num canto. A conta que decide costuma vir no menor tamanho."

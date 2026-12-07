@@ -1,6 +1,10 @@
 # Licença: TBD (F-11).
 # Dia 1 da fatia (§9.2): "Contas de cabeça". Conteúdo de EXEMPLO em draft: sem assinatura de Revisor (F-10)
 # o build de produção não o publica; o preview (--include-draft) mostra com a faixa de revisão (RF-37).
+# Ordem (p, adendo 3 §1): o pré-teste mede a frio. A tela d01-s0 só convida (não ensina); o marcador kind: items põe os
+# Itens antes da Microlição; os atalhos vêm depois, como explicação do que a pessoa acabou de tentar.
+# Guia (fundador, 06/12, P1-8): Pitágoras aparece nos Dias de conta, só com fala `source` ou `biographical` (I42).
+# O Dia ainda não tem o campo `guide_lines` (RN-120, J7); as falas entram quando o schema existir. Pendência registrada.
 id: d01
 path: renovar-a-mente
 day_number: 1
@@ -22,18 +26,22 @@ topics: [dinheiro]
 purpose: "Conta de cabeça ajuda a conferir o troco, comparar preços e perceber quando a conta não fecha."
 microlesson:
   screens:
+    - id: d01-s0
+      text: "Cinco contas rápidas, do dia a dia. Faça do seu jeito, de cabeça. Não sabe uma? Toque em \"Não sei\" e siga."
+    - { id: d01-itens, kind: items }
     - id: d01-s1
-      text: "Num número, o lugar de cada algarismo muda o valor dele. Em R$ 1.500, o 5 vale quinhentos. Em R$ 1.050, o mesmo 5 vale só cinquenta."
+      text: "Agora, quatro atalhos para essas contas. O primeiro: o lugar de cada algarismo muda o valor dele. Em R$ 1.500, o 5 vale quinhentos. Em R$ 1.050, o mesmo 5 vale só cinquenta."
       alt_text: "Pense em cédulas: R$ 1.500 é uma nota de mil e cinco de cem. R$ 1.050 é uma nota de mil e uma de cinquenta."
     - id: d01-s2
-      text: "Para achar o troco, conte para cima, como os caixas antigos faziam. Comprou R$ 13,50 e pagou com R$ 20? De 13,50 até 14 faltam 50 centavos. De 14 até 20 faltam 6 reais. O troco é R$ 6,50."
+      text: "Para achar o troco, conte para cima. Comprou R$ 13,50 e pagou com R$ 20? De 13,50 até 14 faltam 50 centavos. De 14 até 20 faltam 6 reais. O troco é R$ 6,50."
     - id: d01-s3
       text: "Somar fica mais fácil se você arredonda e depois acerta. 48 + 29: some 30, que dá 78. Você somou 1 a mais, então tire 1. Resultado: 77."
     - id: d01-s4
       text: "Multiplicar preço quebrado também. Seis pacotes de R$ 4,90: pense em R$ 5 cada, que dá R$ 30. Cada pacote custa 10 centavos a menos: tire 60 centavos. Resultado: R$ 29,40."
-    - id: d01-s5
-      text: "Agora vêm algumas perguntas. Elas mostram de onde você parte. Não é prova e ninguém dá nota. Pode tocar em \"Não sei\" quando quiser."
   short_screens:
+    - id: d01-c0
+      text: "Duas contas rápidas. Faça do seu jeito, de cabeça. Pode tocar em \"Não sei\"."
+    - { id: d01-c-itens, kind: items }
     - id: d01-c1
       text: "O lugar do algarismo muda o valor: em R$ 1.500 o 5 vale quinhentos; em R$ 1.050, cinquenta."
     - id: d01-c2
@@ -96,7 +104,8 @@ items:
 short_slots: [1, 2]
 mission: d01.troco
 optional_block: { kind: story, ref: abraao }
-# Descoberta (RN-117): detalhe fixo do cenário, igual para todos. Texto de partida em draft.
+# Descoberta (RN-117): detalhe fixo do cenário, igual para todos. Algo que a pessoa percebe, não o resumo da lição
+# (revisão m §2.5, P1-10). Texto de partida em draft [V MAT: prática de contar o troco para cima no caixa].
 discovery:
   id: d01-placa-do-caminho
-  caption: "Uma placa no começo do caminho: a conta de cabeça começa pelo lugar de cada algarismo."
+  caption: "Repare na gaveta do caixa antigo, no começo do caminho. O caixa não fazia conta de menos: ia entregando o troco e contando para cima, do preço até o valor da nota. Quem recebia conferia junto."

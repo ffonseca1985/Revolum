@@ -1,6 +1,7 @@
 # Licença: TBD (F-11).
 # História do Dia 1 (§9.2), coleção "Gente que voltou" (F-14). Texto recontado + Versículo-chave em redação
 # própria, marcado "(adaptado)" na tela (F-09, RN-53). Nenhum texto de tradução licenciada no repositório.
+# Revisão m §3.4 [D2]: "todas as famílias" (Gn 12:3) e Rm 12:2 sempre com 12:1 no Contexto. Falta EVG.
 # Versículo-chave "a definir" na grade: proposta do editor, decisão do revisor evangélico (E-20). Draft.
 id: abraao
 status: draft
@@ -21,11 +22,11 @@ sensitive_flags: []
 promise_disclaimer: true
 topics: []
 title: "Abraão: sair sem ver o caminho inteiro"
-context: "Paulo escreveu aos cristãos de Roma: não deixem que o mundo dê a forma de vocês; deixem Deus renovar a maneira de pensar. Muito antes disso, um homem chamado Abrão já tinha aprendido que mudar começa com um passo."
+context: "Paulo escreveu aos cristãos de Roma: por causa da misericórdia de Deus, não deixem que o mundo dê a forma de vocês; deixem Deus renovar a maneira de pensar. Muito antes disso, um homem chamado Abrão já tinha aprendido que mudar começa com um passo."
 retold_text: |
   Abrão morava em Harã com a família. Já não era jovem. Um dia, Deus falou com ele: era para deixar a sua terra e ir para um lugar que Deus ainda ia mostrar.
 
-  Abrão não recebeu um mapa. Recebeu um chamado. Deus disse que faria dele um povo grande e que, por meio dele, muitas famílias da terra seriam abençoadas.
+  Abrão não recebeu um mapa. Recebeu um chamado. Deus disse que faria dele um povo grande e que, por meio dele, todas as famílias da terra seriam abençoadas.
 
   Abrão juntou o que tinha, chamou a esposa, Sarai, e o sobrinho, Ló, e partiu. Ele tinha setenta e cinco anos.
 key_verse:
