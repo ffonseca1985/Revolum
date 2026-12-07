@@ -13,6 +13,10 @@ import { fixtureTree, repoTree, runTree, type Tree } from "./fixture-harness.ts"
 const build = (tree: Tree, includeDraft: boolean, forgivenessEnabled = false) =>
   buildPacks(runTree(tree).model, { includeDraft, forgivenessEnabled });
 
+/** content/ has several Trilhas; these tests are about the first one. */
+const RM = "renovar-a-mente";
+const ofPath = <T extends { pack: { path: string } }>(packs: readonly T[], code = RM): T[] => packs.filter((p) => p.pack.path === code);
+
 describe("hash", () => {
   it("sha256Hex matches node:crypto, including accents and Hebrew", () => {
     for (const text of ["", "abc", "Preço do pão: R$ 7,50", "חסד", "x".repeat(1000)]) {
@@ -56,7 +60,8 @@ describe("content:build (RF-37)", () => {
   });
 
   it("preview with --include-draft builds Days 1 and 8, marked as draft", () => {
-    const { packs, manifest } = build(repoTree(), true);
+    const { packs: all, manifest } = build(repoTree(), true);
+    const packs = ofPath(all);
     expect(packs.map((p) => p.pack.day_number)).toEqual([1, 8]);
     expect(packs[0]!.pack.draft).toBe(true);
     expect(manifest.draft).toBe(true);
@@ -69,7 +74,7 @@ describe("content:build (RF-37)", () => {
     const days = packs.map((p) => p.pack.day_number);
     expect(days).toEqual(expect.arrayContaining([1, 3, 7, 12, 16]));
     expect(packs.every((p) => !p.pack.draft)).toBe(true);
-    const day1 = packs.find((p) => p.pack.day_number === 1)!;
+    const day1 = ofPath(packs).find((p) => p.pack.day_number === 1)!;
     expect(day1.pack.optional_block?.kind).toBe("story");
   });
 
@@ -82,8 +87,8 @@ describe("content:build (RF-37)", () => {
   });
 
   it("forgiveness_enabled false serves the techne substitute on Day 16 (P13, RN-105); true serves the forgiveness Lesson", () => {
-    const off = build(fixtureTree({}), false, false).packs.find((p) => p.pack.day_number === 16)!;
-    const on = build(fixtureTree({}), false, true).packs.find((p) => p.pack.day_number === 16)!;
+    const off = ofPath(build(fixtureTree({}), false, false).packs).find((p) => p.pack.day_number === 16)!;
+    const on = ofPath(build(fixtureTree({}), false, true).packs).find((p) => p.pack.day_number === 16)!;
     expect(off.pack.regime).toBe("techne");
     expect(off.pack.sensitive_topic).toBe(false);
     expect(on.pack.sensitive_topic).toBe(true);
@@ -96,7 +101,7 @@ describe("content:build (RF-37)", () => {
     reviewers.reviewers.find((r) => r.github === "rev-math")!.revoked_at = "2026-12-02";
     const result = runTree(tree);
     expect(result.issues.some((i) => i.rule === "RN-59" && i.level === "warning")).toBe(true);
-    const days = buildPacks(result.model, { includeDraft: false, forgivenessEnabled: false }).packs.map((p) => p.pack.day_number);
+    const days = ofPath(buildPacks(result.model, { includeDraft: false, forgivenessEnabled: false }).packs).map((p) => p.pack.day_number);
     expect(days).not.toContain(1);
   });
 });
@@ -105,7 +110,7 @@ describe("Guardião, Tesouro and Descoberta in packs and manifest v2 (J6)", () =
   const preview = () => build(repoTree(), true);
 
   it("the boss Day pack carries boss_frame (with the Tesouro id) and discovery; Day 1 carries only discovery", () => {
-    const { packs } = preview();
+    const packs = ofPath(preview().packs);
     const day8 = packs.find((p) => p.pack.day_number === 8)!.pack;
     const day1 = packs.find((p) => p.pack.day_number === 1)!.pack;
     expect(day8.boss_frame).toMatchObject({ title: "A promoção que engana", starts_at_slot: 3, treasure: "como-ler-uma-promocao" });
@@ -127,31 +132,34 @@ describe("Guardião, Tesouro and Descoberta in packs and manifest v2 (J6)", () =
   });
 
   it("I39: the boss_frame of the pack has no lives, time, energy or score", () => {
-    const frame = preview().packs.find((p) => p.pack.day_number === 8)!.pack.boss_frame!;
+    const frame = ofPath(preview().packs).find((p) => p.pack.day_number === 8)!.pack.boss_frame!;
     expect(Object.keys(frame).sort()).toEqual(["hints", "screens", "starts_at_slot", "title", "treasure"]);
     expect(JSON.stringify(frame)).not.toMatch(/"(lives?|time|timer|energy|score|points|bonus)"/);
   });
 
   it("the Tesouro pack is listed in manifest.treasures, same for everybody (I11), draft in preview", () => {
     const { treasures, manifest } = preview();
-    expect(treasures.map((t) => t.pack.id)).toEqual(["como-ler-uma-promocao"]);
-    const treasure = treasures[0]!;
-    expect(manifest.treasures).toEqual({ "como-ler-uma-promocao": treasure.content_hash });
+    expect(treasures.map((t) => t.pack.id)).toContain("como-ler-uma-promocao");
+    const treasure = treasures.find((t) => t.pack.id === "como-ler-uma-promocao")!;
+    expect(manifest.treasures["como-ler-uma-promocao"]).toBe(treasure.content_hash);
+    // Every listed Tesouro points at its own pack hash.
+    expect(manifest.treasures).toEqual(Object.fromEntries(treasures.map((t) => [t.pack.id, t.content_hash])));
     expect(treasure.content_hash).toBe(hashOf(treasure.pack));
     expect(treasure.pack).toMatchObject({ format: 2, kind: "treasure", draft: true, name: "Como ler uma promoção" });
     expect(treasure.pack.page.sentences.length).toBeGreaterThanOrEqual(1);
     expect(treasure.pack.page.sentences.length).toBeLessThanOrEqual(3);
     // RN-116: in an adult Trilha the outside action is the boss Day's Mission.
-    const day8 = preview().packs.find((p) => p.pack.day_number === 8)!.pack;
+    const day8 = ofPath(preview().packs).find((p) => p.pack.day_number === 8)!.pack;
     expect(treasure.pack.outside_action).toBe(day8.mission.main.text);
     expect(build(repoTree(), true).manifest).toEqual(manifest);
   });
 
   it("signed and published, the Tesouro and the boss Day go to production", () => {
     const { packs, treasures, manifest } = build(fixtureTree({}), false);
-    expect(packs.some((p) => p.pack.day_number === 8 && p.pack.boss_frame !== undefined)).toBe(true);
-    expect(treasures.map((t) => [t.pack.id, t.pack.draft])).toEqual([["como-ler-uma-promocao", false]]);
-    expect(Object.keys(manifest.treasures)).toEqual(["como-ler-uma-promocao"]);
+    expect(ofPath(packs).some((p) => p.pack.day_number === 8 && p.pack.boss_frame !== undefined)).toBe(true);
+    expect(treasures.map((t) => [t.pack.id, t.pack.draft])).toContainEqual(["como-ler-uma-promocao", false]);
+    expect(treasures.every((t) => !t.pack.draft)).toBe(true);
+    expect(Object.keys(manifest.treasures)).toContain("como-ler-uma-promocao");
     expect(manifest.draft).toBe(false);
   });
 });
@@ -181,10 +189,10 @@ describe("multi-Trilha (J3)", () => {
     const tree = twoPaths();
     expect(runTree(tree).issues.filter((i) => i.level === "error").map((i) => `${i.file}: ${i.message}`)).toEqual([]);
     const { packs, manifest } = build(tree, false);
-    const day1 = packs.filter((p) => p.pack.day_number === 1);
+    const day1 = [...ofPath(packs), ...ofPath(packs, "segunda-trilha")].filter((p) => p.pack.day_number === 1);
     expect(day1.map((p) => p.pack.path).sort()).toEqual(["renovar-a-mente", "segunda-trilha"]);
-    expect(new Set(day1.map((p) => p.content_hash)).size).toBe(2);
-    expect(Object.keys(manifest.paths)).toEqual(["renovar-a-mente", "segunda-trilha"]);
+    expect(new Set(packs.filter((p) => p.pack.day_number === 1).map((p) => p.content_hash)).size).toBe(packs.filter((p) => p.pack.day_number === 1).length);
+    expect(Object.keys(manifest.paths)).toEqual(expect.arrayContaining(["renovar-a-mente", "segunda-trilha"]));
     expect(manifest.paths["segunda-trilha"]?.days).toEqual({ "1": day1.find((p) => p.pack.path === "segunda-trilha")!.content_hash });
     expect(manifest.paths["renovar-a-mente"]?.days["1"]).toBe(day1.find((p) => p.pack.path === "renovar-a-mente")!.content_hash);
     expect(manifest.paths["segunda-trilha"]?.segments).toEqual([{ id: "unico", title: "Único trecho", days: [1, 5], boss_day: null, treasure: null }]);
@@ -199,13 +207,16 @@ describe("multi-Trilha (J3)", () => {
 
   it("the import writes every Trilha, with code and title only (§8.1)", () => {
     const plan = planImport(runTree(twoPaths()).model, { includeDraft: false, forgivenessEnabled: false });
-    expect(plan.paths).toEqual([
-      { code: "renovar-a-mente", title: "Renovar a Mente" },
-      { code: "segunda-trilha", title: "Segunda Trilha" },
-    ]);
+    expect(plan.paths).toEqual(
+      expect.arrayContaining([
+        { code: "renovar-a-mente", title: "Renovar a Mente" },
+        { code: "segunda-trilha", title: "Segunda Trilha" },
+      ]),
+    );
+    expect(plan.paths.every((p) => Object.keys(p).sort().join() === "code,title")).toBe(true);
     expect(
       plan.lessons
-        .filter((l) => l.day_number === 1)
+        .filter((l) => l.day_number === 1 && [RM, "segunda-trilha"].includes(l.path_code))
         .map((l) => l.path_code)
         .sort(),
     ).toEqual(["renovar-a-mente", "segunda-trilha"]);

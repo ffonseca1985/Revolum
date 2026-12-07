@@ -36,11 +36,23 @@ export function repoTree(): Tree {
   return new Map(walkFiles(path.join(REPO_ROOT, "content"), "content").map((rel) => [rel, parseFile(path.join(REPO_ROOT, rel))]));
 }
 
-/** Repository content with the synthetic base fixtures on top (more Days, Reviewers, lock.json). */
+type Competencies = { competencies: { code: string }[] };
+
+/** Repository competencies plus the fixture ones (fixture wins on the same code): a new Trilha in content/ keeps its codes. */
+function mergeCompetencies(repo: Competencies | undefined, fixture: Competencies): Competencies {
+  const byCode = new Map((repo?.competencies ?? []).map((c) => [c.code, c]));
+  for (const c of fixture.competencies) byCode.set(c.code, c);
+  return { ...repo, ...fixture, competencies: [...byCode.values()] };
+}
+
+/** Repository content with the synthetic base fixtures on top (more Days, Reviewers, competencies, lock.json). */
 function baseTree(): Tree {
   const tree = repoTree();
   const base = path.join(FIXTURES, "base");
-  for (const rel of walkFiles(path.join(base, "content"), "content")) tree.set(rel, parseFile(path.join(base, rel)));
+  for (const rel of walkFiles(path.join(base, "content"), "content")) {
+    const data = parseFile(path.join(base, rel));
+    tree.set(rel, rel === "content/competencies.yaml" ? mergeCompetencies(tree.get(rel) as Competencies | undefined, data as Competencies) : data);
+  }
   return tree;
 }
 
