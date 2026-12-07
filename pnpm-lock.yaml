@@ -178,6 +178,9 @@ importers:
       '@evolum/db':
         specifier: workspace:*
         version: link:../db
+      '@evolum/items':
+        specifier: workspace:*
+        version: link:../items
       drizzle-orm:
         specifier: catalog:drizzle
         version: 0.45.4(@opentelemetry/api@1.10.0)(@types/pg@8.23.1)(pg@8.23.1)

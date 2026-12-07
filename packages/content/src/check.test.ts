@@ -28,6 +28,7 @@ describe("one invalid fixture per rule (E4)", () => {
       const hit = issues.find((i) => i.level === "error" && i.rule === fixture.rule);
       expect(hit, `esperava erro ${fixture.rule}; veio:\n${issues.map(formatIssue).join("\n")}`).toBeDefined();
       expect(formatIssue(hit!)).toMatch(/^(content|apps|packages)\/.+ \(regra /);
+      if (fixture.message) expect(hit!.message).toMatch(new RegExp(fixture.message));
     });
   }
 });

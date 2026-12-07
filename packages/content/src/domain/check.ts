@@ -14,6 +14,7 @@ import {
   promiseIssues,
   referenceIssues,
   storyIssues,
+  templateLevelIssues,
   templateLockIssues,
   topicIssues,
 } from "./rules.ts";
@@ -88,7 +89,7 @@ export function checkContent(input: CheckInput): CheckResult {
   if (model.forgiveness) block(model.forgiveness.file, model.forgiveness.value, "care");
   if (model.flags) issues.push(...flagReferenceIssues(model.flags.file, model.flags.value, model.contacts?.value));
   if (model.contacts) issues.push(...contactValidityIssues(model.contacts.file, model.contacts.value, input.today, input.contentChanged));
-  issues.push(...templateLockIssues(model));
+  issues.push(...templateLockIssues(model), ...templateLevelIssues(model));
 
   const sefirot = effectiveSefirotMap(model, reviewers);
   issues.push(...sefirot.issues);

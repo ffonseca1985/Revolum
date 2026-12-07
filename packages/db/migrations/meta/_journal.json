@@ -15,6 +15,13 @@
       "when": 1796596864956,
       "tag": "0001_cross_schema_constraints",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796605972997,
+      "tag": "0002_item_template_level_nm",
+      "breakpoints": true
     }
   ]
 }

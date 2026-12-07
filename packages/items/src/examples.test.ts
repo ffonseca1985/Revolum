@@ -30,7 +30,9 @@ const EXAMPLES = [
     distractors: { esqueceu_o_vai_um: "67" },
   },
   {
+    // Version 2 (N2, J1): the Day 1 Item. Version 1 (N1, retired) generates the same instances.
     code: "mult_decomposicao",
+    version: 2,
     seed: 217,
     prompt: "Um pacote de café custa R$ 4,90. Quanto custam 6 pacotes?",
     answer: "R$ 29,40",
@@ -83,7 +85,7 @@ describe("examples of parecer p §10", () => {
   });
 
   it.each(EXAMPLES)("$code with seed $seed", (example) => {
-    const template = getTemplate(example.code, 1);
+    const template = getTemplate(example.code, "version" in example ? example.version : 1);
     expect(template).toBeDefined();
     const item = template!.generate(example.seed);
     expect(item.prompt).toBe(example.prompt);
@@ -99,11 +101,26 @@ describe("examples of parecer p §10", () => {
     expect(getTemplate("adicao_compensacao", 1)!.generate(714).explanations.correct).toBe(
       "Arredonde 29 para 30: 48 + 30 = 78. Você somou 1 a mais, então tire 1: 77.",
     );
-    expect(getTemplate("mult_decomposicao", 1)!.generate(217).explanations.correct).toBe(
+    expect(getTemplate("mult_decomposicao", 2)!.generate(217).explanations.correct).toBe(
       "R$ 4,90 é R$ 5,00 menos R$ 0,10. 6 × R$ 5,00 = R$ 30,00. 6 × R$ 0,10 = R$ 0,60. R$ 30,00 − R$ 0,60 = R$ 29,40.",
     );
     expect(getTemplate("porcentagem_ancora", 1)!.generate(65).explanations.correct).toBe(
       "10% é dividir por 10: R$ 80,00 ÷ 10 = R$ 8,00 de desconto. R$ 80,00 − R$ 8,00 = R$ 72,00.",
     );
+  });
+});
+
+describe("mult_decomposicao@2 (J1, RN-33)", () => {
+  it("reproduces p §10 q4 at N2: 6 × R$ 4,90 = R$ 29,40, with the same instances as the retired v1", () => {
+    const v2 = getTemplate("mult_decomposicao", 2)!;
+    const item = v2.generate(217);
+    expect(v2.level).toBe("N2");
+    expect(item.level).toBe("N2");
+    expect(item.templateVersion).toBe(2);
+    expect(item.prompt).toBe("Um pacote de café custa R$ 4,90. Quanto custam 6 pacotes?");
+    expect(item.answer).toBe("29.4");
+    expect(item.answerLabel).toBe("R$ 29,40");
+    const v1Item = getTemplate("mult_decomposicao", 1)!.generate(217);
+    expect({ ...item, templateVersion: 1, level: "N1" }).toEqual(v1Item);
   });
 });
