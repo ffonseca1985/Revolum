@@ -49,6 +49,13 @@
 | 5 | `evolum-linguista-especificacao` | n | Especificação sem ambiguidade: glossário, RF, RN, dados, plano E0–E19 |
 | 6 | `evolum-engenheiro-verificacao` | o | Verifica a especificação; bloqueantes; quais etapas podem começar |
 
+## Guias de construção (não são conselheiros)
+
+| Skill | Para que serve |
+|---|---|
+| `evolum-avaliadores` | Painel simulado (criança de 8 a idosa de 62, responsável, TDAH) que joga o app no navegador, dá nota por rubrica e roda o ciclo avaliar → corrigir → reavaliar até gostar sem quebrar invariante |
+| `evolum-arte-e-movimento` | Arte e animação do app com cara de jogo (pixel, sprites, parallax, transições), só com CSS, SVG, Canvas e Web Animations nativos; inegociáveis de acessibilidade, Modo calmo e anti-vício; checklist de PR visual |
+
 ## Atalhos úteis
 
 - Revisar uma lição de fé: `evolum-herois-da-fe` + `evolum-cristao` + `evolum-sabio-tora-talmud` (voz judaica) + `evolum-psicologo` (se houver `sensitive_flags`).

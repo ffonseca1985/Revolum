@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evolum · Proposta visual A · Futuro de papel e luz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#14203a; --muted:#4a5570; --paper:#f6f8fc; --card:#ffffff; --mist:#e6edfa; --line:#d5def0;
+  --night:#101a33; --night2:#22336f; --neon:#6fe3ff; --sun:#ffb547; --sun-soft:#fff1d6;
+  --help:#b42318; --focus:#3b5bdb;
+  --mind:#1f5f3f; --mind-n:#86d1a8;
+  --reason:#2f45a3; --reason-n:#9fb2ff;
+  --ask:#6b3e91; --ask-n:#d2aef0;
+  --font:"Lexend", ui-rounded, "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; font-family:var(--font); color:var(--ink); line-height:1.45;
+  background:
+    radial-gradient(1200px 500px at 85% -10%, #dfe9ff 0%, transparent 60%),
+    radial-gradient(900px 420px at -10% 10%, #fff0d9 0%, transparent 55%),
+    radial-gradient(circle at 1px 1px, #d3dcef 1px, transparent 1.4px) 0 0/22px 22px,
+    var(--paper);
+}
+a{color:var(--reason)}
+.wrap{max-width:1180px; margin:0 auto; padding:56px 28px 24px}
+
+/* ---------- Cabeçalho ---------- */
+.kicker{display:inline-flex; gap:10px; align-items:center; font-size:13px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--reason)}
+.kicker b{display:inline-grid; place-items:center; width:28px; height:28px; border-radius:9px; background:var(--ink); color:#fff; letter-spacing:0}
+h1{font-size:clamp(34px,5vw,56px); line-height:1.05; margin:14px 0 18px; font-weight:700; letter-spacing:-.02em}
+h1 span{background:linear-gradient(90deg,var(--reason),#3a7bd5 45%,var(--ask)); -webkit-background-clip:text; background-clip:text; color:transparent}
+.intent{font-size:19px; max-width:760px; color:var(--muted); font-weight:300; margin:0}
+.intent strong{color:var(--ink); font-weight:500}
+.grid2{display:grid; grid-template-columns:1.25fr 1fr; gap:22px; margin-top:38px}
+@media (max-width:900px){.grid2{grid-template-columns:1fr}}
+.sheet{
+  background:var(--card); border-radius:22px; padding:24px 24px 22px; position:relative;
+  box-shadow:0 1px 0 rgba(20,32,58,.05), 0 7px 0 -3px #e3e9f6, 0 14px 0 -6px #edf1f9, 0 22px 40px -26px rgba(20,32,58,.35);
+}
+.sheet h2{font-size:15px; text-transform:uppercase; letter-spacing:.08em; margin:0 0 16px; color:var(--muted); font-weight:600}
+.swatches{display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:10px}
+.sw{border-radius:14px; overflow:hidden; border:1px solid var(--line); background:#fff; font-size:12px}
+.sw i{display:block; height:46px; font-style:normal; padding:8px 10px; font-weight:600; font-size:13px}
+.sw div{padding:7px 10px 9px}
+.sw code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:11.5px; color:var(--ink)}
+.sw small{display:block; color:var(--muted); font-size:11px; margin-top:2px}
+.aa{display:inline-block; font-size:10px; font-weight:700; background:#e8f5ee; color:#1f5f3f; padding:1px 6px; border-radius:6px; margin-left:4px}
+.note{font-size:12.5px; color:var(--muted); margin:14px 0 0}
+.type-row{display:flex; align-items:baseline; gap:14px; border-bottom:1px dashed var(--line); padding:9px 0}
+.type-row:last-of-type{border-bottom:0}
+.type-row span{font-size:11px; color:var(--muted); width:92px; flex:none}
+.pc{display:grid; grid-template-columns:1fr 1fr; gap:22px; margin-top:22px}
+@media (max-width:900px){.pc{grid-template-columns:1fr}}
+.pc ul{margin:0; padding:0; list-style:none; display:grid; gap:12px}
+.pc li{padding-left:30px; position:relative; font-size:14.5px}
+.pc li::before{content:""; position:absolute; left:0; top:2px; width:20px; height:20px; border-radius:7px}
+.pros li::before{background:#e8f5ee url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3 3 7-7' fill='none' stroke='%231f5f3f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
+.cons li::before{background:#fdf0e1 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 5v6M10 14.5v.5' fill='none' stroke='%237a4a00' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") center/16px no-repeat}
+.pc strong{font-weight:600}
+
+/* ---------- Galeria de telas ---------- */
+.gallery-head{max-width:1180px; margin:52px auto 0; padding:0 28px; display:flex; justify-content:space-between; align-items:end; gap:20px; flex-wrap:wrap}
+.gallery-head h2{font-size:26px; margin:0; letter-spacing:-.01em}
+.gallery-head p{margin:0; color:var(--muted); font-size:14px}
+.gallery{display:flex; gap:44px; overflow-x:auto; padding:34px 40px 40px; scroll-snap-type:x mandatory; scroll-padding:40px}
+.gallery::-webkit-scrollbar{height:10px}
+.gallery::-webkit-scrollbar-thumb{background:#c9d4ea; border-radius:10px}
+figure.shot{margin:0; flex:none; width:360px; scroll-snap-align:start}
+.shot-label{display:flex; align-items:center; gap:10px; margin:0 0 16px; font-weight:600; font-size:15px}
+.shot-label b{display:inline-grid; place-items:center; width:26px; height:26px; border-radius:50%; background:var(--ink); color:#fff; font-size:13px}
+figcaption{margin-top:22px; font-size:13px; color:var(--muted)}
+figcaption ul{margin:6px 0 0; padding-left:18px}
+figcaption li{margin:3px 0}
+
+/* ---------- Moldura de celular ---------- */
+.phone{
+  width:360px; height:740px; border-radius:46px; position:relative; overflow:hidden;
+  background:var(--paper); isolation:isolate;
+  box-shadow:0 0 0 9px #0c1226, 0 0 0 10px #2d3757, 0 40px 70px -30px rgba(16,26,51,.55);
+}
+.phone::before{content:""; position:absolute; z-index:30; top:10px; left:50%; width:92px; height:24px; transform:translateX(-50%); background:#0c1226; border-radius:20px}
+.status{height:44px; display:flex; justify-content:space-between; align-items:end; padding:0 26px 4px; font-size:12px; font-weight:600; position:relative; z-index:5}
+.status .dots{display:flex; gap:4px; align-items:center}
+.status .dots i{display:block; width:14px; height:8px; border:1.5px solid currentColor; border-radius:3px}
+.dark .status{color:#e8eeff}
+
+.appbar{height:52px; display:flex; align-items:center; justify-content:space-between; padding:0 14px 0 16px; position:relative; z-index:5}
+.brand{display:flex; align-items:center; gap:8px; font-weight:600; font-size:15px}
+.brand small{display:block; font-weight:400; font-size:11px; color:var(--muted); line-height:1.1}
+.dark .brand, .dark .brand small{color:#e8eeff}
+.iconbtn{width:40px; height:40px; display:grid; place-items:center; border-radius:12px; border:1px solid var(--line); background:#fff; color:var(--ink)}
+.iconbtn svg{width:20px; height:20px}
+.help{
+  display:inline-flex; align-items:center; gap:6px; min-height:40px; padding:0 13px 0 10px; border-radius:999px;
+  background:var(--help); color:#fff; font:600 12.5px/1 var(--font); border:0; white-space:nowrap;
+  box-shadow:0 0 0 2px rgba(255,255,255,.55), 0 4px 10px -4px rgba(180,35,24,.6);
+}
+.help svg{width:17px; height:17px; flex:none}
+
+.btn{display:flex; align-items:center; justify-content:center; gap:8px; width:100%; min-height:52px; border-radius:16px; font:600 16px/1 var(--font); border:0; cursor:pointer}
+.btn-primary{background:var(--reason); color:#fff; box-shadow:0 5px 0 -1px #1f2f78, 0 12px 20px -12px rgba(47,69,163,.7)}
+.btn-ghost{background:#fff; color:var(--ink); border:1.5px solid #c3cde3}
+.btn-quiet{background:transparent; color:var(--reason); min-height:44px; font-size:14.5px}
+.btn:focus-visible, .help:focus-visible, .opt:focus-visible, input:focus-visible{outline:3px solid var(--focus); outline-offset:3px}
+
+.paper{
+  background:var(--card); border-radius:20px;
+  box-shadow:0 1px 0 rgba(20,32,58,.05), 0 6px 0 -2px #dde5f4, 0 14px 26px -16px rgba(20,32,58,.35);
+}
+.balloon{
+  position:relative; background:#fff; border:1.5px solid var(--reason-n); border-radius:16px 16px 16px 6px;
+  padding:9px 12px 8px; font-size:13.5px; line-height:1.35; box-shadow:0 0 0 4px rgba(111,227,255,.14);
+}
+.balloon .who{display:block; font-size:10.5px; font-weight:600; color:var(--reason); margin-bottom:3px; letter-spacing:.02em}
+.balloon .who em{font-style:normal; font-weight:500; color:var(--muted); background:var(--mist); border-radius:6px; padding:1px 6px; margin-left:4px}
+.avatar{width:66px; height:66px; flex:none; border-radius:50%; background:radial-gradient(circle at 50% 35%, #ffffff 0%, #dfe8ff 60%, #c6d4fb 100%); box-shadow:0 0 0 2px #fff, 0 0 0 4px var(--reason-n), 0 0 18px 2px rgba(111,227,255,.45); overflow:hidden}
+.avatar svg{width:100%; height:100%}
+
+/* barra de passos */
+.steps{display:flex; gap:5px; padding:0 18px; margin:2px 0 12px}
+.steps i{flex:1; height:6px; border-radius:6px; background:#dbe3f3}
+.steps i.on{background:linear-gradient(90deg,var(--reason),#4f7bea)}
+.steps i.now{background:linear-gradient(90deg,#4f7bea,var(--neon))}
+
+/* nav inferior */
+.nav{position:absolute; left:0; right:0; bottom:0; height:72px; padding:8px 10px 14px; display:flex; justify-content:space-around; background:rgba(255,255,255,.96); border-top:1px solid var(--line); z-index:6}
+.nav a{display:flex; flex-direction:column; align-items:center; gap:3px; font-size:11px; color:var(--muted); text-decoration:none; width:70px}
+.nav svg{width:24px; height:24px}
+.nav a.on{color:var(--reason); font-weight:600}
+.nav a.on svg{filter:drop-shadow(0 0 5px rgba(111,227,255,.9))}
+
+/* chips */
+.chip{display:inline-flex; align-items:center; gap:6px; font-size:11.5px; font-weight:500; padding:5px 10px; border-radius:999px; background:var(--mist); color:var(--ink)}
+.chip svg{width:14px; height:14px}
+
+/* Tela 1: mapa */
+.s-map{background:linear-gradient(180deg,#0f1833 0%,#1b2a63 34%,#4a66b8 58%,#c3d3f6 74%,var(--paper) 86%)}
+.map-hint{position:absolute; top:100px; left:18px; right:18px; z-index:4; color:#e8eeff; font-size:13px; display:flex; align-items:center; gap:8px}
+.map-hint i{display:inline-block; width:8px; height:8px; border-radius:50%; background:var(--neon); box-shadow:0 0 10px 2px var(--neon)}
+.map-svg{position:absolute; top:84px; left:0; width:360px; height:446px}
+.suggest{position:absolute; left:14px; right:14px; bottom:84px; padding:14px 14px 12px; z-index:5}
+.suggest .row{display:flex; gap:12px; align-items:center}
+.suggest .medal{width:46px; height:46px; border-radius:14px; display:grid; place-items:center; background:var(--reason); color:#fff; box-shadow:0 0 0 3px #e3e9ff}
+.suggest .medal svg{width:26px; height:26px}
+.suggest h3{margin:0; font-size:15.5px; line-height:1.2}
+.suggest p{margin:2px 0 0; font-size:12px; color:var(--muted)}
+.suggest .acts{display:flex; gap:8px; margin-top:12px}
+.suggest .acts .btn{min-height:46px; font-size:14.5px}
+
+/* Tela 2: player */
+.guide{display:flex; gap:10px; align-items:flex-end; padding:0 16px; margin-bottom:12px}
+.q{margin:0 14px; padding:16px 16px 14px}
+.q .tag{font-size:11px; font-weight:600; color:var(--reason); letter-spacing:.06em; text-transform:uppercase}
+.q h3{font-size:19px; line-height:1.3; margin:6px 0 10px; font-weight:600}
+.money{display:flex; gap:10px; align-items:center; margin-bottom:12px}
+.field{display:flex; align-items:center; gap:8px; border:2px solid #b9c6e4; border-radius:14px; padding:0 12px; height:56px; background:#fbfcff}
+.field label{font-size:12px; color:var(--muted); display:block}
+.field b{font-size:20px; font-weight:600}
+.field input{border:0; background:transparent; font:600 22px var(--font); color:var(--ink); width:100%; padding:0}
+.field input::placeholder{color:#8f9ab3}
+.under{display:flex; justify-content:space-between; align-items:center; padding:6px 18px 0}
+.listen{display:inline-flex; align-items:center; gap:6px; font:500 13.5px var(--font); color:var(--reason); background:#eef2ff; border:0; border-radius:12px; padding:0 12px; min-height:40px}
+.listen svg{width:18px; height:18px}
+
+/* Tela 3: Guardião */
+.s-guard{background:linear-gradient(180deg,#0e1630 0%,#17245a 40%,#2a3f8f 62%,#dfe7fb 80%,var(--paper) 90%)}
+.guard-title{position:relative; z-index:4; text-align:center; color:#fff; padding:0 22px}
+.guard-title .ey{font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--neon); font-weight:600}
+.guard-title h3{margin:4px 0 6px; font-size:22px; letter-spacing:-.01em}
+.guard-title p{margin:0; font-size:13px; color:#cfdaf8}
+.rules{display:flex; gap:6px; justify-content:center; margin-top:10px; flex-wrap:wrap}
+.rules span{font-size:11px; color:#e8eeff; border:1px solid rgba(159,178,255,.5); border-radius:999px; padding:4px 9px; background:rgba(16,26,51,.35)}
+.treasure-ann{margin:12px 14px 0; display:flex; gap:10px; align-items:center; padding:10px 12px; border-radius:16px; background:var(--sun-soft); border:1.5px solid #f3cf8c; position:relative; z-index:4}
+.treasure-ann svg{width:34px; height:34px; flex:none}
+.treasure-ann p{margin:0; font-size:12.5px; line-height:1.3}
+.enigma{margin:12px 14px 0; padding:14px 14px 12px; position:relative; z-index:4}
+.enigma .pedra{display:flex; justify-content:space-between; align-items:center; font-size:11.5px; color:var(--muted)}
+.enigma .pedra .st{display:flex; gap:5px}
+.enigma .pedra .st i{width:20px; height:8px; border-radius:4px; background:#dbe3f3}
+.enigma .pedra .st i.on{background:var(--sun); box-shadow:0 0 8px rgba(255,181,71,.8)}
+.enigma .pedra .st i.now{background:#fff; outline:1.5px solid var(--reason)}
+.enigma h4{margin:8px 0 10px; font-size:17px; line-height:1.3}
+.opts{display:grid; grid-template-columns:repeat(3,1fr); gap:8px}
+.opt{min-height:52px; border-radius:14px; border:2px solid #c3cde3; background:#fff; font:600 20px var(--font); color:var(--ink)}
+
+/* Tela 4: tesouro */
+.s-treasure{background:linear-gradient(180deg,#fff6e6 0%,#fdf3ea 28%,var(--paper) 60%)}
+.page{margin:4px 16px 0; padding:14px; position:relative; transform:rotate(-1.2deg)}
+.page::after{content:""; position:absolute; inset:8px; border:1.5px dashed #e7d3ad; border-radius:14px; pointer-events:none}
+.page .lbl{font-size:10.5px; letter-spacing:.12em; text-transform:uppercase; color:#7a5200; font-weight:600}
+.disc{padding:14px 20px 0}
+.disc h3{margin:0; font-size:21px; line-height:1.22; letter-spacing:-.01em}
+.disc h3 small{display:block; font-size:12px; font-weight:600; color:#7a5200; letter-spacing:.1em; text-transform:uppercase; margin-bottom:4px}
+.disc p{margin:6px 0 0; font-size:14px; color:var(--muted)}
+.mission{margin:12px 16px 0; padding:12px 14px; border-radius:16px; background:linear-gradient(135deg,#ffffff 0%,#f0f5ff 100%); border:1.5px solid #c9d6f6; display:flex; gap:12px; align-items:center}
+.mission svg{width:38px; height:38px; flex:none}
+.mission b{display:block; font-size:14.5px}
+.mission span{font-size:12.5px; color:var(--muted)}
+.saved{display:flex; align-items:center; gap:8px; padding:10px 20px 0; font-size:12.5px; color:var(--mind)}
+.saved svg{width:18px; height:18px}
+
+/* Tela 5: criança */
+.s-kid{background:linear-gradient(180deg,#eaf6ff 0%,#f3f7ff 40%,var(--paper) 70%)}
+.kid-profile{display:flex; align-items:center; gap:8px; font-weight:600; font-size:14px}
+.kid-profile i{width:30px; height:30px; border-radius:10px; background:#ffd27a; display:grid; place-items:center; font-style:normal; font-size:14px; box-shadow:inset 0 -3px 0 rgba(0,0,0,.08)}
+.s-kid .help{min-height:44px; font-size:13px}
+.kid-guide{display:flex; gap:12px; align-items:center; padding:2px 16px 0}
+.kid-guide .avatar{width:84px; height:84px}
+.kid-guide .balloon{font-size:17px; padding:10px 14px; flex:1}
+.kid-q{margin:12px 14px 0; padding:16px 16px 14px}
+.kid-q h3{margin:0; font-size:25px; line-height:1.25; font-weight:600}
+.kid-q h3 mark{background:linear-gradient(180deg,transparent 55%,#ffe2a6 55%); color:inherit; padding:0 2px}
+.kid-opts{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:14px 14px 0}
+.kid-opts .opt{min-height:84px; font-size:34px; border-radius:20px; border-width:2.5px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px}
+.kid-opts .opt small{display:flex; gap:3px}
+.kid-opts .opt small i{width:9px; height:9px; border-radius:50%; background:var(--sun); display:block}
+.kid-ouvir{display:flex; gap:10px; margin:12px 14px 0}
+.kid-ouvir .btn{min-height:60px; font-size:18px; border-radius:18px}
+
+/* Rodapé */
+.never{max-width:1180px; margin:10px auto 0; padding:0 28px 60px}
+.never .sheet{display:grid; grid-template-columns:1fr 1fr 1fr; gap:22px}
+@media (max-width:900px){.never .sheet{grid-template-columns:1fr}}
+.never h3{margin:0 0 8px; font-size:15px}
+.never p, .never li{font-size:13.5px; color:var(--muted)}
+.never ul{margin:0; padding-left:18px}
+.foot{font-size:12px; color:var(--muted); text-align:center; padding:0 28px 40px}
+
+/* Movimento: leve, curto, só transform e opacity. Para sozinho em menos de 5 s. */
+@keyframes glow{0%,100%{opacity:.55}50%{opacity:1}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes rise{from{opacity:0; transform:translateY(8px)}to{opacity:1; transform:none}}
+.anim-glow{animation:glow 1.6s ease-in-out 3}
+.anim-bob{animation:bob 1.6s ease-in-out 3; transform-box:fill-box}
+.anim-rise{animation:rise .3s ease-out both}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none !important; transition:none !important}
+}
+.sr{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
+</style>
+</head>
+<body>
+
+<!-- ===================== Biblioteca de desenhos (SVG reutilizável) ===================== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <!-- Pitágoras, como o imaginamos: desenho original, sem retrato histórico. -->
+    <symbol id="g-pitagoras" viewBox="0 0 120 120">
+      <path d="M16 120c3-25 20-39 44-39s41 14 44 39z" fill="#eef2fd"/>
+      <path d="M60 81c-9 10-11 25-9 39h-7c-2-15 3-31 16-39z" fill="#d6dff6"/>
+      <path d="M33 89c15 4 32 16 42 31h13C78 100 57 85 40 83z" fill="#2f45a3"/>
+      <path d="M52 69h16v13c-5 3-11 3-16 0z" fill="#b57650"/>
+      <circle cx="39.5" cy="55" r="4.2" fill="#b57650"/>
+      <circle cx="80.5" cy="55" r="4.2" fill="#b57650"/>
+      <circle cx="60" cy="52" r="21" fill="#c98d62"/>
+      <path d="M39.5 51c-2-15 8-25 20.5-25s22.5 10 20.5 25c-3-7-6-10-9.5-11-3 3-7.5 4-11 4s-8-1-11-4c-3.5 1-6.5 4-9.5 11z" fill="#efe9e0"/>
+      <path d="M41.5 57c1 15 8.5 25 18.5 25s17.5-10 18.5-25c-3 4-6 6-9 6-2 3-5.5 4.5-9.5 4.5s-7.5-1.5-9.5-4.5c-3 0-6-2-9-6z" fill="#efe9e0"/>
+      <path d="M53 62.5c3-2 5-2 7 0 2-2 4-2 7 0-2 2.4-5 2.4-7 1.2-2 1.2-5 1.2-7-1.2z" fill="#d9d0c2"/>
+      <path d="M56 67.5q4 2.8 8 0" stroke="#7a4a33" stroke-width="1.7" fill="none" stroke-linecap="round"/>
+      <path d="M47.5 45.5q4-3 8.5-1" stroke="#d2c9bb" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+      <path d="M64 44.5q4.5-2 8.5 1" stroke="#d2c9bb" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+      <ellipse cx="52" cy="52" rx="2.1" ry="2.5" fill="#14203a"/>
+      <ellipse cx="68" cy="52" rx="2.1" ry="2.5" fill="#14203a"/>
+      <circle cx="52.8" cy="51" r=".75" fill="#fff"/><circle cx="68.8" cy="51" r=".75" fill="#fff"/>
+      <circle cx="46" cy="58" r="3" fill="#e39a74" opacity=".45"/><circle cx="74" cy="58" r="3" fill="#e39a74" opacity=".45"/>
+      <!-- barbante de 12 nós (3-4-5): objeto de medir, não símbolo místico -->
+      <g transform="translate(66 93)">
+        <path d="M0 0V18H24Z" fill="none" stroke="#ffb547" stroke-width="2.2" stroke-linejoin="round"/>
+        <g fill="#7a5200"><circle cx="0" cy="0" r="1.5"/><circle cx="0" cy="6" r="1.5"/><circle cx="0" cy="12" r="1.5"/><circle cx="0" cy="18" r="1.5"/><circle cx="6" cy="18" r="1.5"/><circle cx="12" cy="18" r="1.5"/><circle cx="18" cy="18" r="1.5"/><circle cx="24" cy="18" r="1.5"/><circle cx="19.2" cy="14.4" r="1.5"/><circle cx="14.4" cy="10.8" r="1.5"/><circle cx="9.6" cy="7.2" r="1.5"/><circle cx="4.8" cy="3.6" r="1.5"/></g>
+      </g>
+    </symbol>
+
+    <!-- Sócrates, como o imaginamos: mesmo traço, sem caricatura. -->
+    <symbol id="g-socrates" viewBox="0 0 120 120">
+      <path d="M16 120c3-25 20-39 44-39s41 14 44 39z" fill="#f4eefa"/>
+      <path d="M86 88c-15 4-31 16-40 32H33c10-20 30-34 47-37z" fill="#6b3e91"/>
+      <path d="M52 69h16v13c-5 3-11 3-16 0z" fill="#a8704f"/>
+      <circle cx="38.5" cy="55" r="4.4" fill="#a8704f"/>
+      <circle cx="81.5" cy="55" r="4.4" fill="#a8704f"/>
+      <circle cx="60" cy="52" r="22" fill="#bb8261"/>
+      <path d="M38.5 56c-2-7 0-13 4-16 1 5 2 8 3 10zM81.5 56c2-7 0-13-4-16-1 5-2 8-3 10z" fill="#ddd6ca"/>
+      <path d="M43 59c1 12 8 20 17 20s16-8 17-20c-3 3-6 5-9 5-2 2-5 3-8 3s-6-1-8-3c-3 0-6-2-9-5z" fill="#ddd6ca"/>
+      <path d="M55.5 66q4.5 3 9 0" stroke="#6d4030" stroke-width="1.7" fill="none" stroke-linecap="round"/>
+      <path d="M46.5 44q4.5-4 9.5-2" stroke="#cfc7b9" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+      <path d="M64 42q5-2 9.5 2" stroke="#cfc7b9" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+      <ellipse cx="51.5" cy="51.5" rx="2.1" ry="2.6" fill="#14203a"/>
+      <ellipse cx="68.5" cy="51.5" rx="2.1" ry="2.6" fill="#14203a"/>
+      <circle cx="52.3" cy="50.5" r=".75" fill="#fff"/><circle cx="69.3" cy="50.5" r=".75" fill="#fff"/>
+      <circle cx="45" cy="58" r="3" fill="#d98a69" opacity=".4"/><circle cx="75" cy="58" r="3" fill="#d98a69" opacity=".4"/>
+      <!-- lamparina na mão -->
+      <g transform="translate(30 96)">
+        <path d="M0 8c4 4 16 4 22-1l3-3h-7c-4 1-12 1-18 4z" fill="#d9a44a"/>
+        <path d="M5 4c-1-3 0-6 3-8 3 2 4 5 3 8-1 1.5-5 1.5-6 0z" fill="#ffb547"/>
+      </g>
+    </symbol>
+
+    <!-- Símbolos das Trilhas (linha) -->
+    <symbol id="sym-broto" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-8.5"/><path d="M12 13.5C12 9.6 9 7.5 4.8 7.6c0 4 3 6 7.2 5.9z"/><path d="M12 13.5c0-3.9 3-6 7.2-5.9 0 4-3 6-7.2 5.9z"/><path d="M12 10.2c-2.1-2.1-2.1-5.1 0-7.2 2.1 2.1 2.1 5.1 0 7.2z"/></g></symbol>
+    <symbol id="sym-tri" viewBox="0 0 24 24"><path d="M12 4.2 20.2 19H3.8Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><g fill="currentColor"><circle cx="12" cy="4.2" r="2.1"/><circle cx="20.2" cy="19" r="2.1"/><circle cx="3.8" cy="19" r="2.1"/></g></symbol>
+    <symbol id="sym-lamp" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 14.5c3.2 3.4 11.3 3.4 15-.8l2.3-2.2h-5.4c-3.3 1.2-8.6 1.3-11.9 3z"/><path d="M8 19.5h8"/><path d="M10.6 10.4c-1.1-1.8-.3-3.9 1.4-5.9 1.7 2 2.5 4.1 1.4 5.9-.8.9-2 .9-2.8 0z"/></g></symbol>
+
+    <!-- Ícones de linha -->
+    <symbol id="i-help" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.6"/><path d="M5.6 5.6l3.9 3.9M14.5 14.5l3.9 3.9M18.4 5.6l-3.9 3.9M9.5 14.5l-3.9 3.9"/></g></symbol>
+    <symbol id="i-sound" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18.3 6.5a7.8 7.8 0 0 1 0 11"/></g></symbol>
+    <symbol id="i-tree" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-7"/><path d="M12 14c-4.4 0-7.5-2.4-7.5-5.8S7.7 2.5 12 2.5s7.5 2.3 7.5 5.7S16.4 14 12 14z"/><path d="M12 17.5l-3-2M12 16.5l3-2"/></g></symbol>
+    <symbol id="i-map" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 6.5 9 4l6 2.5L20.5 4v13.5L15 20l-6-2.5L3.5 20z"/><path d="M9 4v13.5M15 6.5V20"/></g></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10 4.8 7 4.3 3.5 4.8v13.5c3.5-.5 6.5 0 8.5 1.7 2-1.7 5-2.2 8.5-1.7V4.8C17 4.3 14 4.8 12 6.5z"/><path d="M12 6.5V20"/></g></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20.5c1.2-3.8 4-5.5 7.5-5.5s6.3 1.7 7.5 5.5"/></g></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6.5h11M9 12h11M9 17.5h11"/><circle cx="4.5" cy="6.5" r=".9" fill="currentColor"/><circle cx="4.5" cy="12" r=".9" fill="currentColor"/><circle cx="4.5" cy="17.5" r=".9" fill="currentColor"/></g></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.3l2.7 2.7L16.2 9.5"/></g></symbol>
+    <symbol id="i-cart" viewBox="0 0 24 24"><g fill="none" stroke="#2f45a3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 4h2.6l2.2 10.5h10.4l2-7.5H6.3"/><circle cx="9" cy="19" r="1.6"/><circle cx="16.5" cy="19" r="1.6"/></g><path d="M13 2.5l.8 1.7 1.7.8-1.7.8-.8 1.7-.8-1.7-1.7-.8 1.7-.8z" fill="#ffb547"/></symbol>
+    <symbol id="i-page" viewBox="0 0 34 34"><rect x="6" y="4" width="22" height="26" rx="4" fill="#fff" stroke="#c98a1c" stroke-width="1.8"/><path d="M11 11h12M11 16h12M11 21h7" stroke="#e3b765" stroke-width="1.8" stroke-linecap="round"/><circle cx="25" cy="25" r="6" fill="#ffb547" stroke="#fff" stroke-width="2"/><path d="M22.5 25.2l1.7 1.7 3.3-3.4" fill="none" stroke="#14203a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<!-- ===================== Cabeçalho da proposta ===================== -->
+<header class="wrap">
+  <div class="kicker"><b>A</b> Proposta de direção visual · Evolum · 06/12/2026</div>
+  <h1>Futuro de <span>papel e luz</span></h1>
+  <p class="intent">
+    <strong>Um futuro esperançoso, feito à mão.</strong> O app é um livro de papel recortado em camadas, iluminado por dentro.
+    Linhas finas de luz ligam a Árvore às regiões ao redor, como constelações desenhadas a nanquim.
+    <strong>A recompensa é luz que acende onde a pessoa passou</strong>, nunca confete, moeda ou número.
+    Futurista na moldura (mapa, Guardião); leitura clara em papel nas telas de pergunta.
+  </p>
+
+  <div class="grid2">
+    <section class="sheet" aria-labelledby="pal">
+      <h2 id="pal">Paleta · contraste WCAG medido</h2>
+      <div class="swatches">
+        <div class="sw"><i style="background:#14203a;color:#fff">Tinta</i><div><code>#14203a</code><small>Texto. Sobre papel 15,2:1 <span class="aa">AAA</span></small></div></div>
+        <div class="sw"><i style="background:#f6f8fc;color:#14203a">Papel</i><div><code>#f6f8fc</code><small>Fundo de leitura. Cartões em <code>#ffffff</code></small></div></div>
+        <div class="sw"><i style="background:#4a5570;color:#fff">Tinta suave</i><div><code>#4a5570</code><small>Texto de apoio. 7,0:1 <span class="aa">AAA</span></small></div></div>
+        <div class="sw"><i style="background:#101a33;color:#6fe3ff">Noite</i><div><code>#101a33</code><small>Céu do mapa e do Guardião. Papel sobre ela 16,2:1</small></div></div>
+        <div class="sw"><i style="background:#6fe3ff;color:#101a33">Luz fria</i><div><code>#6fe3ff</code><small>Neon só decorativo. Sobre Noite 11,6:1</small></div></div>
+        <div class="sw"><i style="background:#ffb547;color:#14203a">Luz quente</i><div><code>#ffb547</code><small>Acento único: você está aqui, tesouro. Tinta sobre ela 9,2:1 <span class="aa">AAA</span></small></div></div>
+        <div class="sw"><i style="background:#2f45a3;color:#fff">Raciocínio</i><div><code>#2f45a3</code><small>Vidro e luz azul. Branco 8,4:1 · Noite: <code>#9fb2ff</code> 8,5:1</small></div></div>
+        <div class="sw"><i style="background:#6b3e91;color:#fff">Perguntar</i><div><code>#6b3e91</code><small>Pedra clara, céu violeta. Branco 7,7:1 · Noite: <code>#d2aef0</code> 9,1:1</small></div></div>
+        <div class="sw"><i style="background:#1f5f3f;color:#fff">Renovar a Mente</i><div><code>#1f5f3f</code><small>Madeira e folhas. Branco 7,6:1 · Noite: <code>#86d1a8</code> 9,6:1</small></div></div>
+        <div class="sw"><i style="background:#b42318;color:#fff">Ajuda</i><div><code>#b42318</code><small>Só para ajuda. Branco 6,6:1 <span class="aa">AA</span>. Nenhuma Trilha em vermelho</small></div></div>
+        <div class="sw"><i style="background:#3b5bdb;color:#fff">Foco</i><div><code>#3b5bdb</code><small>Anel de foco 3 px. Sobre papel 5,3:1</small></div></div>
+        <div class="sw"><i style="background:#e6edfa;color:#14203a">Névoa</i><div><code>#e6edfa</code><small>Segunda camada de papel. Tinta 13,8:1</small></div></div>
+      </div>
+      <p class="note">Contraste calculado com a fórmula WCAG 2.x. Toda Trilha é <strong>símbolo + nome + cor</strong>; a cor nunca é o único sinal (daltonismo). O neon nunca carrega texto pequeno: ele é luz, não letra.</p>
+    </section>
+
+    <section class="sheet" aria-labelledby="typ">
+      <h2 id="typ">Tipografia · Lexend (uma família, Google Fonts)</h2>
+      <div class="type-row"><span>Título 28/700</span><b style="font-size:28px;letter-spacing:-.01em">Você descobriu</b></div>
+      <div class="type-row"><span>Pergunta 19/600</span><b style="font-size:19px;font-weight:600">Quanto volta de troco?</b></div>
+      <div class="type-row"><span>Criança 25/600</span><b style="font-size:25px;font-weight:600">Quanto volta?</b></div>
+      <div class="type-row"><span>Texto 15/400</span><span style="width:auto;font-size:15px;color:var(--ink)">Frases curtas. Voz ativa. Sem jargão.</span></div>
+      <div class="type-row"><span>Rótulo 11/600</span><b style="font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--reason)">Raciocínio · Parada 4</b></div>
+      <p class="note">Geométrica e redonda, como o resto do desenho. Foi criada para reduzir esforço de leitura, o que ajuda quem lê pouco. Sem a fonte, cai para a fonte do sistema sem quebrar o layout. Peso: cerca de 30 KB por estilo em woff2; no app, 2 estilos bastam.</p>
+    </section>
+  </div>
+
+  <div class="pc">
+    <section class="sheet pros" aria-labelledby="pros">
+      <h2 id="pros">3 prós</h2>
+      <ul>
+        <li><strong>Encanta sem truque de cassino.</strong> O prazer vem de ver o mundo acender e de descobrir uma ideia. Não há nada para perder, sortear ou acumular.</li>
+        <li><strong>Escala com nova Trilha sem nova arte.</strong> Cada região é um material, um símbolo de linha e uma cor. Uma Trilha nova custa um símbolo e uma ilha de papel, não um cenário inteiro.</li>
+        <li><strong>Feito só de SVG e CSS.</strong> Tudo é vetor, sem imagem baixada. Cabe no cache offline com o pack e fica nítido em qualquer tela. O mapa desta página pesa cerca de 9 KB de SVG (pouco mais de 2 KB comprimido).</li>
+      </ul>
+    </section>
+    <section class="sheet cons" aria-labelledby="cons">
+      <h2 id="cons">3 contras honestos</h2>
+      <ul>
+        <li><strong>Brilho custa em celular fraco.</strong> Gradientes grandes e sombras em camadas pedem mais GPU que um fundo chapado. Em aparelho de 2 GB, o Modo calmo precisa virar "papel puro": sem halo, sem degradê no céu, só as camadas. Medir com Lighthouse em throttling antes da arte final.</li>
+        <li><strong>Pode parecer app de aposta, ou infantil, para o adulto.</strong> Neon e céu noturno lembram cassino para quem é alvo de golpe. Bolinhas e balões podem infantilizar. Mitigação: no perfil adulto, Renovar a Mente fica em "papel de dia", sem neon; testar "jornada sóbria" × "jogo" na fase 0.</li>
+        <li><strong>Neon some no sol e envelhece rápido.</strong> Luz fria em tela barata ao ar livre perde força, por isso nunca carrega informação. E "futurista" é moda: daqui a 3 anos pode parecer datado, enquanto papel e traço de mão envelhecem melhor.</li>
+      </ul>
+    </section>
+  </div>
+</header>
+
+<!-- ===================== Telas ===================== -->
+<div class="gallery-head">
+  <h2>Cinco telas, 360 × 740</h2>
+  <p>Role para o lado para ver todas. Textos de exemplo, a revisar pelos Revisores.</p>
+</div>
+
+<div class="gallery">
+
+  <!-- ============ 1. Mapa: a Árvore e o terreno ao redor ============ -->
+  <figure class="shot">
+    <p class="shot-label"><b>1</b> Mapa: a Árvore e o terreno ao redor</p>
+    <div class="phone dark s-map" role="img" aria-label="Mapa com a Árvore no centro, um cantinho de descanso e três regiões abertas: Raciocínio, Perguntar e Renovar a Mente.">
+      <div class="status"><span>9:41</span><span class="dots"><i></i></span></div>
+      <div class="appbar">
+        <div class="brand"><svg width="26" height="26" style="color:#9fe9ff"><use href="#i-tree"/></svg><div>Mapa<small>Tudo aberto</small></div></div>
+        <button class="help" type="button"><svg><use href="#i-help"/></svg>Preciso de ajuda agora</button>
+      </div>
+      <div class="map-hint"><i></i>Comece por onde quiser.</div>
+
+      <svg class="map-svg" viewBox="0 0 360 446" aria-hidden="true">
+        <defs>
+          <radialGradient id="m-dawn" cx="50%" cy="100%" r="70%"><stop offset="0" stop-color="#ffcf7a" stop-opacity=".55"/><stop offset="1" stop-color="#ffcf7a" stop-opacity="0"/></radialGradient>
+          <radialGradient id="m-halo-b" r="50%"><stop offset="0" stop-color="#6fe3ff" stop-opacity=".5"/><stop offset="1" stop-color="#6fe3ff" stop-opacity="0"/></radialGradient>
+          <radialGradient id="m-halo-v" r="50%"><stop offset="0" stop-color="#d2aef0" stop-opacity=".5"/><stop offset="1" stop-color="#d2aef0" stop-opacity="0"/></radialGradient>
+          <radialGradient id="m-halo-g" r="50%"><stop offset="0" stop-color="#86d1a8" stop-opacity=".55"/><stop offset="1" stop-color="#86d1a8" stop-opacity="0"/></radialGradient>
+          <radialGradient id="m-halo-s" r="50%"><stop offset="0" stop-color="#ffb547" stop-opacity=".7"/><stop offset="1" stop-color="#ffb547" stop-opacity="0"/></radialGradient>
+        </defs>
+        <!-- estrelas fixas -->
+        <g fill="#cfe0ff" opacity=".75"><circle cx="30" cy="40" r="1.2"/><circle cx="78" cy="22" r=".9"/><circle cx="150" cy="54" r="1.1"/><circle cx="208" cy="30" r=".8"/><circle cx="330" cy="46" r="1.2"/><circle cx="318" cy="190" r=".9"/><circle cx="20" cy="120" r=".9"/><circle cx="190" cy="150" r="1"/></g>
+        <ellipse cx="180" cy="460" rx="300" ry="150" fill="url(#m-dawn)"/>
+        <!-- colinas de papel recortado (sombra = cópia deslocada, sem filtro) -->
+        <path d="M0 324c60-28 110-14 170-29 70-18 130 2 190-14v165H0z" fill="#93a8de" transform="translate(0 5)"/>
+        <path d="M0 324c60-28 110-14 170-29 70-18 130 2 190-14v165H0z" fill="#c4d3f4"/>
+        <path d="M0 378c80-22 140-8 200-18 70-12 120 4 160-6v92H0z" fill="#b7c7ec" transform="translate(0 5)"/>
+        <path d="M0 378c80-22 140-8 200-18 70-12 120 4 160-6v92H0z" fill="#e4ebfb"/>
+
+        <!-- linhas de luz: só três, curvas, da Árvore a cada região -->
+        <g fill="none" stroke-linecap="round">
+          <path d="M150 300C120 266 70 250 92 205" stroke="#6fe3ff" stroke-width="7" opacity=".16"/>
+          <path d="M150 300C120 266 70 250 92 205" stroke="#9fe9ff" stroke-width="1.6" class="anim-glow"/>
+          <path d="M160 296c34-50 82-84 100-136" stroke="#d2aef0" stroke-width="7" opacity=".16"/>
+          <path d="M160 296c34-50 82-84 100-136" stroke="#e7d3fb" stroke-width="1.6" stroke-dasharray="1 6" opacity=".95"/>
+          <path d="M174 322c40 10 72 2 98-14" stroke="#86d1a8" stroke-width="7" opacity=".18"/>
+          <path d="M174 322c40 10 72 2 98-14" stroke="#c8f0d9" stroke-width="1.6" stroke-dasharray="1 6"/>
+        </g>
+
+        <!-- A Árvore: a casa (orgânica, nunca diagrama) -->
+        <g transform="translate(152 318)">
+          <ellipse cx="0" cy="44" rx="46" ry="9" fill="#9fb3e3"/>
+          <path d="M-5 44c2-16 1-30-2-44h11c-3 14-3 28-1 44z" fill="#6d4a31"/>
+          <path d="M0 18c-8-6-14-8-22-8M2 10c8-4 14-5 20-3" stroke="#6d4a31" stroke-width="3" stroke-linecap="round" fill="none"/>
+          <circle cx="-22" cy="-6" r="20" fill="#2c7a52"/>
+          <circle cx="20" cy="-8" r="21" fill="#2c7a52"/>
+          <circle cx="0" cy="-26" r="24" fill="#3a9466"/>
+          <circle cx="-12" cy="-10" r="18" fill="#4aa775"/>
+          <circle cx="12" cy="-14" r="17" fill="#5cb887"/>
+          <!-- luzes: onde a pessoa passou -->
+          <g fill="#ffd27a"><circle cx="-18" cy="-14" r="2.4"/><circle cx="6" cy="-30" r="2.4"/><circle cx="22" cy="-4" r="2.4"/><circle cx="-4" cy="-6" r="2"/><circle cx="14" cy="-22" r="1.8"/></g>
+          <circle cx="0" cy="-12" r="44" fill="url(#m-halo-s)" opacity=".35"/>
+          <g transform="translate(-37 54)">
+            <rect width="74" height="22" rx="11" fill="#fff"/>
+            <text x="37" y="15" text-anchor="middle" font-size="11" font-weight="600" fill="#14203a">Sua Árvore</text>
+          </g>
+        </g>
+
+        <!-- Jardim: cantinho de descanso perto da Árvore. Sem objetivo, sem chefe, sem tesouro, sem contagem. -->
+        <g transform="translate(52 386)">
+          <ellipse cx="0" cy="10" rx="34" ry="7" fill="#cfdcf6"/>
+          <path d="M-14 2h22M-12 2v7M6 2v7M-15 -3h24" stroke="#8a6a4e" stroke-width="2.2" stroke-linecap="round"/>
+          <g fill="#86d1a8"><circle cx="-24" cy="4" r="3"/><circle cx="18" cy="5" r="3"/></g>
+          <g fill="#f4c6dc"><circle cx="-24" cy="1" r="1.8"/><circle cx="18" cy="2" r="1.8"/></g>
+          <g transform="translate(-30 16)"><rect width="60" height="20" rx="10" fill="#fff" opacity=".92"/><text x="30" y="14" text-anchor="middle" font-size="10" font-weight="600" fill="#1f5f3f">Jardim</text></g>
+        </g>
+
+        <!-- Região: Raciocínio (vidro e luz azul) -->
+        <g transform="translate(92 176)">
+          <circle r="64" fill="url(#m-halo-b)"/>
+          <ellipse cx="0" cy="30" rx="64" ry="19" fill="#1c2a66"/>
+          <ellipse cx="0" cy="25" rx="64" ry="19" fill="#d9e3ff" stroke="#9fb2ff" stroke-width="1.5"/>
+          <g fill="#b7c8ff" opacity=".9"><path d="M-46 22l8-22 8 22z"/><path d="M34 24l6-16 6 16z"/><path d="M-36 24l4-11 4 11z"/></g>
+          <!-- paradas: feita (acesa), em andamento (meia-luz), nova (traço) -->
+          <path d="M-46 30c14 10 40 14 58 8 12-4 22-8 30-14" fill="none" stroke="#6fe3ff" stroke-width="1.4" stroke-dasharray="2 4"/>
+          <circle cx="-46" cy="30" r="5" fill="#ffb547" stroke="#fff" stroke-width="1.5"/>
+          <circle cx="-22" cy="38" r="5" fill="#ffb547" stroke="#fff" stroke-width="1.5"/>
+          <circle cx="0" cy="40" r="5" fill="#ffb547" stroke="#fff" stroke-width="1.5"/>
+          <circle cx="22" cy="35" r="5.5" fill="#fff" stroke="#2f45a3" stroke-width="2"/>
+          <path d="M22 29.5a5.5 5.5 0 0 1 0 11z" fill="#6fe3ff"/>
+          <circle cx="42" cy="24" r="5" fill="none" stroke="#2f45a3" stroke-width="1.8"/>
+          <!-- Guardião: a ponte de luz -->
+          <path d="M50 18q8-9 16 0" fill="none" stroke="#2f45a3" stroke-width="2" stroke-linecap="round"/>
+          <!-- medalhão da Trilha -->
+          <circle cx="0" cy="-8" r="24" fill="#2f45a3" stroke="#9fb2ff" stroke-width="2"/>
+          <use href="#sym-tri" x="-13" y="-21" width="26" height="26" style="color:#fff"/>
+          <g transform="translate(-60 -40)"><circle cx="17" cy="17" r="18" fill="#e9efff" stroke="#9fb2ff" stroke-width="1.5"/><use href="#g-pitagoras" x="0" y="0" width="34" height="34"/></g>
+          <g transform="translate(-48 54)">
+            <rect width="96" height="34" rx="11" fill="#fff"/>
+            <text x="48" y="15" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2f45a3">Raciocínio</text>
+            <text x="48" y="27" text-anchor="middle" font-size="9.5" fill="#4a5570">com Pitágoras</text>
+          </g>
+        </g>
+
+        <!-- Região: Perguntar (pedra clara, céu violeta) -->
+        <g transform="translate(262 118)">
+          <circle r="60" fill="url(#m-halo-v)"/>
+          <ellipse cx="0" cy="28" rx="56" ry="16" fill="#3d2458"/>
+          <ellipse cx="0" cy="23" rx="56" ry="16" fill="#f1ebf8" stroke="#d2aef0" stroke-width="1.5"/>
+          <g fill="#ffffff" stroke="#c7b4dc" stroke-width="1"><rect x="-44" y="2" width="7" height="22" rx="1.5"/><rect x="-32" y="7" width="7" height="17" rx="1.5"/><rect x="30" y="4" width="7" height="20" rx="1.5"/><path d="M-47 2h13M27 4h13"/></g>
+          <circle cx="0" cy="-8" r="22" fill="#6b3e91" stroke="#d2aef0" stroke-width="2"/>
+          <use href="#sym-lamp" x="-12" y="-21" width="24" height="24" style="color:#fff"/>
+          <g transform="translate(26 -44)"><circle cx="16" cy="16" r="17" fill="#f4eefa" stroke="#d2aef0" stroke-width="1.5"/><use href="#g-socrates" x="0" y="0" width="32" height="32"/></g>
+          <g transform="translate(-46 44)">
+            <rect width="92" height="34" rx="11" fill="#fff"/>
+            <text x="46" y="15" text-anchor="middle" font-size="11.5" font-weight="700" fill="#6b3e91">Perguntar</text>
+            <text x="46" y="27" text-anchor="middle" font-size="9.5" fill="#4a5570">com Sócrates</text>
+          </g>
+        </g>
+
+        <!-- Região: Renovar a Mente (madeira, folhas e terra) -->
+        <g transform="translate(296 294)">
+          <circle r="56" fill="url(#m-halo-g)"/>
+          <ellipse cx="0" cy="24" rx="50" ry="14" fill="#5b4330"/>
+          <ellipse cx="0" cy="19" rx="50" ry="14" fill="#e6f2e8" stroke="#86d1a8" stroke-width="1.5"/>
+          <g fill="#3a9466"><path d="M-38 16c0-8 6-12 12-12 0 7-5 12-12 12z"/><path d="M30 16c0-7 5-10 10-10 0 6-4 10-10 10z"/></g>
+          <circle cx="0" cy="-6" r="21" fill="#1f5f3f" stroke="#86d1a8" stroke-width="2"/>
+          <use href="#sym-broto" x="-12" y="-18" width="24" height="24" style="color:#fff"/>
+          <g transform="translate(-50 36)">
+            <rect width="100" height="34" rx="11" fill="#fff"/>
+            <text x="50" y="15" text-anchor="middle" font-size="11" font-weight="700" fill="#1f5f3f">Renovar a Mente</text>
+            <text x="50" y="27" text-anchor="middle" font-size="9.5" fill="#4a5570">dinheiro e golpes</text>
+          </g>
+        </g>
+
+        <!-- Você está aqui (único acento quente) -->
+        <g transform="translate(114 184)">
+          <g class="anim-bob">
+            <path d="M0 0c-7-8-11-13-11-19a11 11 0 0 1 22 0c0 6-4 11-11 19z" fill="#ffb547" stroke="#14203a" stroke-width="1.6"/>
+            <circle cx="0" cy="-19" r="4" fill="#14203a"/>
+            <g transform="translate(12 -40)">
+              <rect width="84" height="22" rx="11" fill="#14203a"/>
+              <text x="42" y="15" text-anchor="middle" font-size="10.5" font-weight="600" fill="#fff">Você está aqui</text>
+            </g>
+          </g>
+        </g>
+      </svg>
+
+      <div class="suggest paper anim-rise">
+        <div class="row">
+          <div class="medal"><svg><use href="#sym-tri"/></svg></div>
+          <div><h3>Parada 4 · Troco no mercado</h3><p>Raciocínio · Sugestão para hoje</p></div>
+        </div>
+        <div class="acts">
+          <button class="btn btn-primary" type="button">Continuar</button>
+          <button class="btn btn-ghost" type="button" style="width:auto;flex:none;padding:0 12px;white-space:nowrap"><svg width="18" height="18"><use href="#i-list"/></svg>Ver como lista</button>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="Navegação">
+        <a href="#"><svg><use href="#i-tree"/></svg>Casa</a>
+        <a href="#" class="on"><svg><use href="#i-map"/></svg>Mapa</a>
+        <a href="#"><svg><use href="#i-book"/></svg>Caderno</a>
+        <a href="#"><svg><use href="#i-user"/></svg>Eu</a>
+      </nav>
+    </div>
+    <figcaption>
+      A Árvore é a casa; o mapa é o terreno ao redor dela.
+      <ul>
+        <li>Três regiões, todas abertas. Nenhum cadeado, névoa ou mundo apagado.</li>
+        <li>Cada região tem material, símbolo e cor: vidro (Raciocínio), pedra (Perguntar), madeira e folha (Renovar a Mente).</li>
+        <li>Layout assimétrico, só 3 ligações curvas. Nada de 10 nós em 3 colunas.</li>
+        <li>Parada feita acende e fica acesa. Em andamento: meia-luz. Nova: traço.</li>
+        <li>"Ver como lista" sempre ao lado do mapa.</li>
+        <li>O Jardim é só um cantinho de descanso perto da Árvore: sem fase, chefe, tesouro, contagem nem objetivo. A fé nunca vira fase de jogo.</li>
+      </ul>
+    </figcaption>
+  </figure>
+
+  <!-- ============ 2. Pergunta do player (adulto) ============ -->
+  <figure class="shot">
+    <p class="shot-label"><b>2</b> Pergunta no player · adulto</p>
+    <div class="phone" role="img" aria-label="Tela de pergunta: troco de 20 reais numa compra de 13 reais e 50 centavos, com Pitágoras dando uma dica.">
+      <div class="status"><span>9:42</span><span class="dots"><i></i></span></div>
+      <div class="appbar">
+        <button class="iconbtn" type="button" aria-label="Sair da parada"><svg><use href="#i-close"/></svg></button>
+        <button class="help" type="button"><svg><use href="#i-help"/></svg>Preciso de ajuda agora</button>
+      </div>
+      <div class="steps" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="now"></i><i></i><i></i></div>
+
+      <div class="guide">
+        <div class="avatar"><svg viewBox="0 0 120 120"><use href="#g-pitagoras"/></svg></div>
+        <div class="balloon"><span class="who">Pitágoras <em>fala imaginada</em></span>Tente contar para cima: de 13,50 até 20.</div>
+      </div>
+
+      <div class="q paper">
+        <span class="tag">Raciocínio · Troco no mercado</span>
+        <div class="money" aria-hidden="true">
+          <svg width="148" height="62" viewBox="0 0 148 62">
+            <rect x="2" y="6" width="80" height="48" rx="7" fill="#eef3ff" stroke="#2f45a3" stroke-width="1.6"/>
+            <circle cx="42" cy="30" r="13" fill="none" stroke="#9fb2ff" stroke-width="1.6"/>
+            <text x="42" y="35" text-anchor="middle" font-size="14" font-weight="700" fill="#2f45a3">20</text>
+            <text x="10" y="20" font-size="8.5" fill="#4a5570">R$</text>
+            <path d="M96 4h44v52l-5-4-5 4-5-4-5 4-5-4-5 4-5-4-4 4z" fill="#fff" stroke="#9aa7c6" stroke-width="1.4"/>
+            <path d="M103 15h30M103 23h22" stroke="#cdd6ea" stroke-width="2" stroke-linecap="round"/>
+            <text x="118" y="41" text-anchor="middle" font-size="11" font-weight="700" fill="#14203a">13,50</text>
+          </svg>
+          <span class="chip"><svg><use href="#i-cart"/></svg>No caixa</span>
+        </div>
+        <h3>Você pagou R$ 20,00 numa compra de R$ 13,50. Quanto volta de troco?</h3>
+        <div class="field">
+          <b>R$</b>
+          <input type="text" inputmode="decimal" placeholder="0,00" aria-label="Seu troco, em reais">
+        </div>
+      </div>
+
+      <div style="padding:16px 14px 0; display:grid; gap:10px">
+        <button class="btn btn-primary" type="button">Responder</button>
+        <button class="btn btn-ghost" type="button">Não sei</button>
+      </div>
+      <div class="under">
+        <button class="listen" type="button"><svg><use href="#i-sound"/></svg>Ouvir</button>
+        <button class="btn btn-quiet" type="button" style="width:auto">Me dá uma pista</button>
+      </div>
+    </div>
+    <figcaption>
+      Leitura em papel claro, legível no sol.
+      <ul>
+        <li>Sem cronômetro, sem vidas, nenhum número de pontos. A barra mostra só os passos desta parada.</li>
+        <li>O guia fala em balão com o selo "fala imaginada". Elogia o caminho, nunca a pessoa.</li>
+        <li>"Não sei" tem o mesmo tamanho de "Responder": não saber é um passo.</li>
+        <li>Correção por código determinístico (motor de Itens).</li>
+      </ul>
+    </figcaption>
+  </figure>
+
+  <!-- ============ 3. Guardião ============ -->
+  <figure class="shot">
+    <p class="shot-label"><b>3</b> Guardião de Raciocínio</p>
+    <div class="phone dark s-guard" role="img" aria-label="Guardião de Raciocínio: a Ponte de Luz. Enigma sem vidas e sem relógio, com opção de pular sem perder nada.">
+      <div class="status"><span>9:50</span><span class="dots"><i></i></span></div>
+      <div class="appbar">
+        <button class="iconbtn" type="button" aria-label="Voltar ao Mapa" style="background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.3);color:#fff"><svg><use href="#i-close"/></svg></button>
+        <button class="help" type="button"><svg><use href="#i-help"/></svg>Preciso de ajuda agora</button>
+      </div>
+
+      <svg viewBox="0 0 360 150" width="360" height="150" aria-hidden="true" style="display:block;margin-top:-6px">
+        <defs>
+          <linearGradient id="g-river" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#1b2a63"/><stop offset="1" stop-color="#2a3f8f"/></linearGradient>
+          <radialGradient id="g-lit" r="50%"><stop offset="0" stop-color="#ffb547" stop-opacity=".8"/><stop offset="1" stop-color="#ffb547" stop-opacity="0"/></radialGradient>
+        </defs>
+        <g fill="#cfe0ff" opacity=".7"><circle cx="40" cy="20" r="1"/><circle cx="300" cy="14" r="1.2"/><circle cx="210" cy="30" r=".8"/><circle cx="120" cy="10" r=".9"/></g>
+        <!-- margens de papel -->
+        <path d="M0 96c30-8 50-4 70 2v52H0z" fill="#0d1530"/>
+        <path d="M0 92c30-8 50-4 70 2v56H0z" fill="#3a5bb8"/>
+        <path d="M360 96c-30-8-50-4-70 2v52h70z" fill="#0d1530"/>
+        <path d="M360 92c-30-8-50-4-70 2v56h70z" fill="#3a5bb8"/>
+        <!-- rio -->
+        <path d="M70 104c40 6 180 6 220 0v46H70z" fill="url(#g-river)"/>
+        <path d="M96 124h40M180 132h56M250 120h20" stroke="#6fe3ff" stroke-width="1.2" stroke-linecap="round" opacity=".5"/>
+        <!-- ponte de três pedras de luz -->
+        <circle cx="113" cy="80" r="34" fill="url(#g-lit)" class="anim-glow"/>
+        <path d="M70 96q43-44 86 0" fill="none" stroke="#ffb547" stroke-width="5" stroke-linecap="round"/>
+        <path d="M70 96q43-44 86 0" fill="none" stroke="#fff3d6" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M156 96q24-30 48 0" fill="none" stroke="#9fe9ff" stroke-width="3" stroke-linecap="round" stroke-dasharray="3 5"/>
+        <path d="M204 96q43-44 86 0" fill="none" stroke="#9fb2ff" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 7" opacity=".7"/>
+        <g fill="#fff"><circle cx="113" cy="74" r="6" fill="#ffb547" stroke="#fff" stroke-width="2"/><circle cx="180" cy="81" r="6" fill="#fff" stroke="#6fe3ff" stroke-width="2"/><circle cx="247" cy="74" r="6" fill="none" stroke="#9fb2ff" stroke-width="2"/></g>
+        <!-- farol do Guardião: cenário, não personagem -->
+        <g transform="translate(318 30)">
+          <path d="M-8 62l3-44h10l3 44z" fill="#e8eeff"/>
+          <path d="M-7 46h14M-6 32h12" stroke="#9fb2ff" stroke-width="3"/>
+          <rect x="-7" y="10" width="14" height="9" rx="2" fill="#ffb547"/>
+          <path d="M-9 10l9-8 9 8z" fill="#2f45a3"/>
+          <path d="M-9 14l-40-10v20z" fill="#ffe2a6" opacity=".35"/>
+        </g>
+      </svg>
+
+      <div class="guard-title">
+        <div class="ey">Guardião · Raciocínio</div>
+        <h3>A Ponte de Luz</h3>
+        <p>A ponte não é inimiga. Ela acende com as contas certas.</p>
+        <div class="rules"><span>Sem vidas</span><span>Sem relógio</span><span>Pode sair e voltar</span></div>
+      </div>
+
+      <div class="treasure-ann">
+        <svg><use href="#i-page"/></svg>
+        <p><b>Ao acender a ponte, você guarda:</b><br>o truque de completar o 10.</p>
+      </div>
+
+      <div class="enigma paper">
+        <div class="pedra"><span>Pedra 2 de 3</span><span class="st"><i class="on"></i><i class="now"></i><i></i></span></div>
+        <h4>De 17, quanto falta para chegar a 20?</h4>
+        <div class="opts">
+          <button class="opt" type="button">2</button>
+          <button class="opt" type="button">3</button>
+          <button class="opt" type="button">13</button>
+        </div>
+      </div>
+
+      <div style="padding:12px 14px 0; display:grid; grid-template-columns:0.8fr 1.5fr; gap:8px">
+        <button class="btn btn-ghost" type="button">Não sei</button>
+        <button class="btn btn-ghost" type="button" style="border-color:#9fb2ff;color:#2f45a3;font-size:15px;white-space:nowrap">Pular sem perder nada</button>
+      </div>
+    </div>
+    <figcaption>
+      O "chefe" vira um lugar: uma ponte e um farol.
+      <ul>
+        <li>O tesouro é anunciado <em>antes</em> de começar. Sem baú, sem "?", sem suspense.</li>
+        <li>Três pedras, sem barra de vida, sem contagem regressiva.</li>
+        <li>"Pular sem perder nada" volta ao Mapa. O que acendeu continua aceso.</li>
+        <li>Nenhum personagem histórico é o Guardião. Ninguém é "derrotado".</li>
+      </ul>
+    </figcaption>
+  </figure>
+
+  <!-- ============ 4. Tesouro / descoberta ============ -->
+  <figure class="shot">
+    <p class="shot-label"><b>4</b> Tesouro: uma descoberta fixa</p>
+    <div class="phone s-treasure" role="img" aria-label="Página do Caderno: você descobriu o truque de completar o 10. Experimente no mercado hoje.">
+      <div class="status"><span>9:55</span><span class="dots"><i></i></span></div>
+      <div class="appbar">
+        <div class="brand"><svg width="24" height="24" style="color:#c98a1c"><use href="#i-book"/></svg><div>Caderno<small>Raciocínio</small></div></div>
+        <button class="help" type="button"><svg><use href="#i-help"/></svg>Preciso de ajuda agora</button>
+      </div>
+
+      <div class="page paper anim-rise">
+        <span class="lbl">Página do Caderno</span>
+        <svg viewBox="0 0 300 150" width="100%" aria-hidden="true" style="display:block;margin-top:6px">
+          <!-- quadro de dez: 7 cheios + 3 que acendem -->
+          <g transform="translate(16 20)">
+            <rect x="-6" y="-6" width="182" height="82" rx="12" fill="#f3f6ff" stroke="#c9d6f6"/>
+            <g stroke="#2f45a3" stroke-width="1.6">
+              <rect x="0" y="0" width="30" height="30" rx="6" fill="#2f45a3"/><rect x="34" y="0" width="30" height="30" rx="6" fill="#2f45a3"/><rect x="68" y="0" width="30" height="30" rx="6" fill="#2f45a3"/><rect x="102" y="0" width="30" height="30" rx="6" fill="#2f45a3"/><rect x="136" y="0" width="30" height="30" rx="6" fill="#2f45a3"/>
+              <rect x="0" y="40" width="30" height="30" rx="6" fill="#2f45a3"/><rect x="34" y="40" width="30" height="30" rx="6" fill="#2f45a3"/>
+            </g>
+            <g stroke="#c98a1c" stroke-width="1.8" fill="#ffe2a6">
+              <rect x="68" y="40" width="30" height="30" rx="6"/><rect x="102" y="40" width="30" height="30" rx="6"/><rect x="136" y="40" width="30" height="30" rx="6"/>
+            </g>
+            <g fill="#ffb547" class="anim-glow"><circle cx="83" cy="55" r="6"/><circle cx="117" cy="55" r="6"/><circle cx="151" cy="55" r="6"/></g>
+          </g>
+          <text x="208" y="44" font-size="22" font-weight="700" fill="#2f45a3">7</text>
+          <text x="226" y="44" font-size="22" font-weight="700" fill="#14203a">+</text>
+          <text x="246" y="44" font-size="22" font-weight="700" fill="#c98a1c">3</text>
+          <text x="208" y="78" font-size="22" font-weight="700" fill="#14203a">= 10</text>
+          <!-- exemplo do troco em linha de luz -->
+          <g transform="translate(16 118)" font-size="12.5" font-weight="600">
+            <path d="M8 8h250" stroke="#d5def0" stroke-width="2"/>
+            <circle cx="8" cy="8" r="5" fill="#2f45a3"/><text x="8" y="-2" text-anchor="middle" fill="#2f45a3">13,50</text>
+            <circle cx="82" cy="8" r="5" fill="#ffb547" stroke="#c98a1c"/><text x="82" y="-2" text-anchor="middle" fill="#7a5200">14</text>
+            <circle cx="258" cy="8" r="5" fill="#2f45a3"/><text x="258" y="-2" text-anchor="middle" fill="#2f45a3">20</text>
+            <text x="45" y="26" text-anchor="middle" fill="#4a5570" font-weight="500">+ 0,50</text>
+            <text x="170" y="26" text-anchor="middle" fill="#4a5570" font-weight="500">+ 6,00</text>
+          </g>
+        </svg>
+      </div>
+
+      <div class="disc">
+        <h3><small>Você descobriu</small>O truque de completar o 10.</h3>
+        <p>Primeiro chegue ao número redondo. Depois some o resto. Troco: R$ 6,50.</p>
+      </div>
+
+      <div class="mission">
+        <svg><use href="#i-cart"/></svg>
+        <div><b>Experimente no mercado hoje.</b><span>Antes de pagar, conte o troco completando até o redondo.</span></div>
+      </div>
+
+      <div class="saved"><svg><use href="#i-check"/></svg>Guardado no seu Caderno. Não se gasta e não some.</div>
+
+      <div style="padding:14px 14px 0; display:grid; grid-template-columns:1fr 1fr; gap:8px">
+        <button class="btn btn-primary" type="button">Ver o Mapa</button>
+        <button class="btn btn-ghost" type="button">Por hoje, chega</button>
+      </div>
+    </div>
+    <figcaption>
+      O tesouro é uma ideia que se leva para a rua.
+      <ul>
+        <li>Anunciado no Guardião, entregue igual para todos. Nada sorteado, nada raro.</li>
+        <li>Sem número, sem moeda, sem troca. Não desbloqueia nada.</li>
+        <li>Termina numa ação fora da tela e num fim natural: "Por hoje, chega".</li>
+        <li>A luz quente marca o que foi descoberto; o resto é papel e tinta.</li>
+      </ul>
+    </figcaption>
+  </figure>
+
+  <!-- ============ 5. Criança 6–9 ============ -->
+  <figure class="shot">
+    <p class="shot-label"><b>5</b> A mesma pergunta · perfil criança 6–9</p>
+    <div class="phone s-kid" role="img" aria-label="Pergunta para criança: você deu 10 reais, o lanche custou 7, quanto volta? Três opções grandes e o botão Não sei.">
+      <div class="status"><span>16:10</span><span class="dots"><i></i></span></div>
+      <div class="appbar">
+        <div class="kid-profile"><i aria-hidden="true">★</i>Bia</div>
+        <button class="help" type="button"><svg><use href="#i-help"/></svg>Preciso de ajuda agora</button>
+      </div>
+
+      <div class="kid-guide">
+        <div class="avatar"><svg viewBox="0 0 120 120"><use href="#g-pitagoras"/></svg></div>
+        <div class="balloon"><span class="who">Pitágoras <em>fala imaginada</em></span>Vamos contar juntos?</div>
+      </div>
+
+      <div class="kid-q paper">
+        <svg viewBox="0 0 300 96" width="100%" aria-hidden="true" style="display:block;margin-bottom:10px">
+          <!-- nota genérica de 10 (não é cédula real) -->
+          <g transform="translate(4 14)">
+            <rect width="104" height="60" rx="10" fill="#e9f7ef" stroke="#1f5f3f" stroke-width="2"/>
+            <circle cx="52" cy="30" r="19" fill="#fff" stroke="#86d1a8" stroke-width="2"/>
+            <text x="52" y="38" text-anchor="middle" font-size="22" font-weight="700" fill="#1f5f3f">10</text>
+          </g>
+          <path d="M120 44h26" stroke="#9aa7c6" stroke-width="3" stroke-linecap="round"/>
+          <path d="M140 36l8 8-8 8" fill="none" stroke="#9aa7c6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- lanche: pão desenhado em linha -->
+          <g transform="translate(160 10)">
+            <path d="M8 44c0-20 18-32 44-32s44 12 44 32z" fill="#ffe2a6" stroke="#c98a1c" stroke-width="2"/>
+            <path d="M8 44h88v10c0 4-3 6-6 6H14c-3 0-6-2-6-6z" fill="#ffcf7a" stroke="#c98a1c" stroke-width="2"/>
+            <g fill="#c98a1c"><circle cx="36" cy="28" r="2"/><circle cx="52" cy="22" r="2"/><circle cx="68" cy="28" r="2"/></g>
+            <rect x="62" y="-4" width="40" height="26" rx="8" fill="#14203a"/>
+            <text x="82" y="14" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">7</text>
+          </g>
+        </svg>
+        <h3>Você deu <mark>10 reais</mark>. O lanche custou <mark>7</mark>. Quanto volta?</h3>
+      </div>
+
+      <div class="kid-opts">
+        <button class="opt" type="button">2<small aria-hidden="true"><i></i><i></i></small></button>
+        <button class="opt" type="button">3<small aria-hidden="true"><i></i><i></i><i></i></small></button>
+        <button class="opt" type="button">4<small aria-hidden="true"><i></i><i></i><i></i><i></i></small></button>
+      </div>
+
+      <div class="kid-ouvir">
+        <button class="btn btn-ghost" type="button"><svg width="24" height="24"><use href="#i-sound"/></svg>Ouvir</button>
+        <button class="btn btn-ghost" type="button">Não sei</button>
+      </div>
+    </div>
+    <figcaption>
+      Mesmo motor, outra leitura.
+      <ul>
+        <li>Letra de 25 px, uma ideia por frase, desenho no lugar de palavra difícil.</li>
+        <li>Toca na resposta em vez de digitar; alvos de 84 px; bolinhas para contar.</li>
+        <li>Nenhum número de pontos, sem placar entre irmãos. Só o mundo que acende.</li>
+        <li>"Preciso de ajuda agora" igual e sempre visível; aqui abre primeiro "Chame um adulto de confiança".</li>
+      </ul>
+    </figcaption>
+  </figure>
+
+</div>
+
+<!-- ===================== O que nunca aparece ===================== -->
+<section class="never" aria-labelledby="never-h">
+  <div class="sheet">
+    <div>
+      <h3 id="never-h">O que esta direção nunca desenha</h3>
+      <ul>
+        <li>Cadeado, névoa, mundo cinza ou apagado.</li>
+        <li>Coração de vida, caveira, relógio, contagem regressiva.</li>
+        <li>Baú fechado, "?", roleta, raridade, moeda, número ou palavra "XP".</li>
+        <li>Sequência de dias, ranking, placar entre Perfis.</li>
+        <li>Mapa de 10 nós em 3 colunas. Letra hebraica decorativa.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Movimento e peso</h3>
+      <p>Só <code>transform</code> e <code>opacity</code>, até 300 ms nas entradas. O brilho pulsa 3 vezes e para (menos de 5 s). Com <code>prefers-reduced-motion</code> ou Modo calmo, nada se mexe. Sombras de papel são cópias deslocadas, não filtros. Sem imagem baixada: só SVG inline e uma fonte.</p>
+    </div>
+    <div>
+      <h3>Personagens</h3>
+      <p>Pitágoras e Sócrates são desenhos originais, "como os imaginamos". Expressão só de calma, curiosidade e alegria. Toda fala deles leva o selo "fala imaginada"; citação real teria outra forma, com fonte. Nenhum personagem aparece na ajuda nem na Camada de fé. Inspiração de sensação em jogos clássicos de plataforma; nenhum cenário, personagem ou paleta copiado.</p>
+    </div>
+  </div>
+</section>
+<p class="foot">Proposta A de 3 · protótipo estático (HTML, CSS e SVG) para comparação · textos de exemplo, a revisar · dados sintéticos.</p>
+
+</body>
+</html>
