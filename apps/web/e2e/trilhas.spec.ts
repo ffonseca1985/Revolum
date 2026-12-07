@@ -16,7 +16,7 @@ function recordUrls(page: Page): string[] {
   return urls;
 }
 
-/** Writes `prefs.active_path` of the active profile, as a tap on another Região will do in J6 (RF-58). */
+/** Writes `prefs.active_path` of the active profile directly (the Mapa does it by a tap, RF-58). */
 async function setActivePath(page: Page, path: string) {
   await page.evaluate(async (code) => {
     const done = <T,>(req: IDBRequest<T>) =>
@@ -73,8 +73,9 @@ test.describe("with fixture packs (no service worker)", () => {
     await page.goto("/day/7");
     await expect(page.getByText("Este caminho tem 5 Paradas.")).toBeVisible();
     await page.goto("/learn");
-    await expect(page.getByText("Trilha Segunda Trilha.")).toBeVisible();
-    await expect(page.getByRole("main").getByRole("listitem")).toHaveCount(5);
+    // RF-42: one Região per Trilha on the Mapa; the second one has its five Paradas.
+    const second = page.getByTestId("map-list").locator('[data-part="region"]', { hasText: "Região Segunda Trilha" });
+    await expect(second.locator('[data-part="stop"]')).toHaveCount(5);
 
     // The Árvore is one per profile: a Day of the second Trilha grows it, and switching back keeps it (CA2, I5).
     await page.goto("/day/1");
@@ -82,7 +83,11 @@ test.describe("with fixture packs (no service worker)", () => {
     await playUntilEnd(page);
     const progress = ((await readProfileStore(page, "progress_cache")) as { lessons: Record<string, unknown> }[])[0];
     expect(Object.keys(progress?.lessons ?? {})).toEqual([`${SECOND_PATH}:1`]);
-    await setActivePath(page, "renovar-a-mente");
+    // RF-42, RF-58: tapping a Parada of another Região makes its Trilha the Trilha ativa; the URL has only the Day.
+    await page.goto("/learn");
+    await page.getByTestId("map-list").getByRole("link", { name: /^Dia de teste 3:/ }).click();
+    await expect(page).toHaveURL(/\/day\/3$/);
+    await expect.poll(async () => ((await readProfileStore(page, "prefs")) as { active_path?: string }[])[0]?.active_path).toBe("renovar-a-mente");
     await page.goto("/tree");
     await expect(page.getByRole("list", { name: "O que tem na sua árvore" }).locator('[data-part="branches"]')).toContainText("Emoções");
 
@@ -152,9 +157,10 @@ test.describe("with fixture packs (no service worker)", () => {
     });
 
     await page.goto("/learn");
-    await expect(page.getByRole("link", { name: /Dia 3/ })).toContainText("Concluído");
-    await expect(page.getByRole("link", { name: /Dia 7/ })).toContainText("Concluído");
-    await expect(page.getByRole("link", { name: /Dia 8/ })).toContainText("Em andamento");
+    const mapList = page.getByTestId("map-list");
+    await expect(mapList.getByRole("link", { name: /^Dia de teste 3:/ })).toContainText("feita");
+    await expect(mapList.getByRole("link", { name: /^Dia de pausa:/ })).toContainText("feita");
+    await expect(mapList.getByRole("link", { name: /^Dia de teste 8:/ })).toContainText("em andamento");
 
     expect(await readProfileStore(page, "days_done")).toEqual([{ key: "renovar-a-mente:7", path: "renovar-a-mente", day_number: 7, done_on: "2026-12-01", done_at: null }]);
     expect(await readProfileStore(page, "lesson_resume")).toMatchObject([{ key: "renovar-a-mente:8", path: "renovar-a-mente", day_number: 8, step: 2 }]);

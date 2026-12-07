@@ -56,7 +56,7 @@ test("RN-26: a Day with a warning skipped, the next one done: Hoje suggests the 
   await page.goto("/today");
   await expect(page.getByRole("link", { name: /Ir para o Dia 12/ })).toBeVisible();
   await page.goto("/learn");
-  await expect(page.getByRole("link", { name: /Dia 10/ })).toContainText("Pode fazer quando quiser");
+  await expect(page.getByTestId("map-list").getByRole("link", { name: /^Dia de teste 10:/ })).toContainText("pode fazer quando quiser");
 });
 
 test("RF-13: the reviewable competency of Day 3 comes back on Day 8, with the packs offline", async ({ page, context }) => {

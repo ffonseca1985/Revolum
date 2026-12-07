@@ -26,7 +26,7 @@ test.describe("learner routes (§8.6, RF-09)", () => {
     const response = await page.goto("/day/30");
     expect(response?.status()).toBe(200);
     await expect(page.getByText("Este caminho tem 21 Paradas.")).toBeVisible();
-    await expect(page.getByRole("link", { name: "Ver Aprender" })).toHaveAttribute("href", "/learn");
+    await expect(page.getByRole("link", { name: "Ver o Mapa" })).toHaveAttribute("href", "/learn");
   });
 
   test("build: no page of (learn) is dynamic", () => {
@@ -40,7 +40,7 @@ test.describe("learner routes (§8.6, RF-09)", () => {
   test("the four tabs are always visible with label (RF-07)", async ({ page }) => {
     await page.goto("/today");
     const nav = page.getByRole("navigation", { name: "Principal" });
-    for (const label of ["Hoje", "Aprender", "Minha Árvore", "Eu"]) {
+    for (const label of ["Hoje", "Mapa", "Minha Árvore", "Eu"]) {
       const link = nav.getByRole("link", { name: label });
       await expect(link).toBeVisible();
       const box = await link.boundingBox();
