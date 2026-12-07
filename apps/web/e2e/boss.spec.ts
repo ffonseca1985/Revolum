@@ -5,13 +5,13 @@ import { declareAndSkipOnboarding, readProfileStore, waitForOfflineReady } from 
  * J6, "pronto quando": an adult goes from the Mapa to the Guardião of Trecho 1 (Day 8), faces it with "Não sei" only,
  * keeps the Tesouro, sees its page in the Caderno, and nothing leaves the device beyond what any lesson already
  * records. RF-44, RF-45, RF-54, RF-55, RN-119, RN-144, RN-145, RNF-18. Needs a preview build (EVOLUM_INCLUDE_DRAFT=1).
- * The order is read from the Day 8 pack, never hard-coded: its slots may change. Screenshots go to BOSS_SHOTS_DIR only
+ * The order is read from the Day 8 pack, never hard-coded: its slots may change. Screenshots go to PLAYWRIGHT_BOSS_SHOTS_DIR only
  * when it is set (never into the repository).
  */
 
 const PATH_CODE = "renovar-a-mente";
 const DAY = 8;
-const SHOTS = process.env.BOSS_SHOTS_DIR;
+const SHOTS = process.env.PLAYWRIGHT_BOSS_SHOTS_DIR;
 
 interface DayPlan {
   readonly title: string;
@@ -100,6 +100,8 @@ async function shoot(page: Page, name: string) {
     [390, 844],
   ] as const) {
     await page.setViewportSize({ width, height });
+    await page.evaluate(() => Promise.all(document.getAnimations().map((animation) => animation.finished)));
+    await page.evaluate(() => window.scrollTo(0, 0));
     await page.screenshot({ path: `${SHOTS}/${name}-${width}x${height}.png`, fullPage: true });
   }
   if (original) await page.setViewportSize(original);

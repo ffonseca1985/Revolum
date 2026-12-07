@@ -8,6 +8,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { LessonOutcome } from "../../local/attempts";
 import type { FirstAnswer, LessonResume } from "../../local/profile-db";
+import { loadManifest, loadPack } from "../../packs/pack-client";
 import { Practiced } from "../lesson/lesson-end";
 import { bossSteps, canAskHint, frameStart, hintsOf, hintText, type BossStep } from "./boss-flow";
 import { attemptStore, type BossKit } from "./store";
@@ -21,6 +22,13 @@ export interface BossPlayerProps {
   readonly frameOff: boolean;
   readonly listen: boolean;
   readonly onMission: () => void;
+}
+
+/** The Tesouro pack (manifest.treasures, same for everybody, no credentials, I11). */
+async function loadTreasure(id: string): Promise<TreasurePack | null> {
+  const hash = (await loadManifest())?.treasures[id];
+  const file = hash ? ((await loadPack(hash)) as unknown as TreasurePack | null) : null;
+  return file?.kind === "treasure" ? file : null;
 }
 
 const WAITING = "O Guardião espera sem pressa. Seu caminho até aqui está guardado.";
@@ -77,11 +85,11 @@ export function BossPlayer({ pack, contentHash, kit, resume: saved, replay, fram
   useEffect(() => {
     if (!frame?.treasure) return;
     let alive = true;
-    void kit.loadTreasure(frame.treasure).then((value) => alive && setTreasure(value));
+    void loadTreasure(frame.treasure).then((value) => alive && setTreasure(value));
     return () => {
       alive = false;
     };
-  }, [kit, frame?.treasure]);
+  }, [frame?.treasure]);
 
   if (!lesson || !frame) return null;
 
@@ -245,7 +253,7 @@ export function BossStage({
             onNext={next}
             {...(inFrame ? { incorrectTitle: "Ainda não. Quer uma pista?" } : {})}
           />
-          {hints ? <HintPanel key={playable.slot} steps={hints} answered={answered} explanation={kit.explanationOf(playable)} /> : null}
+          {hints ? <HintPanel key={`hints-${playable.slot}`} steps={hints} answered={answered} explanation={kit.explanationOf(playable)} /> : null}
         </>
       );
     }

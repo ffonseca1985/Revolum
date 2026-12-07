@@ -114,7 +114,6 @@ function makeKit(): BossKit {
     start: vi.fn(async (variant) => ({ ...resumeAt(0, {}, variant), review: { competency: "x" } as never })),
     save: vi.fn(),
     complete: vi.fn(async () => ({ practiced: [], firstLesson: false })),
-    loadTreasure: vi.fn(async () => null),
   };
 }
 

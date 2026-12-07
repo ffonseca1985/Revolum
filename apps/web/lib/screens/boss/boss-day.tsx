@@ -1,12 +1,11 @@
 "use client";
 
-import type { LessonPack, TreasurePack } from "@evolum/content/domain";
+import type { LessonPack } from "@evolum/content/domain";
 import { recordFirstAnswer } from "@evolum/learning/domain";
 import { lazy, Suspense, useMemo } from "react";
 import { completeLesson, startLessonAttempt } from "../../local/attempts";
 import { requestPersistentStorageOnce } from "../../local/meta-db";
 import { writeResume, type LessonResume } from "../../local/profile-db";
-import { loadManifest, loadPack } from "../../packs/pack-client";
 import { Listen } from "../../speech/listen";
 import { DiscernmentView } from "../lesson/discernment-view";
 import { ItemView } from "../lesson/item-view";
@@ -16,12 +15,6 @@ import type { BossKit } from "./store";
 
 // Loaded only when the Day has a boss_frame: the Guardião is not in the initial JS of /day/[n] (RNF-01).
 const BossPlayer = lazy(() => import("./boss-player").then((module) => ({ default: module.BossPlayer })));
-
-async function loadTreasure(id: string): Promise<TreasurePack | null> {
-  const hash = (await loadManifest())?.treasures[id];
-  const file = hash ? ((await loadPack(hash)) as unknown as TreasurePack | null) : null;
-  return file?.kind === "treasure" ? file : null;
-}
 
 export interface BossDayProps {
   readonly profileId: string;
@@ -56,12 +49,11 @@ export function BossDay({ profileId, pack, contentHash, ...props }: BossDayProps
         void requestPersistentStorageOnce();
         return outcome;
       },
-      loadTreasure,
     }),
     [profileId, pack, contentHash],
   );
   return (
-    <Suspense fallback={<p role="status">Abrindo o Guardião…</p>}>
+    <Suspense fallback={null}>
       <BossPlayer pack={pack} contentHash={contentHash} kit={kit} {...props} />
     </Suspense>
   );

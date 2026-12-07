@@ -1,4 +1,4 @@
-import type { LessonPack, TreasurePack } from "@evolum/content/domain";
+import type { LessonPack } from "@evolum/content/domain";
 import type { LessonVariant, recordFirstAnswer } from "@evolum/learning/domain";
 import type { LessonOutcome } from "../../local/attempts";
 import type { LessonResume } from "../../local/profile-db";
@@ -28,7 +28,6 @@ export interface BossKit {
   readonly save: (resume: LessonResume) => void;
   /** Completes the lesson (RN-02): one transaction over progress_cache, sync_queue and lesson_resume. */
   readonly complete: (resume: LessonResume) => Promise<LessonOutcome>;
-  readonly loadTreasure: (id: string) => Promise<TreasurePack | null>;
 }
 
 export type AttemptStore = Pick<BossKit, "start" | "save" | "complete">;
