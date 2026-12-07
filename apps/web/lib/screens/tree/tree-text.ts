@@ -1,7 +1,7 @@
 import type { TreeState } from "@evolum/economy/domain";
 
 /** Axis names (§1, Eixo). Same words as Aprender. */
-export const AXIS_LABELS: Readonly<Record<string, string>> = {
+const AXIS_LABELS: Readonly<Record<string, string>> = {
   M: "Mente e números",
   $: "Dinheiro e proteção",
   E: "Emoções e comunicação",
