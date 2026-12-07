@@ -4,11 +4,9 @@ import type { TreeState } from "@evolum/economy/domain";
 import { Card } from "@evolum/ui/card";
 import { useEffect, useState } from "react";
 import { useActiveProfile } from "../../local/use-active-profile";
-import { readTree } from "../../tree/read-tree";
+import { NEW_TREE, readTree } from "../../tree/read-tree";
 import { TreeDrawing } from "./tree-drawing";
 import { treeLines } from "./tree-text";
-
-const NEW_TREE: TreeState = { water: true, roots: [], branches: [], leaves: [], garden: [] };
 
 /** Minha Árvore (RF-16): the drawing and its accessible list, both from the same projection. */
 export function TreeScreen() {

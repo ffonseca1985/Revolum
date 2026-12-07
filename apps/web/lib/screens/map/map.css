@@ -1,0 +1,36 @@
+/*
+ * Movement of the Mapa (RNF-18, provisional until FJ-20): transform and opacity only, inside the content container.
+ * Modo calmo and prefers-reduced-motion stop everything (app/globals.css); Modo calmo also hides the glow (glossary).
+ */
+@keyframes map-enter {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.map-enter {
+  animation: map-enter 350ms ease-out both;
+}
+
+/* Soft glow of the suggested Parada: slow (2.4 s a cycle), far under 3 flashes a second (WCAG 2.3.1). */
+@keyframes map-glow {
+  from {
+    opacity: 0.2;
+  }
+  to {
+    opacity: 0.5;
+  }
+}
+
+.map-glow {
+  animation: map-glow 2.4s ease-in-out infinite alternate;
+}
+
+html[data-calm="true"] .map-glow {
+  display: none;
+}

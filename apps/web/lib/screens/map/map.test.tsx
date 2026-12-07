@@ -1,0 +1,166 @@
+import { projectMap, projectTree, type MapCatalog, type MapFact, type TreeState } from "@evolum/economy/domain";
+import { renderToStaticMarkup } from "react-dom/server";
+import { describe, expect, it } from "vitest";
+import { TreeDrawing } from "../tree/tree-drawing";
+import type { MapLabels } from "./labels";
+import { MapScreen } from "./map-screen";
+import { Notebook } from "./notebook";
+
+const catalog: MapCatalog = {
+  paths: [
+    {
+      code: "renovar-a-mente",
+      audience: ["adult"],
+      dayCount: 10,
+      segments: [
+        { id: "t1", days: [1, 8], bossDay: 8, treasure: "lupa" },
+        { id: "t2", days: [9, 10], bossDay: null, treasure: null },
+      ],
+      discoveries: { 1: "d1" },
+    },
+    { code: "outra", audience: ["adult"], dayCount: 2, segments: [], discoveries: {} },
+  ],
+};
+
+const labels: MapLabels = {
+  paths: {
+    "renovar-a-mente": {
+      title: "Renovar a Mente",
+      symbol: "sprout",
+      color: "#1f5f3f",
+      segments: { t1: "Primeiro trecho", t2: "Segundo trecho" },
+      days: { 1: { title: "Troco sem medo", warning: false }, 2: { title: "Preço por quilo", warning: false } },
+    },
+    outra: { title: "Outra", symbol: "", color: "#334455", segments: {}, days: {} },
+  },
+  treasures: { lupa: "Lupa de bolso" },
+  discoveries: { d1: "O troco se conta para cima." },
+};
+
+const viewer = { band: "adult", garden: true } as const;
+const tree: TreeState = projectTree([{ type: "faith_seen", blockId: "h.rute" }, { type: "faith_seen", blockId: "h.davi" }]);
+const noop = () => undefined;
+
+const render = (facts: MapFact[], treeState: TreeState = tree, calm = false) =>
+  renderToStaticMarkup(
+    <MapScreen map={projectMap(catalog, facts, viewer, { path: "renovar-a-mente", day: 2 })} tree={treeState} labels={labels} calm={calm} onOpenStop={noop} />,
+  );
+
+const drawings = (markup: string) => markup.match(/<svg[^>]*data-testid="map-drawing"[\s\S]*?<\/svg>/g) ?? [];
+const gardenOf = (markup: string) => /<g data-part="garden">[\s\S]*?<\/g>/.exec(markup)?.[0];
+
+describe("Mapa drawing (RF-42)", () => {
+  it("CA3: no digit, percentage or 'X de Y' in the drawing", () => {
+    const markup = render([{ type: "day_done", path: "renovar-a-mente", day: 1 }, { type: "day_started", path: "renovar-a-mente", day: 3 }]);
+    const svgs = drawings(markup);
+    expect(svgs).toHaveLength(2);
+    for (const svg of svgs) {
+      const visible = svg.replace(/<[^>]+>/g, " ");
+      expect(visible).not.toMatch(/\d|%/);
+      expect(svg).toContain('aria-hidden="true"');
+    }
+  });
+
+  it("CA1 and I38: nothing locked, no lock and no fog anywhere", () => {
+    const markup = render([]);
+    expect(markup).not.toMatch(/lock|cadeado|bloquead|névoa|fog/i);
+  });
+
+  it("CA2: states in words and shape; only one Stop is Sugerida", () => {
+    const markup = render([{ type: "day_done", path: "renovar-a-mente", day: 1 }, { type: "day_started", path: "renovar-a-mente", day: 3 }]);
+    const svg = drawings(markup).join("");
+    expect(svg).toContain(">feita<");
+    expect(svg).toContain(">em andamento<");
+    expect(svg).toContain(">nova<");
+    expect(svg.match(/data-suggested="true"/g)).toHaveLength(1);
+    expect(svg.match(/>Sugerida</g)).toHaveLength(1);
+  });
+
+  it("shows the Guardião and the announced Treasure", () => {
+    const markup = render([]);
+    expect(markup).toContain('data-boss="true"');
+    expect(markup).toContain("Lupa de bolso");
+    expect(markup).toContain('data-kept="false"');
+  });
+
+  it("CA7: every Região has the 'Voltar ao centro' button", () => {
+    const markup = render([]);
+    expect(markup.match(/Voltar ao centro/g)).toHaveLength(catalog.paths.length);
+  });
+
+  it("CA8: finishing a Stop does not change the Jardim", () => {
+    const before = gardenOf(render([]));
+    const after = gardenOf(render([{ type: "day_done", path: "renovar-a-mente", day: 1 }]));
+    expect(before).toBeDefined();
+    expect(after).toBe(before);
+  });
+
+  it("CA9 (IJ-10): the same TreeState draws the same Jardim in the Árvore and in the Mapa", () => {
+    const opened: TreeState = projectTree([{ type: "faith_seen", blockId: "h.rute" }, { type: "faith_seen", blockId: "h.davi" }, { type: "faith_seen", blockId: "p.salmo" }]);
+    const inTree = gardenOf(renderToStaticMarkup(<TreeDrawing tree={opened} />));
+    const inMap = gardenOf(render([], opened));
+    expect(inMap).toBe(inTree);
+    // And opening a faith block changes both the same way.
+    expect(gardenOf(render([], tree))).toBe(gardenOf(renderToStaticMarkup(<TreeDrawing tree={tree} />)));
+    expect(inMap).not.toBe(gardenOf(render([], tree)));
+  });
+
+  it("RNF-18: Modo calmo renders no animation class and no glow", () => {
+    const calm = render([], tree, true);
+    expect(calm).not.toMatch(/map-enter|map-glow/);
+    expect(render([])).toMatch(/map-enter/);
+  });
+});
+
+describe("accessible list (RF-42 CA6, CA3)", () => {
+  it("reads Árvore, Jardim, Regiões in catalog order, Trechos, Paradas", () => {
+    const markup = render([{ type: "day_done", path: "renovar-a-mente", day: 1 }]);
+    const list = /<ul[^>]*data-testid="map-list"[\s\S]*<\/ul>/.exec(markup)?.[0] ?? "";
+    const parts = [...list.matchAll(/data-part="(tree|garden|region|segment|stop)"/g)].map((match) => match[1]);
+    expect(parts.slice(0, 4)).toEqual(["tree", "garden", "region", "segment"]);
+    expect(parts[4]).toBe("stop");
+    expect(parts.filter((part) => part === "region")).toHaveLength(2);
+    // The second Região comes after every Trecho and Parada of the first.
+    const second = parts.lastIndexOf("region");
+    expect(parts.slice(3, second).every((part) => part === "segment" || part === "stop")).toBe(true);
+    expect(list.indexOf("Renovar a Mente")).toBeLessThan(list.indexOf("Outra"));
+  });
+
+  it("names the Stops done, with no count and no number", () => {
+    const markup = render([{ type: "day_done", path: "renovar-a-mente", day: 1 }]);
+    const list = /<ul[^>]*data-testid="map-list"[\s\S]*<\/ul>/.exec(markup)?.[0] ?? "";
+    const text = list.replace(/<[^>]+>/g, " ");
+    expect(text).toContain("Troco sem medo: feita");
+    expect(text).toContain("Descoberta: O troco se conta para cima.");
+    expect(text).not.toMatch(/\d|%/);
+  });
+
+  it("without the Jardim (a minor, J8), no Jardim line and no empty place", () => {
+    const minorTree: TreeState = { ...tree, garden: null };
+    const markup = render([], minorTree);
+    expect(markup).not.toContain('data-part="garden"');
+  });
+});
+
+describe("Caderno de descobertas (RF-45, I41)", () => {
+  it("shows only the pages found, in order, with no count", () => {
+    const map = projectMap(
+      catalog,
+      [
+        { type: "day_done", path: "renovar-a-mente", day: 8 },
+        { type: "day_done", path: "renovar-a-mente", day: 1 },
+      ],
+      viewer,
+    );
+    const markup = renderToStaticMarkup(<Notebook pages={map.notebook} labels={labels} />);
+    const text = markup.replace(/<[^>]+>/g, " ");
+    expect(text.indexOf("Tesouro: Lupa de bolso")).toBeLessThan(text.indexOf("O troco se conta para cima."));
+    expect(text).not.toMatch(/\d|%|\bde\s+\d/);
+  });
+
+  it("an empty Caderno has no gap and no silhouette", () => {
+    const markup = renderToStaticMarkup(<Notebook pages={[]} labels={labels} />);
+    expect(markup.replace(/<[^>]+>/g, " ")).not.toMatch(/\d/);
+    expect(markup).not.toContain("<li");
+  });
+});

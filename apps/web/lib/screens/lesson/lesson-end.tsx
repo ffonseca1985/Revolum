@@ -10,7 +10,7 @@ export function Practiced({ practiced }: { practiced: readonly string[] }) {
 /**
  * Fim natural (RF-54, replaces RF-14): what was practiced and an invitation off the screen, the Mission. No XP, no
  * daily cap (CA1, I48), and nothing starts by itself (CA2): the person chooses the Mission or goes back.
- * TODO(J5, J6): new Leaves and the Discovery when the Tree and the Map exist; "Voltar ao Mapa" when /learn is the Map.
+ * TODO: new Leaves and the Discovery of the Day (RF-43), and the Treasure (RF-45), with the content half of J6.
  */
 export function LessonEnd({ practiced, mission, onMission }: { practiced: readonly string[]; mission: string; onMission: () => void }) {
   return (
@@ -24,7 +24,7 @@ export function LessonEnd({ practiced, mission, onMission }: { practiced: readon
         Ver a missão
       </Button>
       <Link href="/learn" className={buttonClassName("secondary", true)}>
-        Voltar para Aprender
+        Voltar ao Mapa
       </Link>
       <p className="text-lg">Por hoje está bom? Até a próxima.</p>
     </div>

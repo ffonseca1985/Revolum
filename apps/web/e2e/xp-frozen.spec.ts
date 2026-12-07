@@ -2,8 +2,8 @@ import { expect, test, type Page } from "@playwright/test";
 import { declareAndSkipOnboarding, playStep } from "./helpers";
 
 /*
- * I48 and RF-28 CA1: the text "XP" appears on no screen, with or without calm mode. Walks the entry, Hoje, Aprender
- * (the current list of the Map), the whole Day 1, the Mission, the Tree, Eu and the profiles. Needs a preview build
+ * I48 and RF-28 CA1: the text "XP" appears on no screen, with or without calm mode. Walks the entry, Hoje, the Mapa
+ * (drawing and list), the whole Day 1, the Mission, the Tree, Eu and the profiles. Needs a preview build
  * (EVOLUM_INCLUDE_DRAFT=1): Day 1 is still draft.
  */
 
@@ -76,7 +76,7 @@ for (const calm of [false, true]) {
 
     for (const [path, heading] of [
       ["/today", "Olá!"],
-      ["/learn", "Aprender"],
+      ["/learn", "Mapa"],
       ["/tree", "Minha Árvore"],
       ["/me", "Eu"],
     ] as const) {

@@ -16,6 +16,9 @@ export interface TreeView {
   readonly labels: Readonly<Record<string, string>>;
 }
 
+/** The Árvore of a Visitor with no profile yet: water only (RN-13). */
+export const NEW_TREE: TreeState = { water: true, roots: [], branches: [], leaves: [], garden: [] };
+
 export async function readTree(profileId: string): Promise<TreeView> {
   const [overview, progress, history, seen] = await Promise.all([
     loadAllPublishedDays().then((published) => learnerOverview(profileId, published)),
