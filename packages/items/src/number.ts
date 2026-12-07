@@ -50,7 +50,8 @@ export function centsToCanonical(cents: number): string {
   return canonical(false, String(Math.floor(cents / 100)), String(cents % 100).padStart(2, "0")) ?? "0";
 }
 
-function groupThousands(integer: number): string {
+/** Whole number the Brazilian way, with "." between thousands: 1000 -> "1.000", 709 -> "709". */
+export function formatInteger(integer: number): string {
   return String(integer).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
 }
 
@@ -58,5 +59,5 @@ function groupThousands(integer: number): string {
 export function formatMoney(cents: number): string {
   const integer = Math.floor(cents / 100);
   const fraction = String(cents % 100).padStart(2, "0");
-  return `R$ ${groupThousands(integer)},${fraction}`;
+  return `R$ ${formatInteger(integer)},${fraction}`;
 }

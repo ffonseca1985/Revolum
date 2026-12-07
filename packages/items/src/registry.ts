@@ -3,6 +3,7 @@ import { additionByCompensationV1 } from "./templates/addition-by-compensation.v
 import { anchorPercentageV1 } from "./templates/anchor-percentage.v1.ts";
 import { changeByCompletingV1 } from "./templates/change-by-completing.v1.ts";
 import { conditionalConverseV1 } from "./templates/conditional-converse.v1.ts";
+import { estimationIntegersV1 } from "./templates/estimation-integers.v1.ts";
 import { multiplicationByDecompositionV1 } from "./templates/multiplication-by-decomposition.v1.ts";
 import { multiplicationByDecompositionV2 } from "./templates/multiplication-by-decomposition.v2.ts";
 import { patternWithGivenRuleV1 } from "./templates/pattern-with-given-rule.v1.ts";
@@ -26,6 +27,7 @@ const PUBLISHED: readonly Template[] = [
   unitPriceV1,
   anchorPercentageV1,
   multiplicationByDecompositionV2,
+  estimationIntegersV1,
 ];
 
 /**
@@ -34,6 +36,19 @@ const PUBLISHED: readonly Template[] = [
  * mult_decomposicao@1 declared N1 while its results have dimes; @2 is the same generator at N2 (J1).
  */
 const RETIRED: ReadonlySet<string> = new Set(["mult_decomposicao@1"]);
+
+/** Faixa: the age band of a Profile (RN-137, RN-143). */
+export type AgeBand = "child_6_9" | "child_10_12" | "teen_13_17" | "adult";
+
+const ALL_BANDS: readonly AgeBand[] = ["child_6_9", "child_10_12", "teen_13_17", "adult"];
+
+/**
+ * Audience of each version (RN-137): the Faixas whose context and numeric range the version serves, as in parecer p
+ * adendo §2 and spec 3.1 §7.3. A version with a Faixa of a minor passes that Faixa's numeric ceiling (RN-143) in the
+ * property tests. Changing an audience changes neither the template file nor lock.json. Versions published before
+ * J11 get theirs with the content rules of RN-137; until then they have none here.
+ */
+const AUDIENCE: ReadonlyMap<string, readonly AgeBand[]> = new Map([["estimativa_inteiros@1", ALL_BANDS]]);
 
 /** Item reference as stored in `answer.item_ref`: "template_code@version". */
 export function templateKey(code: string, version: number): string {
@@ -48,6 +63,7 @@ for (const template of PUBLISHED) {
 }
 
 for (const key of RETIRED) if (!registry.has(key)) throw new Error(`retired template ${key} is not registered`);
+for (const key of AUDIENCE.keys()) if (!registry.has(key)) throw new Error(`audience of ${key}, which is not registered`);
 
 const all: readonly Template[] = Object.freeze([...registry.values()]);
 
@@ -63,6 +79,11 @@ export function listTemplates(): readonly Template[] {
 /** True for a registered version that no Day may use any more (it stays loadable for re-grading). */
 export function isRetired(code: string, version: number): boolean {
   return RETIRED.has(templateKey(code, version));
+}
+
+/** Faixas a version serves (RN-137), or undefined when the registry does not declare them yet. */
+export function templateAudience(code: string, version: number): readonly AgeBand[] | undefined {
+  return AUDIENCE.get(templateKey(code, version));
 }
 
 export interface GeneratedItemRef {

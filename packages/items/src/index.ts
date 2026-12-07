@@ -16,4 +16,13 @@ export {
   type Template,
   type TemplateItemType,
 } from "./template.ts";
-export { getTemplate, gradeResponse, isRetired, listTemplates, templateKey, type GeneratedItemRef } from "./registry.ts";
+export {
+  getTemplate,
+  gradeResponse,
+  isRetired,
+  listTemplates,
+  templateAudience,
+  templateKey,
+  type AgeBand,
+  type GeneratedItemRef,
+} from "./registry.ts";

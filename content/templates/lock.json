@@ -10,6 +10,11 @@
       "sourceSha256": "fcd2b1beb16b2a8d02afcb4df6233fb528952d4883407a50913ac893284b2c81",
       "outputSha256": "ce95f917c5028f50fb813017d8665f151c2c7963d0015fb4a794ab3040caed8c"
     },
+    "estimativa_inteiros@1": {
+      "source": "packages/items/src/templates/estimation-integers.v1.ts",
+      "sourceSha256": "25c16652e6517c958bc8f48f2ea815b6526833b5f2efd1a823b00fc66e367430",
+      "outputSha256": "b6f70642637c06ff3516c4926f4418331ce1fc6d06ce87d5e4fb8fbf1b5fa17e"
+    },
     "mult_decomposicao@1": {
       "source": "packages/items/src/templates/multiplication-by-decomposition.v1.ts",
       "sourceSha256": "2333f73cccfd526cfe31405b2727d4f9d2e856dcbbc8dfd08d010ec80c76a68b",

@@ -124,3 +124,30 @@ describe("mult_decomposicao@2 (J1, RN-33)", () => {
     expect({ ...item, templateVersion: 1, level: "N1" }).toEqual(v1Item);
   });
 });
+
+/**
+ * J11: the new templates reproduce the examples of parecer p adendo (§2, §3) and of parecer p (§4.3, §5) with fixed
+ * seeds, each the smallest seed that yields the example. Money is written with 2 decimals (RN-33).
+ */
+describe("examples of parecer p adendo (J11)", () => {
+  it("estimativa_inteiros: 48 + 31 told as 709 does not make sense; told as 79, it does", () => {
+    const template = getTemplate("estimativa_inteiros", 1)!;
+    const wrong = template.generate(8680);
+    expect(wrong.prompt).toBe("Lia somou 48 + 31 e achou 709. Faz sentido?");
+    expect(wrong.answerLabel).toBe("Não: 48 + 31 fica perto de 50 + 30 = 80");
+    expect(Object.fromEntries(wrong.distractors.map((d) => [d.errorCode, d.label]))).toEqual({
+      aceitou_sem_conferir: "Sim: 48 + 31 fica perto de 50 + 30 = 80",
+      razao_errada: "Não: 48 + 31 fica perto de 500 + 300 = 800",
+    });
+    expect(wrong.explanations.correct).toBe("Não faz sentido. 48 + 31 fica perto de 50 + 30 = 80. 709 está muito longe disso. A conta certa dá 79.");
+
+    const right = template.generate(23260);
+    expect(right.prompt).toBe("Lia somou 48 + 31 e achou 79. Faz sentido?");
+    expect(right.answerLabel).toBe("Sim: 48 + 31 fica perto de 50 + 30 = 80");
+    expect(Object.fromEntries(right.distractors.map((d) => [d.errorCode, d.label]))).toEqual({
+      recusou_conta_certa: "Não: 48 + 31 fica perto de 50 + 30 = 80",
+      razao_errada: "Não: 48 + 31 fica perto de 500 + 300 = 800",
+    });
+    expect(right.explanations.correct).toBe("Faz sentido. 48 + 31 fica perto de 50 + 30 = 80. 79 está perto disso.");
+  });
+});

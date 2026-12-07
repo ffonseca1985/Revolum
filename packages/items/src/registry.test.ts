@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { getTemplate, gradeResponse, isRetired, listTemplates, templateKey } from "./registry.ts";
+import { getTemplate, gradeResponse, isRetired, listTemplates, templateAudience, templateKey } from "./registry.ts";
 import { INVALID_RESPONSE, UNCLASSIFIED_ERROR, defineTemplate } from "./template.ts";
 
 const SLICE = [
@@ -14,13 +14,24 @@ const SLICE = [
   ["porcentagem_ancora", "N2", "numeric"],
 ] as const;
 
+const ALL_BANDS = ["child_6_9", "child_10_12", "teen_13_17", "adult"];
+/** Parecer p adendo §4.4 authoring order, with level, item type and audience (spec 3.1 §7.3). */
+const J11 = [["estimativa_inteiros", "N1", "choice", ALL_BANDS]] as const;
+
 describe("template registry (RN-34a)", () => {
-  it("holds the 9 templates of the slice (§9.2), version 1, then mult_decomposicao@2 at N2 (J1)", () => {
+  it("holds the 9 templates of the slice (§9.2), version 1, then mult_decomposicao@2 at N2 (J1), then J11 in authoring order", () => {
     const keyed = listTemplates().map((t) => [templateKey(t.code, t.version), t.level, t.itemType]);
     expect(keyed).toEqual([
       ...SLICE.map(([code, level, itemType]) => [templateKey(code, 1), level, itemType]),
       ["mult_decomposicao@2", "N2", "numeric"],
+      ...J11.map(([code, level, itemType]) => [templateKey(code, 1), level, itemType]),
     ]);
+  });
+
+  it("declares the audience of each J11 template as in spec 3.1 §7.3 (RN-137)", () => {
+    for (const [code, , , audience] of J11) expect(templateAudience(code, 1)).toEqual(audience);
+    expect(templateAudience("troco_completar", 1)).toBeUndefined();
+    expect(templateAudience("estimativa_inteiros", 2)).toBeUndefined();
   });
 
   it("keeps a retired version loadable (RNF-16) and marks only mult_decomposicao@1 as retired", () => {
