@@ -2,7 +2,10 @@ import { describe, expect, it } from "vitest";
 import { getTemplate, gradeResponse } from "./registry.ts";
 
 /** Parecer p adendo §3: estimation codes share one core; these properties hold for each of them. */
-const ESTIMATION = [["estimativa_inteiros", 1]] as const;
+const ESTIMATION = [
+  ["estimativa_inteiros", 1],
+  ["estimativa_decimais", 1],
+] as const;
 
 describe.each(ESTIMATION)("%s@%i (p adendo §3)", (code, version) => {
   const template = getTemplate(code, version)!;

@@ -5,6 +5,7 @@ import { changeByCompletingV1 } from "./templates/change-by-completing.v1.ts";
 import { conditionalConverseV1 } from "./templates/conditional-converse.v1.ts";
 import { doubleAndHalfV1 } from "./templates/double-and-half.v1.ts";
 import { equalSharingV1 } from "./templates/equal-sharing.v1.ts";
+import { estimationDecimalsV1 } from "./templates/estimation-decimals.v1.ts";
 import { estimationIntegersV1 } from "./templates/estimation-integers.v1.ts";
 import { figurateNumbersV1 } from "./templates/figurate-numbers.v1.ts";
 import { multiplicationByDecompositionV1 } from "./templates/multiplication-by-decomposition.v1.ts";
@@ -36,6 +37,7 @@ const PUBLISHED: readonly Template[] = [
   doubleAndHalfV1,
   equalSharingV1,
   multiplicationByDecompositionIntegersV1,
+  estimationDecimalsV1,
 ];
 
 /**
@@ -63,6 +65,7 @@ const AUDIENCE: ReadonlyMap<string, readonly AgeBand[]> = new Map([
   ["dobro_metade@1", ALL_BANDS],
   ["repartir_igual@1", ALL_BANDS],
   ["mult_decomposicao_inteiros@1", FROM_10],
+  ["estimativa_decimais@1", FROM_10],
 ]);
 
 /** Item reference as stored in `answer.item_ref`: "template_code@version". */

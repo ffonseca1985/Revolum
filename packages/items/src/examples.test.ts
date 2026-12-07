@@ -250,3 +250,29 @@ describe("mult_decomposicao_inteiros (p §5 and adendo §2)", () => {
     );
   });
 });
+
+describe("estimativa_decimais (p adendo §3)", () => {
+  const template = getTemplate("estimativa_decimais", 1)!;
+
+  it("6 pacotes de R$ 4,90 told as R$ 294,00 does not make sense; told as R$ 29,40, it does", () => {
+    const wrong = template.generate(7215);
+    expect(template.level).toBe("N2");
+    expect(wrong.prompt).toBe("Ana disse que 6 pacotes de R$ 4,90 dão R$ 294,00. Faz sentido?");
+    expect(wrong.answerLabel).toBe("Não: R$ 4,90 é quase R$ 5,00; 6 × R$ 5,00 = R$ 30,00");
+    expect(Object.fromEntries(wrong.distractors.map((d) => [d.errorCode, d.label]))).toEqual({
+      aceitou_sem_conferir: "Sim: R$ 4,90 é quase R$ 5,00; 6 × R$ 5,00 = R$ 30,00",
+      razao_errada: "Não: R$ 4,90 é quase R$ 50,00; 6 × R$ 50,00 = R$ 300,00",
+    });
+    expect(wrong.params.slip).toBe("comma_one_place_right");
+
+    const right = template.generate(659);
+    expect(right.prompt).toBe("Ana disse que 6 pacotes de R$ 4,90 dão R$ 29,40. Faz sentido?");
+    expect(right.answerLabel).toBe("Sim: R$ 4,90 é quase R$ 5,00; 6 × R$ 5,00 = R$ 30,00");
+    expect(right.distractors.map((d) => d.errorCode)).toEqual(["recusou_conta_certa", "razao_errada"]);
+  });
+
+  it("moves the comma in each of the three ways", () => {
+    const slips = new Set(Array.from({ length: 300 }, (_, seed) => template.generate(seed).params.slip));
+    expect([...slips].sort()).toEqual(["comma_dropped", "comma_one_place_left", "comma_one_place_right", "none"]);
+  });
+});

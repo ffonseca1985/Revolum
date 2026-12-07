@@ -15,6 +15,11 @@
       "sourceSha256": "edbde0147ac2008d896c58126b2e9eb44d9f48cb0d024f685741f7d8c87d182f",
       "outputSha256": "9d28a5307bc5751a6244db29a49101d7d45ab2a78dc0141ff6b0538c52910aa3"
     },
+    "estimativa_decimais@1": {
+      "source": "packages/items/src/templates/estimation-decimals.v1.ts",
+      "sourceSha256": "2bd9a87e6534b2e6b4fb395e3d8c737a5e74ff241681ef39b9aa1efdc91122a6",
+      "outputSha256": "985240a6befdf81d33d755ffe404ddea1f006f9821bcab653ff1c6e2186cd084"
+    },
     "estimativa_inteiros@1": {
       "source": "packages/items/src/templates/estimation-integers.v1.ts",
       "sourceSha256": "25c16652e6517c958bc8f48f2ea815b6526833b5f2efd1a823b00fc66e367430",

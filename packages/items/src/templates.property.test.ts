@@ -72,6 +72,11 @@ const ORACLES: Record<string, (item: ItemInstance) => string | number> = {
     const [each = 0, count = 0] = wholes(prompt);
     return each * count * 100;
   },
+  estimativa_decimais: ({ prompt }) => {
+    const [price = 0, told = 0] = money(prompt);
+    const [count = 0] = ints(prompt);
+    return toCents(price * count) === toCents(told) ? "sim" : "nao";
+  },
 };
 
 const centsOf = (canonical: string) => toCents(Number(canonical));
