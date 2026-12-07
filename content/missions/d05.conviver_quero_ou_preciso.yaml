@@ -1,0 +1,24 @@
+# Licença: TBD (F-11).
+# CONVITE do Dia 5 de Conviver (RN-129), guardado como Missão até o schema aceitar `invitation` (J11).
+# Leia o cabeçalho de content/missions/d01.conviver_nome_da_cara.yaml. A lista é da personagem Nina, nunca da criança
+# nem da família: listar "o que eu preciso" pode expor falta em casa (h: parentificação; I43; r rodada §6.2, renda).
+code: d05.conviver_quero_ou_preciso
+day_number: 5
+status: draft
+review_domains: [finance, plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+topics: [dinheiro]
+main:
+  text: "Faça duas colunas num papel: \"Quero\" e \"Preciso\". Invente uma lista de seis coisas para a Nina levar à escola e separe nas duas colunas."
+  costs_money: false
+  leaves_home: false
+  requires_contact: false
+variants:
+  no_cost:
+    text: "Sem papel: pense em seis coisas que a Nina poderia comprar e diga, uma a uma, se é \"quero\" ou \"preciso\"."
+    costs_money: false
+    leaves_home: false
+    requires_contact: false
+religious_component: none

@@ -39,3 +39,13 @@ competencies:
   - { code: golpe.pix_de_volta, axis: $, label: "Conferir o Pix no extrato" }
   - { code: golpe.perfil_falso, axis: D, label: "Olhar o que o perfil pede" }
   - { code: golpe.dinheiro_facil, axis: $, label: "Quem ganha com o dinheiro fácil?" }
+  # Trilha Conviver (decisão do fundador de 06/12/2026). Eixos E (emoções e comunicação) e $ (dinheiro) [H].
+  # Rótulos de partida: confirmar com a revisão de linguagem simples e com o Revisor mental_health (child_specialist).
+  - { code: conviver.nomear_emocao, axis: E, label: "Dar nome ao que se sente" }
+  - { code: conviver.sentir_agir, axis: E, label: "Sentir não é fazer" }
+  - { code: conviver.chegar_no_grupo, axis: E, label: "Chegar num grupo novo" }
+  - { code: conviver.pedir_combinar, axis: E, label: "Pedir com clareza e combinar" }
+  - { code: conviver.ajudar, axis: E, label: "Ajudar sem esperar troca" }
+  - { code: dinheiro.desejo_necessidade, axis: $, label: "Quero ou preciso?" }
+  - { code: dinheiro.guardar, axis: $, label: "Guardar um pouco" }
+  - { code: conviver.razao_e_grito, axis: E, label: "Razão não é volume" }

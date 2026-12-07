@@ -1,0 +1,122 @@
+# Licença: TBD (F-11).
+# Conviver, Dia 3: briga e acordo. Conversar, pedir com clareza e combinar. RASCUNHO sem assinatura.
+# Base: q §3.2, Unidade 4 (observação × julgamento; pedido × exigência; Rosenberg, CNV, como método prático com
+# pesquisa limitada) e Unidade 6 (interesse × posição; Fisher e Ury, Getting to Yes). Nada de PNL (I26).
+# A palavra "perdão" não aparece e o Dia não é sobre perdão (I22; Dia 16 e topic perdao são proibidos para menor).
+# Segurança (q §5, adaptado a criança por r rodada §3): a tela s4 limita a habilidade a briga entre iguais. Quando
+# alguém machuca, ameaça ou dá medo, não é caso de "conversar melhor": é contar para um adulto de confiança, que pode
+# ser de fora de casa, e tocar em Ajuda (RN-122 permite "toque em Ajuda" em Lição comum). Não é bloco de proteção
+# (esses saem só de sensitive_flags, I23, e menor não tem sensitive_flags, I37); é o limite da própria habilidade.
+# [r/CRP: confirmar o texto da s4 junto com content/care/help-child.yaml.]
+# Cenário (h): casa cheia, um celular só para os irmãos dividirem. Sem dívida nem problema de adulto (h §parentificação).
+# topics: [relacao] declarado com honestidade: veja a PENDÊNCIA no cabeçalho de content/paths/conviver.yaml.
+#
+# invitation (RN-129; até lá, content/missions/d03.conviver_combinado.yaml):
+#   text: "Com alguém da sua casa, escolham uma coisa que vocês dividem, como a TV, o celular ou o banho. Combinem a vez de cada um e escrevam num papel."
+#   costs_money: false
+#   leaves_home: false
+id: conviver-d03
+path: conviver
+day_number: 3
+kind: lesson
+status: draft
+title: "Um celular, dois irmãos"
+regime: ethos
+axes: [E]
+confessional: false
+tradition: evolum
+layer: metodo
+references: []
+review_domains: [mental_health, plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+promise_disclaimer: false
+topics: [relacao]
+purpose: "Dizer o que aconteceu, pedir com clareza e combinar ajuda a resolver uma briga sem ninguém sair machucado."
+microlesson:
+  screens:
+    - id: conviver-d03-s1
+      text: "Na casa da Maju, tem um celular só. Maju quer ver o vídeo da escola. Caio quer terminar a fase do jogo. Os dois puxam o celular ao mesmo tempo. Tem jeito de os dois saírem contentes?"
+      alt_text: "Um celular, duas pessoas querendo usar. Puxar não resolve. O que mais dá para fazer?"
+    - id: conviver-d03-s2
+      text: "Primeiro passo: dizer o que aconteceu, sem xingar. \"Você pegou o celular da minha mão\" diz o que aconteceu. \"Você é folgado\" é xingamento, e o outro só se defende."
+    - id: conviver-d03-s3
+      text: "Depois: pedir com clareza e descobrir o que cada um quer. Maju precisa do vídeo até as 6. Caio só quer salvar a fase. Dá para combinar: Caio salva agora, e às 5 o celular é da Maju."
+    - id: conviver-d03-s4
+      text: "Isso serve para briga entre iguais. Se alguém machuca, ameaça ou mete medo, não é para combinar: conte para um adulto em quem você confia. E toque em Ajuda quando precisar."
+  short_screens:
+    - id: conviver-d03-c1
+      text: "Diga o que aconteceu sem xingar, peça com clareza e combine algo que sirva para os dois."
+items:
+  - slot: 1
+    source: authored
+    id: conviver.d03.sem_xingar
+    activity_kind: knowledge
+    item_type: choice
+    competency: conviver.pedir_combinar
+    prompt: "Qual frase diz o que aconteceu, sem xingar?"
+    options:
+      - "\"Você é um folgado.\""
+      - "\"Você pegou o celular da minha mão.\""
+      - "\"Você sempre estraga tudo.\""
+    answer: 1
+    explanation: "\"Você pegou o celular da minha mão\" conta o que aconteceu, como uma câmera veria. \"Folgado\" e \"sempre estraga tudo\" são rótulos, e quem ouve rótulo costuma brigar mais."
+  - slot: 2
+    source: authored
+    id: conviver.d03.pedido_claro
+    activity_kind: knowledge
+    item_type: choice
+    competency: conviver.pedir_combinar
+    prompt: "Caio pegou o carregador da Maju. Qual pedido é mais claro?"
+    options:
+      - "\"Para de ser chato.\""
+      - "\"Você me devolve o carregador antes do jantar?\""
+      - "\"Você vai ver só.\""
+    answer: 1
+    explanation: "O pedido claro diz o quê (o carregador) e quando (antes do jantar). \"Para de ser chato\" não diz o que fazer. \"Você vai ver só\" é ameaça, não pedido."
+  - slot: 3
+    source: authored
+    id: conviver.d03.o_que_cada_um_quer
+    activity_kind: knowledge
+    item_type: choice
+    competency: conviver.pedir_combinar
+    prompt: "Téo e Lu querem a mesma bola. Téo quer chutar ao gol. Lu quer treinar embaixadinha. Qual combinado serve para os dois?"
+    options:
+      - "Quem for mais forte fica com a bola."
+      - "Téo chuta dez vezes e depois Lu faz embaixadinha; depois trocam de novo."
+      - "Ninguém usa a bola, e pronto."
+    answer: 1
+    explanation: "Quando se descobre o que cada um quer, aparece um combinado em que os dois ganham. A força escolhe só um. Ninguém usar faz os dois perderem."
+  - slot: 4
+    source: authored
+    id: conviver.d03.alguem_perde
+    activity_kind: knowledge
+    item_type: true_false_reason
+    competency: conviver.pedir_combinar
+    prompt: "\"Num acordo, sempre alguém tem que sair perdendo.\" Isso está certo?"
+    answer: false
+    reasons:
+      - "Muitas vezes dá para achar um combinado em que os dois conseguem o que mais importa para cada um."
+      - "Acordo só existe entre adultos."
+      - "Quem pede primeiro sempre ganha."
+    reason_answer: 0
+    explanation: "Nem sempre dá para os dois terem tudo. Mas, perguntando o que cada um quer de verdade, muitas vezes os dois saem contentes, como Caio e Maju."
+short_slots: [1, 2]
+mission: d03.conviver_combinado
+editorial_checklist:
+  respectful_to_poorest:
+    answer: sim
+    justification: "Parte de uma situação comum em casa cheia (um celular para dois) sem tratar isso como falta ou vergonha."
+  acknowledges_limits:
+    answer: sim
+    justification: "A tela s4 diz que a habilidade vale para briga entre iguais e não para quem machuca, ameaça ou mete medo."
+  collective_path:
+    answer: sim
+    justification: "O combinado é feito a dois, e o caminho para o que não se resolve conversando é um adulto de confiança e a Ajuda."
+  flour_and_torah:
+    answer: sim
+    justification: "Lição de habilidade, sem promessa e sem pedir que a criança aceite qualquer coisa para ter paz."
+discovery:
+  id: conviver-d03-papel-na-geladeira
+  caption: "Um papel preso na geladeira: \"Celular: Caio até as 5. Maju das 5 às 6.\" Combinado escrito é mais difícil de esquecer."

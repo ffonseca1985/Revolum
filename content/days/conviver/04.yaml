@@ -1,0 +1,119 @@
+# Licença: TBD (F-11).
+# Conviver, Dia 4: ajudar alguém sem esperar troca. RASCUNHO sem assinatura.
+# Base: q §3.2, Unidade 3 (perguntar antes de "consertar" o outro) e Unidade 7 (reconhecimento específico).
+# Cuidados:
+# - Ajuda que não custa dinheiro: tempo, explicar, emprestar, carregar junto (h: ninguém precisa ter para ajudar).
+# - Ajudar não é fazer tudo o que pedem: fazer a lição inteira pelo colega não ensina, e ninguém é obrigado a ajudar
+#   em algo que machuca ou dá medo (r: não ensinar criança a obedecer a qualquer pedido; q §4 item 2).
+# - Perguntar "quer ajuda?" antes: às vezes o outro quer tentar sozinho.
+# - Ajuda entre crianças e em casa; sem adulto estranho, sem sair de casa no Convite (RN-129).
+# - Nada de fé aqui: a Camada de fé não é Região nem Dia de Trilha (I44), e o menor só a vê com RN-130.
+# topics: [relacao] declarado com honestidade: veja a PENDÊNCIA no cabeçalho de content/paths/conviver.yaml.
+#
+# invitation (RN-129; até lá, content/missions/d04.conviver_ajuda_sem_troca.yaml):
+#   text: "Hoje, ajude alguém da sua casa numa coisa pequena, sem pedir nada em troca: guardar a louça, achar um chinelo, explicar um jogo."
+#   costs_money: false
+#   leaves_home: false
+id: conviver-d04
+path: conviver
+day_number: 4
+kind: lesson
+status: draft
+title: "O lápis emprestado"
+regime: ethos
+axes: [E]
+confessional: false
+tradition: evolum
+layer: aplicacao
+references: []
+review_domains: [mental_health, plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+promise_disclaimer: false
+topics: [relacao]
+purpose: "Ajudar sem esperar troca faz a turma ficar melhor para todo mundo, inclusive para quem ajuda."
+microlesson:
+  screens:
+    - id: conviver-d04-s1
+      text: "Na sala, a colega do Rafa esqueceu o lápis. Rafa tem dois. Ele pode emprestar e pronto, ou dizer: \"Te empresto se você me der seu biscoito.\" Qual das duas é ajudar?"
+      alt_text: "Rafa tem um lápis a mais. A colega precisa de um. Emprestar pedindo biscoito é ajudar ou é trocar?"
+    - id: conviver-d04-s2
+      text: "Ajudar sem esperar troca é fazer o bem porque o outro precisa, não porque vai ganhar algo. E quase sempre não custa dinheiro: custa um pouco de tempo e de atenção."
+    - id: conviver-d04-s3
+      text: "Duas dicas. Pergunte antes: \"Quer ajuda?\", porque às vezes a pessoa quer tentar sozinha. E ajudar não é fazer tudo pelo outro: explicar a conta ajuda mais que copiar a resposta."
+  short_screens:
+    - id: conviver-d04-c1
+      text: "Ajudar sem troca: o outro precisa, você ajuda. Pergunte antes e não faça tudo pelo outro."
+items:
+  - slot: 1
+    source: authored
+    id: conviver.d04.biscoito
+    activity_kind: knowledge
+    item_type: choice
+    competency: conviver.ajudar
+    prompt: "Qual destas é ajudar sem esperar troca?"
+    options:
+      - "\"Te empresto o lápis se você me der seu biscoito.\""
+      - "\"Toma o lápis. Me devolve no fim da aula.\""
+      - "\"Só empresto se você for meu amigo para sempre.\""
+    answer: 1
+    explanation: "Pedir o lápis de volta é justo: ele é do Rafa. Pedir biscoito ou amizade em troca transforma a ajuda em negócio."
+  - slot: 2
+    source: authored
+    id: conviver.d04.quer_ajuda
+    activity_kind: knowledge
+    item_type: choice
+    competency: conviver.ajudar
+    prompt: "O irmão menor do Rafa está tentando amarrar o tênis sozinho e demora. O que é um bom jeito de ajudar?"
+    options:
+      - "Amarrar logo, sem falar nada, para acabar mais rápido."
+      - "Perguntar: \"Quer ajuda ou quer tentar mais um pouco?\""
+      - "Rir da demora."
+    answer: 1
+    explanation: "Perguntar respeita quem está aprendendo. Às vezes ele quer tentar sozinho, e a ajuda é esperar ou mostrar só o laço."
+  - slot: 3
+    source: authored
+    id: conviver.d04.copiar_resposta
+    activity_kind: knowledge
+    item_type: true_false_reason
+    competency: conviver.ajudar
+    prompt: "\"Ajudar um colega é deixar ele copiar todas as minhas respostas.\" Isso está certo?"
+    answer: false
+    reasons:
+      - "Copiar não ensina. Explicar como se faz ajuda o colega a conseguir sozinho depois."
+      - "Ajudar colega na escola é proibido."
+      - "Quem ajuda sempre perde alguma coisa."
+    reason_answer: 0
+    explanation: "Ajudar é deixar o outro mais capaz. Explicar a conta passo a passo ajuda mais do que entregar a resposta pronta."
+  - slot: 4
+    source: authored
+    id: conviver.d04.sem_dinheiro
+    activity_kind: knowledge
+    item_type: choice
+    competency: conviver.ajudar
+    prompt: "Rafa não tem dinheiro nenhum hoje. Qual destas ajudas ele ainda pode dar?"
+    options:
+      - "Nenhuma: sem dinheiro não dá para ajudar."
+      - "Explicar um jogo para o menino novo da rua."
+      - "Só ajudar quem ajudou ele antes."
+    answer: 1
+    explanation: "Muita ajuda não custa dinheiro: explicar, emprestar, fazer companhia, carregar junto. E não precisa esperar o outro ajudar primeiro."
+short_slots: [1, 2]
+mission: d04.conviver_ajuda_sem_troca
+editorial_checklist:
+  respectful_to_poorest:
+    answer: sim
+    justification: "Mostra que ajudar não depende de ter dinheiro (Item 4) e usa coisas simples, como lápis e cadarço."
+  acknowledges_limits:
+    answer: sim
+    justification: "Ajudar não é fazer tudo pelo outro nem atender qualquer pedido; às vezes a pessoa quer tentar sozinha."
+  collective_path:
+    answer: sim
+    justification: "A ajuda melhora a turma e a casa, não só a pessoa ajudada."
+  flour_and_torah:
+    answer: sim
+    justification: "Lição de convivência, sem moral religiosa nem promessa de recompensa por ajudar."
+discovery:
+  id: conviver-d04-lapis-de-dois
+  caption: "Um estojo aberto com dois lápis iguais. Um deles vai passar a tarde na mesa de outra pessoa, e volta no fim da aula."

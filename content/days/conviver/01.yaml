@@ -1,0 +1,123 @@
+# Licença: TBD (F-11).
+# Conviver, Dia 1: nomear quatro emoções básicas (alegria, tristeza, medo, raiva) e separar sentir de agir.
+# RASCUNHO sem assinatura. Base: r §3.1 e §3.2 (psicoeducação, geral e nunca individual) e r rodada §2.2 ("nomear
+# emoções; sentir ≠ agir", com CRP). Abertura: um enigma de cena, antes de qualquer explicação (o primeiro minuto é jogo).
+# Regras de r seguidas aqui:
+# - As emoções são sempre de personagens (Caio, Maju, Nina). Nenhum Item pergunta o que a criança sente (I43, I12).
+# - O Item avalia conhecimento (ler sinais, nomear, separar sentir de agir), nunca "o que você deveria sentir":
+#   por isso os enunciados dizem "qual nome combina com os sinais", e as explicações lembram que pode haver mais de um.
+# - Nada de "vença o medo", "domine", "combater a raiva" (r §3.3, lint RN-58a). Medo e raiva não são defeito.
+# - Sem check-in, sem escala, sem texto livre (I37).
+# topics: [emocao] declarado com honestidade: veja a PENDÊNCIA no cabeçalho de content/paths/conviver.yaml (I37, FJ-24).
+# Revisão: mental_health por Revisor com child_specialist (RN-128, CRP) e plain_language.
+#
+# invitation (RN-129; até lá, content/missions/d01.conviver_nome_da_cara.yaml):
+#   text: "Num desenho, num livro ou numa novela, escolha um personagem e diga o nome do que ele parece sentir. Quais sinais mostram isso?"
+#   costs_money: false
+#   leaves_home: false
+id: conviver-d01
+path: conviver
+day_number: 1
+kind: lesson
+status: draft
+title: "Que cara é essa?"
+regime: ethos
+axes: [E]
+confessional: false
+tradition: evolum
+layer: aplicacao
+references: []
+review_domains: [mental_health, plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+promise_disclaimer: false
+topics: [emocao]
+purpose: "Dar nome ao que alguém sente ajuda a entender a pessoa e a conversar melhor com ela."
+microlesson:
+  screens:
+    - id: conviver-d01-s1
+      text: "Na rua da vila, a pipa do Caio escapou e foi embora com o vento. Ele ficou parado, olhando para cima, de cabeça baixa. Que nome você daria para essa cara?"
+      alt_text: "Caio olha para o céu e depois para o chão. A pipa sumiu. Os ombros dele caíram. Que palavra combina com isso?"
+    - id: conviver-d01-s2
+      text: "Quatro nomes ajudam muito: alegria, tristeza, medo e raiva. O corpo dá sinais: um sorriso, olhos molhados, coração rápido, rosto quente."
+    - id: conviver-d01-s3
+      text: "Toda emoção é normal. O medo avisa de um perigo. A raiva avisa que algo parece injusto. Sentir não é fazer: dá para sentir raiva e não machucar ninguém."
+    - id: conviver-d01-s4
+      text: "Às vezes vêm duas emoções juntas, e tudo bem. Agora é com você. Vale tocar em \"Não sei\"."
+  short_screens:
+    - id: conviver-d01-c1
+      text: "Alegria, tristeza, medo e raiva: dar nome ajuda a entender. Sentir não é fazer."
+items:
+  - slot: 1
+    source: authored
+    id: conviver.d01.pipa
+    activity_kind: knowledge
+    item_type: choice
+    competency: conviver.nomear_emocao
+    prompt: "A pipa do Caio foi embora com o vento. Ele está de cabeça baixa e com os olhos molhados. Qual nome combina mais com esses sinais?"
+    options:
+      - "Alegria"
+      - "Tristeza"
+      - "Raiva"
+    answer: 1
+    explanation: "Cabeça baixa e olhos molhados costumam ser sinais de tristeza. Caio também pode sentir um pouco de raiva do vento. Uma emoção não apaga a outra."
+  - slot: 2
+    source: authored
+    id: conviver.d01.desenho_rasgado
+    activity_kind: knowledge
+    item_type: choice
+    competency: conviver.sentir_agir
+    prompt: "O irmão menor da Maju rasgou o desenho dela sem querer. Ela ficou com raiva. Qual escolha mostra a raiva sem machucar ninguém?"
+    options:
+      - "Rasgar alguma coisa do irmão também."
+      - "Dizer: \"Estou com raiva. Você rasgou meu desenho.\""
+      - "Gritar com ele até ele chorar."
+    answer: 1
+    explanation: "A raiva é normal. Dizer o nome dela e o que aconteceu mostra a raiva sem machucar. Rasgar de volta e gritar machucam e não consertam o desenho."
+  - slot: 3
+    source: authored
+    id: conviver.d01.medo_fraco
+    activity_kind: knowledge
+    item_type: true_false_reason
+    competency: conviver.nomear_emocao
+    prompt: "\"Quem sente medo é fraco.\" Isso está certo?"
+    answer: false
+    reasons:
+      - "O medo é um aviso do corpo. Todo mundo sente, criança e adulto."
+      - "Só sente medo quem é pequeno."
+      - "O medo nunca serve para nada."
+    reason_answer: 0
+    explanation: "O medo avisa de um perigo, e às vezes avisa demais. Sentir medo não diz nada sobre ser forte ou fraco."
+  - slot: 4
+    source: authored
+    id: conviver.d01.escola_nova
+    activity_kind: knowledge
+    item_type: choice
+    competency: conviver.nomear_emocao
+    prompt: "Nina vai mudar de escola. Ela sorri quando pensa nos amigos novos e sente um frio na barriga quando pensa no primeiro dia. O que está acontecendo?"
+    options:
+      - "Ela sente duas emoções ao mesmo tempo: alegria e medo."
+      - "Ela está fingindo uma das duas."
+      - "Ela precisa escolher só uma emoção."
+    answer: 0
+    explanation: "Dá para sentir alegria e medo juntos. Isso é comum quando uma coisa nova vai começar."
+short_slots: [1, 2]
+mission: d01.conviver_nome_da_cara
+editorial_checklist:
+  respectful_to_poorest:
+    answer: sim
+    justification: "As cenas (pipa, desenho, mudança de escola) não custam dinheiro e cabem numa casa cheia ou numa rua de periferia."
+  acknowledges_limits:
+    answer: sim
+    justification: "Não promete controlar emoções; diz que toda emoção é normal e que às vezes vêm duas juntas."
+  collective_path:
+    answer: sim
+    justification: "Nomear a emoção é apresentado como ferramenta para conversar com os outros, não para resolver sozinho."
+  flour_and_torah:
+    answer: sim
+    justification: "Lição de habilidade, sem promessa nem moral religiosa; nenhuma emoção é tratada como pecado ou falta de fé."
+# Descoberta (RN-117): detalhe fixo do cenário, igual para todos (I40).
+discovery:
+  id: conviver-d01-muro-das-caras
+  caption: "Um muro da vila pintado com quatro caras: alegre, triste, com medo e com raiva. Cada uma tem um nome. Quem sabe o nome consegue conversar sobre ela."

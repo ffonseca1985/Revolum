@@ -1,0 +1,147 @@
+# Licença: TBD (F-11).
+# Conviver, Dia 6: Guardião do Trecho "A rua da vila" (RN-115). RASCUNHO sem assinatura.
+# O Guardião é um ENIGMA, uma afirmação a examinar, não pessoa nem criatura (I39, FJ-22, r rodada §4.1): o alto-falante
+# de um poste repete "Quem grita mais tem razão". Quem joga a desmonta com o que viu nos Dias 1 a 5: dizer o que
+# aconteceu e olhar o combinado (Dia 3), pedir com clareza (Dia 3), conferir uma conta de dinheiro (Dia 5) e achar um
+# caso que derruba a frase. Nenhum Item pergunta sobre as brigas de quem joga (I43).
+# Regras do Dia do Guardião (RN-115, I39): regime techne, confessional false, sem sensitive_flags, sem content_warning.
+# Não é Dia de emoção: os Itens tratam de razão, combinado e preço, nunca de sentir; topics só [dinheiro] (Item 3).
+# Sem vida, tempo, pontuação nem derrota. O Tesouro é guardado por conclusão, também só com "Não sei" (I40).
+# Sem Aquecimento: Trilha sem slot pre/post (RF-34), então a moldura começa no slot 1 (RN-145).
+# Item 3 dentro do teto de child_6_9 (RN-143): R$ 6 ÷ 3 = R$ 2, reais inteiros, contexto de feira.
+#
+# invitation do Tesouro (RN-116, RN-129): outside_action de content/treasures/combinar-sem-gritar.yaml.
+# invitation do Dia (RN-129; até lá, content/missions/d06.conviver_sem_gritar.yaml):
+#   text: "Na próxima vez que alguém da sua casa discordar de você, tente o jeito do Tesouro: dizer o que aconteceu, pedir com clareza e combinar."
+#   costs_money: false
+#   leaves_home: false
+id: conviver-d06
+path: conviver
+day_number: 6
+kind: lesson
+status: draft
+title: "O alto-falante do poste"
+regime: techne
+axes: [E, M]
+confessional: false
+tradition: evolum
+layer: metodo
+references: []
+review_domains: [mental_health, math_education, plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+promise_disclaimer: false
+topics: [dinheiro]
+purpose: "Saber que a razão não depende do volume ajuda a resolver discussões olhando o que aconteceu, e não quem fala mais alto."
+microlesson:
+  screens:
+    - id: conviver-d06-s1
+      text: "Nesta rua, a gente viu: dizer o que aconteceu, pedir com clareza, combinar e conferir a conta. Agora tudo isso vai servir junto."
+  short_screens:
+    - id: conviver-d06-c1
+      text: "Quem tem razão se descobre olhando o que aconteceu e o combinado, não o volume da voz."
+items:
+  - slot: 1
+    source: authored
+    id: conviver.d06.vez_no_balanco
+    activity_kind: knowledge
+    item_type: choice
+    competency: conviver.razao_e_grito
+    prompt: "Téo e Lu discutem de quem é a vez no balanço da praça. Téo grita bem mais alto que Lu. Quem tem razão?"
+    options:
+      - "Téo, porque gritou mais alto."
+      - "Ainda não dá para saber: é preciso ver o que foi combinado e quem chegou primeiro."
+      - "Lu, porque falou mais baixo."
+    answer: 1
+    explanation: "O volume da voz não mostra quem está certo, nem para um lado nem para o outro. Quem tem razão se descobre olhando o combinado e o que aconteceu."
+  - slot: 2
+    source: authored
+    id: conviver.d06.pergunta_que_ajuda
+    activity_kind: knowledge
+    item_type: choice
+    competency: conviver.razao_e_grito
+    prompt: "Qual pergunta ajuda a descobrir de quem é a vez no balanço?"
+    options:
+      - "\"Quem é o mais forte?\""
+      - "\"Quem chegou primeiro, e o que a gente tinha combinado?\""
+      - "\"Quem consegue gritar mais?\""
+    answer: 1
+    explanation: "Perguntar o que aconteceu e o que foi combinado olha para os fatos. Força e grito não dizem nada sobre de quem é a vez."
+  - slot: 3
+    source: authored
+    id: conviver.d06.banca_que_grita
+    activity_kind: knowledge
+    item_type: numeric
+    competency: preco.por_unidade
+    prompt: "Na feira, a banca A grita: \"Três bananas por 6 reais!\". A banca B só tem uma plaquinha: \"Banana, 1 real cada\". Na banca A, quantos reais custa cada banana?"
+    answer: 2
+    explanation: "R$ 6 ÷ 3 = R$ 2 por banana. Na banca B, cada uma custa R$ 1. A banca que gritava mais alto não era a mais barata."
+  - slot: 4
+    source: authored
+    id: conviver.d06.quem_fala_baixo
+    activity_kind: knowledge
+    item_type: true_false_reason
+    competency: conviver.razao_e_grito
+    prompt: "Se \"quem grita mais tem razão\" fosse verdade, quem fala baixinho, ou quem não consegue falar alto, nunca teria razão. Isso está certo?"
+    answer: true
+    reasons:
+      - "A frase faria a razão depender só do volume. Então quem fala baixo sempre perderia, mesmo estando certo."
+      - "Quem fala baixo nunca está certo."
+      - "Ninguém tem razão em discussão nenhuma."
+    reason_answer: 0
+    explanation: "É um caso que derruba a frase: Lu falava baixo e pode estar certa. Uma frase que faz a razão depender do volume não se sustenta."
+  - slot: 5
+    source: authored
+    id: conviver.d06.sem_gritar
+    activity_kind: knowledge
+    item_type: choice
+    competency: conviver.pedir_combinar
+    prompt: "Lu tem certeza de que chegou primeiro. Em vez de gritar mais alto que Téo, o que ela pode fazer?"
+    options:
+      - "Gritar ainda mais alto."
+      - "Dizer o que aconteceu e pedir: \"Eu cheguei antes. Fico 5 minutos e depois é a sua vez?\""
+      - "Empurrar Téo do balanço."
+    answer: 1
+    explanation: "Dizer o que aconteceu e propor um combinado resolve sem ninguém se machucar. Gritar mais alto e empurrar só fazem a briga crescer."
+short_slots: [1, 3]
+mission: d06.conviver_sem_gritar
+boss_frame:
+  title: "Quem grita mais tem razão?"
+  screens:
+    - id: conviver-d06-g1
+      text: "No fim da rua, um alto-falante preso num poste repete o dia todo, bem alto: \"QUEM GRITA MAIS TEM RAZÃO!\" Parece forte. Mas ninguém conferiu."
+    - id: conviver-d06-g2
+      text: "Este é o Guardião deste trecho: uma frase. Não é uma pessoa e não é um monstro. É uma frase que precisa ser examinada."
+    - id: conviver-d06-g3
+      text: "Use o que você viu na rua: o que aconteceu? o que foi combinado? a conta fecha? Pode pedir pista e pode tocar em \"Não sei\". Ao concluir, você guarda: Combinar sem gritar."
+  starts_at_slot: 1
+  hints:
+    - slot: 1
+      steps:
+        - "O grito mostra o que aconteceu antes da briga?"
+        - "Para saber de quem é a vez, o que precisa ser olhado?"
+        - "É preciso ver o combinado e quem chegou primeiro. O volume não diz isso."
+    - slot: 2
+      steps:
+        - "Qual pergunta olha para o que aconteceu, e não para quem é mais forte?"
+        - "Quem chegou primeiro e o que foi combinado são fatos que dá para conferir."
+        - "\"Quem chegou primeiro, e o que a gente tinha combinado?\" ajuda a descobrir de quem é a vez."
+    - slot: 3
+      steps:
+        - "Na banca A, são 3 bananas por R$ 6. Divida os R$ 6 em 3 partes iguais."
+        - "Que número, somado 3 vezes, dá 6?"
+        - "2 + 2 + 2 = 6. Cada banana custa R$ 2."
+    - slot: 4
+      steps:
+        - "Pense em Lu: ela fala baixo. Pela frase do alto-falante, ela poderia ter razão alguma vez?"
+        - "Se só o volume contasse, quem fala baixo perderia sempre, até estando certo."
+        - "Então a frase faz a razão depender só do volume. Lu é um caso que derruba a frase. A afirmação está certa."
+    - slot: 5
+      steps:
+        - "Qual escolha faz a briga diminuir, e não crescer?"
+        - "Lembre do Dia 3: dizer o que aconteceu e pedir com clareza."
+        - "\"Eu cheguei antes. Fico 5 minutos e depois é a sua vez?\" diz o que aconteceu e propõe um combinado."
+discovery:
+  id: conviver-d06-alto-falante-quieto
+  caption: "O alto-falante do poste, agora desligado. A rua ficou mais quieta, e deu para ouvir quem falava baixinho."
