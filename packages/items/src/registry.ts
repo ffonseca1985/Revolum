@@ -3,6 +3,7 @@ import { additionByCompensationV1 } from "./templates/addition-by-compensation.v
 import { anchorPercentageV1 } from "./templates/anchor-percentage.v1.ts";
 import { changeByCompletingV1 } from "./templates/change-by-completing.v1.ts";
 import { conditionalConverseV1 } from "./templates/conditional-converse.v1.ts";
+import { doubleAndHalfV1 } from "./templates/double-and-half.v1.ts";
 import { estimationIntegersV1 } from "./templates/estimation-integers.v1.ts";
 import { figurateNumbersV1 } from "./templates/figurate-numbers.v1.ts";
 import { multiplicationByDecompositionV1 } from "./templates/multiplication-by-decomposition.v1.ts";
@@ -30,6 +31,7 @@ const PUBLISHED: readonly Template[] = [
   multiplicationByDecompositionV2,
   estimationIntegersV1,
   figurateNumbersV1,
+  doubleAndHalfV1,
 ];
 
 /**
@@ -53,6 +55,7 @@ const ALL_BANDS: readonly AgeBand[] = ["child_6_9", "child_10_12", "teen_13_17",
 const AUDIENCE: ReadonlyMap<string, readonly AgeBand[]> = new Map([
   ["estimativa_inteiros@1", ALL_BANDS],
   ["numeros_figurados@1", ALL_BANDS],
+  ["dobro_metade@1", ALL_BANDS],
 ]);
 
 /** Item reference as stored in `answer.item_ref`: "template_code@version". */

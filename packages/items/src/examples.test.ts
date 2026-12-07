@@ -178,3 +178,21 @@ describe("numeros_figurados (p §4.3 and adendo §2)", () => {
     expect(item.explanations.correct).toBe("A figura 4 tem 4 fileiras: 1 + 2 + 3 + 4 = 10.");
   });
 });
+
+describe("dobro_metade (p §4.3 and adendo §2)", () => {
+  it("half of 14 is 7, with the strategy of splitting tens and units", () => {
+    const item = getTemplate("dobro_metade", 1)!.generate(600);
+    expect(item.prompt).toBe("Quanto é a metade de 14 lápis?");
+    expect(item.answerLabel).toBe("7");
+    expect(Object.fromEntries(item.distractors.map((d) => [d.errorCode, d.label]))).toEqual({ dobrou_em_vez_de_dividir: "28", dividiu_cada_algarismo: "2" });
+    expect(item.explanations.correct).toBe("Separe 14 em 10 + 4. Metade de 10 é 5. Metade de 4 é 2. 5 + 2 = 7.");
+  });
+
+  it("double of 38 is 76, with the carry named", () => {
+    const item = getTemplate("dobro_metade", 1)!.generate(25);
+    expect(item.prompt).toBe("Quanto é o dobro de 38 pães?");
+    expect(item.answerLabel).toBe("76");
+    expect(Object.fromEntries(item.distractors.map((d) => [d.errorCode, d.label]))).toEqual({ esqueceu_o_vai_um: "66", dividiu_em_vez_de_dobrar: "19" });
+    expect(item.explanations.correct).toBe("Dobre as partes: 30 + 30 = 60 e 8 + 8 = 16. 60 + 16 = 76.");
+  });
+});

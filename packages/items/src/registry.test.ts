@@ -19,6 +19,7 @@ const ALL_BANDS = ["child_6_9", "child_10_12", "teen_13_17", "adult"];
 const J11 = [
   ["estimativa_inteiros", "N1", "choice", ALL_BANDS],
   ["numeros_figurados", "N1", "numeric", ALL_BANDS],
+  ["dobro_metade", "N1", "numeric", ALL_BANDS],
 ] as const;
 
 describe("template registry (RN-34a)", () => {

@@ -60,6 +60,10 @@ const ORACLES: Record<string, (item: ItemInstance) => string | number> = {
     const figure = wholes(prompt).at(-1) ?? 0;
     return (prompt.includes("quadrado") ? figure * figure : (figure * (figure + 1)) / 2) * 100;
   },
+  dobro_metade: ({ prompt }) => {
+    const [n = 0] = wholes(prompt);
+    return (prompt.includes("metade") ? n / 2 : n * 2) * 100;
+  },
 };
 
 const centsOf = (canonical: string) => toCents(Number(canonical));
