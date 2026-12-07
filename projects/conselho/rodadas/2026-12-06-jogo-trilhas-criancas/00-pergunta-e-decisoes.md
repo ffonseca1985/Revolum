@@ -118,3 +118,11 @@ O fundador respondeu "ok" à proposta de seguir a A2 ("Futuro de papel e luz, an
 2. **Perguntar (filosofia, Sócrates):** priorizar já, em rascunho, para não cair na regra de corte (P1-6, E-33).
 3. **Mochila:** ok como está. Adulto faz a Lição curta primeiro e a Mochila logo depois; criança faz a Mochila antes, montada pelo Responsável (P1-7).
 4. **Guia na Região adulta:** Pitágoras aparece nos Dias de conta de Renovar a Mente, só com falas de camada `source` ou `biographical` (P1-8, I42).
+
+## Mais conteúdo espiritual e social (06/12/2026)
+
+O fundador observou: "muitos testes lógicos e pouco conteúdo espiritual, social e etc". Decidiu acrescentar, para crianças e jovens:
+1. **Heróis da fé no Jardim** (Histórias bíblicas para criança), só com a fé do Perfil ligada pelo Responsável; sem nota, sem fase de jogo (I7).
+2. **Trilha "Conviver"** (social, 8 a 13): amizade, emoções básicas, briga e acordo, ajudar alguém, dinheiro de mesada. Sem perdão, crise, violência, luto ou corpo (I22 e regras de menor); revisão de psicólogo infantil.
+3. **Golpes para jovens** (13+): link falso, jogo que pede Pix, perfil falso.
+Para adultos, entram já os Dias 2, 3, 4, 6 e 7 de Renovar a Mente (§9.2) com José, Agar, Amós, Isaque e as Práticas de fé. Tudo em rascunho; nada roda para menor antes de FJ-01 assinada.
