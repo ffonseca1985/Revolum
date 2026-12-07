@@ -1,0 +1,29 @@
+# Fixture de teste (J11b, p adendo-2 §4.4 fixture 4). JSON é YAML válido.
+{
+  "rule": "RN-128",
+  "description": "slot pre com condicional_reciproca@1 (13 anos em diante) numa Trilha com child_10_12: ⊇ continua valendo para pre e post",
+  "message": "condicional_reciproca versão 1 não serve a todas as Faixas da Trilha renovar-a-mente: falta child_10_12",
+  "patches": [
+    {
+      "file": "content/paths/renovar-a-mente.yaml",
+      "set": {
+        "audience": [
+          "child_10_12",
+          "adult"
+        ]
+      }
+    },
+    {
+      "file": "content/days/renovar-a-mente/01.yaml",
+      "set": {
+        "items.4.template": {
+          "code": "condicional_reciproca",
+          "version": 1
+        },
+        "items.4.item_type": "choice",
+        "items.4.competency": "logica.condicional",
+        "items.4.assessment_role": "pre"
+      }
+    }
+  ]
+}

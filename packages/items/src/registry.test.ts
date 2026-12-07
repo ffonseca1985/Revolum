@@ -16,6 +16,20 @@ const SLICE = [
 
 const ALL_BANDS = ["child_6_9", "child_10_12", "teen_13_17", "adult"];
 const FROM_10 = ["child_10_12", "teen_13_17", "adult"];
+const FROM_13 = ["teen_13_17", "adult"];
+/** Parecer p adendo-2 §1.3: audience of the versions published before J11. */
+const SLICE_AUDIENCE: Record<string, readonly string[]> = {
+  "valor_posicional@1": FROM_10,
+  "troco_completar@1": FROM_10,
+  "adicao_compensacao@1": ALL_BANDS,
+  "mult_decomposicao@1": [],
+  "mult_decomposicao@2": FROM_10,
+  "padrao_regra_dada@1": ALL_BANDS,
+  "raciocinio_inverso@1": ALL_BANDS,
+  "condicional_reciproca@1": FROM_13,
+  "preco_por_unidade@1": FROM_10,
+  "porcentagem_ancora@1": FROM_10,
+};
 /** Parecer p adendo §4.4 authoring order, with level, item type and audience (spec 3.1 §7.3). */
 const J11 = [
   ["estimativa_inteiros", "N1", "choice", ALL_BANDS],
@@ -38,8 +52,22 @@ describe("template registry (RN-34a)", () => {
 
   it("declares the audience of each J11 template as in spec 3.1 §7.3 (RN-137)", () => {
     for (const [code, , , audience] of J11) expect(templateAudience(code, 1)).toEqual(audience);
-    expect(templateAudience("troco_completar", 1)).toBeUndefined();
     expect(templateAudience("estimativa_inteiros", 2)).toBeUndefined();
+  });
+
+  it("declares the audience of each version published before J11 as in parecer p adendo-2 §1.3 (RN-137)", () => {
+    for (const [key, audience] of Object.entries(SLICE_AUDIENCE)) {
+      const [code = "", version = ""] = key.split("@");
+      expect(templateAudience(code, Number(version)), key).toEqual(audience);
+    }
+  });
+
+  it("every registered version declares an audience; a retired one declares none", () => {
+    for (const t of listTemplates()) {
+      const audience = templateAudience(t.code, t.version);
+      expect(audience, templateKey(t.code, t.version)).toBeDefined();
+      if (isRetired(t.code, t.version)) expect(audience).toEqual([]);
+    }
   });
 
   it("keeps a retired version loadable (RNF-16) and marks only mult_decomposicao@1 as retired", () => {

@@ -1,0 +1,20 @@
+# Fixture de teste (J11b, p adendo-2 §4.4 fixture 2). JSON é YAML válido.
+{
+  "rule": "RN-136",
+  "description": "o mesmo slot N4 com assessment_role none numa Trilha de Dificuldade 2 falha",
+  "message": "Dificuldade 2 \\(níveis N0 a N3\\), mas condicional_reciproca versão 1 é N4",
+  "patches": [
+    {
+      "file": "content/days/renovar-a-mente/01.yaml",
+      "set": {
+        "items.4.template": {
+          "code": "condicional_reciproca",
+          "version": 1
+        },
+        "items.4.item_type": "choice",
+        "items.4.competency": "logica.condicional",
+        "items.4.assessment_role": "none"
+      }
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+# Fixture de teste (J11b, p adendo-2 §4.4 fixture 3). JSON é YAML válido.
+{
+  "rule": "RF-34",
+  "description": "slot pre num Dia de Trilha que não é renovar-a-mente",
+  "message": "o pré e o pós-teste ficam só em renovar-a-mente",
+  "files": {
+    "content/paths/raciocinio-caminhos.yaml": {
+      "code": "raciocinio-caminhos",
+      "title": "Caminhos",
+      "subject": "raciocinio",
+      "audience": [
+        "adult"
+      ],
+      "difficulty": 2,
+      "symbol": "triangle-dots",
+      "color": "#2f45a3",
+      "day_count": 21,
+      "segments": [
+        {
+          "id": "primeiro-trecho",
+          "title": "Primeiro trecho",
+          "days": [
+            1,
+            21
+          ]
+        }
+      ]
+    }
+  },
+  "patches": [
+    {
+      "file": "content/days/renovar-a-mente/01.yaml",
+      "set": {
+        "path": "raciocinio-caminhos"
+      }
+    }
+  ]
+}

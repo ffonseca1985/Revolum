@@ -350,7 +350,11 @@ export function templateLevelIssues(model: ContentModel): Issue[] {
 /** RN-136 (Revisão 3.1 §3.3): Template levels each Dificuldade may use. [H, rever em P9] */
 const DIFFICULTY_LEVELS: Record<number, readonly [string, string]> = { 1: ["Nm", "N1"], 2: ["N0", "N3"], 3: ["N2", "N6"] };
 
-/** RN-136: every generated slot of a Day uses a Template level inside the range of its Trilha's Dificuldade. */
+/**
+ * RN-136: every generated teaching slot (`assessment_role: none`) of a Day uses a Template level inside the range of
+ * its Trilha's Dificuldade. Slots `pre` and `post` are the fixed measuring instrument, N0 to N4, and stay outside the
+ * range (p adendo-2 §4.4); they remain under ⊇ (RN-128), RN-33 and RN-143.
+ */
 export function difficultyLevelIssues(model: ContentModel): Issue[] {
   const issues: Issue[] = [];
   const rank = (level: string) => TEMPLATE_LEVELS.indexOf(level as (typeof TEMPLATE_LEVELS)[number]);
@@ -359,7 +363,7 @@ export function difficultyLevelIssues(model: ContentModel): Issue[] {
     const range = path ? DIFFICULTY_LEVELS[path.difficulty] : undefined;
     if (!path || !range || day.kind !== "lesson") continue;
     day.items.forEach((item, index) => {
-      if (item.source !== "template") return;
+      if (item.source !== "template" || (item.assessment_role ?? "none") !== "none") return;
       const level = model.templates.get(templateKey(item.template.code, item.template.version))?.value.level;
       if (level && (rank(level) < rank(range[0]) || rank(level) > rank(range[1]))) {
         issues.push(

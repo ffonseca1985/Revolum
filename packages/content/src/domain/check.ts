@@ -1,3 +1,4 @@
+import { assessmentPathIssues, templateAudienceIssues } from "./audience.ts";
 import { contactValidityIssues, flagReferenceIssues } from "./care.ts";
 import { effectiveSefirotMap, jewishBlockIssues, jewishReferenceIssues, sefirotLinkIssues } from "./cabala.ts";
 import { forgivenessIssues, isForgivenessDay } from "./forgiveness.ts";
@@ -92,6 +93,7 @@ export function checkContent(input: CheckInput): CheckResult {
   if (model.flags) issues.push(...flagReferenceIssues(model.flags.file, model.flags.value, model.contacts?.value));
   if (model.contacts) issues.push(...contactValidityIssues(model.contacts.file, model.contacts.value, input.today, input.contentChanged));
   issues.push(...templateLockIssues(model), ...templateLevelIssues(model));
+  issues.push(...templateAudienceIssues(model), ...assessmentPathIssues(model));
 
   const sefirot = effectiveSefirotMap(model, reviewers);
   issues.push(...sefirot.issues);

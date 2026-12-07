@@ -8,6 +8,10 @@ competencies:
   - { code: logica.condicional, axis: M, label: "Se… então" }
   - { code: preco.por_unidade, axis: M, label: "Preço por quilo" }
   - { code: porcentagem.ancora, axis: M, label: "Desconto de 10%" }
+  - { code: estimativa.ordem_de_grandeza, axis: M, label: "Isso faz sentido?" }
+  - { code: padrao.numeros_figurados, axis: M, label: "Pedrinhas que formam figuras" }
+  - { code: numeros.dobro_metade, axis: M, label: "Dobro e metade" }
+  - { code: divisao.repartir, axis: M, label: "Repartir em partes iguais" }
   - { code: emocao.funcao, axis: E, label: "Para que servem as emoções" }
   - { code: limite.dizer_nao, axis: E, label: "Dizer não com respeito" }
   - { code: desculpa.sem_mas, axis: E, label: "Pedir desculpas sem \"mas\"" }

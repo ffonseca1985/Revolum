@@ -98,7 +98,12 @@ describe("multi-Trilha (J3)", () => {
     return fixtureTree({
       files: {
         "content/paths/segunda-trilha.yaml": { ...first, code: "segunda-trilha", title: "Segunda Trilha", day_count: 5, segments: [{ id: "unico", title: "Único trecho", days: [1, 5] }] },
-        "content/days/segunda-trilha/01.yaml": { ...day1, path: "segunda-trilha" },
+        // RF-34 CA4: the pre-test exists only in renovar-a-mente, so the copy has teaching slots only.
+        "content/days/segunda-trilha/01.yaml": {
+          ...day1,
+          path: "segunda-trilha",
+          items: (day1.items as Record<string, unknown>[]).map((item) => ({ ...item, assessment_role: "none" })),
+        },
       },
     });
   }

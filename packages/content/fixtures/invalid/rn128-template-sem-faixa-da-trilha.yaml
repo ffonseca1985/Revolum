@@ -1,0 +1,17 @@
+# Fixture de teste (J11b, RN-128 linha Template). JSON é YAML válido.
+{
+  "rule": "RN-128",
+  "description": "Trilha com child_6_9 usa valor_posicional@1, cujo audience começa em 10 anos (regra ⊇)",
+  "message": "valor_posicional versão 1 não serve a todas as Faixas da Trilha renovar-a-mente: falta child_6_9 \\(8 e 9 anos\\)",
+  "patches": [
+    {
+      "file": "content/paths/renovar-a-mente.yaml",
+      "set": {
+        "audience": [
+          "child_6_9",
+          "adult"
+        ]
+      }
+    }
+  ]
+}

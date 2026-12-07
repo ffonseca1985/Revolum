@@ -106,6 +106,9 @@ function numbersIn(text: string): { money: { reais: number; cents: string }[]; o
 const multiplications = (text: string): number[][] =>
   [...text.matchAll(/(\d+(?:\.\d{3})*)(?:,\d+)? × (?:R\$ ?)?(\d+(?:\.\d{3})*)/g)].map((m) => [m[1], m[2]].map((f) => Number((f ?? "").replaceAll(".", ""))));
 
+/** RN-143, child_6_9: factors that are place value, not a factor of two digits (p adendo-2 §1.1). */
+const PLACE_VALUE_FACTORS: ReadonlySet<number> = new Set([10, 100]);
+
 /** Context forbidden in a version whose audience has a Faixa of a minor (RN-143, RN-128). */
 const MINOR_FORBIDDEN = /boleto|multa|crédito|parcel|golpe/i;
 
@@ -123,7 +126,10 @@ function ceilingViolations(item: ItemInstance, band: AgeBand): string[] {
       if (money.some((m) => m.cents !== "00")) found.push(`cents other than ,00: ${text}`);
       if (others.some((o) => o.decimal)) found.push(`decimal number: ${text}`);
       if (values.some((v) => v > 1000)) found.push(`above 1.000: ${text}`);
-      if (multiplications(text).some((factors) => factors.filter((f) => f >= 10).length > 1)) found.push(`two factors of two digits: ${text}`);
+      // 10 and 100 do not count: multiplying by them is place value, not a two-digit product (p adendo-2 §1.1).
+      if (multiplications(text).some((factors) => factors.filter((f) => f >= 10 && !PLACE_VALUE_FACTORS.has(f)).length > 1)) {
+        found.push(`two factors of two digits: ${text}`);
+      }
     }
     if (band === "child_10_12") {
       if (values.some((v) => v > 10_000)) found.push(`above 10.000: ${text}`);
@@ -236,6 +242,19 @@ describe("RN-143 ceilings catch what they should (fixtures)", () => {
     expect(ceilingViolations(withPrompt("São 1.200 pães."), "child_6_9")).toHaveLength(1);
     expect(ceilingViolations(withPrompt("Quanto é 12 × 34?"), "child_6_9")).toHaveLength(1);
     expect(ceilingViolations(withPrompt("Quanto é 6 × 49? R$ 1.000,00."), "child_6_9")).toEqual([]);
+  });
+
+  it("child_6_9 does not count 10 and 100 as factors of two digits (p adendo-2 §1.1)", () => {
+    expect(ceilingViolations(withPrompt("Em 10 semanas: 10 × R$ 30,00 = R$ 300,00."), "child_6_9")).toEqual([]);
+    expect(ceilingViolations(withPrompt("Quanto é 10 × 30?"), "child_6_9")).toEqual([]);
+    expect(ceilingViolations(withPrompt("Quanto é 10 × 100?"), "child_6_9")).toEqual([]);
+    expect(ceilingViolations(withPrompt("Quanto é 12 × 34?"), "child_6_9")).toHaveLength(1);
+  });
+
+  it("padrao_regra_dada@1 passes the ceiling of child_6_9 with the exemption (p adendo-2 §1.2)", () => {
+    const template = getTemplate("padrao_regra_dada", 1)!;
+    expect(templateAudience("padrao_regra_dada", 1)).toContain("child_6_9");
+    for (let seed = 0; seed < 10_000; seed++) expect(ceilingViolations(template.generate(seed), "child_6_9")).toEqual([]);
   });
 
   it("child_10_12 refuses numbers above 10.000 and percentages other than 10, 25 and 50", () => {

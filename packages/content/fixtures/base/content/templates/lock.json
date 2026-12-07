@@ -9,6 +9,12 @@
     { "code": "condicional_reciproca", "version": 1, "hash": "fixture" },
     { "code": "preco_por_unidade", "version": 1, "hash": "fixture" },
     { "code": "porcentagem_ancora", "version": 1, "hash": "fixture" },
-    { "code": "mult_decomposicao", "version": 2, "hash": "fixture" }
+    { "code": "mult_decomposicao", "version": 2, "hash": "fixture" },
+    { "code": "estimativa_inteiros", "version": 1, "hash": "fixture" },
+    { "code": "numeros_figurados", "version": 1, "hash": "fixture" },
+    { "code": "dobro_metade", "version": 1, "hash": "fixture" },
+    { "code": "repartir_igual", "version": 1, "hash": "fixture" },
+    { "code": "mult_decomposicao_inteiros", "version": 1, "hash": "fixture" },
+    { "code": "estimativa_decimais", "version": 1, "hash": "fixture" }
   ]
 }

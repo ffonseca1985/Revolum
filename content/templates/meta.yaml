@@ -116,3 +116,71 @@ templates:
     review_due_at: 2027-12-01
     sensitive_flags: []
     topics: [dinheiro]
+  # Templates de J11 (Revisão 3.1 §9.5; parecer p adendo §4.4 e adendo-2 §3). O audience de cada versão fica no
+  # registro de @evolum/items (RN-137), não aqui: o content:check o lê de lá para a regra ⊇ (RN-128).
+  - code: estimativa_inteiros
+    version: 1
+    competency: estimativa.ordem_de_grandeza
+    level: N1
+    item_type: choice
+    status: draft
+    review_domains: [math_education, plain_language]
+    reviews: []
+    review_due_at: 2027-12-01
+    sensitive_flags: []
+    topics: []
+  - code: numeros_figurados
+    version: 1
+    competency: padrao.numeros_figurados
+    level: N1
+    item_type: numeric
+    status: draft
+    review_domains: [math_education, plain_language]
+    reviews: []
+    review_due_at: 2027-12-01
+    sensitive_flags: []
+    topics: []
+  - code: dobro_metade
+    version: 1
+    competency: numeros.dobro_metade
+    level: N1
+    item_type: numeric
+    status: draft
+    review_domains: [math_education, plain_language]
+    reviews: []
+    review_due_at: 2027-12-01
+    sensitive_flags: []
+    topics: []
+  - code: repartir_igual
+    version: 1
+    competency: divisao.repartir
+    level: N1
+    item_type: choice
+    status: draft
+    review_domains: [math_education, plain_language]
+    reviews: []
+    review_due_at: 2027-12-01
+    sensitive_flags: []
+    topics: []
+  - code: mult_decomposicao_inteiros
+    version: 1
+    competency: multiplicacao.decomposicao
+    level: N1
+    item_type: numeric
+    status: draft
+    review_domains: [math_education, plain_language]
+    reviews: []
+    review_due_at: 2027-12-01
+    sensitive_flags: []
+    topics: []
+  - code: estimativa_decimais
+    version: 1
+    competency: estimativa.ordem_de_grandeza
+    level: N2
+    item_type: choice
+    status: draft
+    review_domains: [math_education, plain_language]
+    reviews: []
+    review_due_at: 2027-12-01
+    sensitive_flags: []
+    topics: [dinheiro]

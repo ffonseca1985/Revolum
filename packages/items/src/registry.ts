@@ -52,14 +52,27 @@ export type AgeBand = "child_6_9" | "child_10_12" | "teen_13_17" | "adult";
 
 const ALL_BANDS: readonly AgeBand[] = ["child_6_9", "child_10_12", "teen_13_17", "adult"];
 const FROM_10: readonly AgeBand[] = ["child_10_12", "teen_13_17", "adult"];
+const FROM_13: readonly AgeBand[] = ["teen_13_17", "adult"];
 
 /**
  * Audience of each version (RN-137): the Faixas whose context and numeric range the version serves, as in parecer p
- * adendo §2 and spec 3.1 §7.3. A version with a Faixa of a minor passes that Faixa's numeric ceiling (RN-143) in the
- * property tests. Changing an audience changes neither the template file nor lock.json. Versions published before
- * J11 get theirs with the content rules of RN-137; until then they have none here.
+ * adendo-2 §1.3 and spec 3.1 §7.3. A version with a Faixa of a minor passes that Faixa's numeric ceiling (RN-143) in
+ * the property tests; passing is necessary, not sufficient (p adendo-2 §1.1). Every registered version declares one;
+ * a retired version declares none (`[]`), so no Trilha can use it. Changing an audience changes neither the template
+ * file nor lock.json.
  */
 const AUDIENCE: ReadonlyMap<string, readonly AgeBand[]> = new Map([
+  ["valor_posicional@1", FROM_10],
+  ["troco_completar@1", FROM_10],
+  ["adicao_compensacao@1", ALL_BANDS],
+  ["mult_decomposicao@1", []],
+  ["padrao_regra_dada@1", ALL_BANDS],
+  ["raciocinio_inverso@1", ALL_BANDS],
+  // Boleto and multa: a context forbidden for every Faixa of a minor (RN-143).
+  ["condicional_reciproca@1", FROM_13],
+  ["preco_por_unidade@1", FROM_10],
+  ["porcentagem_ancora@1", FROM_10],
+  ["mult_decomposicao@2", FROM_10],
   ["estimativa_inteiros@1", ALL_BANDS],
   ["numeros_figurados@1", ALL_BANDS],
   ["dobro_metade@1", ALL_BANDS],
@@ -82,6 +95,7 @@ for (const template of PUBLISHED) {
 
 for (const key of RETIRED) if (!registry.has(key)) throw new Error(`retired template ${key} is not registered`);
 for (const key of AUDIENCE.keys()) if (!registry.has(key)) throw new Error(`audience of ${key}, which is not registered`);
+for (const key of registry.keys()) if (!AUDIENCE.has(key)) throw new Error(`template ${key} has no audience (RN-137)`);
 
 const all: readonly Template[] = Object.freeze([...registry.values()]);
 
@@ -99,7 +113,7 @@ export function isRetired(code: string, version: number): boolean {
   return RETIRED.has(templateKey(code, version));
 }
 
-/** Faixas a version serves (RN-137), or undefined when the registry does not declare them yet. */
+/** Faixas a version serves (RN-137); undefined only for a version that is not registered. */
 export function templateAudience(code: string, version: number): readonly AgeBand[] | undefined {
   return AUDIENCE.get(templateKey(code, version));
 }

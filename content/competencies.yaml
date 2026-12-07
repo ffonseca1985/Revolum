@@ -10,3 +10,8 @@ competencies:
   - { code: logica.condicional, axis: M, label: "Se… então" }
   - { code: preco.por_unidade, axis: M, label: "Preço por quilo" }
   - { code: porcentagem.ancora, axis: M, label: "Desconto de 10%" }
+  # J11 (parecer p adendo-2 §3). Rótulos de partida: confirmar com FJ-08 e a revisão de linguagem simples.
+  - { code: estimativa.ordem_de_grandeza, axis: M, label: "Isso faz sentido?" }
+  - { code: padrao.numeros_figurados, axis: M, label: "Pedrinhas que formam figuras" }
+  - { code: numeros.dobro_metade, axis: M, label: "Dobro e metade" }
+  - { code: divisao.repartir, axis: M, label: "Repartir em partes iguais" }
