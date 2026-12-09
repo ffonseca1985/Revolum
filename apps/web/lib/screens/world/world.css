@@ -1,0 +1,83 @@
+/*
+ * Modo mundo (opção B, 09/12/2026): the page is one scene. Header floats with the help pill (I10); the tab bar gives
+ * way to the islands. Colors outside the band reserved for help (RN-138).
+ */
+html[data-world], html[data-world] body { overflow: hidden; overscroll-behavior: none; }
+html[data-world] .site-header { position: fixed; inset: 0 0 auto 0; background: transparent; box-shadow: none; pointer-events: none; }
+html[data-world] .site-header * { pointer-events: auto; }
+html[data-world] .site-brand { width: fit-content; padding: .35rem .8rem .35rem .35rem; border-radius: 1rem; background: rgb(255 255 255 / .92); color: #14203a;
+  box-shadow: 0 6px 20px rgb(20 32 58 / .18); }
+html[data-world] .site-help { box-shadow: 0 8px 24px rgb(20 32 58 / .2); }
+html[data-world] .site-header__preview { position: absolute; top: .8rem; left: 50%; transform: translateX(-50%); padding: .2rem .6rem; border: 0; border-radius: 999px;
+  background: rgb(20 32 58 / .55); color: #f6f8fc; white-space: nowrap; }
+html[data-world] .learn-main { min-height: 0; max-width: none; margin: 0; padding: 0; }
+html[data-world] .learn-main ~ nav { display: none; }
+
+/* Sky and islands: the tabs Hoje, Minha Árvore and Eu, drawn in the scene (RF-07: word always visible, 48 px). */
+.sky__islands { width: min(54rem, 70%); display: flex; justify-content: space-between; align-items: flex-start; pointer-events: auto; }
+.sky__island { display: flex; flex-direction: column; align-items: center; gap: .35rem; text-decoration: none; color: #14203a; min-width: 48px;
+  animation: sky-float 5s ease-in-out infinite; }
+.sky__island--1 { margin-top: -1.2rem; animation-delay: -1.6s; }
+.sky__island--2 { margin-top: .6rem; animation-delay: -3.2s; }
+@keyframes sky-float { 50% { transform: translateY(-6px); } }
+.sky__rock { position: relative; width: 120px; height: 104px; }
+.sky__rock::after { content: ""; position: absolute; left: 0; bottom: 0; width: 120px; height: 42px; border-radius: 0 0 50% 50% / 0 0 100% 100%;
+  background: linear-gradient(#86c574 0 22%, #5a4632 22% 60%, #3c2f22); }
+.sky__art { position: absolute; left: 50%; bottom: 36px; translate: -50% 0; z-index: 1; line-height: 0; }
+.sky__art svg { display: block; overflow: visible; }
+.sky__sun { display: block; width: 58px; height: 58px; border-radius: 50%; background: radial-gradient(#fff3c4, #ffb547); box-shadow: 0 0 40px #ffcf6b; }
+.sky__label { min-height: 2.75rem; display: inline-flex; align-items: center; padding: 0 1rem; border-radius: 999px; background: #fff; font-weight: 600; font-size: .95rem;
+  box-shadow: 0 6px 16px rgb(0 0 0 / .2); }
+.sky__hint { font-size: .78rem; color: #eef1fb; text-shadow: 0 1px 2px rgb(0 0 0 / .4); }
+.sky__island:hover .sky__label { box-shadow: 0 0 0 3px #ffb547, 0 6px 16px rgb(0 0 0 / .2); }
+.sky__island:focus-visible { outline: none; }
+.sky__island:focus-visible .sky__label { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+
+
+.sky__globe { display: block; width: 64px; height: 64px; border-radius: 50%; background: radial-gradient(circle at 45% 30%, #d9f0c4, #5f9a64);
+  box-shadow: inset 0 -6px 0 rgb(0 0 0 / .08), 0 0 24px rgb(255 255 255 / .35); background-image: linear-gradient(170deg, transparent 44%, #f1e3bf 44% 54%, transparent 54%), radial-gradient(circle at 45% 30%, #d9f0c4, #5f9a64); }
+
+.world { position: fixed; inset: 0; z-index: 25; color: #14203a; }
+.world__sky { position: absolute; inset: 0; }
+.world--dawn .world__sky { background: linear-gradient(180deg, #7fb6e8 0%, #b9dcf3 35%, #ffe2bf 62%, #ffd2a1 78%); }
+.world--dusk .world__sky { background: linear-gradient(180deg, #1c2a5a 0%, #49457a 30%, #c98a8a 52%, #f4b98a 64%); }
+.world--night .world__sky { background:
+    radial-gradient(1.5px 1.5px at 12% 18%, #fff 99%, transparent), radial-gradient(1.5px 1.5px at 27% 34%, #fff 99%, transparent),
+    radial-gradient(2px 2px at 41% 22%, #fff 99%, transparent), radial-gradient(1.5px 1.5px at 58% 40%, #fff 99%, transparent),
+    radial-gradient(1.5px 1.5px at 69% 27%, #fff 99%, transparent), radial-gradient(2px 2px at 83% 48%, #fff 99%, transparent),
+    radial-gradient(1.5px 1.5px at 93% 24%, #fff 99%, transparent), radial-gradient(1.5px 1.5px at 6% 53%, #fff 99%, transparent),
+    radial-gradient(1.5px 1.5px at 33% 58%, #fff 99%, transparent), radial-gradient(1.5px 1.5px at 76% 62%, #fff 99%, transparent),
+    linear-gradient(180deg, #0f1838 0%, #24305e 45%, #4a4a7e 72%, #7b6a8e 92%); }
+.world__orb { position: absolute; border-radius: 50%; }
+.world--dawn .world__orb { right: 12%; top: 34%; width: 150px; height: 150px; background: radial-gradient(#fff6d6, #ffc76b 60%, rgb(255 199 107 / 0) 72%); }
+.world--night .world__orb { display: none; }
+.world__backdrop { position: absolute; inset: 0; overflow: hidden; }
+.world__content { position: absolute; inset: 0; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; align-items: center;
+  padding: calc(var(--site-header-row) + .5rem) clamp(.75rem, 2vw, 1.75rem) clamp(.75rem, 2vw, 1.75rem); gap: 1.25rem; }
+.world__content > .sky__islands { flex: none; }
+
+.world-card { border-radius: 1.25rem; padding: 1rem 1.1rem; background: rgb(255 255 255 / .9); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 10px 30px rgb(20 32 58 / .18); display: flex; flex-direction: column; gap: .35rem; color: #14203a; }
+.world-kicker { font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; font-weight: 700; color: #2f7a5a; }
+.world-kicker--blue { color: #3b5bdb; }
+.world-kicker--gold { color: #b06c00; }
+.world-kicker--violet { color: #7a5a9a; }
+.world-kicker--teal { color: #0f7a7a; }
+.world-journey { gap: .5rem; width: min(21rem, 100%); }
+.world-journey__title { font-family: Georgia, "Times New Roman", serif; font-size: 1.15rem; line-height: 1.25; }
+.world-journey__steps { display: flex; gap: 4px; }
+.world-journey__steps > span { flex: 1; height: 8px; border-radius: 999px; background: #dde3ee; }
+.world-journey__steps > span[data-state="done"] { background: #3b5bdb; }
+.world-journey__steps > span[data-state="next"] { background: #ffb547; }
+.world-journey__text { font-size: .85rem; color: #4a5570; }
+
+@media (max-width: 47.99rem) {
+  .sky__islands { width: calc(100% - .5rem); }
+  .sky__island { gap: .15rem; }
+  .sky__rock { width: 84px; height: 72px; }
+  .sky__rock::after { width: 84px; height: 30px; }
+  .sky__art { bottom: 24px; scale: .68; transform-origin: 50% 100%; }
+  .sky__hint { display: none; }
+  .sky__label { min-height: 2.5rem; padding: 0 .75rem; font-size: .85rem; }
+  .world__content { padding-top: calc(var(--site-header-row) + .25rem); }
+}

@@ -56,29 +56,28 @@ html {
 }
 
 .site-help {
+  /* Pílula "Ajuda" (I10 reescrito, DF-5 de 08/12/2026): branca, palavra visível, 48 px, mesmo lugar, sem animação. */
   grid-column: 3;
   display: inline-flex;
-  max-width: min(62vw, 18rem);
   min-width: 48px;
   min-height: 48px;
   align-items: center;
   justify-content: center;
-  gap: .36rem;
-  padding: .26rem .55rem;
-  border: 1px solid #ce958e;
-  border-radius: .65rem;
-  color: #fff2ed;
-  background: #254034;
-  font-size: .78rem;
-  font-weight: 650;
-  line-height: 1.2;
-  text-align: start;
+  gap: .4rem;
+  padding: .3rem 1rem;
+  border: 0;
+  border-radius: 999px;
+  color: #b42318;
+  background: #ffffff;
+  font-size: .9rem;
+  font-weight: 700;
+  line-height: 1;
   cursor: pointer;
 }
 
-.site-help:hover { background: #4c3d34; }
+.site-help:hover { background: #fff4f2; }
 .site-help:focus-visible { outline-color: #ffdbcd; }
-.site-help svg { flex: none; width: 1.02rem; height: 1.02rem; color: #ffc7bc; }
+.site-help svg { flex: none; width: 1.05rem; height: 1.05rem; color: currentColor; }
 
 .site-header__preview {
   padding: .16rem .5rem .22rem;
@@ -93,7 +92,7 @@ html {
 @media (max-width: 420px) {
   .site-brand { gap: .4rem; font-size: 1.28rem; }
   .site-brand__mark { width: 1.8rem; height: 1.8rem; }
-  .site-help { gap: .3rem; padding-inline: .45rem; }
+  .site-help { gap: .3rem; padding-inline: .8rem; }
 }
 
 @media (min-width: 64rem) {
@@ -193,3 +192,4 @@ html {
  * Modo calmo (RF-28) and prefers-reduced-motion stop every animation and transition: the rules live in
  * packages/ui/src/tokens.css, next to the motion tokens. `data-calm` is set by lib/navigation/calm-mode.tsx.
  */
+

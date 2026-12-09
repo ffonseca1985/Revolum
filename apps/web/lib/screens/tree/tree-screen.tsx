@@ -1,7 +1,6 @@
 "use client";
 
 import type { TreeState } from "@evolum/economy/domain";
-import { Card } from "@evolum/ui/card";
 import { useEffect, useState } from "react";
 import { useActiveProfile } from "../../local/use-active-profile";
 import { NEW_TREE, readTree } from "../../tree/read-tree";
@@ -22,7 +21,7 @@ export function freshParts(key: string, tree: TreeState): ReadonlySet<string> {
   return new Set(before ? parts.filter((part) => !before.has(part)) : []);
 }
 
-/** Minha Árvore (RF-16): the drawing and its accessible list, both from the same projection. */
+/** Minha Árvore (RF-16), at night on its own small planet: the drawing and its accessible list, both from the same projection. */
 export function TreeScreen() {
   const active = useActiveProfile();
   const profileId = active.status === "ready" ? (active.profile?.profile_id ?? null) : undefined;
@@ -42,16 +41,21 @@ export function TreeScreen() {
 
   const tree = view?.tree ?? NEW_TREE;
   return (
-    <Card title="Sua árvore">
-      <TreeDrawing tree={tree} alive fresh={view?.fresh} />
-      <ul className="flex flex-col gap-2" aria-label="O que tem na sua árvore">
+    <section className="tree-world__stage" aria-labelledby="tree-stage-title">
+      <h2 id="tree-stage-title" className="sr-only">
+        Sua árvore
+      </h2>
+      <div className="tree-world__tree">
+        <TreeDrawing tree={tree} landscape alive fresh={view?.fresh} />
+      </div>
+      <ul className="tree-world__parts" aria-label="O que tem na sua árvore">
         {treeLines(tree, view?.labels ?? {}).map((line) => (
-          <li key={line.part} data-part={line.part} className="text-lg">
-            <span className="font-semibold">{line.title}: </span>
-            {line.text}
+          <li key={line.part} data-part={line.part} className="world-card tree-world__part">
+            <span className={`world-kicker tree-world__kicker--${line.part}`}>{line.title}</span>
+            <span className="tree-world__text">{line.text}</span>
           </li>
         ))}
       </ul>
-    </Card>
+    </section>
   );
 }

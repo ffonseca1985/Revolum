@@ -20,6 +20,7 @@
     "db:seed": "pnpm --filter @evolum/db db:seed",
     "db:test": "turbo run test:integration",
     "content:check": "node scripts/content-check.ts",
+    "content:new-path": "node scripts/content-new-path.ts",
     "content:build": "node scripts/content-build.ts",
     "content:import": "node scripts/content-import.ts",
     "content:approvals": "node scripts/review-approvals.ts",

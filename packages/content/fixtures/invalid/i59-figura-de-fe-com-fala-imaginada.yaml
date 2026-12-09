@@ -1,0 +1,39 @@
+# Fixture de teste (Revisão 3.2.1, faixas P2 a P4). JSON é YAML válido.
+{
+  "rule": "I59",
+  "description": "figura bíblica com fala imaginada",
+  "message": "nunca tem fala imaginada",
+  "files": {
+    "content/figures/tiago.yaml": {
+      "id": "tiago",
+      "name": "Tiago",
+      "tradition": "biblia",
+      "testament": "nt"
+    },
+    "content/encounters/tiago.yaml": {
+      "figure": "tiago",
+      "kind": "biblia",
+      "audience": [
+        "adult"
+      ],
+      "sayings": [
+        {
+          "id": "tiago-01",
+          "status": "draft",
+          "review_domains": [
+            "biblical_evangelical",
+            "plain_language"
+          ],
+          "reviews": [],
+          "review_due_at": "2027-12-01",
+          "sensitive_flags": [],
+          "topics": [],
+          "speech_kind": "imagined",
+          "text": "Ouça antes de falar.",
+          "take": "ouça alguém até o fim hoje.",
+          "context_line": "Carta de Tiago às comunidades."
+        }
+      ]
+    }
+  }
+}

@@ -32,7 +32,8 @@ async function loadTreasure(id: string): Promise<TreasurePack | null> {
 }
 
 /** Renovar a Mente speaks through the wise neighbor (A2), as in the lesson player. */
-const narrated = (pack: LessonPack) => pack.path === "renovar-a-mente";
+/** A conversa viva (09/12/2026): every Trilha speaks through the wise neighbor, the voice of the app. */
+const narrated = (_pack: LessonPack) => true;
 
 /** Name of the phase on the bar of light, outside the frame: the Aquecimento first, then the lesson's own names. */
 function phaseOf(step: BossStep | undefined, start: number | null): string {

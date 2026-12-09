@@ -1,0 +1,23 @@
+# Fixture de teste (Revisão 3.2.1, faixas P2 a P4). JSON é YAML válido.
+{
+  "rule": "RN-165",
+  "description": "world.arrival em Trilha sem guide",
+  "message": "só existe em Trilha com guide",
+  "patches": [
+    {
+      "file": "content/paths/renovar-a-mente.yaml",
+      "set": {
+        "world": {
+          "kind": "como_eu_penso",
+          "arrival": [
+            {
+              "guide": "pitagoras",
+              "speech_kind": "imagined",
+              "text": "Vamos às contas?"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+/* Encontros (RF-67): the balloon never covers the help pill (it lives in the site header) and never animates with Modo calmo. */
+.encounter { position: absolute; left: .75rem; right: .75rem; z-index: 6; background: var(--color-surface); color: var(--color-ink);
+  padding: 1rem 1rem .9rem; display: flex; flex-direction: column; gap: .5rem; box-shadow: 0 10px 30px rgb(20 32 58 / .18);
+  animation: encounter-in var(--ev-dur-base) var(--ev-ease) both; }
+.encounter:focus-visible { outline: 3px solid var(--color-focus); }
+.encounter--cloud { top: .75rem; border-radius: 1.8rem; }
+.encounter--cloud::before, .encounter--cloud::after { content: ""; position: absolute; background: var(--color-surface); border-radius: 50%; z-index: -1; }
+.encounter--cloud::before { width: 3.4rem; height: 3.4rem; left: 2rem; top: -1.2rem; }
+.encounter--cloud::after { width: 2.6rem; height: 2.6rem; left: 5.8rem; top: -.8rem; }
+.encounter--faith { bottom: .75rem; border-radius: 1rem; border: 1px solid var(--color-line); }
+.encounter__head { display: flex; justify-content: space-between; align-items: center; gap: .5rem; }
+.encounter__name { font-weight: 700; font-size: 1rem; }
+.encounter__kind { font-weight: 600; font-size: .8rem; color: var(--color-muted); background: var(--color-mist); border-radius: .4rem; padding: .1rem .45rem; margin-inline-start: .3rem; }
+.encounter__close { min-width: 48px; min-height: 48px; border-radius: 50%; background: var(--color-canvas); font-size: 1.3rem; cursor: pointer; }
+.encounter__context { font-size: .95rem; color: var(--color-muted); }
+.encounter__text { font-size: 1.2rem; line-height: 1.4; font-weight: 500; }
+.encounter__tag { font-size: .85rem; color: var(--color-muted); }
+.encounter__take { font-size: 1rem; background: var(--color-sun-soft); border-radius: .8rem; padding: .55rem .75rem; }
+.encounter__keep { min-height: 48px; border-radius: .8rem; background: var(--color-path-reason); color: #fff; font-weight: 700; cursor: pointer; }
+.encounter__keep[aria-pressed="true"] { background: var(--color-mist); color: var(--color-ink); }
+@keyframes encounter-in { from { transform: translateY(8px); opacity: 0; } }

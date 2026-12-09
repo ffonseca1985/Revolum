@@ -1,0 +1,44 @@
+# Fixture de teste (Revisão 3.2.1, faixas P2 a P4). JSON é YAML válido.
+{
+  "rule": "I53",
+  "description": "Encontro de fé com Faixa de menor",
+  "message": "só com audience",
+  "files": {
+    "content/figures/tiago.yaml": {
+      "id": "tiago",
+      "name": "Tiago",
+      "tradition": "biblia",
+      "testament": "nt"
+    },
+    "content/encounters/tiago.yaml": {
+      "figure": "tiago",
+      "kind": "biblia",
+      "audience": [
+        "adult",
+        "teen_13_17"
+      ],
+      "sayings": [
+        {
+          "id": "tiago-01",
+          "status": "draft",
+          "review_domains": [
+            "biblical_evangelical",
+            "plain_language"
+          ],
+          "reviews": [],
+          "review_due_at": "2027-12-01",
+          "sensitive_flags": [],
+          "topics": [],
+          "speech_kind": "source",
+          "text": "Sejam rápidos para ouvir e lentos para falar.",
+          "take": "ouça alguém até o fim hoje.",
+          "reference": {
+            "work": "Tiago",
+            "locus": "1:19"
+          },
+          "context_line": "Carta de Tiago às comunidades."
+        }
+      ]
+    }
+  }
+}

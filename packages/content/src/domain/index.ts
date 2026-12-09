@@ -16,6 +16,8 @@ export {
   type BuildOptions,
   type BuiltArt,
   type BuiltGuide,
+  type BuiltEncounters,
+  type EncountersPack,
   type BuiltPack,
   type BuiltTreasure,
   type GuidePack,

@@ -2,6 +2,7 @@ import { z } from "zod";
 import {
   AGE_BANDS,
   ASSESSMENT_ROLES,
+  INPUT_MODES,
   AXES,
   CONTENT_STATUSES,
   EDITORIAL_CHECKLIST_KEYS,
@@ -112,6 +113,8 @@ const itemBase = {
   item_type: z.enum(ITEM_TYPES),
   competency: slug.optional(),
   assessment_role: z.enum(ASSESSMENT_ROLES).optional(),
+  /** RF-64: only on a numeric Item whose Template declares the mode, never in a measuring slot (RN-163). */
+  input_mode: z.enum(INPUT_MODES).optional(),
 };
 
 const templateItemSchema = z.strictObject({
@@ -422,6 +425,47 @@ export const guideSchema = z.strictObject({
 });
 export type Guide = z.infer<typeof guideSchema>;
 
+/** Traditions of a figure in the planet (RN-168, Revisão 3.2.1). `biblia` and `judaica` are figures of faith (I59). */
+export const FIGURE_TRADITIONS = ["filosofia", "biblia", "judaica"] as const;
+
+/** content/figures/<id>.yaml (RN-168): who may stand in the planet. One person, one figure (RF-67 CA2). */
+export const figureSchema = z.strictObject({
+  id: slug,
+  name: text,
+  tradition: z.enum(FIGURE_TRADITIONS),
+  /** A philosopher that is also a Guia (content/guides/). Only then `imagined` sayings are possible (RN-120). */
+  guide: slug.optional(),
+  testament: z.enum(["at", "nt"]).optional(),
+  /** I54: true → the saying shows without portrait (Veto of the Revisor judeu over the figure). */
+  jewish_veto_figure: z.boolean().optional(),
+});
+export type Figure = z.infer<typeof figureSchema>;
+
+/** One saying of an Encontro (RN-167): a signable block of RN-59, never written by AI for publication (I15). */
+const sayingSchema = z.strictObject({
+  ...blockBase,
+  sensitive_flags: z.array(z.enum(SENSITIVE_FLAGS)).max(0, "dito de Encontro não tem sensitive_flags"),
+  speech_kind: z.enum(["source", "imagined"]),
+  /** At most 25 words [H]. */
+  text,
+  /** Required when `source` (work and passage, shown under the saying). */
+  reference: z.strictObject({ work: text, locus: text }).optional(),
+  /** Required in `biblia` and `judaica` (at most 20 words). */
+  context_line: text.optional(),
+  /** "Para levar": one action outside the screen, at most 15 words. Never asks to mark, count or come back. */
+  take: text,
+});
+export type Saying = z.infer<typeof sayingSchema>;
+
+/** content/encounters/<figure>.yaml (RN-167): the sayings a figure says when the traveler stops near it (RF-67). */
+export const encounterSchema = z.strictObject({
+  figure: slug,
+  kind: z.enum(FIGURE_TRADITIONS),
+  audience: z.array(z.enum(AGE_BANDS)).min(1),
+  sayings: z.array(sayingSchema).min(1).max(5),
+});
+export type Encounter = z.infer<typeof encounterSchema>;
+
 /** content/lint/guide-terms.yaml (RN-121, RN-142): words a Guia never says. `guides` limits an entry to those Guias. */
 export const guideTermsSchema = z.strictObject({
   terms: z
@@ -453,6 +497,22 @@ const segmentSchema = z.strictObject({
  * Trilha (§8.3 of Revisão 3). The matrix age × subject × difficulty is catalog metadata: each cell that exists is
  * one Trilha with its own code. `subject`, `audience` and `difficulty` never go to the server (§8.1).
  */
+/** Kind of world in the Mapa (RN-160): which question the Trilha answers. Never goes to the manifest. */
+export const WORLD_KINDS = ["como_eu_penso", "quem_eu_me_torno"] as const;
+
+/**
+ * Bloco `world` of a Trilha (RN-165, Revisão 3.2.1, BM-4). Only `kind`, `destination` and `arrival`: `landmark` and
+ * `opening_ref` are refused (strictObject), because the symbol already exists and a faith reference per Trilha would
+ * bring faith into the Mapa (I55). `arrival` is the Guia's arrival line (RF-61), so it needs a Guia on the Trilha.
+ */
+export const worldSchema = z.strictObject({
+  kind: z.enum(WORLD_KINDS),
+  /** Destination as a capability in life (RN-161, DF-1): "Fazer as contas da feira sem medo". */
+  destination: text.optional(),
+  arrival: z.array(guideLineSchema).min(1).max(3).optional(),
+});
+export type World = z.infer<typeof worldSchema>;
+
 export const pathSchema = z.strictObject({
   code: slug,
   title: text,
@@ -464,6 +524,7 @@ export const pathSchema = z.strictObject({
   guide: slug.optional(),
   day_count: z.int().min(1).max(MAX_DAY_NUMBER),
   segments: z.array(segmentSchema).min(1),
+  world: worldSchema.optional(),
 });
 export type Path = z.infer<typeof pathSchema>;
 
@@ -504,6 +565,8 @@ export const templateMetaSchema = z.strictObject({
   competency: slug,
   level: z.enum(TEMPLATE_LEVELS),
   item_type: z.enum(ITEM_TYPES),
+  /** RN-163: dynamic answer modes this Template supports besides the keypad (RF-64). */
+  input_modes: z.array(z.enum(INPUT_MODES)).min(1).optional(),
 });
 export const templatesMetaSchema = z.strictObject({ templates: z.array(z.unknown()) });
 export type TemplateMeta = z.infer<typeof templateMetaSchema>;

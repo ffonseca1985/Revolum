@@ -5,7 +5,7 @@ import { dayKey, optionalBlockKey, templateKey, type ContentModel, type Located,
 import { displayReference } from "./references.ts";
 import type { Books, BossFrame, Day, Discovery, Guide, HintStep, Item, LessonDay, Mission, Path, Reference, Review, Reviewer, Screen, Treasure } from "./schemas.ts";
 import { isPublishable, type SignableBlock } from "./signatures.ts";
-import type { AgeBand, SpeechKind } from "./vocabulary.ts";
+import type { AgeBand, InputMode, SpeechKind } from "./vocabulary.ts";
 
 /**
  * Pack compiler (§7.3). A pack is identical for every person (I11): the build takes no preference, no profile and
@@ -28,6 +28,8 @@ export type PackItem =
       readonly activity_kind: "knowledge" | "discernment";
       readonly competency: string | null;
       readonly assessment_role: "none" | "pre" | "post";
+      /** RF-64: "keypad" unless the Day asks for a dynamic mode (RN-163). */
+      readonly input_mode: InputMode;
       readonly template: { readonly code: string; readonly version: number; readonly level: string };
     }
   | (Omit<Extract<Item, { source: "authored" }>, "competency"> & { readonly competency: string | null });
@@ -158,6 +160,66 @@ export interface BuiltGuide {
   readonly pack: GuidePack;
 }
 
+/**
+ * Encontros pack (`/packs/{content_hash}.json`, listed in manifest.encounters; RN-167, Revisão 3.2.1). One file, the
+ * same for every device, downloaded with everything else (RN-171): the device filters by Faixa and by the flags
+ * locally (I11). Only sayings with a valid approval (preview: drafts too).
+ */
+export interface EncountersPack {
+  readonly format: typeof PACK_FORMAT;
+  readonly kind: "encounters";
+  readonly draft: boolean;
+  readonly figures: {
+    readonly id: string;
+    readonly name: string;
+    readonly tradition: "filosofia" | "biblia" | "judaica";
+    readonly audience: AgeBand[];
+    readonly portrait: boolean;
+    readonly sayings: {
+      readonly id: string;
+      readonly speech_kind: "source" | "imagined";
+      readonly text: string;
+      readonly reference: string | null;
+      readonly context_line: string | null;
+      readonly take: string;
+    }[];
+  }[];
+}
+
+export interface BuiltEncounters {
+  readonly content_hash: string;
+  readonly pack: EncountersPack;
+}
+
+function compileEncounters(model: ContentModel, options: BuildOptions): BuiltEncounters | null {
+  let draft = false;
+  const figures = [...model.encounters.values()]
+    .map((e) => e.value)
+    .sort((a, b) => a.figure.localeCompare(b.figure))
+    .flatMap((enc) => {
+      const figure = model.figures.get(enc.figure)?.value;
+      if (!figure) return [];
+      const sayings = enc.sayings
+        .filter((s) => options.includeDraft || isPublishable(s, model.reviewers))
+        .map((s) => {
+          if (s.status === "draft") draft = true;
+          return {
+            id: s.id,
+            speech_kind: s.speech_kind,
+            text: s.text,
+            reference: s.reference ? `${s.reference.work}, ${s.reference.locus}` : null,
+            context_line: s.context_line ?? null,
+            take: s.take,
+          };
+        });
+      if (sayings.length === 0) return [];
+      return [{ id: figure.id, name: figure.name, tradition: enc.kind, audience: [...enc.audience], portrait: figure.jewish_veto_figure !== true, sayings }];
+    });
+  if (figures.length === 0) return null;
+  const pack: EncountersPack = { format: PACK_FORMAT, kind: "encounters", draft, figures };
+  return { content_hash: hashOf(pack), pack };
+}
+
 /** One art file to serve as /packs/{content_hash}.svg, listed in manifest.art (J7b: the Guia poses). */
 export interface BuiltArt {
   readonly id: string;
@@ -204,6 +266,8 @@ export interface ManifestPath {
   }[];
   /** day_number → content_hash of /packs/{content_hash}.json. A Day missing here shows "Em breve". */
   readonly days: Record<string, string>;
+  /** Bloco `world` (RN-165): destination and the Guia's arrival line only; `kind` never goes to the manifest. */
+  readonly world?: { readonly destination: string | null; readonly arrival: readonly PackGuideLine[] };
 }
 
 /**
@@ -222,6 +286,8 @@ export interface PackManifest {
   readonly guides: Record<string, string>;
   /** Art id → content_hash of /packs/{content_hash}.svg. J7b: the poses of the published Guias (preview: drafts too). */
   readonly art: Record<string, string>;
+  /** content_hash of the EncountersPack (RN-167). Absent when no saying is publishable. */
+  readonly encounters?: string;
 }
 
 export interface BuiltPack {
@@ -331,6 +397,7 @@ function packItem(item: Item, model: ContentModel): PackItem {
       activity_kind: item.activity_kind,
       competency: item.competency ?? null,
       assessment_role: item.assessment_role ?? "none",
+      input_mode: item.input_mode ?? "keypad",
       template: { code: item.template.code, version: item.template.version, level },
     };
   }
@@ -512,6 +579,9 @@ function manifestPath(path: Path, packs: readonly BuiltPack[]): ManifestPath {
     day_count: path.day_count,
     segments: path.segments.map((s) => ({ id: s.id, title: s.title, days: s.days, boss_day: s.boss_day ?? null, treasure: s.treasure ?? null })),
     days: Object.fromEntries(packs.filter((p) => p.pack.path === path.code).map((p) => [String(p.pack.day_number), p.content_hash])),
+    ...(path.world && (path.world.destination || path.world.arrival)
+      ? { world: { destination: path.world.destination ?? null, arrival: (path.world.arrival ?? []).map((l) => ({ guide: l.guide, speech_kind: l.speech_kind, text: l.text, reference: l.reference ?? null })) } }
+      : {}),
   };
 }
 
@@ -520,7 +590,7 @@ export function buildPacks(
   model: ContentModel,
   options: BuildOptions,
   artSources: readonly ArtSource[] = [],
-): { packs: BuiltPack[]; treasures: BuiltTreasure[]; guides: BuiltGuide[]; art: BuiltArt[]; manifest: PackManifest } {
+): { packs: BuiltPack[]; treasures: BuiltTreasure[]; guides: BuiltGuide[]; art: BuiltArt[]; encounters: BuiltEncounters | null; manifest: PackManifest } {
   const reviewable = reviewableCompetencies(model, options);
   const svgs = new Map(
     artSources.filter((a) => a.text !== null && a.path.endsWith(".svg")).map((a) => [artIdOf(a.path), a.text as string]),
@@ -535,14 +605,16 @@ export function buildPacks(
   const index = guideIndex(selected, new Set(guides.map((g) => g.pack.code)));
   const packs = selected.map((day) => compileDay(day, model, reviewable, index));
   const treasures = compileTreasures(model, options);
+  const encounters = compileEncounters(model, options);
   const paths = [...model.paths.values()].map((p) => p.value).sort((a, b) => a.code.localeCompare(b.code));
   const manifest: PackManifest = {
     format: PACK_FORMAT,
-    draft: packs.some((p) => p.pack.draft) || treasures.some((t) => t.pack.draft) || guides.some((g) => g.pack.draft),
+    draft: packs.some((p) => p.pack.draft) || treasures.some((t) => t.pack.draft) || guides.some((g) => g.pack.draft) || encounters?.pack.draft === true,
     paths: Object.fromEntries(paths.map((path) => [path.code, manifestPath(path, packs)])),
     treasures: Object.fromEntries(treasures.map((t) => [t.pack.id, t.content_hash])),
     guides: Object.fromEntries(guides.map((g) => [g.pack.code, g.content_hash])),
     art: Object.fromEntries(art.map((a) => [a.id, a.content_hash])),
+    ...(encounters ? { encounters: encounters.content_hash } : {}),
   };
-  return { packs, treasures, guides, art, manifest };
+  return { packs, treasures, guides, art, encounters, manifest };
 }

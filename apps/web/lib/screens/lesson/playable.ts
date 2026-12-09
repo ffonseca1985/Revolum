@@ -13,7 +13,15 @@ export type AuthoredPackItem = Extract<PackItem, { source: "authored" }>;
 type TemplatePackItem = Extract<PackItem, { source: "template" }>;
 
 export type PlayableItem =
-  | { readonly kind: "generated"; readonly slot: number; readonly purpose: "core" | "review"; readonly competency: string | null; readonly instance: ItemInstance }
+  | {
+      readonly kind: "generated";
+      readonly slot: number;
+      readonly purpose: "core" | "review";
+      readonly competency: string | null;
+      readonly instance: ItemInstance;
+      /** RF-64: how the answer is given; "keypad" unless the Day asks for a dynamic mode. */
+      readonly inputMode: "keypad" | "number_line" | "money";
+    }
   | {
       readonly kind: "authored";
       readonly slot: number;
@@ -41,7 +49,14 @@ export function toPlayable(item: PackItem, attemptId: string, slot: number, purp
 function generated(item: TemplatePackItem, attemptId: string, slot: number, purpose: "core" | "review"): PlayableItem | null {
   const template = getTemplate(item.template.code, item.template.version);
   if (!template) return null;
-  return { kind: "generated", slot, purpose, competency: item.competency, instance: template.generate(seedForSlot(attemptId, slot)) };
+  return {
+    kind: "generated",
+    slot,
+    purpose,
+    competency: item.competency,
+    instance: template.generate(seedForSlot(attemptId, slot)),
+    inputMode: item.input_mode ?? "keypad",
+  };
 }
 
 export interface Verdict {

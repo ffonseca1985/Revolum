@@ -247,3 +247,23 @@ export function gameNameIssues(model: ContentModel): Issue[] {
   }
   return issues;
 }
+
+/**
+ * RN-165 (Revisão 3.2.1): the `arrival` line of a world is spoken by the Trilha's own Guia, so it needs a Guia and the
+ * same one; a world of character (`quem_eu_me_torno`) never has a Guardião (RN-160, I39 by analogy with ethos).
+ */
+export function worldIssues(model: ContentModel): Issue[] {
+  const issues: Issue[] = [];
+  for (const { file, value: path } of model.paths.values()) {
+    const world = path.world;
+    if (!world) continue;
+    world.arrival?.forEach((line, index) => {
+      if (!path.guide) issues.push(error(file, "RN-165", "world.arrival só existe em Trilha com guide", `world.arrival.${index}`));
+      else if (line.guide !== path.guide) issues.push(error(file, "RN-165", `a fala de chegada é do Guia da Trilha (${path.guide}), não de ${line.guide}`, `world.arrival.${index}.guide`));
+    });
+    if (world.kind === "quem_eu_me_torno" && path.segments.some((s) => s.boss_day !== undefined)) {
+      issues.push(error(file, "RN-160", "mundo de caráter (quem_eu_me_torno) não tem Guardião (boss_day)", "world.kind"));
+    }
+  }
+  return issues;
+}

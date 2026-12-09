@@ -1,0 +1,23 @@
+/* Lição dinâmica (RF-64): only transform and opacity animate; Modo calmo and reduced motion stop everything (RNF-18). */
+.input-mode { display: flex; flex-direction: column; gap: .75rem; }
+.input-mode__line { width: 100%; height: auto; color: var(--color-ink); }
+.input-mode__note { font-size: 1.05rem; color: var(--color-muted); min-height: 1.6em; }
+.input-mode__choices { display: flex; flex-wrap: wrap; gap: .5rem; }
+.input-mode__chip {
+  min-width: 48px; min-height: 48px; padding: 0 1rem; border-radius: 1rem;
+  border: 2px solid var(--color-path-reason-glow); background: var(--color-surface);
+  color: var(--color-path-reason); font-weight: 700; font-size: 1.05rem; cursor: pointer;
+}
+.input-mode__chip:disabled { opacity: .5; cursor: not-allowed; }
+.input-mode__chip--quiet { border-color: var(--color-line); color: var(--color-ink); font-weight: 500; }
+.input-mode__hand { background: var(--color-sun-soft); border-radius: 1.25rem; padding: .85rem; display: flex; flex-direction: column; gap: .6rem; }
+.input-mode__hand-title { font-size: 1.05rem; }
+.input-mode__empty { color: var(--color-muted); font-size: 1rem; }
+.input-mode__tray { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; }
+.input-mode__money {
+  min-width: 48px; min-height: 48px; border: 0; cursor: pointer; font-weight: 700; font-size: 1rem; color: var(--color-ink);
+  animation: input-mode-pop var(--ev-dur-fast) var(--ev-ease) both;
+}
+.input-mode__money--note { border-radius: .6rem; background: var(--color-path-mind-glow); padding: 0 .9rem; }
+.input-mode__money--coin { border-radius: 999px; background: var(--color-sun); box-shadow: inset 0 -3px 0 rgb(0 0 0 / .15); }
+@keyframes input-mode-pop { from { transform: scale(.7); opacity: 0; } }

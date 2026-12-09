@@ -63,6 +63,7 @@ items:
     item_type: numeric
     competency: troco.completar
     template: { code: troco_completar, version: 1 }
+    input_mode: money   # RF-64 (Revisão 3.2.1): Lição dinâmica, em rascunho
 short_slots: [1, 3]
 mission: d02.caminhos_arredondar
 discovery:

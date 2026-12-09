@@ -1,0 +1,18 @@
+# Licença: TBD (F-11).
+# Encontro no planeta (RF-67, RN-167; Revisão 3.2.1, faixa P2). RASCUNHO de partida escrito pelo assistente na rodada
+# de 08/12/2026: a frase é fala imaginada e precisa ser reescrita e assinada por pessoa (I15, E-60) antes de publicar.
+# Fase 0: um dito por figura (m C-4). Encontros só no braço "jogo" e só se m conferir o build (E-52b).
+figure: pitagoras
+kind: filosofia
+audience: [adult]
+sayings:
+  - id: pitagoras-01
+    status: draft
+    review_domains: [plain_language, history]
+    reviews: []
+    review_due_at: 2027-12-01
+    sensitive_flags: []
+    topics: []
+    speech_kind: imagined
+    text: "Antes de discutir o preço, confira a medida. Número certo é uma forma de respeito."
+    take: "na próxima compra, confira o peso ou o troco antes de sair."

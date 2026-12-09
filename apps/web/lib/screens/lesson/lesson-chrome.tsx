@@ -1,5 +1,8 @@
 import type { CSSProperties, ReactNode } from "react";
+import { TravelerArt } from "../planet/planet-art";
+import { SageArt } from "./talk-art";
 import "./lesson.css";
+import "./talk.css";
 
 /** Card of an Item with the hologram edge (A2). A right answer inside it sends one pulse of light (lesson.css). */
 export function GlowCard({ children }: { children: ReactNode }) {
@@ -11,8 +14,13 @@ export function GlowCard({ children }: { children: ReactNode }) {
   );
 }
 
-/** Progress as a bar of light with the name of the phase; "Passo X de Y" in text. Steps, never time (I27). */
+/**
+ * Progress as a trail of stones (o Dia como caminhada, 09/12/2026): the traveler stands on the current stone, the ones
+ * behind are lit. "Passo X de Y" stays in text. Steps, never time (I27). Long Days fold into at most 16 stones.
+ */
 export function LessonPhases({ current, total, phase }: { current: number; total: number; phase: string }) {
+  const stones = Math.min(total, 16);
+  const here = Math.min(stones - 1, Math.floor(((current - 1) * stones) / Math.max(1, total)));
   return (
     <div className="lesson-phases flex flex-col gap-2">
       <p className="text-base text-muted">
@@ -21,6 +29,13 @@ export function LessonPhases({ current, total, phase }: { current: number; total
       <div aria-hidden="true" className="lesson-phases__track">
         <div className="lesson-phases__fill" style={{ "--p": current / total } as CSSProperties} />
       </div>
+      <ol aria-hidden="true" className="lesson-trail" style={{ "--n": stones } as CSSProperties}>
+        {Array.from({ length: stones }, (_, i) => (
+          <li key={i} className="lesson-trail__stone" data-state={i < here ? "lit" : i === here ? "here" : undefined}>
+            {i === here ? <TravelerArt /> : null}
+          </li>
+        ))}
+      </ol>
     </div>
   );
 }
@@ -31,24 +46,12 @@ export function LessonPhases({ current, total, phase }: { current: number; total
  */
 export function Voice({ children }: { children: ReactNode }) {
   return (
-    <figure className="lesson-voice">
-      <figcaption className="lesson-voice__who text-lg font-semibold">
-        <svg aria-hidden="true" viewBox="0 0 48 48" className="lesson-voice__face">
-          <circle cx="24" cy="24" r="24" fill="#e6edfa" />
-          <g className="lesson-voice__body">
-            <path d="M10 48c1-9 7-13 14-13s13 4 14 13z" fill="#1f5f3f" />
-            <circle cx="24" cy="22" r="10" fill="#f3d2b3" />
-            <path d="M24 12c-1-4 1-7 5-8-1 4-2 6-5 8zm0 0c-2-3-5-3-7-2 2 2 4 3 7 2z" fill="#86d1a8" />
-            <g className="lesson-voice__eyes" fill="#14203a">
-              <circle cx="20.5" cy="21.5" r="1.4" />
-              <circle cx="27.5" cy="21.5" r="1.4" />
-            </g>
-            <path d="M20.5 26q3.5 2.6 7 0" stroke="#14203a" strokeWidth="1.3" fill="none" strokeLinecap="round" />
-          </g>
-        </svg>
-        Vizinho sábio
+    <figure className="lesson-voice talk__side talk__side--sage talk-voice">
+      <div className="lesson-voice__balloon talk__balloon talk__balloon--sage">{children}</div>
+      <figcaption className="talk__figure">
+        <SageArt />
+        <span className="talk__name">Vizinho sábio</span>
       </figcaption>
-      <div className="lesson-voice__balloon">{children}</div>
     </figure>
   );
 }

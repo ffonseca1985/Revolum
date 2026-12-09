@@ -1,0 +1,14 @@
+# Fixture de teste (Revisão 3.2.1, faixas P2 a P4). JSON é YAML válido.
+{
+  "rule": "RN-163",
+  "description": "input_mode num Template que não declara o modo em meta.yaml",
+  "message": "não declara input_modes",
+  "patches": [
+    {
+      "file": "content/days/raciocinio-caminhos/02.yaml",
+      "set": {
+        "items.1.input_mode": "number_line"
+      }
+    }
+  ]
+}

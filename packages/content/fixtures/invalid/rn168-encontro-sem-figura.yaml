@@ -1,0 +1,36 @@
+# Fixture de teste (Revisão 3.2.1, faixas P2 a P4). JSON é YAML válido.
+{
+  "rule": "RN-168",
+  "description": "Encontro de uma figura que não existe em content/figures",
+  "message": "figura não encontrada",
+  "files": {
+    "content/encounters/platao.yaml": {
+      "figure": "platao",
+      "kind": "filosofia",
+      "audience": [
+        "adult"
+      ],
+      "sayings": [
+        {
+          "id": "platao-01",
+          "status": "draft",
+          "review_domains": [
+            "plain_language",
+            "history"
+          ],
+          "reviews": [],
+          "review_due_at": "2027-12-01",
+          "sensitive_flags": [],
+          "topics": [],
+          "speech_kind": "source",
+          "text": "O começo é a parte mais importante do trabalho.",
+          "take": "ouça alguém até o fim hoje.",
+          "reference": {
+            "work": "Platão, República",
+            "locus": "377a"
+          }
+        }
+      ]
+    }
+  }
+}

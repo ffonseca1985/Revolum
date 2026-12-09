@@ -5,9 +5,16 @@
  */
 export function manifestPackHashes(raw: unknown): string[] {
   if (raw === null || typeof raw !== "object") return [];
-  const manifest = raw as { paths?: Record<string, { days?: Record<string, string> }>; days?: Record<string, string>; guides?: Record<string, string> };
+  const manifest = raw as {
+    paths?: Record<string, { days?: Record<string, string> }>;
+    days?: Record<string, string>;
+    guides?: Record<string, string>;
+    encounters?: string;
+  };
   const lists = manifest.paths ? Object.values(manifest.paths).map((path) => path.days ?? {}) : [manifest.days ?? {}];
   lists.push(manifest.guides ?? {});
+  // RN-171: the Encontros pack goes with everything else, never fetched on a tap.
+  if (typeof manifest.encounters === "string") lists.push({ encounters: manifest.encounters });
   return [...new Set(lists.flatMap((days) => Object.values(days)))].sort();
 }
 

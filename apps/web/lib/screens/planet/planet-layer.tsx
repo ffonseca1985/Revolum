@@ -1,0 +1,376 @@
+"use client";
+
+import { useCallback, useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
+import { EncounterBalloon, type EncounterFigure, type EncounterSaying } from "../encounter/encounter-balloon";
+import { FigureArt, HomeArt, RegionArt, SceneryArt, TravelerArt } from "./planet-art";
+import { distanceDeg, fromLatLon, IDENTITY, P0, project, scenery, streetLines, streetPath, towards, walk, type Mat3, type Vec3 } from "./planet-math";
+import { SkyIslands } from "../world/sky-islands";
+import { JourneyCard, useWorldScreen, type Journey } from "../world/world";
+import "./planet.css";
+
+/**
+ * Camada do planeta (RF-65, RN-164, RN-170, I61; Revisão 3.2.1, faixa P1, J12a), in the whole screen (modo web,
+ * opção B de 09/12/2026): the planet fills the window, the other tabs are islands in the sky, and the help pill stays in
+ * the header, above everything and still (I10). The traveler stands still and the small planet turns under the feet.
+ * One step of 6° per tap on the arrows or the keyboard; dragging is an alternative, never the only way; no "hold to
+ * walk" and no automatic rotation (CA1). Tapping a marker walks there; "Entrar" opens the Região as the flat Mapa does
+ * (RF-61). The only animation loop runs while there is movement and writes `transform` straight to the elements: no
+ * React state per frame (CA3, rule 17). Rotation and position live only in memory (CA8). With Modo calmo or reduced
+ * motion the parent does not render this layer at all (CA2). Encontros (RF-67): a philosopher speaks by itself when the
+ * traveler stops near; a figure of faith only when tapped (m C-1).
+ */
+export interface PlanetRegion {
+  readonly path: string;
+  readonly title: string;
+  readonly color: string;
+  readonly symbol: string;
+}
+
+export interface PlanetFigure extends EncounterFigure {
+  readonly sayings: readonly EncounterSaying[];
+}
+
+/** The Trilha ativa as a journey (Jornada A, DF-1): steps, never points (I5, I48). */
+export type PlanetJourney = Journey;
+
+export interface PlanetLayerProps {
+  readonly regions: readonly PlanetRegion[];
+  readonly garden: boolean;
+  readonly figures: readonly PlanetFigure[];
+  readonly profileId: string | null;
+  readonly journey: PlanetJourney | null;
+  readonly onEnter: (path: string) => void;
+}
+
+interface Geometry {
+  readonly w: number;
+  readonly h: number;
+  readonly cx: number;
+  readonly cy: number;
+  readonly r: number;
+  /** Size of the drawings: the same houses read well on a phone and on a wide window. */
+  readonly k: number;
+  readonly travelerY: number;
+}
+
+/** Horizon at about 40% of the height and the traveler just below the middle, on any window. */
+function geometryOf(w: number, h: number): Geometry {
+  const r = Math.max(h * 0.99, w * 0.6);
+  const travelerY = h * 0.6;
+  const cy = travelerY + r * P0[1];
+  const k = Math.min(1.05, Math.max(0.55, Math.min(w, h * 1.6) / 1400));
+  return { w, h, cx: w / 2, cy, r, k, travelerY };
+}
+
+const NEAR_MARK = 13;
+const NEAR_FIGURE = 9;
+const HOME: Vec3 = fromLatLon(63, 0);
+const reducedMotion = () => typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+interface Sprite {
+  readonly id: string;
+  readonly pos: Vec3;
+}
+
+export function PlanetLayer({ regions, garden, figures, profileId, journey, onEnter }: PlanetLayerProps) {
+  const matrix = useRef<Mat3>(IDENTITY);
+  const stage = useRef<HTMLDivElement>(null);
+  const streets = useRef<SVGPathElement>(null);
+  const frame = useRef(0);
+  const greet = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const greeted = useRef(new Set<string>());
+  const turn = useRef(new Map<string, number>());
+  const drag = useRef<{ x: number; y: number; moved: number } | null>(null);
+  const [size, setSize] = useState({ w: 1280, h: 800 });
+  const [near, setNear] = useState<{ kind: "home" | "region" | "figure"; id: string } | null>({ kind: "home", id: "home" });
+  const [open, setOpen] = useState<{ figure: PlanetFigure; saying: EncounterSaying } | null>(null);
+  const geo = useMemo(() => geometryOf(size.w, size.h), [size]);
+
+  /** The whole screen is the world: the page behind does not scroll and the tab bar gives way to the islands. */
+  useWorldScreen();
+  useEffect(() => {
+    const el = stage.current;
+    const observer = new ResizeObserver(([entry]) => {
+      if (entry) setSize({ w: Math.round(entry.contentRect.width), h: Math.round(entry.contentRect.height) });
+    });
+    if (el) observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  const marks = useMemo(
+    () => regions.map((region, i) => ({ ...region, pos: fromLatLon(i % 2 ? 44 : 30, 38 + (i * 360) / Math.max(1, regions.length)) })),
+    [regions],
+  );
+  const placed = useMemo(() => figures.slice(0, 8).map((figure, i) => ({ figure, pos: fromLatLon(i % 2 ? 52 : 72, 24 + i * 137) })), [figures]);
+  const lines = useMemo(() => streetLines(), []);
+  const scene = useMemo(() => scenery([HOME, ...marks.map((m) => m.pos), ...placed.map((p) => p.pos)]), [marks, placed]);
+  const sprites: Sprite[] = useMemo(
+    () => [...scene.map((s) => ({ id: s.id, pos: s.pos })), { id: "home", pos: HOME }, ...marks.map((m) => ({ id: `r:${m.path}`, pos: m.pos })), ...placed.map((p) => ({ id: `f:${p.figure.id}`, pos: p.pos }))],
+    [scene, marks, placed],
+  );
+
+  const positions = useMemo(() => new Map(sprites.map((s) => [s.id, s.pos])), [sprites]);
+
+  /** Writes every transform straight to the DOM (CA3). The label stays upright and at its size; the drawing scales. */
+  const paint = useCallback(() => {
+    const m = matrix.current;
+    const { cx, cy, r, k } = geo;
+    for (const el of stage.current?.querySelectorAll<HTMLElement>("[data-sprite]") ?? []) {
+      const pos = positions.get(el.dataset.sprite ?? "");
+      if (!pos) continue;
+      const p = project(m, pos, cx, cy, r);
+      const s = p.scale * k;
+      el.style.visibility = p.visible ? "visible" : "hidden";
+      el.style.transform = `translate(${p.x.toFixed(1)}px, ${p.y.toFixed(1)}px)`;
+      el.style.zIndex = String(Math.round(10 + p.depth * 100));
+      el.style.opacity = Math.min(1, 0.25 + p.depth * 2.2).toFixed(2);
+      el.style.setProperty("--s", s.toFixed(3));
+      const art = el.querySelector<HTMLElement>(".planet__art");
+      if (art) art.style.transform = `rotate(${p.tilt.toFixed(1)}deg) scale(${s.toFixed(3)})`;
+    }
+    streets.current?.setAttribute("d", streetPath(m, lines, cx, cy, r));
+  }, [positions, lines, geo]);
+
+  /** RN-169 item 5: the next saying of the list, counted only in memory; reloading starts again from the first. */
+  const speak = useCallback((figure: PlanetFigure) => {
+    const n = turn.current.get(figure.id) ?? 0;
+    const saying = figure.sayings[n % figure.sayings.length];
+    if (!saying) return;
+    turn.current.set(figure.id, n + 1);
+    setOpen({ figure, saying });
+  }, []);
+
+  /** After a movement ends: who is near, and a philosopher greets when the traveler stops (RN-169). */
+  const settle = useCallback(() => {
+    const m = matrix.current;
+    const fig = placed.map((p) => ({ p, d: distanceDeg(m, p.pos) })).filter((x) => x.d < NEAR_FIGURE).sort((a, b) => a.d - b.d)[0];
+    const mark = marks.map((r) => ({ r, d: distanceDeg(m, r.pos) })).filter((x) => x.d < NEAR_MARK).sort((a, b) => a.d - b.d)[0];
+    const home = distanceDeg(m, HOME) < NEAR_MARK;
+    setNear(fig ? { kind: "figure", id: fig.p.figure.id } : mark ? { kind: "region", id: mark.r.path } : home ? { kind: "home", id: "home" } : null);
+    if (greet.current) clearTimeout(greet.current);
+    if (fig && fig.p.figure.tradition === "filosofia" && !greeted.current.has(fig.p.figure.id)) {
+      const figure = fig.p.figure;
+      greet.current = setTimeout(() => {
+        greeted.current.add(figure.id);
+        speak(figure);
+      }, 500);
+    }
+  }, [placed, marks, speak]);
+
+  const quiet = () => {
+    if (greet.current) clearTimeout(greet.current);
+    setOpen(null);
+  };
+
+  useEffect(() => {
+    paint();
+    const stop = () => cancelAnimationFrame(frame.current);
+    document.addEventListener("visibilitychange", stop);
+    return () => {
+      stop();
+      document.removeEventListener("visibilitychange", stop);
+      if (greet.current) clearTimeout(greet.current);
+    };
+  }, [paint]);
+
+  const step = (forward: number, side: number) => {
+    quiet();
+    matrix.current = walk(matrix.current, forward, side);
+    paint();
+    settle();
+  };
+
+  /** Tapping a marker or a figure walks the traveler there (RF-65 CA1). One short loop, only while moving. */
+  const goTo = (pos: Vec3, then?: () => void) => {
+    quiet();
+    cancelAnimationFrame(frame.current);
+    const start = matrix.current;
+    if (reducedMotion()) {
+      matrix.current = towards(start, pos, 1);
+      paint();
+      settle();
+      then?.();
+      return;
+    }
+    const t0 = performance.now();
+    const tick = (now: number) => {
+      const t = Math.min(1, (now - t0) / 520);
+      const eased = t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2;
+      matrix.current = towards(start, pos, eased);
+      paint();
+      if (t < 1) frame.current = requestAnimationFrame(tick);
+      else {
+        settle();
+        then?.();
+      }
+    };
+    frame.current = requestAnimationFrame(tick);
+  };
+
+  const onPointerDown = (e: ReactPointerEvent<HTMLDivElement>) => {
+    if ((e.target as Element).closest("button,a,[role=dialog]")) return;
+    drag.current = { x: e.clientX, y: e.clientY, moved: 0 };
+  };
+  const onPointerMove = (e: ReactPointerEvent<HTMLDivElement>) => {
+    const d = drag.current;
+    if (!d) return;
+    const dx = e.clientX - d.x, dy = e.clientY - d.y;
+    drag.current = { x: e.clientX, y: e.clientY, moved: d.moved + Math.abs(dx) + Math.abs(dy) };
+    if (d.moved < 4) return;
+    if (open) quiet();
+    matrix.current = walk(matrix.current, dy / geo.r, -dx / geo.r, 1);
+    cancelAnimationFrame(frame.current);
+    frame.current = requestAnimationFrame(paint);
+  };
+  const onPointerUp = () => {
+    if (drag.current && drag.current.moved >= 4) settle();
+    drag.current = null;
+  };
+
+  const onKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    const keys: Record<string, [number, number]> = { ArrowUp: [1, 0], ArrowDown: [-1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1] };
+    const move = keys[e.key];
+    if (!move) return;
+    e.preventDefault();
+    step(...move);
+  };
+
+  const nearRegion = near?.kind === "region" ? marks.find((m) => m.path === near.id) : undefined;
+  const nearFigure = near?.kind === "figure" ? placed.find((p) => p.figure.id === near.id)?.figure : undefined;
+  const status = nearRegion
+    ? { kicker: "Você chegou", title: nearRegion.title }
+    : nearFigure
+      ? { kicker: `${nearFigure.name} está aqui`, title: nearFigure.tradition === "filosofia" ? "Pare um instante para ouvir" : "Toque no nome para ouvir" }
+      : near?.kind === "home"
+        ? { kicker: "Você está em casa", title: garden ? "Sua Árvore e o Jardim" : "Sua Árvore" }
+        : { kicker: "Caminhando", title: "Toque num lugar para ir até ele" };
+
+  return (
+    <section className="planet" aria-labelledby="planet-title" data-testid="planet-layer">
+      <h2 id="planet-title" className="sr-only">
+        Planeta com a sua casa e os mundos
+      </h2>
+
+      <div
+        ref={stage}
+        className="planet__stage"
+        tabIndex={0}
+        role="group"
+        aria-label="Planeta com a sua casa e os mundos. Use as setas para andar."
+        onKeyDown={onKeyDown}
+        onPointerDown={onPointerDown}
+        onPointerMove={onPointerMove}
+        onPointerUp={onPointerUp}
+        onPointerLeave={onPointerUp}
+        onPointerCancel={onPointerUp}
+      >
+        <span className="planet__moon" aria-hidden="true" />
+        <SkyIslands current="/learn" />
+        <div className="planet__globe" aria-hidden="true" style={{ left: geo.cx - geo.r, top: geo.cy - geo.r, width: geo.r * 2, height: geo.r * 2 }} />
+        <svg className="planet__streets" width={geo.w} height={geo.h} viewBox={`0 0 ${geo.w} ${geo.h}`} aria-hidden="true">
+          <defs>
+            <clipPath id="planet-clip">
+              <circle cx={geo.cx} cy={geo.cy} r={geo.r} />
+            </clipPath>
+          </defs>
+          <g clipPath="url(#planet-clip)" fill="none" strokeLinecap="round" strokeLinejoin="round" style={{ ["--street" as string]: `${Math.round(22 * geo.k)}px` }}>
+            <path ref={streets} className="planet__street" d="M0 0" />
+          </g>
+        </svg>
+
+        {scene.map((s) => (
+          <div key={s.id} data-sprite={s.id} className="planet__sprite" aria-hidden="true">
+            <span className="planet__art">
+              <SceneryArt kind={s.kind} tone={s.tone} />
+            </span>
+          </div>
+        ))}
+
+        <div data-sprite="home" className="planet__sprite planet__sprite--mark" style={{ ["--h" as string]: "92px" }}>
+          <span className="planet__art planet__art--big" aria-hidden="true">
+            <HomeArt />
+          </span>
+          <button type="button" className="planet__label" onClick={() => goTo(HOME)}>
+            {garden ? "Casa · Árvore e Jardim" : "Casa · Árvore"}
+          </button>
+        </div>
+
+        {marks.map((m) => (
+          <div key={m.path} data-sprite={`r:${m.path}`} className="planet__sprite planet__sprite--mark" style={{ ["--h" as string]: "96px" }}>
+            <span className="planet__art planet__art--big" aria-hidden="true">
+              <RegionArt symbol={m.symbol} color={m.color} />
+            </span>
+            <button type="button" className="planet__label" data-near={near?.id === m.path || undefined} onClick={() => goTo(m.pos)}>
+              {m.title}
+            </button>
+          </div>
+        ))}
+
+        {placed.map(({ figure, pos }) => (
+          <div key={figure.id} data-sprite={`f:${figure.id}`} className="planet__sprite planet__sprite--figure" style={{ ["--h" as string]: "78px" }}>
+            <span className="planet__art planet__art--figure" aria-hidden="true">
+              <FigureArt tradition={figure.tradition} />
+            </span>
+            <button type="button" className="planet__label planet__label--small" onClick={() => goTo(pos, () => speak(figure))}>
+              {figure.name}
+            </button>
+          </div>
+        ))}
+
+        <span className="planet__traveler" aria-hidden="true" style={{ left: geo.cx, top: geo.travelerY, ["--k" as string]: geo.k.toFixed(3) }}>
+          <TravelerArt />
+        </span>
+      </div>
+
+      {open ? (
+        <div className="planet__balloon">
+          <EncounterBalloon figure={open.figure} saying={open.saying} profileId={profileId} onClose={() => setOpen(null)} />
+        </div>
+      ) : null}
+
+      <div className="planet__status" aria-live="polite">
+        <div className="planet__status-text">
+          <span className="planet__kicker">{status.kicker}</span>
+          <strong>{status.title}</strong>
+        </div>
+        {nearRegion ? (
+          <button type="button" className="planet__enter" onClick={() => onEnter(nearRegion.path)}>
+            Entrar
+          </button>
+        ) : null}
+      </div>
+
+      {journey ? <JourneyCard journey={journey} className="planet__journey" /> : null}
+
+      <div className="planet__controls">
+        <div className="planet__links">
+          <button type="button" className="planet__link" onClick={() => goTo(HOME)}>
+            Voltar para casa
+          </button>
+        </div>
+        <div className="planet__pad" role="group" aria-label="Andar">
+          <button type="button" className="planet__pad-up" aria-label="Andar para frente" onClick={() => step(1, 0)}>
+            <Arrow d="M12 19V5M5 12l7-7 7 7" />
+          </button>
+          <button type="button" aria-label="Andar para a esquerda" onClick={() => step(0, -1)}>
+            <Arrow d="M19 12H5M12 19l-7-7 7-7" />
+          </button>
+          <button type="button" aria-label="Andar para trás" onClick={() => step(-1, 0)}>
+            <Arrow d="M12 5v14M19 12l-7 7-7-7" />
+          </button>
+          <button type="button" aria-label="Andar para a direita" onClick={() => step(0, 1)}>
+            <Arrow d="M5 12h14M12 5l7 7-7 7" />
+          </button>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Arrow({ d }: { d: string }) {
+  return (
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d={d} />
+    </svg>
+  );
+}

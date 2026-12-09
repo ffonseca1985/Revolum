@@ -11,6 +11,8 @@ import {
   flagsSchema,
   forgivenessSchema,
   guideSchema,
+  figureSchema,
+  encounterSchema,
   guideTermsSchema,
   jewishBlockSchema,
   missionSchema,
@@ -34,6 +36,8 @@ import {
   type Day,
   type Flags,
   type Guide,
+  type Figure,
+  type Encounter,
   type GuideTerms,
   type JewishBlock,
   type Mission,
@@ -89,6 +93,10 @@ export interface ContentModel {
   readonly treasures: Map<string, Located<Treasure>>;
   /** Guias by code (content/guides/<code>.yaml, RN-120). */
   readonly guides: Map<string, Located<Guide>>;
+  /** Figures that may stand in the planet (content/figures/<id>.yaml, RN-168). */
+  readonly figures: Map<string, Located<Figure>>;
+  /** Encontros by figure (content/encounters/<figure>.yaml, RN-167). */
+  readonly encounters: Map<string, Located<Encounter>>;
   readonly books?: Books | undefined;
   readonly reviewers: Reviewer[];
   readonly topics: Set<string>;
@@ -156,6 +164,8 @@ export function loadModel(files: readonly ParsedFile[], issues: Issue[]): Conten
     paths: new Map<string, Located<Path>>(),
     treasures: new Map<string, Located<Treasure>>(),
     guides: new Map<string, Located<Guide>>(),
+    figures: new Map<string, Located<Figure>>(),
+    encounters: new Map<string, Located<Encounter>>(),
     reviewers: [] as Reviewer[],
     topics: new Set<string>(),
   } as {
@@ -238,6 +248,20 @@ export function loadModel(files: readonly ParsedFile[], issues: Issue[]): Conten
         if (model.guides.has(value.code)) issues.push(error(path, "RN-120", `código de Guia repetido: ${value.code}`, "code"));
         else if (path !== `content/guides/${value.code}.yaml`) issues.push(error(path, "RF-36", `o arquivo do Guia ${value.code} chama content/guides/${value.code}.yaml`, "code"));
         model.guides.set(value.code, { file: path, value });
+      }
+    } else if (dir === "content/figures") {
+      const value = validate(figureSchema, path, data, issues);
+      if (value) {
+        if (model.figures.has(value.id)) issues.push(error(path, "RN-168", `figura repetida: ${value.id}`, "id"));
+        else if (path !== `content/figures/${value.id}.yaml`) issues.push(error(path, "RF-36", `o arquivo da figura ${value.id} chama content/figures/${value.id}.yaml`, "id"));
+        model.figures.set(value.id, { file: path, value });
+      }
+    } else if (dir === "content/encounters") {
+      const value = validate(encounterSchema, path, data, issues);
+      if (value) {
+        if (model.encounters.has(value.figure)) issues.push(error(path, "RN-167", `uma pessoa, uma figura: já existe Encontro de ${value.figure}`, "figure"));
+        else if (path !== `content/encounters/${value.figure}.yaml`) issues.push(error(path, "RF-36", `o arquivo do Encontro chama content/encounters/${value.figure}.yaml`, "figure"));
+        model.encounters.set(value.figure, { file: path, value });
       }
     } else if (dir === "content/sources") {
       const source = validate(sourceSchema, path, data, issues);

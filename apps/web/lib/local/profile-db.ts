@@ -151,9 +151,11 @@ export const PROFILE_STORES = {
   resume: "lesson_resume",
   personal: "personal",
   faithSeen: "faith_seen",
+  /** RF-68 (Revisão 3.2.1): sayings kept with "Levar comigo". Device only, never sent, never projected (I60). */
+  keptSayings: "kept_sayings",
 } as const;
 
-const PROFILE_DB_VERSION = 2;
+const PROFILE_DB_VERSION = 3;
 
 /** Moves every record of `store` to a new store keyed by `key`, inside the versionchange transaction. */
 function rekeyStore(db: IDBDatabase, tx: IDBTransaction, store: string, migrate: (record: never) => unknown): void {
@@ -184,6 +186,7 @@ export function openProfileDb(profileId: string): Promise<IDBDatabase> {
   return openDatabase(`evolum-profile-${profileId}`, PROFILE_DB_VERSION, (db, oldVersion, tx) => {
     if (oldVersion >= 1) {
       if (oldVersion < 2) migrateFromV1(db, tx);
+      if (oldVersion < 3) db.createObjectStore(PROFILE_STORES.keptSayings, { keyPath: "saying_id" });
       return;
     }
     db.createObjectStore(PROFILE_STORES.daysDone, { keyPath: "key" });
@@ -193,6 +196,7 @@ export function openProfileDb(profileId: string): Promise<IDBDatabase> {
     db.createObjectStore(PROFILE_STORES.resume, { keyPath: "key" });
     db.createObjectStore(PROFILE_STORES.personal);
     db.createObjectStore(PROFILE_STORES.faithSeen, { keyPath: "id" });
+    db.createObjectStore(PROFILE_STORES.keptSayings, { keyPath: "saying_id" });
   });
 }
 

@@ -1,7 +1,9 @@
 import { assessmentPathIssues, templateAudienceIssues } from "./audience.ts";
 import { contactValidityIssues, flagReferenceIssues } from "./care.ts";
 import { effectiveSefirotMap, jewishBlockIssues, jewishReferenceIssues, sefirotLinkIssues } from "./cabala.ts";
-import { bossDayIssues, bossFrameIssues, bossLossFieldIssues, chanceFieldIssues, discoveryIssues, gameNameIssues } from "./game.ts";
+import { encounterIssues } from "./encounters.ts";
+import { inputModeIssues } from "./input-modes.ts";
+import { bossDayIssues, bossFrameIssues, bossLossFieldIssues, chanceFieldIssues, discoveryIssues, gameNameIssues, worldIssues } from "./game.ts";
 import { forgivenessIssues, isForgivenessDay } from "./forgiveness.ts";
 import { guideIssues } from "./guides.ts";
 import { pathLookIssues } from "./path-look.ts";
@@ -65,6 +67,9 @@ export function checkContent(input: CheckInput): CheckResult {
     ...bossLossFieldIssues(input.files),
     ...discoveryIssues(input.files),
     ...bossDayIssues(input.files, model),
+    ...worldIssues(model),
+    ...inputModeIssues(model),
+    ...encounterIssues(model),
   );
 
   const block = (file: string, value: SignableBlock & { topics: readonly string[] }, kind: string) => {

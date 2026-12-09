@@ -20,6 +20,9 @@ templates:
     competency: troco.completar
     level: N0
     item_type: numeric
+    # RF-64, RN-163 (Revisão 3.2.1): modos dinâmicos além do teclado. [V código] adicao_compensacao fica no teclado até
+    # o matemático (p) dizer qual reta serve à compensação.
+    input_modes: [number_line, money]
     status: draft
     review_domains: [math_education, plain_language]
     reviews: []

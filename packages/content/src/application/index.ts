@@ -9,6 +9,7 @@ import {
   hasErrors,
   planImport,
   type BuiltGuide,
+  type BuiltEncounters,
   type BuiltPack,
   type BuiltTreasure,
   type CheckResult,
@@ -70,6 +71,8 @@ export interface ContentBuildResult {
   readonly guides: BuiltGuide[];
   /** Guia poses, written as /packs/{content_hash}.svg and listed in manifest.art (J7b). */
   readonly art: BuiltArt[];
+  /** Encontros pack (RN-167, Revisão 3.2.1), or null when no saying is publishable. */
+  readonly encounters: BuiltEncounters | null;
   readonly manifest: PackManifest | null;
 }
 
@@ -79,13 +82,13 @@ export interface ContentBuildResult {
  */
 export function runContentBuild(input: ContentRunInput & { readonly includeDraft: boolean }): ContentBuildResult {
   const check = runContentCheck(input);
-  if (hasErrors(check.issues)) return { issues: check.issues, packs: [], treasures: [], guides: [], art: [], manifest: null };
-  const { packs, treasures, guides, art, manifest } = buildPacks(
+  if (hasErrors(check.issues)) return { issues: check.issues, packs: [], treasures: [], guides: [], art: [], encounters: null, manifest: null };
+  const { packs, treasures, guides, art, encounters, manifest } = buildPacks(
     check.model,
     { includeDraft: input.includeDraft, forgivenessEnabled: check.model.config?.forgiveness_enabled ?? false },
     input.art,
   );
-  return { issues: check.issues, packs, treasures, guides, art, manifest };
+  return { issues: check.issues, packs, treasures, guides, art, encounters, manifest };
 }
 
 /**

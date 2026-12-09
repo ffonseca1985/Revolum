@@ -20,3 +20,7 @@ guide: pitagoras
 day_count: 6
 segments:
   - { id: trecho-da-feira, title: "Trecho da feira", days: [1, 6], boss_day: 6, treasure: conferir-antes-de-aceitar }
+# Bloco world (RN-165, Revisão 3.2.1). destination: exemplo da própria especificação; a revisar com a Trilha.
+world:
+  kind: como_eu_penso
+  destination: "Fazer as contas da feira sem medo"

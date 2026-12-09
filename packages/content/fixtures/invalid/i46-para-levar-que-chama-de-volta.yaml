@@ -1,0 +1,14 @@
+# Fixture de teste (Revisão 3.2.1, faixas P2 a P4). JSON é YAML válido.
+{
+  "rule": "I46",
+  "description": "'Para levar' que pede para voltar ao app",
+  "message": "ação fora da tela",
+  "patches": [
+    {
+      "file": "content/encounters/socrates.yaml",
+      "set": {
+        "sayings.0.take": "volte amanhã e conte quantos exames fez."
+      }
+    }
+  ]
+}

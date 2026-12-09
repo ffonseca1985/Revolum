@@ -44,8 +44,8 @@ export function LessonPlayer({ profileId, pack, contentHash, resume: saved, onCo
     void writeResume(profileId, next);
   };
 
-  /** Renovar a Mente speaks through the wise neighbor (A2); other Trilhas keep the plain card. */
-  const narrated = pack.path === "renovar-a-mente";
+  /** A conversa viva (09/12/2026): every Trilha speaks through the wise neighbor, the voice of the app (no historical character). */
+  const narrated = true;
 
   const start = async (variant: LessonVariant) => save(await startLessonAttempt(profileId, pack, contentHash, variant));
 

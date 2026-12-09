@@ -175,6 +175,22 @@ module.exports = {
       to: { path: "^apps/web/lib/local/", reachable: true },
     },
     {
+      name: "kept-sayings-only-in-encounter",
+      comment:
+        "§8.5 rule 18 (Revisão 3.2.1): the sayings kept with \"Levar comigo\" (RF-68, I60) are read and written only by the Encontro and by the \"Frases guardadas\" screen; nothing that projects, syncs or observes reaches them.",
+      severity: "error",
+      from: { pathNot: "^apps/web/lib/(screens/encounter/|screens/kept-sayings/|local/kept-sayings)" },
+      to: { path: "^apps/web/lib/local/kept-sayings" },
+    },
+    {
+      name: "planet-without-local-data",
+      comment:
+        "§8.5 rules 13 and 19 (Revisão 3.2.1): the planet layer gets regions and figures by props, like the flat Mapa; only its Encontro reaches the kept sayings.",
+      severity: "error",
+      from: { path: "^apps/web/lib/screens/planet/" },
+      to: { path: "^apps/web/lib/local/(?!kept-sayings)" },
+    },
+    {
       name: "authed-api-only-through-client",
       comment:
         "§8.5 rule 9 and §8.7 item 8: only lib/api/authed.ts talks to the authenticated API; client code never imports app/api. ESLint rejects fetch without credentials: \"omit\" elsewhere.",

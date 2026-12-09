@@ -1,4 +1,4 @@
-import type { LessonPack, ManifestPath, PackManifest } from "@evolum/content/domain";
+import type { EncountersPack, LessonPack, ManifestPath, PackManifest } from "@evolum/content/domain";
 import { rememberPack } from "../local/meta-db";
 import { MANIFEST_URL, PACK_CACHE, packUrl } from "./cache-name";
 import { normalizeManifest } from "./manifest";
@@ -57,6 +57,16 @@ export async function loadPack(hash: string): Promise<LessonPack | null> {
   await keep(url, network.clone());
   await rememberPack(hash).catch(() => undefined);
   return (await network.json()) as LessonPack;
+}
+
+/**
+ * Encontros pack (RN-167, Revisão 3.2.1): the one file of every figure and saying, the same for every device and kept
+ * with every other pack (RN-171), so tapping a figure never asks the network for anything. Null when not published.
+ */
+export async function loadEncounters(): Promise<EncountersPack | null> {
+  const hash = (await loadManifest())?.encounters;
+  if (!hash) return null;
+  return ((await loadPack(hash).catch(() => null)) as unknown as EncountersPack | null) ?? null;
 }
 
 export interface PublishedDayPack {

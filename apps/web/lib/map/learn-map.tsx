@@ -2,13 +2,50 @@
 
 import type { TreeState } from "@evolum/economy/domain";
 import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
+import type { EncountersPack } from "@evolum/content/domain";
 import { writePrefs } from "../local/profile-db";
+import { loadEncounters } from "../packs/pack-client";
+import { PlanetLayer, type PlanetFigure, type PlanetJourney, type PlanetRegion } from "../screens/planet/planet-layer";
 import { activePathOf, useActiveProfile } from "../local/use-active-profile";
 import { dayHref } from "../path/days";
 import { MapScreen } from "../screens/map/map-screen";
 import { NEW_TREE, readTree } from "../tree/read-tree";
 import { readMap, type MapView } from "./read-map";
+
+/**
+ * Build flags of the parallel lanes (§8.1 and §10 of Revisão 3.2.1, rule 19). None is a preference of the person.
+ * PLANET_LAYER: the planet over the flat Mapa (P1). ENCOUNTERS: figures in the planet (P2). ENCOUNTERS_FAITH: figures
+ * of faith, off by default and always off in the `fase0` artifact (RF-67 CA5).
+ */
+const PLANET_LAYER = process.env.NEXT_PUBLIC_PLANET_LAYER === "on";
+const ENCOUNTERS = process.env.NEXT_PUBLIC_ENCOUNTERS === "on";
+const ENCOUNTERS_FAITH = process.env.NEXT_PUBLIC_ENCOUNTERS_FAITH === "on";
+const REDUCED = "(prefers-reduced-motion: reduce)";
+const reducedMotion = () => typeof matchMedia === "function" && matchMedia(REDUCED).matches;
+const onReducedMotion = (change: () => void) => {
+  if (typeof matchMedia !== "function") return () => undefined;
+  const query = matchMedia(REDUCED);
+  query.addEventListener("change", change);
+  return () => query.removeEventListener("change", change);
+};
+
+/** RF-67 CA1: a local filter over a pack that is the same for everybody (I11). No minor profile exists yet (FJ-01). */
+function figuresFor(pack: EncountersPack | null): PlanetFigure[] {
+  if (!pack || !ENCOUNTERS) return [];
+  return pack.figures
+    .filter((f) => f.audience.includes("adult") && (f.tradition === "filosofia" || ENCOUNTERS_FAITH))
+    .map((f) => ({ id: f.id, name: f.name, tradition: f.tradition, sayings: f.sayings }));
+}
+
+/** Jornada A (DF-1): the Trilha ativa, how many Paradas are done and how many it has; no points (I5, I48). */
+function journeyOf(view: MapView, activePath: string | null): PlanetJourney | null {
+  const region = view.map.regions.find((r) => r.path === activePath) ?? view.map.regions[0];
+  if (!region) return null;
+  const stops = region.segments.flatMap((s) => s.stops);
+  if (stops.length === 0) return null;
+  return { title: view.labels.paths[region.path]?.title || "Sua trilha", done: stops.filter((s) => s.state === "done").length, total: stops.length };
+}
 
 /**
  * The Mapa tab (`/learn`): reads the device (lib/local) and hands the Mapa screen its `MapState` and `TreeState` by
@@ -22,6 +59,20 @@ export function LearnMap() {
   const activePath = activePathOf(active);
   const calm = active.status === "ready" && active.prefs?.calm_mode === true;
   const [view, setView] = useState<{ map: MapView; tree: TreeState } | null>(null);
+  const [encounters, setEncounters] = useState<EncountersPack | null>(null);
+  // Server render: still (no planet); the browser answers with the real preference.
+  const still = useSyncExternalStore(onReducedMotion, reducedMotion, () => true);
+
+  const figures = useMemo(() => figuresFor(encounters), [encounters]);
+
+  useEffect(() => {
+    if (!PLANET_LAYER || !ENCOUNTERS) return;
+    let alive = true;
+    void loadEncounters().then((pack) => alive && setEncounters(pack));
+    return () => {
+      alive = false;
+    };
+  }, []);
 
   useEffect(() => {
     if (profileId === undefined || activePath === null) return;
@@ -50,5 +101,37 @@ export function LearnMap() {
     })();
   };
 
-  return <MapScreen map={view.map.map} tree={view.tree} labels={view.map.labels} calm={calm} onOpenStop={openStop} />;
+  // RF-61: "Entrar" opens the Região at its suggested Parada, or the first not done, as the flat Mapa does.
+  const enterRegion = (path: string) => {
+    const stops = view.map.map.regions.find((r) => r.path === path)?.segments.flatMap((s) => s.stops) ?? [];
+    const stop = stops.find((s) => s.suggested) ?? stops.find((s) => s.state !== "done") ?? stops[0];
+    if (stop) openStop(path, stop.day);
+  };
+  const regions: PlanetRegion[] = view.map.map.regions.map((r) => {
+    const label = view.map.labels.paths[r.path];
+    return { path: r.path, title: label?.title || "Região", color: label?.color || "#1f5f3f", symbol: label?.symbol ?? "" };
+  });
+  // I61 and RF-65 CA2: Modo calmo and reduced motion turn the layer off; the flat base stays, nothing is lost.
+  const planet = PLANET_LAYER && !calm && !still;
+  const journey = journeyOf(view.map, activePath);
+
+  // DF de 09/12/2026: no "Ver como lista" for now; the flat Mapa stays only for Modo calmo and reduced motion.
+  if (planet) {
+    return (
+      <PlanetLayer
+        regions={regions}
+        garden={view.map.map.garden && view.tree.garden !== null}
+        figures={figures}
+        profileId={profileId ?? null}
+        journey={journey}
+        onEnter={enterRegion}
+      />
+    );
+  }
+
+  return (
+    <>
+      <MapScreen map={view.map.map} tree={view.tree} labels={view.map.labels} calm={calm} onOpenStop={openStop} />
+    </>
+  );
 }

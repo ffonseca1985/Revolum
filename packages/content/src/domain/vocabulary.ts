@@ -11,6 +11,9 @@ export const LAYERS = ["texto", "tradicao_judaica", "tradicao_crista", "metodo",
 export const AXES = ["M", "$", "E", "C", "A", "D"] as const;
 export const ITEM_TYPES = ["numeric", "choice", "true_false_reason", "sequence"] as const;
 export const ASSESSMENT_ROLES = ["none", "pre", "post"] as const;
+/** RF-64, RN-163 (Revisão 3.2.1): how a numeric Item is answered. `keypad` is the field of always. */
+export const INPUT_MODES = ["keypad", "number_line", "money"] as const;
+export type InputMode = (typeof INPUT_MODES)[number];
 export const CONTENT_STATUSES = ["draft", "published"] as const;
 /** Faixa etária (glossary of Revisão 3). A Trilha lists the bands it serves in `audience`. */
 export const AGE_BANDS = ["child_6_9", "child_10_12", "teen_13_17", "adult"] as const;

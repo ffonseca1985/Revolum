@@ -1,0 +1,6 @@
+# Licença: TBD (F-11).
+# Figura do planeta (RN-168, Revisão 3.2.1). Filósofo que também é Guia.
+id: socrates
+name: "Sócrates"
+tradition: filosofia
+guide: socrates

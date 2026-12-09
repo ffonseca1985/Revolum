@@ -19,6 +19,7 @@ import { BossDay } from "../boss/boss-day";
 import { AgeDeclaration } from "../start/age-declaration";
 import { applyFontSize } from "../start/font-size";
 import { OnboardingAfterLesson, OnboardingStart } from "../start/onboarding";
+import { DayWorld } from "./day-world";
 import { MissionView } from "./mission-view";
 import { isStory, StoryView } from "./story-view";
 
@@ -107,37 +108,39 @@ export function DayScreen({ day }: { day: number }) {
   }, [day, profileId, activePath]);
 
   const header = (title?: string) => (
-    <div className="day-copy flex min-w-0 flex-col gap-1 border-b border-[#ceddd3] pb-4">
-      {title ? <p className="text-sm font-bold text-primary">Dia {day}</p> : null}
-      <h1 className="editorial-title text-[#183c32]">{title ?? `Dia ${day}`}</h1>
+    <div className="day-copy day-world__head">
+      {title ? <p className="day-world__kicker">Dia {day}</p> : null}
+      <h1 className="day-world__title">{title ?? `Dia ${day}`}</h1>
     </div>
   );
 
-  if (loaded.kind === "loading" || active.status === "loading") return header();
+  if (loaded.kind === "loading" || active.status === "loading") return <DayWorld>{header()}</DayWorld>;
   if (loaded.kind === "beyond") {
     return (
-      <div className="flex flex-col gap-5">
+      <DayWorld>
         {header()}
         <BeyondCard dayCount={loaded.dayCount} />
-      </div>
+      </DayWorld>
     );
   }
   // The forgiveness Day needs the Protocolo P screens (E11): until then it is not played here.
   if (loaded.kind === "soon" || loaded.pack.sensitive_topic || loaded.pack.lesson?.safety_gate) {
     return (
-      <div className="flex flex-col gap-5">
+      <DayWorld>
         {header()}
         <SoonCard />
-      </div>
+      </DayWorld>
     );
   }
 
   const { pack, hash } = loaded;
   const wrap = (body: ReactNode) => (
-    <div className="lesson-layout flex flex-col gap-5" data-path={pack.path}>
-      {header(pack.title)}
-      <div className="day-content flex min-w-0 flex-col gap-5">{body}</div>
-    </div>
+    <DayWorld path={pack.path}>
+      <div className="lesson-layout flex flex-col gap-5" data-path={pack.path}>
+        {header(pack.title)}
+        <div className="day-content flex min-w-0 flex-col gap-5">{body}</div>
+      </div>
+    </DayWorld>
   );
 
   if (!active.profile?.adult_declared_at) return wrap(<AgeDeclaration onDeclared={() => active.reload()} />);

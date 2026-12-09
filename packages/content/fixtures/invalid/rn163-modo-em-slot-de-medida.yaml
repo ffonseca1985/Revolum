@@ -1,0 +1,14 @@
+# Fixture de teste (Revisão 3.2.1, faixas P2 a P4). JSON é YAML válido.
+{
+  "rule": "RN-163",
+  "description": "input_mode em slot de pré-teste (RF-64 CA2)",
+  "message": "slot de medida",
+  "patches": [
+    {
+      "file": "content/days/raciocinio-caminhos/01.yaml",
+      "set": {
+        "items.2.assessment_role": "pre"
+      }
+    }
+  ]
+}

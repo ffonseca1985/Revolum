@@ -28,7 +28,9 @@ if (report([...result.issues, ...artIssues]) || !result.manifest) {
 
 mkdirSync(out, { recursive: true });
 for (const file of readdirSync(out)) if (file.endsWith(".json") || file.endsWith(".svg")) rmSync(path.join(out, file));
-for (const { content_hash, pack } of [...result.packs, ...result.treasures, ...result.guides]) writeFileSync(path.join(out, `${content_hash}.json`), canonicalJson(pack));
+for (const { content_hash, pack } of [...result.packs, ...result.treasures, ...result.guides, ...(result.encounters ? [result.encounters] : [])]) {
+  writeFileSync(path.join(out, `${content_hash}.json`), canonicalJson(pack));
+}
 for (const { content_hash, text } of result.art) writeFileSync(path.join(out, `${content_hash}.svg`), text);
 writeFileSync(path.join(out, "manifest.json"), `${JSON.stringify(result.manifest, null, 2)}\n`);
 console.log(`${result.packs.length} pack(s) de Dia, ${result.treasures.length} de Tesouro e ${result.guides.length} de Guia, ${result.art.length} desenho(s) ${includeDraft ? "de preview (com draft)" : "de produção"} em ${path.relative(REPO_ROOT, out)}.`);
