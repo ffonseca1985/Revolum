@@ -51,7 +51,7 @@ type Kind = "item" | "frame" | "screen" | "end";
 
 async function stepKind(page: Page): Promise<Kind> {
   const main = page.getByRole("main");
-  const end = main.getByRole("heading", { name: /Lição concluída|Você jogou de novo/ });
+  const end = main.getByRole("heading", { name: /Você voltou para Casa|Você jogou de novo/ });
   const dontKnow = main.getByRole("button", { name: "Não sei" });
   const opening = main.getByTestId("boss-opening");
   const next = main.getByRole("button", { name: "Continuar" });
@@ -206,12 +206,12 @@ test("J6 pronto quando: from the Mapa, the Guardião with 'Não sei' only keeps 
   expect(seen).toEqual(expected);
 
   // Fim natural with the Tesouro (RF-54 CA3, RF-45): kept with "Não sei" only (RF-44 CA5).
-  await expect(main.getByRole("heading", { name: "Lição concluída" })).toBeVisible();
+  await expect(main.getByRole("heading", { name: "Você voltou para Casa" })).toBeVisible();
   const page_ = main.getByTestId("treasure-page");
   await expect(page_).toContainText(`Tesouro guardado: ${plan.treasure}`);
   await expect(page_).toContainText("Para levar lá para fora:");
   await expect(page_).toContainText("Caderno de descobertas");
-  await expect(main.getByRole("link", { name: "Voltar ao Mapa" })).toBeVisible();
+  await expect(main.getByRole("link", { name: "Voltar para casa" })).toBeVisible();
   await shoot(page, "boss-treasure");
 
   // What the device records is the same as for any lesson: one attempt, only "Não sei" (I11).
@@ -325,5 +325,5 @@ test("RF-56: with frame_off the Guardião is a common Parada (no title, no annou
     if (kind === "item") await dontKnow(page, false);
     else await main.getByRole("button", { name: "Continuar" }).click();
   }
-  await expect(main.getByRole("heading", { name: "Lição concluída" })).toBeVisible();
+  await expect(main.getByRole("heading", { name: "Você voltou para Casa" })).toBeVisible();
 });

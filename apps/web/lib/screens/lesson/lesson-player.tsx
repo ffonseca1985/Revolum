@@ -6,13 +6,16 @@ import { Button } from "@evolum/ui/button";
 import { useMemo, useState } from "react";
 import { completeLesson, startLessonAttempt, type LessonOutcome } from "../../local/attempts";
 import { writeResume, type FirstAnswer, type LessonResume } from "../../local/profile-db";
-import { Listen } from "../../speech/listen";
 import { DayGuideLines } from "../guide/lazy-guide-lines";
 import { DiscernmentView } from "./discernment-view";
 import { ItemView } from "./item-view";
-import { GlowCard, LessonPhases, Voice } from "./lesson-chrome";
+import { GlowCard, LessonPhases } from "./lesson-chrome";
+import { MestreTalk, type MestreLine } from "./mestre-talk";
 import { MicrolessonScreen } from "./microlesson-screen";
 import { lessonSteps, toPlayable, type PlayableItem } from "./playable";
+
+/** "a, b e c" in Portuguese. */
+const listOf = (items: readonly string[]) => (items.length <= 1 ? (items[0] ?? "") : `${items.slice(0, -1).join(", ")} e ${items[items.length - 1]}`);
 
 /** The steps as phases of the game: understand, practice, review. Names only, never a score. */
 const PHASES = { screen: "Entender", item: "Praticar", review: "Revisar" } as const;
@@ -50,30 +53,27 @@ export function LessonPlayer({ profileId, pack, contentHash, resume: saved, onCo
   const start = async (variant: LessonVariant) => save(await startLessonAttempt(profileId, pack, contentHash, variant));
 
   if (!resume) {
+    // O Mestre sugere a lição (fundador, 12/12/2026): what we learn today, what for, what you will have practiced, and
+    // that the Bible closes it. The choices are the person's replies inside the conversation.
+    const practiced = pack.competencies.map((c) => c.label);
+    const opening: MestreLine[] = [
+      { text: `Que bom te ver. Hoje eu quero te ensinar uma coisa: ${pack.title}.` },
+      { text: lesson.purpose },
+      ...(practiced.length > 0 ? [{ text: `No fim, você vai ter praticado ${listOf(practiced)}.` }] : []),
+      ...(pack.word ? [{ text: "E, no fim, eu te mostro o que a Bíblia manda sobre isso." }] : []),
+      { text: "Vamos?" },
+    ];
     return (
       <div className="flex flex-col gap-5">
         <DayGuideLines pack={pack} />
-        <section className="flex flex-col gap-3">
-          <h2 className="text-xl font-semibold">Para que serve isso na sua vida</h2>
-          {narrated ? (
-            <Voice>
-              <p className="text-xl leading-relaxed">{lesson.purpose}</p>
-            </Voice>
-          ) : (
-            <GlowCard>
-              <p className="text-xl leading-relaxed">{lesson.purpose}</p>
-            </GlowCard>
-          )}
-          <div className="flex">
-            <Listen text={lesson.purpose} />
-          </div>
-        </section>
-        <Button fullWidth onClick={() => void start("full")}>
-          Começar a lição
-        </Button>
-        <Button variant="secondary" fullWidth onClick={() => void start("short")}>
-          Versão de 3 minutos
-        </Button>
+        <MestreTalk lines={opening} label="O Mestre apresenta a lição">
+          <Button fullWidth onClick={() => void start("full")}>
+            Começar a lição
+          </Button>
+          <Button variant="secondary" fullWidth onClick={() => void start("short")}>
+            Versão de 3 minutos
+          </Button>
+        </MestreTalk>
       </div>
     );
   }

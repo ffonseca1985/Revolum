@@ -18,6 +18,7 @@ export interface SignableBlock {
   readonly sefirot_link?: { node: string } | undefined;
   readonly node?: string;
   readonly unsent_only?: boolean | undefined;
+  readonly sages?: unknown;
 }
 
 const HEBREW = /[֐-׿]/;
@@ -35,6 +36,8 @@ export function requiredDomains(block: SignableBlock, kind: string): Set<ReviewD
   }
   if (HEBREW.test(JSON.stringify(block))) required.add("jewish");
   if (kind === "jewish_block") required.add("biblical_evangelical");
+  // F-20: a word of the sages inside the Palavra do Mestre speaks for itself, under the Veto of the Revisor judeu.
+  if (kind === "word" && block.sages) required.add("jewish");
   if (block.node === "chesed_gevurah") required.add("mental_health");
   if (block.regime === "ethos" || block.sensitive_flags.length > 0 || block.unsent_only || kind === "circle" || kind === "care") {
     required.add("mental_health");

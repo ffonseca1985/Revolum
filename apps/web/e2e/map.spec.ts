@@ -80,7 +80,7 @@ test("J6: offline, Day 1 done shows its Parada as feita on the Mapa; no request 
   await page.getByRole("button", { name: "Começar a lição" }).click();
   await playUntilEnd(page);
   // RF-54: the back button names the Mapa.
-  await page.getByRole("link", { name: "Voltar ao Mapa" }).click();
+  await page.getByRole("link", { name: "Voltar para casa" }).click();
   await expect(page).toHaveURL(/\/learn$/);
 
   await expect(listStops(page).first()).toHaveAttribute("data-state", "done");

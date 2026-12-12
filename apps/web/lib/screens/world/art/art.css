@@ -1,0 +1,33 @@
+/* O mundo mais real (12/12/2026). Movement is CSS only; Modo calmo and reduced motion stop it (tokens.css). */
+.world-art { display: block; overflow: visible; }
+.sky-real { position: absolute; inset: 0; overflow: hidden; pointer-events: none;
+  background: linear-gradient(180deg, #2f6fb4 0%, #4f8fd0 22%, #86b9e6 calc(var(--horizon) * .9), #cfe2f0 calc(var(--horizon) - 4%), #fbe3c2 var(--horizon), #f6d0a3 100%); }
+.sky-real__halo { position: absolute; left: calc(78% - 260px); top: calc(26% - 260px); width: 520px; height: 520px; border-radius: 50%;
+  background: radial-gradient(rgb(255 244 214 / .95) 0%, rgb(255 232 180 / .55) 12%, rgb(255 220 160 / .18) 35%, rgb(255 220 160 / 0) 65%); }
+.sky-real__rays { position: absolute; left: calc(78% - 700px); top: calc(26% - 700px); width: 1400px; height: 1400px; border-radius: 50%;
+  background: repeating-conic-gradient(from 10deg, rgb(255 240 200 / .1) 0deg 4deg, rgb(255 240 200 / 0) 4deg 14deg);
+  mask: radial-gradient(circle, #000 8%, transparent 55%); -webkit-mask: radial-gradient(circle, #000 8%, transparent 55%); animation: world-spin 120s linear infinite; }
+.sky-real__sun { position: absolute; left: calc(78% - 34px); top: calc(26% - 34px); width: 68px; height: 68px; border-radius: 50%;
+  background: radial-gradient(#fffdf2, #fff1c8 60%, #ffe3a0); box-shadow: 0 0 60px 20px rgb(255 240 200 / .8); }
+.sky-real__cloud { position: absolute; animation: world-drift 70s ease-in-out infinite alternate; }
+.sky-real__cloud:nth-of-type(2n) { animation-duration: 90s; animation-direction: alternate-reverse; }
+.world-cloud { display: block; filter: blur(1.2px); opacity: .93; }
+.sky-real__hills { position: absolute; left: 0; width: 100%; height: 220px; top: calc(var(--horizon) - 200px); }
+@keyframes world-spin { to { transform: rotate(360deg); } }
+@keyframes world-drift { from { transform: translateX(-60px); } to { transform: translateX(60px); } }
+@keyframes world-sway { 0%, 100% { transform: rotate(-.8deg); } 50% { transform: rotate(.8deg); } }
+@keyframes world-step { 50% { transform: translateY(-2px); } }
+@keyframes world-say { 50% { transform: scaleY(.3); } }
+.world-tree { width: 100%; height: auto; transform-origin: 50% 100%; animation: world-sway 9s ease-in-out infinite; }
+.world-mouth { transform-box: fill-box; transform-origin: center; }
+.world-speaking .world-mouth { animation: world-say .28s ease-in-out 10; }
+.world-arch__light { opacity: 0; transition: opacity .6s ease-out; }
+.world-arch[data-lit] .world-arch__light { opacity: 1; }
+
+/* The branches grow (12/12/2026): a new Galho draws itself once, from the trunk out; with Modo calmo it is simply there. */
+@keyframes world-grow { from { stroke-dasharray: 1; stroke-dashoffset: 1; } to { stroke-dasharray: 1; stroke-dashoffset: 0; } }
+.world-tree__grow { animation: world-grow 1.6s ease-out .3s both; }
+
+/* As Sefirot na Árvore (F-03a): steady light, the same for everyone; nothing lights up or goes out with progress. */
+.world-sefirot__name { font: 700 15px/1 var(--font-sans, system-ui), sans-serif; fill: #fffaf0; paint-order: stroke; stroke: #3a2a10; stroke-width: 3.5px; stroke-linejoin: round; }
+.world-sefirot__meaning { font: 500 12px/1 var(--font-sans, system-ui), sans-serif; fill: #fff3d6; paint-order: stroke; stroke: #3a2a10; stroke-width: 3px; stroke-linejoin: round; }

@@ -3,7 +3,7 @@ import { isForgivenessDay } from "./forgiveness.ts";
 import { hashOf, sha256Hex } from "./hash.ts";
 import { dayKey, optionalBlockKey, templateKey, type ContentModel, type Located, type OptionalBlock } from "./model.ts";
 import { displayReference } from "./references.ts";
-import type { Books, BossFrame, Day, Discovery, Guide, HintStep, Item, LessonDay, Mission, Path, Reference, Review, Reviewer, Screen, Treasure } from "./schemas.ts";
+import type { Books, BossFrame, Day, Discovery, Guide, HintStep, Item, LessonDay, Mission, Path, Reference, Review, Reviewer, Screen, Treasure, Word } from "./schemas.ts";
 import { isPublishable, type SignableBlock } from "./signatures.ts";
 import type { AgeBand, InputMode, SpeechKind } from "./vocabulary.ts";
 
@@ -103,6 +103,14 @@ export interface PackGuideLine {
 }
 
 /** The optional block as published: the block's own fields, without editorial metadata, references displayed. */
+export interface PackWord {
+  readonly commands: readonly { readonly text: string; readonly adapted: boolean; readonly reference: PackReference }[];
+  readonly person: { readonly name: string; readonly text: string; readonly reference: PackReference; readonly verse: { readonly text: string; readonly adapted: boolean; readonly reference: PackReference } | null };
+  readonly sages: { readonly text: string; readonly source: string } | null;
+  readonly why: string;
+  /** RN-50: the story narrates what happened; it is not a promise of result. */
+  readonly promise_disclaimer: boolean;
+}
 export type PackOptionalBlock = { readonly kind: OptionalBlock["kind"] } & Record<string, unknown>;
 
 export interface LessonPack {
@@ -123,6 +131,8 @@ export interface LessonPack {
   readonly rest_screens: Screen[] | null;
   readonly mission: PackMission;
   readonly optional_block: PackOptionalBlock | null;
+  /** Palavra do Mestre (F-20): the Bible's command, a person of the Bible and the why. Null when not written yet. */
+  readonly word: PackWord | null;
   /** Competencies practiced in this Day; `reviewable: false` means no spaced review and no Folha (RN-29, RF-16 CA5). */
   readonly competencies: { readonly code: string; readonly axis: string; readonly label: string; readonly reviewable: boolean }[];
   /** Short signatures of the blocks in the pack. */
@@ -259,7 +269,12 @@ export interface ManifestPath {
   readonly day_count: number;
   readonly segments: {
     readonly id: string;
+    /** Derived for the interface (RN-177): the `place`, or the `arc` when there is no place. */
     readonly title: string;
+    /** RN-177: optional in the manifest (compatibility); `content:check` requires `arc` in the YAML. */
+    readonly place?: string | null;
+    readonly arc?: string;
+    readonly destination?: string | null;
     readonly days: readonly [number, number];
     readonly boss_day: number | null;
     readonly treasure: string | null;
@@ -299,6 +314,7 @@ export interface SelectedDay {
   readonly day: Located<Day>;
   readonly mission: Located<Mission>;
   readonly optional: Located<OptionalBlock> | undefined;
+  readonly word: Located<Word> | undefined;
   readonly draft: boolean;
 }
 
@@ -338,8 +354,10 @@ export function selectDays(model: ContentModel, options: BuildOptions): Selected
       if (!mission || !ok(day.value) || !ok(mission.value) || !templatesOk(day.value)) continue;
       const optional = optionalOf(day.value);
       const includedOptional = optional && ok(optional.value.block) ? optional : undefined;
-      const draft = [day.value, mission.value, ...(includedOptional ? [includedOptional.value.block] : [])].some((b) => b.status === "draft");
-      selected.push({ day, mission, optional: includedOptional, draft });
+      const word = model.words.get(dayKey(day.value.path, day.value.day_number));
+      const includedWord = word && ok(word.value) ? word : undefined;
+      const draft = [day.value, mission.value, ...(includedOptional ? [includedOptional.value.block] : []), ...(includedWord ? [includedWord.value] : [])].some((b) => b.status === "draft");
+      selected.push({ day, mission, optional: includedOptional, word: includedWord, draft });
       break;
     }
   }
@@ -404,9 +422,31 @@ function packItem(item: Item, model: ContentModel): PackItem {
   return { ...item, competency: item.competency ?? null, assessment_role: item.assessment_role ?? "none" };
 }
 
+const verseOf = (v: { text: string; adapted: boolean; reference: Reference }, books: Books | undefined) => ({
+  text: v.text,
+  adapted: v.adapted,
+  reference: displayRefs([v.reference], books)[0]!,
+});
+
+/** F-20: the Palavra do Mestre as the player shows it, references with their displayed form. */
+function packWord(word: Word, books: Books | undefined): PackWord {
+  return {
+    commands: word.commands.map((c) => verseOf(c, books)),
+    person: {
+      name: word.person.name,
+      text: word.person.text,
+      reference: displayRefs([word.person.reference], books)[0]!,
+      verse: word.person.verse ? verseOf(word.person.verse, books) : null,
+    },
+    sages: word.sages ?? null,
+    why: word.why,
+    promise_disclaimer: word.promise_disclaimer,
+  };
+}
+
 /** Compiles one selected Day into its pack. */
 function compileDay(selected: SelectedDay, model: ContentModel, reviewable: Set<string>, guides: GuideIndex): BuiltPack {
-  const { day, mission, optional } = selected;
+  const { day, mission, optional, word } = selected;
   const value = day.value;
   const books = model.books;
   const reviewers = model.reviewers;
@@ -462,11 +502,13 @@ function compileDay(selected: SelectedDay, model: ContentModel, reviewable: Set<
       sensitive_flags: mission.value.sensitive_flags,
     },
     optional_block: optional ? ({ kind: optional.value.kind, ...(withDisplay(optional.value.block, books) as object) } as PackOptionalBlock) : null,
+    word: word && lessonDay ? packWord(word.value, books) : null,
     competencies,
     reviews: [
       ...shortReviews("lesson", value.reviews, reviewers),
       ...shortReviews("mission", mission.value.reviews, reviewers),
       ...(optional ? shortReviews("optional_block", optional.value.block.reviews, reviewers) : []),
+      ...(word ? shortReviews("word", word.value.reviews, reviewers) : []),
     ],
     ...(lessonDay?.boss_frame ? { boss_frame: packBossFrame(lessonDay.boss_frame, model, value.path, value.day_number) } : {}),
     ...(value.discovery ? { discovery: packDiscovery(value.discovery) } : {}),
@@ -577,7 +619,16 @@ function manifestPath(path: Path, packs: readonly BuiltPack[]): ManifestPath {
     color: path.color,
     guide: path.guide ?? null,
     day_count: path.day_count,
-    segments: path.segments.map((s) => ({ id: s.id, title: s.title, days: s.days, boss_day: s.boss_day ?? null, treasure: s.treasure ?? null })),
+    segments: path.segments.map((s) => ({
+      id: s.id,
+      title: s.place ?? s.arc,
+      place: s.place ?? null,
+      arc: s.arc,
+      destination: s.destination ?? null,
+      days: s.days,
+      boss_day: s.boss_day ?? null,
+      treasure: s.treasure ?? null,
+    })),
     days: Object.fromEntries(packs.filter((p) => p.pack.path === path.code).map((p) => [String(p.pack.day_number), p.content_hash])),
     ...(path.world && (path.world.destination || path.world.arrival)
       ? { world: { destination: path.world.destination ?? null, arrival: (path.world.arrival ?? []).map((l) => ({ guide: l.guide, speech_kind: l.speech_kind, text: l.text, reference: l.reference ?? null })) } }

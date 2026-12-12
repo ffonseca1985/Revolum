@@ -1,0 +1,33 @@
+# Licença: TBD (F-11).
+# Palavra do Mestre (F-20, decisão do fundador de 12/12/2026). Rascunho do assistente: versículos em redação própria,
+# fiéis ao sentido e marcados "(adaptado)" (RN-53). Aguarda o Revisor evangélico.
+id: palavra-conviver-06
+status: draft
+regime: estudo_fe
+confessional: true
+tradition: biblia
+layer: texto
+references:
+  - { book: PRO, chapter: 18, verse_start: 13 }
+  - { book: PRO, chapter: 18, verse_start: 17 }
+  - { book: 1KI, chapter: 3, verse_start: 16, verse_end: 28 }
+review_domains: [biblical_evangelical, plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+promise_disclaimer: false
+topics: []
+path: conviver
+day_number: 6
+commands:
+  - reference: { book: PRO, chapter: 18, verse_start: 13 }
+    text: "Quem responde antes de ouvir faz papel de tolo."
+    adapted: true
+  - reference: { book: PRO, chapter: 18, verse_start: 17 }
+    text: "O primeiro a falar parece ter razão, até que alguém examine o caso."
+    adapted: true
+person:
+  name: "O rei Salomão"
+  reference: { book: 1KI, chapter: 3, verse_start: 16, verse_end: 28 }
+  text: "Duas mulheres gritavam que o bebê era delas. Salomão não decidiu por quem falava mais alto, e sim pelo que mostrou a verdade: a mãe de verdade preferiu perder a ver o filho ferido."
+why: "Por isso você olha o que aconteceu, e não quem grita mais: a Bíblia manda ouvir e examinar antes de decidir."

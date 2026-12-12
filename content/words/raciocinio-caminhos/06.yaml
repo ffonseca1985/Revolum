@@ -1,0 +1,29 @@
+# Licença: TBD (F-11).
+# Palavra do Mestre (F-20, decisão do fundador de 12/12/2026). Rascunho do assistente: versículos em redação própria,
+# fiéis ao sentido e marcados "(adaptado)" (RN-53). Aguarda o Revisor evangélico.
+id: palavra-raciocinio-caminhos-06
+status: draft
+regime: estudo_fe
+confessional: true
+tradition: biblia
+layer: texto
+references:
+  - { book: PRO, chapter: 11, verse_start: 1 }
+  - { book: GEN, chapter: 31, verse_start: 6, verse_end: 7 }
+review_domains: [biblical_evangelical, plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+promise_disclaimer: false
+topics: []
+path: raciocinio-caminhos
+day_number: 6
+commands:
+  - reference: { book: PRO, chapter: 11, verse_start: 1 }
+    text: "O Senhor detesta a balança enganosa, mas o peso certo lhe agrada."
+    adapted: true
+person:
+  name: "Jacó"
+  reference: { book: GEN, chapter: 31, verse_start: 6, verse_end: 7 }
+  text: "Jacó trabalhou anos para Labão e conferia o que era combinado. Mesmo assim, Labão mudou o salário dele dez vezes."
+why: "Por isso você confere a conta antes de aceitar o total: o erro de alguém não pode virar o seu prejuízo. Peso certo é o que agrada a Deus."

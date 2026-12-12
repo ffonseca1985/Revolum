@@ -26,7 +26,7 @@ test("RF-02 CA1 and CA2: offline, without account, a Visitor finishes Day 1 and 
   await waitForOfflineReady(page);
   await context.setOffline(true);
 
-  await page.getByRole("link", { name: "Começar agora" }).click();
+  await page.getByRole("link", { name: "Experimentar uma situação" }).click();
   await expect(page.getByRole("heading", { name: "O Evolum é para pessoas com 18 anos ou mais." })).toBeVisible();
   await declareAndSkipOnboarding(page);
   await expect(page.getByText("PREVIEW, conteúdo em revisão")).toBeVisible();
@@ -170,6 +170,9 @@ test("axe: Day 1 screens (declaration, onboarding, item, feedback, end)", async 
   await expect(page.getByRole("button", { name: "Tenho 18 anos ou mais" })).toBeVisible();
   await expectNoViolations(page);
   await page.getByRole("button", { name: "Tenho 18 anos ou mais" }).click();
+  await expect(page.getByRole("heading", { name: "Esta é a sua Casa" })).toBeVisible();
+  await expectNoViolations(page);
+  await page.getByRole("button", { name: "Continuar" }).click();
   await expect(page.getByRole("heading", { name: "Como prefere aprender?" })).toBeVisible();
   await expectNoViolations(page);
   await page.getByRole("button", { name: "Pular" }).click();

@@ -3,6 +3,8 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { PlanetBackdrop } from "../planet/planet-backdrop";
+import { SkyReal } from "../world/art/sky-real";
+import "../world/art/art.css";
 import { useWorldScreen } from "../world/world";
 import "../world/world.css";
 import "./day-world.css";
@@ -17,7 +19,7 @@ export function DayWorld({ children, path }: { children: ReactNode; path?: strin
   return (
     <div className="world world--dawn day-world" data-path={path}>
       <div className="world__sky" aria-hidden="true">
-        <span className="world__orb" />
+        <SkyReal horizon={0.6} />
       </div>
       <div className="world__backdrop day-world__backdrop" aria-hidden="true">
         <PlanetBackdrop />

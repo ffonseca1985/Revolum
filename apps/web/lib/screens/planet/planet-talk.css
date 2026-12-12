@@ -1,0 +1,33 @@
+/* O sábio vem conversar (12/12/2026). Only opacity and transform move, with `both` fill; Modo calmo stops them. */
+@keyframes ptalk-in { from { opacity: 0; transform: translateY(1rem); } to { opacity: 1; transform: none; } }
+@keyframes ptalk-pop { 0% { opacity: 0; transform: scale(.4); } 70% { opacity: 1; transform: scale(1.03); } 100% { opacity: 1; transform: none; } }
+@keyframes ptalk-walk { from { opacity: 0; transform: translateX(6rem); } to { opacity: 1; transform: none; } }
+.ptalk { position: absolute; inset: 0; z-index: 130; pointer-events: none; }
+.ptalk > * { pointer-events: auto; }
+.ptalk__shade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgb(20 32 58 / 0), rgb(20 32 58 / .4)); animation: ptalk-in .4s ease-out both; }
+.ptalk__figure { position: absolute; bottom: 0; display: flex; flex-direction: column; align-items: center; gap: .35rem; padding-bottom: .6rem; }
+.ptalk__figure--sage { left: clamp(.5rem, 6vw, 6rem); animation: ptalk-in .5s ease-out .1s both; }
+.ptalk__figure--you { right: clamp(.5rem, 6vw, 6rem); animation: ptalk-walk .6s ease-out .9s both; }
+.ptalk__art { display: block; width: clamp(9rem, 17vw, 15rem); line-height: 0; }
+.ptalk__art svg { width: 100%; height: auto; overflow: visible; }
+.ptalk__you { width: clamp(6rem, 11vw, 9.5rem); height: auto; }
+.ptalk__name { padding: .3rem .85rem; border-radius: 999px; background: #14203a; color: #fff; font-size: .85rem; font-weight: 600; }
+.ptalk__name--you { background: #2f45a3; }
+.ptalk__balloon { position: absolute; filter: drop-shadow(0 18px 30px rgb(20 32 58 / .25)); }
+.ptalk__balloon--sage { left: clamp(9rem, 22vw, 22rem); bottom: clamp(12rem, 34vh, 22rem); width: min(34rem, calc(100% - 2rem)); transform-origin: 0 100%;
+  animation: ptalk-pop .45s cubic-bezier(.2, .9, .3, 1.2) .35s both; }
+.ptalk__balloon--sage .encounter { position: relative; inset: auto; border-radius: 2rem; padding: 1.3rem 1.5rem; }
+.ptalk__balloon--sage::after { content: ""; position: absolute; left: 1.5rem; bottom: -1.6rem; width: 2.4rem; height: 2rem; background: var(--color-surface, #fff); clip-path: polygon(0 0, 100% 0, 0 100%); }
+.ptalk__balloon--you { right: clamp(7rem, 18vw, 17rem); bottom: clamp(10rem, 28vh, 18rem); width: min(17rem, calc(100% - 2rem)); display: flex; flex-direction: column; gap: .5rem;
+  padding: 1.1rem 1.2rem; border-radius: 2rem; background: #f4f7ff; border: 3px solid #3b5bdb; transform-origin: 100% 100%; animation: ptalk-pop .45s cubic-bezier(.2, .9, .3, 1.2) 1.4s both; }
+.ptalk__balloon--you::after { content: ""; position: absolute; right: 1.6rem; bottom: -1.5rem; width: 2rem; height: 1.6rem; background: #3b5bdb; clip-path: polygon(0 0, 100% 0, 100% 100%); }
+.ptalk__kicker { font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; font-weight: 700; color: #3b5bdb; }
+.ptalk__option { min-height: 48px; border-radius: 1rem; background: #fff; color: #14203a; font-size: 1rem; font-weight: 600; text-align: left; padding: 0 1rem; cursor: pointer; box-shadow: 0 3px 0 #d6ddeb; }
+.ptalk__option:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+@media (max-width: 47.99rem) {
+  .ptalk__art { width: 6.5rem; }
+  .ptalk__you { width: 4.5rem; }
+  .ptalk__balloon--sage { left: .75rem; right: .75rem; width: auto; bottom: auto; top: calc(var(--site-header-row) + 1rem); }
+  .ptalk__balloon--sage::after { left: 3rem; }
+  .ptalk__balloon--you { right: 5.5rem; bottom: 7rem; width: min(14rem, calc(100% - 7rem)); }
+}

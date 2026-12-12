@@ -1,0 +1,38 @@
+# Licença: TBD (F-11).
+# Palavra do Mestre (F-20, decisão do fundador de 12/12/2026). Rascunho do assistente: versículos em redação própria,
+# fiéis ao sentido e marcados "(adaptado)" (RN-53). Aguarda o Revisor evangélico.
+id: palavra-perguntar-01
+status: draft
+regime: estudo_fe
+confessional: true
+tradition: biblia
+layer: texto
+references:
+  - { book: PRO, chapter: 18, verse_start: 13 }
+  - { book: PRO, chapter: 4, verse_start: 7 }
+  - { book: ACT, chapter: 8, verse_start: 30, verse_end: 35 }
+  - { book: ACT, chapter: 8, verse_start: 31 }
+review_domains: [biblical_evangelical, plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+promise_disclaimer: false
+topics: []
+path: perguntar
+day_number: 1
+commands:
+  - reference: { book: PRO, chapter: 18, verse_start: 13 }
+    text: "Quem responde antes de ouvir faz papel de tolo."
+    adapted: true
+  - reference: { book: PRO, chapter: 4, verse_start: 7 }
+    text: "Procure a sabedoria; com tudo o que você tem, procure entender."
+    adapted: true
+person:
+  name: "O oficial etíope"
+  reference: { book: ACT, chapter: 8, verse_start: 30, verse_end: 35 }
+  text: "Ele estava lendo e não entendia. Quando Filipe perguntou se ele entendia, respondeu: como vou entender se ninguém me explicar? E pediu ajuda."
+  verse:
+    reference: { book: ACT, chapter: 8, verse_start: 31 }
+    text: "Como posso entender, se ninguém me explicar?"
+    adapted: true
+why: "Por isso você pergunta \"o que é?\" antes de concordar ou discordar: a Bíblia manda buscar entendimento."

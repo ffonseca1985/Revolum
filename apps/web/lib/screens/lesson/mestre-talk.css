@@ -1,0 +1,23 @@
+/* A conversa com o Mestre: the sage on the left, his balloons one after another, the person's replies on the right. */
+.mestre { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); grid-template-areas: "sage lines" "you you"; gap: 1rem 1.25rem; align-items: start; }
+.mestre__sage { grid-area: sage; position: sticky; top: 5rem; display: flex; flex-direction: column; align-items: center; gap: .35rem; }
+.mestre__figure { margin: 0; width: 100%; animation: talk-rise .6s ease-out both; }
+.mestre__lines { grid-area: lines; list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .8rem; }
+.mestre__line { position: relative; max-width: 40rem; padding: 1rem 1.25rem; border-radius: 1.6rem 1.6rem 1.6rem .4rem; background: #fff; color: #14203a;
+  box-shadow: 0 12px 28px rgb(20 32 58 / .18); transform-origin: 0 100%; animation: talk-pop .45s cubic-bezier(.2, .8, .3, 1.2) both; }
+.mestre__line[data-tone="lei"] { background: linear-gradient(#fffaf0, #fff1d4); box-shadow: inset 0 0 0 2px #d9b36a, 0 12px 28px rgb(20 32 58 / .18); }
+.mestre__line[data-tone="lei"] .mestre__text { font-family: Georgia, "Times New Roman", serif; font-size: 1.25rem; }
+.mestre__line[data-tone="historia"] { background: #f3f7ff; }
+.mestre__line[data-tone="sabios"] { background: #f6f1ff; }
+.mestre__text { margin: 0; font-size: 1.15rem; line-height: 1.5; }
+.mestre__cite { margin: .4rem 0 0; font-size: .85rem; font-weight: 600; color: #7a5a1a; }
+.mestre__listen { animation: talk-rise .4s ease-out var(--you-at) both; }
+.mestre__you { grid-area: you; display: flex; align-items: flex-end; justify-content: flex-end; gap: .75rem; }
+.mestre__replies { position: relative; display: flex; flex-direction: column; gap: .6rem; width: min(30rem, 100%); padding: 1rem 1.1rem; border-radius: 1.6rem 1.6rem .4rem 1.6rem;
+  background: #f4f7ff; border: 3px solid #3b5bdb; animation: talk-walk .6s ease-out var(--you-at) both; }
+.mestre__you-figure { margin: 0; width: 5.5rem; flex-shrink: 0; animation: talk-walk .6s ease-out var(--you-at) both; }
+@media (max-width: 40rem) {
+  .mestre { grid-template-columns: 4.5rem minmax(0, 1fr); gap: .75rem; }
+  .mestre__text { font-size: 1.05rem; }
+  .mestre__you-figure { width: 3.5rem; }
+}

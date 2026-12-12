@@ -23,7 +23,7 @@ test("J5 ready-when: offline, Tentei on the Day 1 mission grows a root that stay
   await expect(page.getByTestId("tree-drawing").locator('[data-part="root"]')).toHaveCount(0);
 
   await page.goto("/");
-  await page.getByRole("link", { name: "Começar agora" }).click();
+  await page.getByRole("link", { name: "Experimentar uma situação" }).click();
   await declareAndSkipOnboarding(page);
   await page.getByRole("button", { name: "Começar a lição" }).click();
   await playUntilEnd(page);

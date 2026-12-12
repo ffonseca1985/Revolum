@@ -21,7 +21,8 @@
 5. **Sem medo, culpa, manipulação, dependência digital ou competição humilhante.** Sem streak punitivo, ranking, ligas, recompensa aleatória ou escassez falsa. Voltar depois de uma ausência nunca custa nada.
 
 6. **Ciência, filosofia e tradição religiosa identificadas separadamente.** Cada bloco diz de que fonte vem. Nenhuma relação entre tradições é apresentada como equivalência. Sem promessas de cura, prosperidade ou aumento de inteligência.
-   *Acréscimo (F-03):* a Cabala entra como tradição judaica, nunca como norma. Ela aparece só no Mapa das Sefirot e nos Blocos da tradição judaica, sob Veto do Revisor judeu. Nunca entra no progresso, na Árvore, no XP ou em métricas.
+   *Acréscimo (F-03):* a Cabala entra como tradição judaica, nunca como norma. Ela aparece só no Mapa das Sefirot e nos Blocos da tradição judaica, sob Veto do Revisor judeu. Nunca entra no progresso, no XP ou em métricas.
+   *Emenda (F-03a, 12/12/2026, decisão do fundador):* as dez Sefirot ficam explícitas na Árvore, como estrutura fixa, inteira desde o primeiro dia e igual para todos. Elas não se ganham, não acendem com progresso e não se perdem; só os galhos da pessoa crescem em volta. Continuam valendo RN-88 a RN-90 (sem pontuação por Sefirá, sem "sua Sefirá", sem Nome divino, sem escrita hebraica na tela) e o Veto `jewish` sobre os textos.
 
 7. **Acessibilidade.** Linguagem simples, aparelhos modestos, conexões lentas e funcionamento offline sempre que possível.
 

@@ -150,7 +150,7 @@ export function ItemView({ item, onFirstAnswer, answered, onNext, incorrectTitle
       <div className="talk__side talk__side--sage">
         <div className="talk__balloon talk__balloon--sage" onClick={() => setNow(true)}>
           <div className="talk__who">
-            <span className="talk__kicker">Vizinho sábio diz</span>
+            <span className="talk__kicker">Mestre diz</span>
             <Listen key={prompt} text={prompt} />
           </div>
           <h2 className="talk__prompt text-2xl font-semibold leading-snug whitespace-pre-line">
@@ -168,7 +168,7 @@ export function ItemView({ item, onFirstAnswer, answered, onNext, incorrectTitle
         </div>
         <div className="talk__figure">
           <SageArt />
-          <span className="talk__name">Vizinho sábio</span>
+          <span className="talk__name">Mestre</span>
         </div>
       </div>
 

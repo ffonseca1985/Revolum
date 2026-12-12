@@ -1,0 +1,29 @@
+# Licença: TBD (F-11).
+# Palavra do Mestre (F-20, decisão do fundador de 12/12/2026). Rascunho do assistente: versículos em redação própria,
+# fiéis ao sentido e marcados "(adaptado)" (RN-53). Aguarda o Revisor evangélico.
+id: palavra-perguntar-04
+status: draft
+regime: estudo_fe
+confessional: true
+tradition: biblia
+layer: texto
+references:
+  - { book: PRO, chapter: 14, verse_start: 15 }
+  - { book: 1SA, chapter: 1, verse_start: 12, verse_end: 17 }
+review_domains: [biblical_evangelical, plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+promise_disclaimer: true
+topics: []
+path: perguntar
+day_number: 4
+commands:
+  - reference: { book: PRO, chapter: 14, verse_start: 15 }
+    text: "O ingênuo acredita em tudo, mas o prudente vê bem onde pisa."
+    adapted: true
+person:
+  name: "Eli e Ana"
+  reference: { book: 1SA, chapter: 1, verse_start: 12, verse_end: 17 }
+  text: "Eli viu Ana mexendo os lábios sem som e teve um palpite: ela estava bêbada. Não era fato. Ana explicou que estava orando, e Eli a abençoou."
+why: "Por isso você separa fato, opinião e palpite antes de acreditar ou acusar: a Bíblia manda ser prudente."

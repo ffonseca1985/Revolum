@@ -1,0 +1,2 @@
+# Fixture de teste (Revisão 3.2.2). JSON é YAML válido.
+{ "rule": "RN-178", "description": "placas sem fonte e palavras comuns que também são livros", "patches": [ { "file": "content/paths/renovar-a-mente.yaml", "set": { "segments.1.place": "Os números do mês", "segments.1.arc": "Contas de cabeça", "segments.2.arc": "Deixar pronto para quem chega", "segments.2.destination": "Perguntar antes de concluir" } }, { "file": "content/days/renovar-a-mente/02.yaml", "set": { "title": "A promoção que engana" } } ] }

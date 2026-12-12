@@ -27,4 +27,4 @@ symbol: lupa
 color: "#1d6a72"
 day_count: 6
 segments:
-  - { id: trecho-das-mensagens, title: "Trecho das mensagens", days: [1, 6], boss_day: 6, treasure: pare-confira-conte }
+  - { id: trecho-das-mensagens, arc: "Conferir as mensagens", days: [1, 6], boss_day: 6, treasure: pare-confira-conte }

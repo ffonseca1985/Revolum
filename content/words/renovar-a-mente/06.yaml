@@ -1,0 +1,38 @@
+# Licença: TBD (F-11).
+# Palavra do Mestre (F-20, decisão do fundador de 12/12/2026). Rascunho do assistente: versículos em redação própria,
+# fiéis ao sentido e marcados "(adaptado)" (RN-53). Aguarda o Revisor evangélico.
+id: palavra-renovar-a-mente-06
+status: draft
+regime: estudo_fe
+confessional: true
+tradition: biblia
+layer: texto
+references:
+  - { book: 2CO, chapter: 10, verse_start: 5 }
+  - { book: PHP, chapter: 4, verse_start: 8 }
+  - { book: NUM, chapter: 13, verse_start: 31, verse_end: 33 }
+  - { book: NUM, chapter: 13, verse_start: 33 }
+review_domains: [biblical_evangelical, plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+promise_disclaimer: false
+topics: []
+path: renovar-a-mente
+day_number: 6
+commands:
+  - reference: { book: 2CO, chapter: 10, verse_start: 5 }
+    text: "Levamos cativo todo pensamento, para que obedeça a Cristo."
+    adapted: true
+  - reference: { book: PHP, chapter: 4, verse_start: 8 }
+    text: "Tudo o que é verdadeiro, justo e puro: é nisso que vocês devem pensar."
+    adapted: true
+person:
+  name: "Os dez espias"
+  reference: { book: NUM, chapter: 13, verse_start: 31, verse_end: 33 }
+  text: "Viram a terra boa, mas a cabeça aumentou o perigo: diziam que pareciam gafanhotos diante dos gigantes. O povo chorou a noite toda por algo que ainda não tinha acontecido. Josué e Calebe olharam os fatos e confiaram em Deus."
+  verse:
+    reference: { book: NUM, chapter: 13, verse_start: 33 }
+    text: "Aos nossos olhos parecíamos gafanhotos, e assim também parecíamos a eles."
+    adapted: true
+why: "Por isso você separa o que aconteceu do que a cabeça imagina: o pensamento também obedece. Antes de acreditar, confira."

@@ -1,0 +1,2 @@
+# Fixture de teste (Revisão 3.2.2). JSON é YAML válido.
+{ "rule": "RN-178", "description": "título com termo de tradição", "message": "Avot", "patches": [ { "file": "content/days/renovar-a-mente/02.yaml", "set": { "title": "A escuta em Pirkei Avot" } } ] }

@@ -14,6 +14,8 @@ export async function waitForOfflineReady(page: Page) {
 /** Entry: 18+ declaration and onboarding screen 1 (skipped). */
 export async function declareAndSkipOnboarding(page: Page) {
   await page.getByRole("button", { name: "Tenho 18 anos ou mais" }).click();
+  await expect(page.getByRole("heading", { name: "Esta é a sua Casa" })).toBeVisible();
+  await page.getByRole("button", { name: "Continuar" }).click();
   await expect(page.getByRole("heading", { name: "Como prefere aprender?" })).toBeVisible();
   await page.getByRole("button", { name: "Pular" }).click();
   await expect(page.getByRole("heading", { name: "Como prefere aprender?" })).toBeHidden();
@@ -22,7 +24,7 @@ export async function declareAndSkipOnboarding(page: Page) {
 /** Plays one step of the lesson core with "Não sei" on every knowledge item. Returns false at the end. */
 export async function playStep(page: Page): Promise<boolean> {
   const main = page.getByRole("main");
-  const done = main.getByRole("heading", { name: "Lição concluída" });
+  const done = main.getByRole("heading", { name: "Você voltou para Casa" });
   const dontKnow = main.getByRole("button", { name: "Não sei" });
   const next = main.getByRole("button", { name: "Continuar" });
   const discernment = main.getByRole("group", { name: "Escolha uma opção" });
@@ -42,7 +44,7 @@ export async function playStep(page: Page): Promise<boolean> {
 
 export async function playUntilEnd(page: Page) {
   for (let i = 0; i < 40 && (await playStep(page)); i++);
-  await expect(page.getByRole("heading", { name: "Lição concluída" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Você voltou para Casa" })).toBeVisible();
 }
 
 /** Reads a whole object store of a profile database (test only). */

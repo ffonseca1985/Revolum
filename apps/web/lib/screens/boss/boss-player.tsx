@@ -427,8 +427,8 @@ function TreasurePage({ treasure, replay, animate }: { treasure: TreasurePack; r
 }
 
 /**
- * Fim natural of the Guardião (RF-54 with CA3): "Lição concluída", what was practiced, the Tesouro and the Descoberta,
- * the Mission, "Voltar ao Mapa". Nothing starts by itself (CA2), no number (CA1). In replay nothing was kept again.
+ * Fim natural of the Guardião (RF-54 with CA3): "Você voltou para Casa", what was practiced, the Tesouro and the Descoberta,
+ * the Mission, "Voltar para casa". Nothing starts by itself (CA2), no number (CA1). In replay nothing was kept again.
  */
 function BossEnd({
   pack,
@@ -449,7 +449,7 @@ function BossEnd({
     <div className="lesson-end flex flex-col gap-5">
       <div className="flex items-center gap-3">
         <span aria-hidden="true" className="lesson-end__light shrink-0" />
-        <h2 className="text-2xl font-semibold">{replay ? "Você jogou de novo" : "Lição concluída"}</h2>
+        <h2 className="text-2xl font-semibold">{replay ? "Você jogou de novo" : "Você voltou para Casa"}</h2>
       </div>
       {replay ? <p className="text-lg">Nada mudou no seu caminho: o que você guardou continua guardado.</p> : <Practiced practiced={practiced} />}
       {treasure ? <TreasurePage treasure={treasure} replay={replay} animate={animate} /> : null}
@@ -471,7 +471,7 @@ function BossEnd({
         </>
       )}
       <Link href="/learn" className={buttonClassName("secondary", true)}>
-        Voltar ao Mapa
+        Voltar para casa
       </Link>
       <p className="text-lg">Por hoje está bom? Até a próxima.</p>
     </div>

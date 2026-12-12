@@ -1,0 +1,34 @@
+# Licença: TBD (F-11).
+# Palavra do Mestre (F-20, decisão do fundador de 12/12/2026). Rascunho do assistente: versículos em redação própria,
+# fiéis ao sentido e marcados "(adaptado)" (RN-53). Aguarda o Revisor evangélico.
+id: palavra-antes-de-clicar-04
+status: draft
+regime: estudo_fe
+confessional: true
+tradition: biblia
+layer: texto
+references:
+  - { book: MAT, chapter: 7, verse_start: 15, verse_end: 16 }
+  - { book: NEH, chapter: 6, verse_start: 1, verse_end: 4 }
+  - { book: NEH, chapter: 6, verse_start: 3 }
+review_domains: [biblical_evangelical, plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+promise_disclaimer: false
+topics: []
+path: antes-de-clicar
+day_number: 4
+commands:
+  - reference: { book: MAT, chapter: 7, verse_start: 15, verse_end: 16 }
+    text: "Cuidado com os falsos profetas: vêm vestidos de ovelha, mas por dentro são lobos. Vocês os reconhecerão pelos seus frutos."
+    adapted: true
+person:
+  name: "Neemias"
+  reference: { book: NEH, chapter: 6, verse_start: 1, verse_end: 4 }
+  text: "Os inimigos chamaram Neemias para uma conversa amigável no vale. Ele olhou para o que estavam pedindo, percebeu que queriam lhe fazer mal e não foi."
+  verse:
+    reference: { book: NEH, chapter: 6, verse_start: 3 }
+    text: "Estou fazendo uma grande obra e não posso descer."
+    adapted: true
+why: "Por isso você olha para o que o perfil pede, e não para a foto: a Bíblia manda reconhecer as pessoas pelos frutos."

@@ -1,0 +1,33 @@
+# Licença: TBD (F-11).
+# Palavra do Mestre (F-20, decisão do fundador de 12/12/2026). Rascunho do assistente: versículos em redação própria,
+# fiéis ao sentido e marcados "(adaptado)" (RN-53). Aguarda o Revisor evangélico.
+id: palavra-renovar-a-mente-08
+status: draft
+regime: estudo_fe
+confessional: true
+tradition: biblia
+layer: texto
+references:
+  - { book: PRO, chapter: 14, verse_start: 15 }
+  - { book: PRO, chapter: 21, verse_start: 5 }
+  - { book: GEN, chapter: 25, verse_start: 29, verse_end: 34 }
+review_domains: [biblical_evangelical, plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+promise_disclaimer: false
+topics: []
+path: renovar-a-mente
+day_number: 8
+commands:
+  - reference: { book: PRO, chapter: 14, verse_start: 15 }
+    text: "O ingênuo acredita em tudo, mas o prudente vê bem onde pisa."
+    adapted: true
+  - reference: { book: PRO, chapter: 21, verse_start: 5 }
+    text: "Os planos de quem é cuidadoso levam à fartura, mas quem tem pressa acaba na pobreza."
+    adapted: true
+person:
+  name: "Esaú"
+  reference: { book: GEN, chapter: 25, verse_start: 29, verse_end: 34 }
+  text: "Chegou com fome e com pressa e trocou o direito de filho mais velho por um prato de sopa. Foi o pior negócio da história dele."
+why: "Por isso você faz a conta antes de levar a oferta: a pressa engana, e a Bíblia manda ser prudente com o que Deus te deu."

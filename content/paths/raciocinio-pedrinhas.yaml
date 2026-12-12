@@ -43,4 +43,4 @@ color: "#2f45a3" # Cor de partida (§9.5); a final depende de FJ-20 e de RN-138.
 guide: pitagoras
 day_count: 6
 segments:
-  - { id: trecho-das-pedrinhas, title: "Trecho das pedrinhas", days: [1, 6], boss_day: 6, treasure: tres-jeitos-de-conferir }
+  - { id: trecho-das-pedrinhas, place: "As pedrinhas", arc: "Contar e conferir", days: [1, 6], boss_day: 6, treasure: tres-jeitos-de-conferir }

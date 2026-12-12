@@ -1,0 +1,33 @@
+# Licença: TBD (F-11).
+# Palavra do Mestre (F-20, decisão do fundador de 12/12/2026). Rascunho do assistente: versículos em redação própria,
+# fiéis ao sentido e marcados "(adaptado)" (RN-53). Aguarda o Revisor evangélico.
+id: palavra-antes-de-clicar-01
+status: draft
+regime: estudo_fe
+confessional: true
+tradition: biblia
+layer: texto
+references:
+  - { book: 1TH, chapter: 5, verse_start: 21 }
+  - { book: PRO, chapter: 22, verse_start: 3 }
+  - { book: GEN, chapter: 3, verse_start: 1, verse_end: 6 }
+review_domains: [biblical_evangelical, plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+promise_disclaimer: false
+topics: []
+path: antes-de-clicar
+day_number: 1
+commands:
+  - reference: { book: 1TH, chapter: 5, verse_start: 21 }
+    text: "Examinem tudo e fiquem com o que é bom."
+    adapted: true
+  - reference: { book: PRO, chapter: 22, verse_start: 3 }
+    text: "O prudente vê o perigo e se protege; o ingênuo segue em frente e sofre as consequências."
+    adapted: true
+person:
+  name: "Eva"
+  reference: { book: GEN, chapter: 3, verse_start: 1, verse_end: 6 }
+  text: "A serpente ofereceu algo que parecia bom, bonito e vantajoso. Eva não conferiu com o que Deus tinha dito e aceitou a oferta."
+why: "Por isso, quando o prêmio é bom demais, você examina antes de clicar. Examinar é obedecer."

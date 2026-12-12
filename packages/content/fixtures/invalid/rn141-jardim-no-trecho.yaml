@@ -7,7 +7,7 @@
     {
       "file": "content/paths/renovar-a-mente.yaml",
       "set": {
-        "segments.0.title": "Trecho do jardim"
+        "segments.0.place": "Trecho do jardim"
       }
     }
   ]

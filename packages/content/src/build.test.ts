@@ -52,7 +52,10 @@ describe("content:build (RF-37)", () => {
     expect(manifest.treasures).toEqual({});
     expect(manifest.paths["renovar-a-mente"]?.segments[0]).toEqual({
       id: "primeiro-trecho",
-      title: "Primeiro trecho",
+      title: "A feira",
+      place: "A feira",
+      arc: "Olhar com atenção",
+      destination: "Conferir se uma oferta vale a pena",
       days: [1, 8],
       boss_day: 8,
       treasure: "como-ler-uma-promocao",
@@ -175,7 +178,7 @@ describe("multi-Trilha (J3)", () => {
     // Added before signing, so the synthetic Reviewers sign the copy too.
     return fixtureTree({
       files: {
-        "content/paths/segunda-trilha.yaml": { ...first, code: "segunda-trilha", title: "Segunda Trilha", day_count: 5, segments: [{ id: "unico", title: "Único trecho", days: [1, 5] }] },
+        "content/paths/segunda-trilha.yaml": { ...first, code: "segunda-trilha", title: "Segunda Trilha", day_count: 5, segments: [{ id: "unico", arc: "Único trecho", days: [1, 5] }] },
         // RF-34 CA4: the pre-test exists only in renovar-a-mente, so the copy has teaching slots only.
         "content/days/segunda-trilha/01.yaml": {
           ...day1,
@@ -196,7 +199,7 @@ describe("multi-Trilha (J3)", () => {
     expect(Object.keys(manifest.paths)).toEqual(expect.arrayContaining(["renovar-a-mente", "segunda-trilha"]));
     expect(manifest.paths["segunda-trilha"]?.days).toEqual({ "1": day1.find((p) => p.pack.path === "segunda-trilha")!.content_hash });
     expect(manifest.paths["renovar-a-mente"]?.days["1"]).toBe(day1.find((p) => p.pack.path === "renovar-a-mente")!.content_hash);
-    expect(manifest.paths["segunda-trilha"]?.segments).toEqual([{ id: "unico", title: "Único trecho", days: [1, 5], boss_day: null, treasure: null }]);
+    expect(manifest.paths["segunda-trilha"]?.segments).toEqual([{ id: "unico", title: "Único trecho", place: null, arc: "Único trecho", destination: null, days: [1, 5], boss_day: null, treasure: null }]);
   });
 
   it("RN-113: one manifest, the same for every device; the build takes no profile, preference or age", () => {

@@ -1,0 +1,29 @@
+# Licença: TBD (F-11).
+# Palavra do Mestre (F-20, decisão do fundador de 12/12/2026). Rascunho do assistente: versículos em redação própria,
+# fiéis ao sentido e marcados "(adaptado)" (RN-53). Aguarda o Revisor evangélico.
+id: palavra-raciocinio-pedrinhas-02
+status: draft
+regime: estudo_fe
+confessional: true
+tradition: biblia
+layer: texto
+references:
+  - { book: GAL, chapter: 6, verse_start: 2 }
+  - { book: MRK, chapter: 6, verse_start: 7, verse_end: 7 }
+review_domains: [biblical_evangelical, plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+promise_disclaimer: false
+topics: []
+path: raciocinio-pedrinhas
+day_number: 2
+commands:
+  - reference: { book: GAL, chapter: 6, verse_start: 2 }
+    text: "Ajudem a carregar o peso uns dos outros."
+    adapted: true
+person:
+  name: "Jesus e os doze"
+  reference: { book: MRK, chapter: 6, verse_start: 7, verse_end: 7 }
+  text: "Jesus chamou os doze discípulos e enviou todos de dois em dois. Doze pessoas viraram seis duplas, e ninguém foi sozinho."
+why: "Por isso você aprende a repartir em dois: juntar pares é um jeito de ninguém carregar o peso sozinho."

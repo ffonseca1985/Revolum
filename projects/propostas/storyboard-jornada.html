@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evolum — storyboard da jornada</title>
+<style>
+:root{color-scheme:dark;--night:#101a33;--ink:#14203a;--paper:#f6f8fc;--muted:#4a5570;--light:#aeefff;--line:#476078;--green:#1f5f3f}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at top right,#274562,transparent 48%),var(--night);color:#f6f8fc;font:1rem/1.55 system-ui,sans-serif}
+main{max-width:1110px;margin:auto;padding:clamp(1rem,4vw,3rem)}
+h1,h2,h3,p{margin:0 0 .7rem}h1{font-size:clamp(2.25rem,6vw,4.4rem);line-height:1.02;letter-spacing:-.055em;max-width:16ch}
+h2{line-height:1.16} h3{line-height:1.25}.intro{max-width:68ch}.brand{color:var(--light);font-weight:700}.workspace{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(1rem,4vw,3rem);margin:2rem 0}
+.phone{width:100%;max-width:440px;margin:0 auto;background:var(--paper);color:var(--ink);border:5px solid #344c6c;border-radius:24px;overflow:hidden;box-shadow:0 18px 42px #080e21;min-height:470px}
+.phone header{display:flex;justify-content:space-between;align-items:center;background:#e6edfa;padding:.45rem .85rem}.phone header button{background:#fff;color:#9b291f;border-color:#d0d8e6}
+.screen{padding:1rem}.screen p{color:var(--muted)} .screen h2:focus{outline:none}.screen .label{font-size:.85rem;font-weight:750;color:var(--green)}
+button,summary{font:inherit;cursor:pointer}button{border:1px solid var(--line);border-radius:.65rem;background:#1c304b;color:#fff;min-height:44px;padding:.4rem .72rem;text-align:left}button:hover{filter:brightness(1.12)}:focus-visible{outline:3px solid #ffb547;outline-offset:2px}
+.phone button{background:var(--green);border-color:var(--green)}.phone .secondary,.phone .choice{background:#fff;color:var(--ink);border-color:#8b9fbb}.buttons{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.8rem}.choices{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}.choice strong,.choice small{display:block}
+.scene{display:grid;align-items:center;justify-items:center;min-height:116px;margin-bottom:.85rem;overflow:hidden;border-radius:14px;background:radial-gradient(ellipse at 50% 95%,#456c82,#141e39 72%);border:1px solid #1d4460;color:#fff;text-align:center;padding:.5rem}
+.world{width:194px;height:76px;position:relative;display:grid;place-items:center;border-radius:50%;background:linear-gradient(#a5d2b3,#5c927e 48%,#31576b 50%);box-shadow:0 0 26px #6fe3ff55;color:#fff;font-weight:750}.map-world{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;width:100%;max-width:300px;padding:.25rem}
+.map-world button:first-child{grid-column:1/-1}.map-world button{background:#263e59;color:#fff;border-color:#719db2;text-align:center}.map-world button strong,.map-world button small{display:block}
+.street,.side-houses{display:grid;gap:.45rem;width:100%;text-align:left}.street{max-width:330px;padding:.25rem}.street>.arrow,.street>strong{text-align:center}.street .arrow{color:#aeefff;font-weight:750}.street>button{background:#215d58;border-color:#91e2c0;text-align:center}.side-houses{border-top:1px solid #719db2;padding-top:.6rem;margin-top:.45rem}.side-houses button{background:#263e59;border-color:#719db2}.street button small{display:block}.house-lesson{border:1px solid #b6c5d8;border-radius:.65rem;padding:.7rem;margin:.7rem 0}.house-lesson p:last-child{margin-bottom:0}
+.world span{margin-top:1.4rem;background:#101a33;padding:.15rem .5rem;border-radius:.4rem}
+.paper-path{display:grid;justify-items:center;gap:.2rem;padding:.4rem 0;color:#c9f8ff;font-weight:650}.paper-path strong{background:#263e59;border:1px solid #719db2;border-radius:12px;padding:.25rem .6rem}
+details{margin-top:.8rem;border-top:1px solid #b6c5d8;padding-top:.6rem}details p{margin-top:.4rem}summary{min-height:44px;font-weight:700}
+.notice{margin-top:.7rem;background:#e3f1e8;color:#173d2d;padding:.65rem;border-radius:.5rem}.notice:empty{display:none}.shore{border-left:2px solid #80c6d9;padding-left:1rem;margin-bottom:1rem}.shore p{color:#deebf5}
+.story-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}.story-nav button[aria-current=step]{background:var(--light);color:var(--ink);border-color:var(--light);font-weight:700}.pager{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}.pager button:disabled{opacity:.55;cursor:default}
+.bottom{border-top:1px solid var(--line);padding-top:1.4rem}.notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}.notes article{background:#192943;border:1px solid #3f5774;border-radius:14px;padding:1rem}.notes li{margin-bottom:.45rem}.notes ul{padding-left:1.3rem;margin:.4rem 0}.sources{margin-top:1.25rem;color:#d3e4f2;font-size:.9rem}
+@media(max-width:780px){.workspace,.notes{grid-template-columns:1fr}.phone{margin:0}.workspace{gap:1.2rem}}
+@media(max-width:355px){.choices,.story-nav{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+<p class="brand">Evolum · Proposta de jornada</p>
+<h1>Uma escola para a vida</h1>
+<p class="intro">O jogador sai de Casa com uma pergunta, pratica uma decisão e leva uma ferramenta para a vida. Depois pode voltar para aprender com outra pessoa ou escolher um novo caminho.</p>
+<section class="workspace" aria-label="Storyboard navegável">
+  <div class="phone">
+    <header><strong>Evolum</strong><button type="button" id="help" aria-label="Preciso de ajuda agora">Ajuda</button></header>
+    <div id="screen" class="screen"></div>
+  </div>
+  <div>
+    <article class="shore" aria-labelledby="frame-title">
+      <p class="brand">Storyboard · Percurso adulto</p>
+      <h2 id="frame-title"></h2>
+      <p id="purpose"></p>
+      <p id="behavior"></p>
+    </article>
+    <nav class="story-nav" id="nav" aria-label="Cenas do storyboard"></nav>
+    <div class="pager"><button type="button" id="previous">Cena anterior</button><button type="button" id="next">Próxima cena</button></div>
+  </div>
+</section>
+<section class="bottom" aria-labelledby="direction">
+<h2 id="direction">O que guia a construção</h2>
+<div class="notes">
+<article>
+<h3>A identidade aparece nas escolhas</h3>
+<ul>
+<li><strong>Graça na chegada.</strong> A Árvore já recebe água. A pessoa já é bem-vinda quando entra em Casa.</li>
+<li><strong>Renovação no percurso.</strong> A pessoa aprende a conferir, escutar, perguntar e agir. Pode errar, pedir ajuda e praticar de novo.</li>
+<li><strong>Cuidado no mundo.</strong> A Missão pode servir a si ou a alguém por perto. O Círculo também reconhece barreiras reais e busca ajuda em conjunto.</li>
+<li><strong>Fontes à vista.</strong> Escritura e tradição judaica aparecem com indicação de origem e voz própria. Cada bloco pode ser pulado. Referências e textos da interface ficam sujeitos à revisão humana [V].</li>
+</ul>
+</article>
+<article>
+<h3>Como o mapa cresce</h3>
+<p>Casa é o ponto de partida e de volta. O Mapa geral liga cada Trilha a uma Região. A vista da Região mostra um destino em linguagem de vida, a Parada sugerida, os estados das Paradas e o próximo Guardião. Seta e texto indicam a casa sugerida e o próximo destino, inclusive no Modo calmo. As outras casas publicadas podem ser visitadas em qualquer ordem. Cenários sem interior ficam sem botão. O planeta usa o mesmo percurso e o minimapa oferece o atalho.</p>
+<p>Uma Trilha publicada acrescenta um lugar e uma ação jogável. Feira para comparar. Oficina para resolver um enigma. Praça para perguntar e ouvir. Cada Região publicada da faixa etária apropriada abre desde a primeira visita.</p>
+</article>
+<article>
+<h3>Como a pessoa se vê evoluir</h3>
+<p>Água desde o início. Galhos por Lição concluída. Raízes por Missão feita ou tentada. Folhas pelas habilidades demonstradas nas condições da Árvore. O Caderno permite rever a ferramenta quando ela fizer falta. A cena mostra a mudança com texto e forma, inclusive no Modo calmo.</p>
+<p>No futuro, o viajante pode explicar como tomou uma decisão e ouvir a estratégia de outra pessoa. Aparência fica para depois da fase 0. O Jardim fica ao lado da Árvore, fora do percurso e dos indicadores.</p>
+</article>
+<article>
+<h3>O que fazer primeiro</h3>
+<ol>
+<li>Testar a porta e os botões “Experimentar” e “Ver o Mapa” com adultos do público.</li>
+<li>Ligar Casa, Região, uma ação na feira, Guardião, Caderno e Missão num recorte aprovado pelos Revisores.</li>
+<li>Testar um caso em dupla no Círculo. Cada pessoa recebe uma informação útil e troca de papel no segundo caso. A versão solo continua aberta.</li>
+<li>Ampliar o planeta e estudar a aparência do viajante depois de observar a primeira jornada.</li>
+</ol>
+</article>
+<article>
+<h3>Como saber se a jornada funciona [H]</h3>
+<ul>
+<li><strong>Primeiro minuto.</strong> A pessoa consegue dizer para que serve, apontar o que pode fazer agora e começar sem instrução do Facilitador?</li>
+<li><strong>Transferência.</strong> Depois, resolve um caso novo e explica a escolha? Registre se recorreu a uma pista.</li>
+<li><strong>Ação fora da tela.</strong> Surgiu uma ocasião? A pessoa fez ou tentou algo que aprendeu? Avalie em agregado, sem medir fé, tempo de tela ou tamanho da Árvore.</li>
+<li><strong>Orientação.</strong> Compare Mapa plano e planeta em Android de entrada, inclusive offline e com movimento reduzido. Observe quem encontra o destino e consegue voltar para Casa.</li>
+</ul>
+</article>
+<article>
+<h3>Como ler este protótipo</h3>
+<p>As cenas usam exemplos de interação e uma conclusão ilustrativa dos 21 Dias. As três partes em linguagem de vida servem para apresentar o percurso. A sequência editorial e o Guardião do Dia 8 seguem a especificação.</p>
+<p>O fluxo é adulto. Para o teste familiar fechado, a proposta equivalente é uma porta de Raciocínio com enigma e Convite apropriados à faixa, dentro das condições do projeto. O espaço adulto de estudo da Cabalá segue a localização e o escopo previstos na especificação, com revisão judaica e fora da rota de progresso. Este HTML é um storyboard, com escolhas de demonstração e Ajuda ilustrativa.</p>
+</article>
+</div>
+<p class="sources">Base interna: CLAUDE.md → AGENTS.md, Manifesto, Declaração de Fé, Decisões do Fundador, especificação §9.5, proposta do mundo e skills evolum-ux-ui, evolum-arte-e-movimento, evolum-cristao, evolum-sabio-tora-talmud, evolum-guru e evolum-filosofo-aplicabilidade.</p>
+</section>
+</main>
+<noscript><p>Ative o JavaScript para navegar pelas cenas do storyboard.</p></noscript>
+<script>
+const button = (label, target, secondary = false) =>
+  '<button type="button" data-target="' + target + '"' + (secondary ? ' class="secondary"' : '') + '>' + label + '</button>';
+const actions = (...buttons) => '<div class="buttons">' + buttons.join('') + '</div>';
+const scene = (content) => '<div class="scene">' + content + '</div>';
+const globe = (label) => scene('<div class="world"><span>' + label + '</span></div>');
+const route = (...labels) => scene('<div class="paper-path">' + labels.map((label) => '<strong>' + label + '</strong>').join('<span aria-hidden="true">↓</span>') + '</div>');
+const faith = (reference, note) =>
+  '<details><summary>' + reference + ' · opcional</summary><p>' + note + '</p><button type="button" data-close class="secondary">Voltar à cena</button></details>';
+const choices = (items) =>
+  '<div class="choices">' + items.map(([title, description, feedback]) =>
+    '<button type="button" class="choice" data-feedback="' + feedback + '"><strong>' + title + '</strong><small>' + description + '</small></button>').join('') + '</div><div class="notice" role="status"></div>';
+const houses = {
+  school: ['Escola da Feira', 'Como comparar duas ofertas?', 'Coloque o preço e o peso na mesma unidade.', 'Torá · Levítico 19:35–36', 'Honestidade nas medidas.', 'Antes de escolher, compare na mesma medida.'],
+  listen: ['Casa da Escuta', 'Como aprender com quem pensa diferente?', 'Ouça duas explicações e escolha uma pergunta para entender a outra pessoa.', 'Ben Zoma · Pirkei Avot 4:1', 'Aprender com outras pessoas.', 'Pergunte como a outra pessoa chegou àquela ideia.'],
+  care: ['Casa do Cuidado', 'Como oferecer ajuda respeitando a outra pessoa?', 'Um vizinho carrega sacolas. Combine uma ajuda que ele possa aceitar.', 'Escritura · O bom samaritano, Lucas 10:25–37', 'O cuidado concreto com quem precisa.', 'Ofereça uma ajuda específica e escute a resposta.'],
+  tomorrow: ['Casa de Quem Vem Depois', 'O que posso deixar pronto para quem ainda vai chegar?', 'Organize um material para a próxima pessoa que for usá-lo.', 'Talmud · Choni e a alfarrobeira, Taanit 23a', 'Preparar algo que beneficie quem vem depois.', 'Deixe uma tarefa mais fácil para quem chegar depois.']
+};
+const houseChoices = {
+  listen: [['“Como você chegou a essa ideia?”', 'Pedir que conte como pensou', 'A pergunta abre espaço para ouvir a explicação.'], ['“Posso dizer logo o que eu acho?”', 'Começar pela própria ideia', 'Você pode contribuir depois de ouvir a explicação.']],
+  care: [['“Quer ajuda com uma sacola?”', 'Oferecer e aguardar a resposta', 'A pessoa pode decidir se quer ajuda e com qual sacola.'], ['Pegar uma sacola', 'Agir antes de perguntar', 'Pergunte primeiro para que a pessoa possa escolher.']],
+  tomorrow: [['Separar as peças por tipo', 'Organizar o material', 'Quem chegar encontra as peças e pode começar.'], ['Convidar alguém para organizar junto', 'Combinar uma pequena tarefa', 'Dividir a tarefa também pode funcionar quando as duas pessoas concordam.']]
+};
+function street() {
+  return scene('<div class="street"><strong>Praça · Você está aqui</strong><span class="arrow">↓ Caminho sugerido</span>' +
+    button('<strong>Entrar na Escola da Feira</strong><small>Torá · Praticar medidas justas</small>', 'school') +
+    '<span class="arrow">↓ Depois, experimente na feira</span>' + button('Guardião · A promoção que engana', 5) +
+    '<div class="side-houses"><strong>Outras portas para explorar</strong>' +
+    button('<strong>Casa da Escuta</strong><small>Ben Zoma · Aprender com os outros</small>', 'listen') +
+    button('<strong>Casa do Cuidado</strong><small>O bom samaritano · Oferecer ajuda</small>', 'care') +
+    button('<strong>Casa de Quem Vem Depois</strong><small>Choni · Preparar algo para o próximo</small>', 'tomorrow') + '</div></div>');
+}
+const frames = [
+  {
+    name: 'A porta',
+    title: 'Aprenda coisas que ajudam na vida',
+    purpose: 'A primeira tela responde para que serve e dá uma ação concreta. “Escola da vida” e a identidade aparecem antes da exploração.',
+    behavior: 'Hipótese [H]: em pouco tempo, um visitante consegue dizer com as próprias palavras o que veio fazer e tocar no primeiro passo. No app, a declaração de idade vem antes da primeira lição.',
+    view: globe('Casa') + '<p>Pratique como lidar com dinheiro, reconhecer golpes e cuidar de quem está perto.</p><p><strong>Uma escola da vida gratuita, de raízes judaico-cristãs, aberta a todos.</strong></p>' + actions(button('Experimentar uma situação', 3), button('Ver o Mapa', 1, true))
+  },
+  {
+    name: 'Casa e Mapa geral',
+    title: 'Para onde você quer ir?',
+    purpose: 'Casa orienta a partida. O mapa dá nomes concretos às possibilidades e mostra o que se pratica em cada lugar.',
+    behavior: 'O minimapa transporta à Região. “Continuar minha jornada”, em Hoje, dá acesso direto à Parada sugerida. A Água da Árvore já está presente.',
+    view: scene('<div class="map-world">' + button('<strong>Casa</strong><small>Minha Árvore</small>', 8) + button('<strong>↓ Caminho sugerido: Feira</strong><small>Comparar preços</small>', 2) + button('<strong>Oficina</strong><small>Resolver enigmas</small>', 'workshop') + '</div>') + '<p>Você está em Casa. Escolha um lugar para visitar ou veja sua Árvore.</p>'
+  },
+  {
+    name: 'A rua das escolas',
+    title: 'A praça e suas escolas',
+    purpose: 'A seta mostra onde começar. Cada placa diz o que se pratica na casa e apresenta o sábio ou a fonte de referência.',
+    behavior: 'As casas laterais ilustram espaços de possíveis Trilhas. Todas as portas desta demonstração abrem e permitem voltar à praça. Na Escola da Feira, é possível seguir para a banca.',
+    view: '<p><strong>Destino sugerido</strong><br>Aprenda a conferir se uma oferta vale a pena.</p>' + street() + actions(button('Voltar para Casa', 1, true))
+  },
+  {
+    name: 'A primeira escolha',
+    title: 'Qual pacote sai mais barato por quilo?',
+    purpose: 'A pessoa joga ao comparar duas embalagens. A pergunta usa uma situação reconhecível e a resposta mostra o que observar.',
+    behavior: 'O texto ensina com o erro e dá uma pista. O caminho de experimentação pode ser pulado ou retomado. As cifras são exemplos fictícios.',
+    view: '<p>As duas embalagens têm pesos diferentes. Toque na oferta que você escolheria.</p>' + choices([
+      ['Pacote A', '500 g · R$ 8,00', 'Meio quilo custa R$ 8,00. Para comparar com 1 kg, dobre esse preço.'],
+      ['Pacote B', '1 kg · R$ 14,00', 'Isso: A custa R$ 16,00 por quilo e B custa R$ 14,00 por quilo.']
+    ]) + actions(button('Ver a ferramenta', 4), button('Pista: comparar na mesma medida', 4, true))
+  },
+  {
+    name: 'A pista e a fonte',
+    title: 'Compare pela mesma medida',
+    purpose: 'A lição entrega uma ferramenta que o jogador pode usar. A camada de fé mantém a própria voz e permanece ao alcance na cena.',
+    behavior: 'O bloco de referência é um exemplo editorial [V], sem versículo ou paráfrase pronta para publicação. Abrir ou pular leva ao mesmo próximo passo.',
+    view: '<p>Meio quilo por R$ 8 equivale a um quilo por R$ 16. Agora dá para comparar com R$ 14 por quilo.</p>' +
+      faith('Escritura · Levítico 19:35–36', 'Neste espaço, entra uma leitura revisada sobre honestidade nas medidas.') +
+      actions(button('Experimentar outra situação', 5), button('Voltar à feira', 2, true))
+  },
+  {
+    name: 'O Guardião',
+    title: 'A promoção que engana',
+    purpose: 'O Guardião do Trecho adulto usa o Dia 8 já previsto. A mudança de situação testa se a ferramenta serve fora do primeiro exemplo.',
+    behavior: 'Aquecimento e moldura seguem a especificação. A tela amostra uma das escolhas. Depois da conclusão, inclusive com “Não sei”, o Tesouro anunciado é o mesmo.',
+    view: '<p class="label">Tesouro ao concluir · Como ler uma promoção</p><p>A oferta anuncia “leve 3, pague 2”. O que você confere antes de decidir?</p>' + choices([
+      ['O tamanho do desconto', 'Começar pelo anúncio', 'O anúncio chama atenção. Confira também o preço por quilo da oferta e do produto avulso.'],
+      ['O preço por quilo', 'Comparar as duas opções', 'Compare na mesma medida. A promoção pode sair mais cara.']
+    ]) + actions(button('Concluir esta demonstração', 6), button('Não sei', 'hint', true), button('Voltar à feira', 2, true))
+  },
+  {
+    name: 'O Tesouro',
+    title: 'Como ler uma promoção',
+    purpose: 'A ferramenta vai para o Caderno de descobertas. A pessoa sai da tela com algo simples para experimentar.',
+    behavior: 'O Tesouro é fixo e vem por conclusão. Na aplicação real, a Missão oferece uma opção sem custo, em casa e sem contato obrigatório.',
+    view: '<p>Confira a quantidade, compare na mesma medida e decida se a oferta serve para você.</p><p><strong>Seu Caderno de descobertas</strong><br>Encontre esta ferramenta de novo quando precisar.</p>' + actions(button('Ver a Missão', 7), button('Voltar para Casa', 8, true))
+  },
+  {
+    name: 'Na vida real',
+    title: 'Compare duas embalagens',
+    purpose: 'A passagem do jogo para a vida é o centro do Trecho. A pessoa pode fazer, tentar ou retornar em outro momento.',
+    behavior: 'Nenhuma resposta apaga progresso. Quando a pessoa relata que fez ou tentou, a Árvore pode mostrar essa raiz. No app, a resposta fica no registro permitido pela especificação.',
+    view: '<p>Use duas embalagens de casa ou compare dois rótulos quando estiver no mercado. Você também pode praticar com os exemplos da feira.</p><p><strong>Quando quiser, conte como foi.</strong></p>' + actions(button('Fiz', 'done'), button('Tentei', 'tried'), button('Não deu', 'later', true), button('Por hoje está bom', 8, true))
+  },
+  {
+    name: 'De volta a Casa',
+    title: 'O que você leva daqui?',
+    purpose: 'O jogador vê um fato do próprio percurso em linguagem simples. O Caderno segura a ferramenta e a Árvore representa crescimento sem retrocesso.',
+    behavior: 'No produto, o texto sai dos fatos locais. O Jardim continua acessível. Em dupla, o próximo caso pode começar perguntando como a outra pessoa pensou.',
+    view: () => globe('Minha Árvore') + '<p>Você pode rever sua ferramenta no Caderno e tentar uma situação diferente quando quiser.</p>' +
+      (mission ? '<p class="notice">' + mission + '</p>' : '') +
+      faith('Tradição judaica · Pirkei Avot 4:1', 'Neste espaço, entra um comentário da tradição judaica, revisado, sobre aprender com outras pessoas.') +
+      actions(button('Ver o restante da jornada', 9), button('Voltar para o Mapa', 1, true), button('Encerrar por hoje', 'stop', true))
+  },
+  {
+    name: 'A jornada de 21 Dias',
+    title: 'Renove sua mente. Cuide da vida.',
+    purpose: 'A pessoa conhece o arco completo. O sentido cresce da decisão cotidiana ao cuidado consigo e com quem está perto.',
+    behavior: 'Os nomes dos três momentos são uma hipótese de comunicação [H]. As Paradas, os temas e a revisão obedecem ao currículo. O último Trecho pode terminar com uma ação real, dentro do conteúdo aprovado.',
+    view: route('Olhar com atenção', 'Escolher como agir', 'Cuidar na prática') + '<p>Ao longo dos Trechos, você junta ferramentas para situações diferentes da vida.</p>' + actions(button('Ver a chegada da jornada', 10), button('Voltar para Casa', 8, true))
+  },
+  {
+    name: 'O final',
+    title: 'Você terminou Renovar a Mente',
+    purpose: 'A Trilha termina claramente. A pessoa leva suas ferramentas e pode encerrar, aplicar o que aprendeu ou escolher outra jornada.',
+    behavior: 'O texto de chegada é proposto para a conclusão real da Trilha. A demonstração permite antecipar a cena. Este final não certifica caráter nem fé e independe de aceitar uma nova jornada.',
+    view: globe('Casa · Chegada') + '<p>As ferramentas que você praticou ficam no seu Caderno. Escolha uma para levar à próxima situação da vida.</p>' + actions(button('Ver meu Caderno', 'notebook'), button('Escolher outro caminho', 1, true), button('Encerrar', 'stop', true))
+  }
+];
+const overlays = {
+  help: ['Ajuda', 'No Evolum, este botão abre a tela de Ajuda imediatamente, inclusive sem conexão. Esta é uma demonstração de navegação.'],
+  workshop: ['Oficina de Raciocínio', 'Exemplo de Região vizinha. Aqui o viajante manipula objetos, tenta uma estratégia e resolve um enigma da faixa etária.'],
+  hint: ['Um jeito de começar', 'Compare o preço de cada opção na mesma medida. Use o total pago e a quantidade total.'],
+  notebook: ['Caderno de descobertas', 'Exemplo de ferramenta guardada: Como ler uma promoção. Compare na mesma medida antes de escolher.'],
+  stop: ['Até a próxima', 'Você pode voltar quando quiser.']
+};
+let current = 0;
+let mission = '';
+const content = document.querySelector('#screen');
+const navigation = document.querySelector('#nav');
+const previous = document.querySelector('#previous');
+const next = document.querySelector('#next');
+
+navigation.innerHTML = frames.map((frame, index) => button(frame.name, index)).join('');
+
+function focusScreen() {
+  content.querySelector('h2').focus({preventScroll: true});
+  if (content.getBoundingClientRect().top < 0) {
+    content.closest('.phone').scrollIntoView({block: 'start'});
+  }
+}
+
+function render(index, moveFocus = true) {
+  current = index;
+  const frame = frames[index];
+  const view = typeof frame.view === 'function' ? frame.view() : frame.view;
+  content.innerHTML = '<h2 tabindex="-1">' + frame.title + '</h2>' + view;
+  document.querySelector('#frame-title').textContent = frame.name;
+  document.querySelector('#purpose').textContent = frame.purpose;
+  document.querySelector('#behavior').textContent = frame.behavior;
+  navigation.querySelectorAll('button').forEach((item, number) => {
+    if (number === current) item.setAttribute('aria-current', 'step');
+    else item.removeAttribute('aria-current');
+  });
+  previous.disabled = index === 0;
+  next.disabled = index === frames.length - 1;
+  if (moveFocus) focusScreen();
+}
+
+function renderHouse(name) {
+  const [title, question, practice, source, reading, takeaway] = houses[name];
+  const activity = name === 'school' ? actions(button('Praticar na banca', 3)) : choices(houseChoices[name]);
+  content.innerHTML = '<h2 tabindex="-1">' + title + '</h2><p>' + question + '</p>' +
+    '<div class="house-lesson"><p><strong>O que você pratica</strong><br>' + practice + '</p>' +
+    '<p><strong>Para levar</strong><br>' + takeaway + '</p></div>' + activity +
+    faith(source, reading + ' Referência e leitura a conferir com o Revisor humano [V].') +
+    actions(button('Voltar à praça', 2, true));
+  focusScreen();
+}
+function renderOverlay(name) {
+  const [title, copy] = overlays[name];
+  const labels = {help: 'Voltar à cena', workshop: 'Voltar ao Mapa', hint: 'Voltar ao Guardião', notebook: 'Voltar à chegada', stop: 'Voltar para Casa'};
+  const destination = name === 'stop' ? 8 : current;
+  content.innerHTML = '<h2 tabindex="-1">' + title + '</h2><p>' + copy + '</p>' + actions(button(labels[name], destination));
+  focusScreen();
+}
+
+document.addEventListener('click', (event) => {
+  const control = event.target.closest('button');
+  if (!control) return;
+  if (control.hasAttribute('data-close')) {
+    const details = control.closest('details');
+    details.open = false;
+    details.querySelector('summary').focus();
+  }
+  if (control.dataset.feedback) content.querySelector('[role="status"]').textContent = control.dataset.feedback;
+  const target = control.dataset.target;
+  if (target === undefined) return;
+  if (Object.hasOwn(houses, target)) {
+    renderHouse(target);
+    return;
+  }
+  if (Object.hasOwn(overlays, target)) {
+    renderOverlay(target);
+    return;
+  }
+  if (target === 'done' || target === 'tried' || target === 'later') {
+    const responses = {
+      done: 'Você colocou uma ferramenta em prática. Isso aparece como raiz na sua Árvore.',
+      tried: 'Você tentou usar uma ferramenta fora da tela. Isso aparece como raiz na sua Árvore.',
+      later: 'Você pode deixar esta Missão para outra ocasião. A ferramenta está no Caderno.'
+    };
+    mission = responses[target];
+    render(8);
+    return;
+  }
+  render(Number(target));
+});
+document.querySelector('#help').addEventListener('click', () => renderOverlay('help'));
+previous.addEventListener('click', () => render(current - 1));
+next.addEventListener('click', () => render(current + 1));
+render(0, false);
+</script>
+</body>
+</html>

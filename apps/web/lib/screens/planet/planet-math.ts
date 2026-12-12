@@ -15,7 +15,8 @@ export const P0: Vec3 = [0, Math.sin(55 * RAD), Math.cos(55 * RAD)];
 const SIDE: Vec3 = [0, P0[2], -P0[1]];
 const FORWARD: Vec3 = [1, 0, 0];
 
-export const STEP = 6 * RAD;
+/** One step. The planet grew on 12/12/2026 (bigger houses), so a step is shorter in degrees. */
+export const STEP = 4.5 * RAD;
 
 export function fromLatLon(lat: number, lon: number): Vec3 {
   return [Math.cos(lat * RAD) * Math.sin(lon * RAD), Math.sin(lat * RAD), Math.cos(lat * RAD) * Math.cos(lon * RAD)];
@@ -63,6 +64,53 @@ export function towards(m: Mat3, p: Vec3, t: number): Mat3 {
 export function distanceDeg(m: Mat3, p: Vec3): number {
   const here = apply(transpose(m), P0);
   return Math.acos(Math.max(-1, Math.min(1, dot(here, p)))) / RAD;
+}
+
+/** Screen right and screen "ahead" (toward the horizon) on the ground where the traveler stands. */
+const EAST: Vec3 = [1, 0, 0];
+const AHEAD: Vec3 = [0, P0[2], -P0[1]];
+
+/** Which way a world point lies from the traveler, as seen on the screen. */
+export function bearing(m: Mat3, p: Vec3): "away" | "toward" | "left" | "right" {
+  const q = apply(m, p);
+  const x = dot(q, EAST), y = dot(q, AHEAD);
+  return Math.abs(x) > Math.abs(y) ? (x > 0 ? "right" : "left") : y > 0 ? "away" : "toward";
+}
+
+/**
+ * The small map (12/12/2026), like a racing game's: the whole planet flattened around the traveler (azimuthal
+ * equidistant, zoomed), "ahead" always up. Returns a point in the unit disk and `d`, the angle over 180°.
+ */
+export function minimapPoint(m: Mat3, p: Vec3): { x: number; y: number; d: number } {
+  const q = apply(m, p);
+  const x = dot(q, EAST), y = dot(q, AHEAD);
+  const h = Math.hypot(x, y);
+  const d = Math.atan2(h, dot(q, P0)) / Math.PI;
+  const r = Math.min(MINI_RIM, d / MINI_RANGE);
+  return h < 1e-9 ? { x: 0, y: 0, d } : { x: (x / h) * r, y: (-y / h) * r, d };
+}
+
+/** The small map shows up to 81° around the traveler; anything farther waits on the rim, pointing the way. */
+export const MINI_RANGE = 0.45;
+const MINI_RIM = 0.94;
+
+/** The streets on the small map, in the unit disk. Lines break near the rim, where the flattening tears. */
+export function minimapPath(m: Mat3, lines: readonly Vec3[][]): string {
+  let d = "";
+  for (const line of lines) {
+    let last: { x: number; y: number } | null = null;
+    for (const p of line) {
+      const q = minimapPoint(m, p);
+      if (q.d >= MINI_RANGE * MINI_RIM) {
+        last = null;
+        continue;
+      }
+      const joined = last !== null && Math.hypot(q.x - last.x, q.y - last.y) < 0.25;
+      d += `${joined ? " L" : " M"}${q.x.toFixed(3)} ${q.y.toFixed(3)}`;
+      last = q;
+    }
+  }
+  return d || "M0 0";
 }
 
 export interface Projected {

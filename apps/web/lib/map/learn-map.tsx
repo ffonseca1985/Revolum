@@ -10,6 +10,10 @@ import { PlanetLayer, type PlanetFigure, type PlanetJourney, type PlanetRegion }
 import { activePathOf, useActiveProfile } from "../local/use-active-profile";
 import { dayHref } from "../path/days";
 import { MapScreen } from "../screens/map/map-screen";
+import { QuestLog } from "../screens/quest/quest-log";
+import { RegionView } from "../screens/region/region-view";
+import { treeGrowth } from "../screens/world/art/tree-real";
+import { loadPath } from "../packs/pack-client";
 import { NEW_TREE, readTree } from "../tree/read-tree";
 import { readMap, type MapView } from "./read-map";
 
@@ -41,6 +45,12 @@ function figuresFor(pack: EncountersPack | null): PlanetFigure[] {
 /** Jornada A (DF-1): the Trilha ativa, how many Paradas are done and how many it has; no points (I5, I48). */
 function journeyOf(view: MapView, activePath: string | null): PlanetJourney | null {
   const region = view.map.regions.find((r) => r.path === activePath) ?? view.map.regions[0];
+  return region ? journeyFor(view, region.path) : null;
+}
+
+/** The journey of one Região: the planet shows the one where the traveler stands (proposta 12/12/2026). */
+function journeyFor(view: MapView, path: string): PlanetJourney | null {
+  const region = view.map.regions.find((r) => r.path === path);
   if (!region) return null;
   const stops = region.segments.flatMap((s) => s.stops);
   if (stops.length === 0) return null;
@@ -60,10 +70,13 @@ export function LearnMap() {
   const calm = active.status === "ready" && active.prefs?.calm_mode === true;
   const [view, setView] = useState<{ map: MapView; tree: TreeState } | null>(null);
   const [encounters, setEncounters] = useState<EncountersPack | null>(null);
+  /** The Região open on the screen (RF-61): memory only, never in the URL (RN-111). */
+  const [region, setRegion] = useState<{ path: string; destination: string | null } | null>(null);
   // Server render: still (no planet); the browser answers with the real preference.
   const still = useSyncExternalStore(onReducedMotion, reducedMotion, () => true);
 
   const figures = useMemo(() => figuresFor(encounters), [encounters]);
+  const growth = useMemo(() => (view ? treeGrowth(view.tree) : undefined), [view]);
 
   useEffect(() => {
     if (!PLANET_LAYER || !ENCOUNTERS) return;
@@ -101,12 +114,23 @@ export function LearnMap() {
     })();
   };
 
-  // RF-61: "Entrar" opens the Região at its suggested Parada, or the first not done, as the flat Mapa does.
+  // RF-61 (proposta 12/12/2026): "Entrar" opens the vista da Região, not a Day; the Day opens from there.
   const enterRegion = (path: string) => {
-    const stops = view.map.map.regions.find((r) => r.path === path)?.segments.flatMap((s) => s.stops) ?? [];
-    const stop = stops.find((s) => s.suggested) ?? stops.find((s) => s.state !== "done") ?? stops[0];
-    if (stop) openStop(path, stop.day);
+    setRegion({ path, destination: null });
+    void loadPath(path).then((entry) => setRegion((now) => (now?.path === path ? { path, destination: entry?.world?.destination ?? null } : now)));
   };
+  const openRegion = region ? view.map.map.regions.find((r) => r.path === region.path) : undefined;
+  if (region && openRegion) {
+    return (
+      <RegionView
+        region={openRegion}
+        labels={view.map.labels}
+        destination={region.destination}
+        onOpenStop={(day) => openStop(region.path, day)}
+        onHome={() => setRegion(null)}
+      />
+    );
+  }
   const regions: PlanetRegion[] = view.map.map.regions.map((r) => {
     const label = view.map.labels.paths[r.path];
     return { path: r.path, title: label?.title || "Região", color: label?.color || "#1f5f3f", symbol: label?.symbol ?? "" };
@@ -116,21 +140,35 @@ export function LearnMap() {
   const journey = journeyOf(view.map, activePath);
 
   // DF de 09/12/2026: no "Ver como lista" for now; the flat Mapa stays only for Modo calmo and reduced motion.
+  const fresh = view.map.map.regions.every((r) => r.segments.every((s) => s.stops.every((stop) => stop.state === "new")));
+  const quest = (
+    <QuestLog regions={view.map.map.regions} labels={view.map.labels} activePath={activePath} onOpenStop={openStop} onOpenRegion={enterRegion} startOpen={fresh} />
+  );
+
   if (planet) {
     return (
+      <>
+      {quest}
       <PlanetLayer
         regions={regions}
         garden={view.map.map.garden && view.tree.garden !== null}
         figures={figures}
         profileId={profileId ?? null}
         journey={journey}
+        journeys={Object.fromEntries(view.map.map.regions.flatMap((r) => {
+          const j = journeyFor(view.map, r.path);
+          return j ? [[r.path, j] as const] : [];
+        }))}
         onEnter={enterRegion}
+        tree={growth}
       />
+      </>
     );
   }
 
   return (
     <>
+      {quest}
       <MapScreen map={view.map.map} tree={view.tree} labels={view.map.labels} calm={calm} onOpenStop={openStop} />
     </>
   );

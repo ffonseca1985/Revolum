@@ -14,6 +14,7 @@ import {
   figureSchema,
   encounterSchema,
   guideTermsSchema,
+  traditionTermsSchema,
   jewishBlockSchema,
   missionSchema,
   pathSchema,
@@ -22,6 +23,8 @@ import {
   reviewersSchema,
   sourceSchema,
   storySchema,
+  wordSchema,
+  type Word,
   templateMetaSchema,
   templatesMetaSchema,
   termsSchema,
@@ -97,6 +100,8 @@ export interface ContentModel {
   readonly figures: Map<string, Located<Figure>>;
   /** Encontros by figure (content/encounters/<figure>.yaml, RN-167). */
   readonly encounters: Map<string, Located<Encounter>>;
+  /** Palavra do Mestre by Day (content/words/<Trilha>/NN.yaml, F-20), keyed by dayKey. */
+  readonly words: Map<string, Located<Word>>;
   readonly books?: Books | undefined;
   readonly reviewers: Reviewer[];
   readonly topics: Set<string>;
@@ -104,6 +109,8 @@ export interface ContentModel {
   readonly terms?: Located<Terms>;
   /** content/lint/guide-terms.yaml (RN-121, RN-142). */
   readonly guideTerms?: Located<GuideTerms>;
+  /** content/lint/tradition-terms.yaml (RN-178 d). */
+  readonly traditionTerms?: Located<{ terms: string[] }>;
   readonly contacts?: Located<Contacts>;
   readonly flags?: Located<Flags>;
   readonly forgiveness?: Located<z.infer<typeof forgivenessSchema>>;
@@ -126,6 +133,7 @@ const SINGLETONS = {
   "content/review-config.yaml": "config",
   "content/lint/terms.yaml": "terms",
   "content/lint/guide-terms.yaml": "guideTerms",
+  "content/lint/tradition-terms.yaml": "traditionTerms",
   "content/care/contacts.yaml": "contacts",
   "content/care/flags.yaml": "flags",
   "content/care/forgiveness.yaml": "forgiveness",
@@ -166,6 +174,7 @@ export function loadModel(files: readonly ParsedFile[], issues: Issue[]): Conten
     guides: new Map<string, Located<Guide>>(),
     figures: new Map<string, Located<Figure>>(),
     encounters: new Map<string, Located<Encounter>>(),
+    words: new Map<string, Located<Word>>(),
     reviewers: [] as Reviewer[],
     topics: new Set<string>(),
   } as {
@@ -196,6 +205,9 @@ export function loadModel(files: readonly ParsedFile[], issues: Issue[]): Conten
     } else if (singleton === "guideTerms") {
       const value = validate(guideTermsSchema, path, data, issues);
       if (value) model.guideTerms = { file: path, value };
+    } else if (singleton === "traditionTerms") {
+      const value = validate(traditionTermsSchema, path, data, issues);
+      if (value) model.traditionTerms = { file: path, value };
     } else if (singleton === "contacts") {
       const value = validate(contactsSchema, path, data, issues);
       if (value) model.contacts = { file: path, value };
@@ -221,6 +233,14 @@ export function loadModel(files: readonly ParsedFile[], issues: Issue[]): Conten
       if (mission) {
         if (model.missions.has(mission.code)) issues.push(error(path, "RN-39", `código de Missão repetido: ${mission.code}`, "code"));
         model.missions.set(mission.code, { file: path, value: mission });
+      }
+    } else if (/^content\/words\/[^/]+$/.test(dir)) {
+      const word = validate(wordSchema, path, data, issues);
+      if (word) {
+        const key = dayKey(word.path, word.day_number);
+        if (model.words.has(key)) issues.push(error(path, "F-20", `duas Palavras do Mestre para o Dia ${word.day_number} de ${word.path}`, "day_number"));
+        else if (path !== `content/words/${word.path}/${String(word.day_number).padStart(2, "0")}.yaml`) issues.push(error(path, "RF-36", `a Palavra do Mestre do Dia ${word.day_number} de ${word.path} chama content/words/${word.path}/${String(word.day_number).padStart(2, "0")}.yaml`, "path"));
+        model.words.set(key, { file: path, value: word });
       }
     } else if (dir === "content/stories") addBlock("story", path, validate(storySchema, path, data, issues));
     else if (dir === "content/practices") addBlock("practice", path, validate(practiceSchema, path, data, issues));

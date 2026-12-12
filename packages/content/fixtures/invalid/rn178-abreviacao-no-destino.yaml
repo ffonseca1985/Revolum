@@ -1,0 +1,2 @@
+# Fixture de teste (Revisão 3.2.2). JSON é YAML válido.
+{ "rule": "RN-178", "description": "destino da Região com abreviação e capítulo", "message": "Lc", "patches": [ { "file": "content/paths/renovar-a-mente.yaml", "set": { "world.destination": "Cuidar como em Lc 10" } } ] }

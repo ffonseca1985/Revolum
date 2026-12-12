@@ -18,4 +18,4 @@ color: "#6b3e91"
 guide: socrates
 day_count: 6
 segments:
-  - { id: praca-das-perguntas, title: "A praça das perguntas", days: [1, 6], boss_day: 6, treasure: tres-perguntas-de-bolso }
+  - { id: praca-das-perguntas, place: "A praça das perguntas", arc: "Perguntar antes de concluir", days: [1, 6], boss_day: 6, treasure: tres-perguntas-de-bolso }

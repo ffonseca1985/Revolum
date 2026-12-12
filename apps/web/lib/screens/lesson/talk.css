@@ -17,7 +17,7 @@
 .talk__side--sage .talk__figure { align-self: flex-start; }
 .talk__side--you .talk__figure { align-self: flex-end; }
 .talk-art { display: block; width: 100%; height: auto; overflow: visible; }
-.talk-art--you { width: 78%; }
+.talk-art--you { width: 70%; }
 .talk__name { padding: .3rem .8rem; border-radius: 999px; background: #14203a; color: #fff; font-size: .85rem; font-weight: 600; }
 .talk__name--you { background: #2f45a3; }
 
@@ -47,7 +47,7 @@
 .talk__balloon--sage { transform-origin: 2.6rem 100%; animation: talk-pop .45s cubic-bezier(.2, .9, .3, 1.2) .3s both; }
 .talk-word { display: inline-block; animation: talk-word .35s ease-out both; }
 .talk__asks { animation: talk-rise .4s ease-out both; animation-delay: calc(var(--turn) - .3s); }
-.talk-art__mouth { transform-box: fill-box; transform-origin: center; animation: talk-say .28s ease-in-out 8 .5s; }
+.talk-art__mouth, .talk-art .world-mouth { transform-box: fill-box; transform-origin: center; animation: talk-say .28s ease-in-out 8 .5s; }
 .talk__side--you .talk__figure { animation: talk-walk .7s ease-out both; animation-delay: var(--turn); }
 .talk__balloon--you { transform-origin: calc(100% - 3rem) 100%; animation: talk-pop .45s cubic-bezier(.2, .9, .3, 1.2) both; animation-delay: calc(var(--turn) + .7s); }
 .talk__figure .talk-art { animation: talk-bob 3s ease-in-out infinite; }

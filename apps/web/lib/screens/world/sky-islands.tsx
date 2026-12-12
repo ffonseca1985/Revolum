@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { HomeArt, SceneryArt } from "../planet/planet-art";
+import { HouseReal } from "./art/house-real";
+import { TreeReal } from "./art/tree-real";
 
 /**
  * Céu com as ilhas (opção B do modo web, aprovada em 09/12/2026): the tabs are small islands floating in the sky, so
@@ -18,8 +19,8 @@ export type IslandHref = (typeof ISLANDS)[number]["href"];
 function IslandArt({ art }: { art: (typeof ISLANDS)[number]["art"] }) {
   if (art === "sun") return <span className="sky__sun" />;
   if (art === "globe") return <span className="sky__globe" />;
-  if (art === "tree") return <HomeArt />;
-  return <SceneryArt kind="house-a" tone={3} />;
+  if (art === "tree") return <span className="sky__tree"><TreeReal /></span>;
+  return <HouseReal shape={0} tone={3} seed={4} scale={0.42} />;
 }
 
 export function SkyIslands({ current }: { current: IslandHref }) {

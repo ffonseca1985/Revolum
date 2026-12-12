@@ -1,0 +1,2 @@
+# Fixture de teste (Revisão 3.2.2). JSON é YAML válido.
+{ "rule": "RN-178", "description": "lugar do Trecho com nome de livro", "message": "Levítico", "patches": [ { "file": "content/paths/renovar-a-mente.yaml", "set": { "segments.0.place": "A feira de Levítico" } } ] }

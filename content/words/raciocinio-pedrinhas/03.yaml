@@ -1,0 +1,34 @@
+# Licença: TBD (F-11).
+# Palavra do Mestre (F-20, decisão do fundador de 12/12/2026). Rascunho do assistente: versículos em redação própria,
+# fiéis ao sentido e marcados "(adaptado)" (RN-53). Aguarda o Revisor evangélico.
+id: palavra-raciocinio-pedrinhas-03
+status: draft
+regime: estudo_fe
+confessional: true
+tradition: biblia
+layer: texto
+references:
+  - { book: JAS, chapter: 1, verse_start: 22 }
+  - { book: GEN, chapter: 6, verse_start: 14, verse_end: 22 }
+  - { book: GEN, chapter: 6, verse_start: 22 }
+review_domains: [biblical_evangelical, plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+promise_disclaimer: false
+topics: []
+path: raciocinio-pedrinhas
+day_number: 3
+commands:
+  - reference: { book: JAS, chapter: 1, verse_start: 22 }
+    text: "Sejam praticantes da palavra, e não apenas ouvintes."
+    adapted: true
+person:
+  name: "Noé"
+  reference: { book: GEN, chapter: 6, verse_start: 14, verse_end: 22 }
+  text: "Deus deu a Noé as medidas da arca, e ele seguiu a regra do começo ao fim. Com a regra na mão, dava para saber como a arca ia ficar antes de terminar."
+  verse:
+    reference: { book: GEN, chapter: 6, verse_start: 22 }
+    text: "Noé fez tudo exatamente como Deus tinha mandado."
+    adapted: true
+why: "Por isso você usa a regra para saber o que vem lá na frente: ouvir e fazer, como Noé, é obedecer."

@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, type ReactNode } from "react";
+import { SkyReal } from "./art/sky-real";
+import "./art/art.css";
 import { SkyIslands, type IslandHref } from "./sky-islands";
 import "./world.css";
 
@@ -26,7 +28,7 @@ export function WorldScene({ sky, current, backdrop, children }: { sky: WorldSky
   return (
     <div className={`world world--${sky}`}>
       <div className="world__sky" aria-hidden="true">
-        <span className="world__orb" />
+        {sky === "dawn" ? <SkyReal horizon={0.58} /> : <span className="world__orb" />}
       </div>
       {backdrop ? <div className="world__backdrop" aria-hidden="true">{backdrop}</div> : null}
       <div className="world__content">

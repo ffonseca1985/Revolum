@@ -1,0 +1,38 @@
+# Licença: TBD (F-11).
+# Palavra do Mestre (F-20, decisão do fundador de 12/12/2026). Rascunho do assistente: versículos em redação própria,
+# fiéis ao sentido e marcados "(adaptado)" (RN-53). Aguarda o Revisor evangélico.
+id: palavra-antes-de-clicar-03
+status: draft
+regime: estudo_fe
+confessional: true
+tradition: biblia
+layer: texto
+references:
+  - { book: PRO, chapter: 18, verse_start: 17 }
+  - { book: PRO, chapter: 14, verse_start: 15 }
+  - { book: JOS, chapter: 9, verse_start: 3, verse_end: 15 }
+  - { book: JOS, chapter: 9, verse_start: 14 }
+review_domains: [biblical_evangelical, plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+promise_disclaimer: false
+topics: []
+path: antes-de-clicar
+day_number: 3
+commands:
+  - reference: { book: PRO, chapter: 18, verse_start: 17 }
+    text: "O primeiro a falar parece ter razão, até que alguém examine o caso."
+    adapted: true
+  - reference: { book: PRO, chapter: 14, verse_start: 15 }
+    text: "O ingênuo acredita em tudo, mas o prudente vê bem onde pisa."
+    adapted: true
+person:
+  name: "Josué"
+  reference: { book: JOS, chapter: 9, verse_start: 3, verse_end: 15 }
+  text: "Alguns homens chegaram com pão mofado e roupas gastas, fingindo que vinham de longe. Josué olhou as provas que eles mesmos trouxeram e fez um acordo sem consultar o Senhor. Era tudo montado."
+  verse:
+    reference: { book: JOS, chapter: 9, verse_start: 14 }
+    text: "Eles examinaram as provisões, mas não consultaram o Senhor."
+    adapted: true
+why: "Por isso você confere no extrato, e não na foto que o outro manda: prova trazida por quem pede pode ser montada."

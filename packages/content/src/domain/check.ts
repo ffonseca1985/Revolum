@@ -6,9 +6,10 @@ import { inputModeIssues } from "./input-modes.ts";
 import { bossDayIssues, bossFrameIssues, bossLossFieldIssues, chanceFieldIssues, discoveryIssues, gameNameIssues, worldIssues } from "./game.ts";
 import { forgivenessIssues, isForgivenessDay } from "./forgiveness.ts";
 import { guideIssues } from "./guides.ts";
+import { plateIssues, segmentIssues } from "./journey.ts";
 import { pathLookIssues } from "./path-look.ts";
-import { dedupeSchemaIssues, type Issue } from "./issues.ts";
-import { loadModel, optionalBlockKey, type ContentModel, type ParsedFile, type UiSourceFile } from "./model.ts";
+import { dedupeSchemaIssues, error, warning, type Issue } from "./issues.ts";
+import { dayKey, loadModel, optionalBlockKey, type ContentModel, type ParsedFile, type UiSourceFile } from "./model.ts";
 import {
   dayLinkIssues,
   difficultyLevelIssues,
@@ -76,7 +77,7 @@ export function checkContent(input: CheckInput): CheckResult {
     issues.push(...domainIssues(file, value, kind, config), ...signatureIssues(file, value, reviewers), ...topicIssues(file, value.topics, model));
   };
 
-  issues.push(...pathIssues(model), ...pathLookIssues(model), ...dayLinkIssues(model), ...difficultyLevelIssues(model), ...gameNameIssues(model));
+  issues.push(...pathIssues(model), ...pathLookIssues(model), ...dayLinkIssues(model), ...difficultyLevelIssues(model), ...gameNameIssues(model), ...segmentIssues(model), ...plateIssues(model));
   for (const day of model.days) {
     block(day.file, day.value, "day");
     if (day.value.kind !== "lesson") continue;
@@ -97,6 +98,18 @@ export function checkContent(input: CheckInput): CheckResult {
     block(file, value.block, value.kind);
     issues.push(...promiseIssues(file, value.block, value.block));
     if (value.kind === "story") issues.push(...storyIssues(file, value.block, model));
+  }
+  for (const { file, value } of model.words.values()) {
+    block(file, value, "word");
+    issues.push(...promiseIssues(file, value, value));
+    const day = model.days.find((d) => d.value.path === value.path && d.value.day_number === value.day_number);
+    if (!day || day.value.kind !== "lesson") issues.push(error(file, "F-20", `não há Dia de lição ${value.day_number} em ${value.path} para esta Palavra do Mestre`, "day_number"));
+  }
+  // F-20: every lesson Day closes with the Palavra do Mestre. Missing is a warning while the content is being written.
+  for (const day of model.days) {
+    if (day.value.kind === "lesson" && !model.words.has(dayKey(day.value.path, day.value.day_number))) {
+      issues.push(warning(day.file, "F-20", `falta a Palavra do Mestre: content/words/${day.value.path}/${String(day.value.day_number).padStart(2, "0")}.yaml`));
+    }
   }
   for (const { file, value } of model.circles.values()) block(file, value, "circle");
   for (const { file, value } of model.treasures.values()) block(file, value, "treasure");

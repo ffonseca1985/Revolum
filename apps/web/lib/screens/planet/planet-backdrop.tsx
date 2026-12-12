@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { SceneryArt, TravelerArt } from "./planet-art";
+import { artFactor, SceneryArt, TravelerArt } from "./planet-art";
 import { IDENTITY, P0, project, scenery, streetLines, streetPath, walk } from "./planet-math";
 import "./planet.css";
 
@@ -22,7 +22,7 @@ export function PlanetBackdrop() {
   }, []);
 
   const { w, h } = size;
-  const r = Math.max(h * 0.95, w * 0.62);
+  const r = Math.max(h * 1.25, w * 0.8);
   const travelerY = h * 0.7;
   const cx = w / 2;
   const cy = travelerY + r * P0[1];
@@ -53,7 +53,7 @@ export function PlanetBackdrop() {
       </svg>
       {sprites.map(({ s, p }) => (
         <div key={s.id} className="planet__sprite" style={{ visibility: "visible", transform: `translate(${p.x.toFixed(1)}px, ${p.y.toFixed(1)}px)`, opacity: Math.min(1, 0.25 + p.depth * 2.2).toFixed(2) }}>
-          <span className="planet__art" style={{ transform: `rotate(${p.tilt.toFixed(1)}deg) scale(${(p.scale * k).toFixed(3)})` }}>
+          <span className="planet__art" style={{ transform: `rotate(${p.tilt.toFixed(1)}deg) scale(${(p.scale * k * artFactor(s.kind)).toFixed(3)})` }}>
             <SceneryArt kind={s.kind} tone={s.tone} />
           </span>
         </div>

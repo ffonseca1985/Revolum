@@ -1,0 +1,33 @@
+# Licença: TBD (F-11).
+# Palavra do Mestre (F-20, decisão do fundador de 12/12/2026). Rascunho do assistente: versículos em redação própria,
+# fiéis ao sentido e marcados "(adaptado)" (RN-53). Aguarda o Revisor evangélico.
+id: palavra-perguntar-05
+status: draft
+regime: estudo_fe
+confessional: true
+tradition: biblia
+layer: texto
+references:
+  - { book: JAS, chapter: 1, verse_start: 19 }
+  - { book: PRO, chapter: 18, verse_start: 13 }
+  - { book: JOS, chapter: 22, verse_start: 10, verse_end: 34 }
+review_domains: [biblical_evangelical, plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+promise_disclaimer: false
+topics: []
+path: perguntar
+day_number: 5
+commands:
+  - reference: { book: JAS, chapter: 1, verse_start: 19 }
+    text: "Estejam prontos para ouvir e demorem para falar."
+    adapted: true
+  - reference: { book: PRO, chapter: 18, verse_start: 13 }
+    text: "Quem responde antes de ouvir faz papel de tolo."
+    adapted: true
+person:
+  name: "As tribos e o altar"
+  reference: { book: JOS, chapter: 22, verse_start: 10, verse_end: 34 }
+  text: "Algumas tribos construíram um altar perto do rio. As outras acharam que era rebelião e quase foram à guerra. Antes, mandaram perguntar o que queria dizer aquilo: era um memorial de fé. A guerra não aconteceu."
+why: "Por isso você pergunta \"o que você quer dizer com isso?\" antes de brigar: a Bíblia manda ouvir primeiro."

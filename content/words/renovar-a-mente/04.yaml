@@ -1,0 +1,41 @@
+# Licença: TBD (F-11).
+# Palavra do Mestre (F-20, decisão do fundador de 12/12/2026). Rascunho do assistente: versículos em redação própria,
+# fiéis ao sentido e marcados "(adaptado)" (RN-53). Aguarda o Revisor evangélico e o Revisor judeu (fala dos sábios, RN-89).
+id: palavra-renovar-a-mente-04
+status: draft
+regime: estudo_fe
+confessional: true
+tradition: biblia
+layer: texto
+references:
+  - { book: MAT, chapter: 10, verse_start: 16 }
+  - { book: LEV, chapter: 19, verse_start: 11 }
+  - { book: GEN, chapter: 27, verse_start: 18, verse_end: 27 }
+  - { book: GEN, chapter: 27, verse_start: 22 }
+review_domains: [biblical_evangelical, plain_language, jewish]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+promise_disclaimer: false
+topics: []
+path: renovar-a-mente
+day_number: 4
+commands:
+  - reference: { book: MAT, chapter: 10, verse_start: 16 }
+    text: "Sejam prudentes como as serpentes e simples como as pombas."
+    adapted: true
+  - reference: { book: LEV, chapter: 19, verse_start: 11 }
+    text: "Não furtem, não mintam e não enganem uns aos outros."
+    adapted: true
+person:
+  name: "Isaque"
+  reference: { book: GEN, chapter: 27, verse_start: 18, verse_end: 27 }
+  text: "Jacó se disfarçou de Esaú para enganar o pai, que já não enxergava. Isaque percebeu que algo não batia, mas não conferiu e entregou a bênção."
+  verse:
+    reference: { book: GEN, chapter: 27, verse_start: 22 }
+    text: "A voz é a voz de Jacó, mas as mãos são as mãos de Esaú."
+    adapted: true
+sages:
+  text: "Os sábios do Talmud chamam o engano de \"roubar a mente\" de alguém: enganar já é roubo, mesmo sem levar dinheiro."
+  source: "Talmud, Chulin 94a"
+why: "É o mesmo golpe de hoje: a voz não bate, e a pressa fala mais alto. Por isso você confirma antes de pagar. É obedecer à ordem de ser prudente e proteger quem você ama."

@@ -1,0 +1,29 @@
+# Licença: TBD (F-11).
+# Palavra do Mestre (F-20, decisão do fundador de 12/12/2026). Rascunho do assistente: versículos em redação própria,
+# fiéis ao sentido e marcados "(adaptado)" (RN-53). Aguarda o Revisor evangélico.
+id: palavra-perguntar-06
+status: draft
+regime: estudo_fe
+confessional: true
+tradition: biblia
+layer: texto
+references:
+  - { book: 1JN, chapter: 4, verse_start: 1 }
+  - { book: 1SA, chapter: 17, verse_start: 8, verse_end: 11 }
+review_domains: [biblical_evangelical, plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+promise_disclaimer: false
+topics: []
+path: perguntar
+day_number: 6
+commands:
+  - reference: { book: 1JN, chapter: 4, verse_start: 1 }
+    text: "Não acreditem em qualquer espírito, mas examinem se ele vem de Deus."
+    adapted: true
+person:
+  name: "Davi e Golias"
+  reference: { book: 1SA, chapter: 17, verse_start: 8, verse_end: 11 }
+  text: "Golias falava com muita certeza, e todo o exército tremia. Davi examinou o que estava em jogo, não aceitou a ideia só porque soava forte e confiou em Deus."
+why: "Por isso você examina a frase dita com muita certeza: força na voz não é prova. A Bíblia manda examinar."

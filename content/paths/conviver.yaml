@@ -32,4 +32,4 @@ symbol: speech-bubbles # Dois balões de conversa (c §3.6, reserva "Conversa").
 color: "#0b5f6b"
 day_count: 6
 segments:
-  - { id: rua-da-vila, title: "A rua da vila", days: [1, 6], boss_day: 6, treasure: combinar-sem-gritar }
+  - { id: rua-da-vila, place: "A rua da vila", arc: "Combinar sem gritar", days: [1, 6], boss_day: 6, treasure: combinar-sem-gritar }

@@ -1,0 +1,29 @@
+# Licença: TBD (F-11).
+# Palavra do Mestre (F-20, decisão do fundador de 12/12/2026). Rascunho do assistente: versículos em redação própria,
+# fiéis ao sentido e marcados "(adaptado)" (RN-53). Aguarda o Revisor evangélico.
+id: palavra-raciocinio-caminhos-04
+status: draft
+regime: estudo_fe
+confessional: true
+tradition: biblia
+layer: texto
+references:
+  - { book: PRO, chapter: 6, verse_start: 6 }
+  - { book: GEN, chapter: 41, verse_start: 25, verse_end: 32 }
+review_domains: [biblical_evangelical, plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+promise_disclaimer: false
+topics: []
+path: raciocinio-caminhos
+day_number: 4
+commands:
+  - reference: { book: PRO, chapter: 6, verse_start: 6 }
+    text: "Vá olhar a formiga: observe o que ela faz e fique sábio."
+    adapted: true
+person:
+  name: "José e os sonhos do faraó"
+  reference: { book: GEN, chapter: 41, verse_start: 25, verse_end: 32 }
+  text: "Sete vacas gordas, sete espigas cheias: José viu a regra por trás dos sonhos e soube o que viria nos anos seguintes."
+why: "Por isso você procura a regra do padrão: a Bíblia manda observar e aprender com o que Deus pôs no mundo."

@@ -95,7 +95,7 @@ symbol: ${symbol}
 color: "${color}"
 ${guide ? `guide: ${guide}\n` : ""}day_count: ${days}
 segments:
-  - { id: primeiro-trecho, title: "Primeiro trecho", days: [1, ${days}] }
+  - { id: primeiro-trecho, arc: "Primeiro trecho", days: [1, ${days}] }
 world:
   kind: ${kind}
   # destination: "<capacidade na vida, escrita por pessoa>"   # RN-161

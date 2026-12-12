@@ -1,10 +1,14 @@
 "use client";
 
 import type { TreeState } from "@evolum/economy/domain";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useActiveProfile } from "../../local/use-active-profile";
 import { NEW_TREE, readTree } from "../../tree/read-tree";
-import { TreeDrawing, treeParts } from "./tree-drawing";
+import { treeParts } from "./tree-drawing";
+import { TreeReal, treeGrowth } from "../world/art/tree-real";
+import { SefirotCard, SefirotSpots } from "./sefirot-near";
+import type { Sefira } from "../world/art/sefirot";
+import "../world/art/art.css";
 import { treeLines } from "./tree-text";
 
 /**
@@ -40,13 +44,18 @@ export function TreeScreen() {
   }, [profileId]);
 
   const tree = view?.tree ?? NEW_TREE;
+  const growth = useMemo(() => treeGrowth(tree), [tree]);
+  const [near, setNear] = useState<Sefira | null>(null);
   return (
     <section className="tree-world__stage" aria-labelledby="tree-stage-title">
       <h2 id="tree-stage-title" className="sr-only">
         Sua árvore
       </h2>
       <div className="tree-world__tree">
-        <TreeDrawing tree={tree} landscape alive fresh={view?.fresh} />
+        <div className="sefirot-near__frame">
+          <TreeReal growth={growth} sefirot="named" {...(view?.fresh ? { fresh: view.fresh } : {})} />
+          <SefirotSpots near={near} onNear={setNear} />
+        </div>
       </div>
       <ul className="tree-world__parts" aria-label="O que tem na sua árvore">
         {treeLines(tree, view?.labels ?? {}).map((line) => (
@@ -55,6 +64,7 @@ export function TreeScreen() {
             <span className="tree-world__text">{line.text}</span>
           </li>
         ))}
+        <SefirotCard near={near} />
       </ul>
     </section>
   );

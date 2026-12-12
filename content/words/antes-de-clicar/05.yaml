@@ -1,0 +1,33 @@
+# Licença: TBD (F-11).
+# Palavra do Mestre (F-20, decisão do fundador de 12/12/2026). Rascunho do assistente: versículos em redação própria,
+# fiéis ao sentido e marcados "(adaptado)" (RN-53). Aguarda o Revisor evangélico.
+id: palavra-antes-de-clicar-05
+status: draft
+regime: estudo_fe
+confessional: true
+tradition: biblia
+layer: texto
+references:
+  - { book: PRO, chapter: 13, verse_start: 11 }
+  - { book: 1TI, chapter: 6, verse_start: 10 }
+  - { book: 2KI, chapter: 5, verse_start: 20, verse_end: 27 }
+review_domains: [biblical_evangelical, plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+promise_disclaimer: false
+topics: []
+path: antes-de-clicar
+day_number: 5
+commands:
+  - reference: { book: PRO, chapter: 13, verse_start: 11 }
+    text: "O dinheiro ganho fácil diminui; quem junta aos poucos vê crescer."
+    adapted: true
+  - reference: { book: 1TI, chapter: 6, verse_start: 10 }
+    text: "O amor ao dinheiro é raiz de todo tipo de mal."
+    adapted: true
+person:
+  name: "Geazi"
+  reference: { book: 2KI, chapter: 5, verse_start: 20, verse_end: 27 }
+  text: "Eliseu tinha recusado um presente. Geazi correu atrás do dinheiro fácil, mentiu para conseguir e perdeu muito mais do que ganhou."
+why: "Por isso você pergunta quem ganha com a promessa: o dinheiro fácil quase sempre é a isca."

@@ -1,0 +1,38 @@
+# Licença: TBD (F-11).
+# Palavra do Mestre (F-20, decisão do fundador de 12/12/2026). Rascunho do assistente: versículos em redação própria,
+# fiéis ao sentido e marcados "(adaptado)" (RN-53). Aguarda o Revisor evangélico.
+id: palavra-renovar-a-mente-01
+status: draft
+regime: estudo_fe
+confessional: true
+tradition: biblia
+layer: texto
+references:
+  - { book: PRO, chapter: 11, verse_start: 1 }
+  - { book: LEV, chapter: 19, verse_start: 35 }
+  - { book: LUK, chapter: 19, verse_start: 1, verse_end: 10 }
+  - { book: LUK, chapter: 19, verse_start: 8 }
+review_domains: [biblical_evangelical, plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+promise_disclaimer: false
+topics: []
+path: renovar-a-mente
+day_number: 1
+commands:
+  - reference: { book: PRO, chapter: 11, verse_start: 1 }
+    text: "O Senhor detesta a balança enganosa, mas o peso certo lhe agrada."
+    adapted: true
+  - reference: { book: LEV, chapter: 19, verse_start: 35 }
+    text: "Não cometam injustiça na medida, no peso ou na quantidade."
+    adapted: true
+person:
+  name: "Zaqueu"
+  reference: { book: LUK, chapter: 19, verse_start: 1, verse_end: 10 }
+  text: "Ele cobrava impostos e tirava dos outros mais do que devia. Quando encontrou Jesus, mudou na hora e decidiu devolver o que tinha tirado."
+  verse:
+    reference: { book: LUK, chapter: 19, verse_start: 8 }
+    text: "Se tirei alguma coisa de alguém com fraude, devolvo quatro vezes mais."
+    adapted: true
+why: "Por isso você confere a conta e o troco: para não ser enganado e para nunca ficar com o que não é seu. Conta certa é obediência."

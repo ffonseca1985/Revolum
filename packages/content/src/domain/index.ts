@@ -31,6 +31,7 @@ export {
   type PackManifest,
   type PackMission,
   type PackOptionalBlock,
+  type PackWord,
   type PackReference,
   type TreasurePack,
 } from "./pack.ts";

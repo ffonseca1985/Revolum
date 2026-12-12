@@ -1,0 +1,33 @@
+# Licença: TBD (F-11).
+# Palavra do Mestre (F-20, decisão do fundador de 12/12/2026). Rascunho do assistente: versículos em redação própria,
+# fiéis ao sentido e marcados "(adaptado)" (RN-53). Aguarda o Revisor evangélico.
+id: palavra-antes-de-clicar-02
+status: draft
+regime: estudo_fe
+confessional: true
+tradition: biblia
+layer: texto
+references:
+  - { book: PRO, chapter: 11, verse_start: 13 }
+  - { book: MAT, chapter: 10, verse_start: 16 }
+  - { book: JDG, chapter: 16, verse_start: 15, verse_end: 21 }
+review_domains: [biblical_evangelical, plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+promise_disclaimer: false
+topics: []
+path: antes-de-clicar
+day_number: 2
+commands:
+  - reference: { book: PRO, chapter: 11, verse_start: 13 }
+    text: "Quem é de confiança guarda o que lhe foi confiado."
+    adapted: true
+  - reference: { book: MAT, chapter: 10, verse_start: 16 }
+    text: "Sejam prudentes como as serpentes e simples como as pombas."
+    adapted: true
+person:
+  name: "Sansão"
+  reference: { book: JDG, chapter: 16, verse_start: 15, verse_end: 21 }
+  text: "Dalila insistiu dia após dia até ele contar de onde vinha a sua força. No mesmo dia, ele perdeu tudo."
+why: "O código que chega para você é como a força de Sansão: é só seu. Por isso você não passa para ninguém, por mais que insistam."

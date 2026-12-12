@@ -1,0 +1,34 @@
+# Licença: TBD (F-11).
+# Palavra do Mestre (F-20, decisão do fundador de 12/12/2026). Rascunho do assistente: versículos em redação própria,
+# fiéis ao sentido e marcados "(adaptado)" (RN-53). Aguarda o Revisor evangélico.
+id: palavra-raciocinio-caminhos-03
+status: draft
+regime: estudo_fe
+confessional: true
+tradition: biblia
+layer: texto
+references:
+  - { book: 1CO, chapter: 14, verse_start: 40 }
+  - { book: NEH, chapter: 3, verse_start: 1, verse_end: 32 }
+  - { book: NEH, chapter: 6, verse_start: 15 }
+review_domains: [biblical_evangelical, plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+promise_disclaimer: false
+topics: []
+path: raciocinio-caminhos
+day_number: 3
+commands:
+  - reference: { book: 1CO, chapter: 14, verse_start: 40 }
+    text: "Tudo deve ser feito com ordem."
+    adapted: true
+person:
+  name: "Neemias e o muro"
+  reference: { book: NEH, chapter: 3, verse_start: 1, verse_end: 32 }
+  text: "O muro de Jerusalém parecia uma obra grande demais. Neemias dividiu em trechos, cada família consertou a sua parte, e o muro ficou pronto."
+  verse:
+    reference: { book: NEH, chapter: 6, verse_start: 15 }
+    text: "O muro ficou pronto em cinquenta e dois dias."
+    adapted: true
+why: "Por isso você quebra a conta difícil em partes fáceis: trabalho com ordem é obediência."

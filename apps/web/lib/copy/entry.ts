@@ -6,8 +6,14 @@
  * the text is `draft`: the founder and the two Reviewers write the final wording. The identity sentence
  * below is the starting text of the specification [d1].
  */
+export const ENTRY_TITLE = "Aprenda coisas que ajudam na vida.";
+
+/**
+ * Proposta "da porta à volta para Casa" (12/12/2026, D1): the second line says how the game works. Still `draft`
+ * until the founder and the Reviewers sign it (RF-01 CA5).
+ */
 export const ENTRY_LINES: readonly string[] = [
-  "O Evolum ajuda você a aprender o que a escola não ensinou: contas, dinheiro, direitos, saúde e emoções.",
+  "Contas, dinheiro, golpes, direitos e emoções, em minutos por dia. Você sai de Casa, pratica e volta com uma ferramenta.",
   "Um projeto cristão, com raiz judaica declarada, aberto a todas as pessoas.",
   "O essencial é gratuito para sempre.",
   "Não vendemos seus dados.",

@@ -1,0 +1,34 @@
+# Licença: TBD (F-11).
+# Palavra do Mestre (F-20, decisão do fundador de 12/12/2026). Rascunho do assistente: versículos em redação própria,
+# fiéis ao sentido e marcados "(adaptado)" (RN-53). Aguarda o Revisor evangélico.
+id: palavra-antes-de-clicar-06
+status: draft
+regime: estudo_fe
+confessional: true
+tradition: biblia
+layer: texto
+references:
+  - { book: 1TH, chapter: 5, verse_start: 21 }
+  - { book: ACT, chapter: 17, verse_start: 10, verse_end: 12 }
+  - { book: ACT, chapter: 17, verse_start: 11 }
+review_domains: [biblical_evangelical, plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+promise_disclaimer: false
+topics: []
+path: antes-de-clicar
+day_number: 6
+commands:
+  - reference: { book: 1TH, chapter: 5, verse_start: 21 }
+    text: "Examinem tudo e fiquem com o que é bom."
+    adapted: true
+person:
+  name: "Os moradores de Bereia"
+  reference: { book: ACT, chapter: 17, verse_start: 10, verse_end: 12 }
+  text: "Quando ouviram uma mensagem nova, receberam com interesse, mas examinavam as Escrituras todos os dias para ver se era verdade."
+  verse:
+    reference: { book: ACT, chapter: 17, verse_start: 11 }
+    text: "Examinavam as Escrituras todos os dias, para ver se tudo era assim mesmo."
+    adapted: true
+why: "Por isso você junta os sinais e confere antes de acreditar na próxima mensagem. Examinar é obediência, não desconfiança."

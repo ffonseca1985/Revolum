@@ -1,0 +1,29 @@
+# Licença: TBD (F-11).
+# Palavra do Mestre (F-20, decisão do fundador de 12/12/2026). Rascunho do assistente: versículos em redação própria,
+# fiéis ao sentido e marcados "(adaptado)" (RN-53). Aguarda o Revisor evangélico.
+id: palavra-raciocinio-pedrinhas-04
+status: draft
+regime: estudo_fe
+confessional: true
+tradition: biblia
+layer: texto
+references:
+  - { book: LUK, chapter: 3, verse_start: 11 }
+  - { book: JHN, chapter: 6, verse_start: 9, verse_end: 13 }
+review_domains: [biblical_evangelical, plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+promise_disclaimer: false
+topics: []
+path: raciocinio-pedrinhas
+day_number: 4
+commands:
+  - reference: { book: LUK, chapter: 3, verse_start: 11 }
+    text: "Quem tem duas roupas reparta com quem não tem nenhuma; quem tem comida faça o mesmo."
+    adapted: true
+person:
+  name: "O menino dos pães"
+  reference: { book: JHN, chapter: 6, verse_start: 9, verse_end: 13 }
+  text: "Um menino ofereceu cinco pães e dois peixes. Jesus mandou o povo sentar em grupos, repartiu tudo, e ainda sobraram doze cestos."
+why: "Por isso você aprende a repartir em partes iguais e a ver o que sobra: repartir é uma ordem de Deus."

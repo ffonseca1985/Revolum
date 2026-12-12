@@ -1,0 +1,34 @@
+# Licença: TBD (F-11).
+# Palavra do Mestre (F-20, decisão do fundador de 12/12/2026). Rascunho do assistente: versículos em redação própria,
+# fiéis ao sentido e marcados "(adaptado)" (RN-53). Aguarda o Revisor evangélico.
+id: palavra-raciocinio-caminhos-02
+status: draft
+regime: estudo_fe
+confessional: true
+tradition: biblia
+layer: texto
+references:
+  - { book: ROM, chapter: 13, verse_start: 8 }
+  - { book: 2KI, chapter: 4, verse_start: 1, verse_end: 7 }
+  - { book: 2KI, chapter: 4, verse_start: 7 }
+review_domains: [biblical_evangelical, plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+promise_disclaimer: true
+topics: []
+path: raciocinio-caminhos
+day_number: 2
+commands:
+  - reference: { book: ROM, chapter: 13, verse_start: 8 }
+    text: "Não fiquem devendo nada a ninguém, a não ser o amor."
+    adapted: true
+person:
+  name: "A viúva e o azeite"
+  reference: { book: 2KI, chapter: 4, verse_start: 1, verse_end: 7 }
+  text: "Ela estava cheia de dívidas. Deus encheu as vasilhas de azeite, e Eliseu mandou: venda o azeite e pague o que deve. Primeiro a dívida, depois o sustento."
+  verse:
+    reference: { book: 2KI, chapter: 4, verse_start: 7 }
+    text: "Vá, venda o azeite e pague as suas dívidas."
+    adapted: true
+why: "Por isso você faz a conta do troco e da dívida com cuidado: a Bíblia manda devolver o que é do outro."

@@ -343,6 +343,32 @@ export const storySchema = z
   .superRefine(requireEvidenceLevel);
 export type Story = z.infer<typeof storySchema>;
 
+/**
+ * Palavra do Mestre (F-20, decisão do fundador de 12/12/2026: "se a Bíblia manda, então é lei; o foco é a obediência";
+ * todos os Dias seguem essa dinâmica). Closes every lesson Day in the Mestre's conversation: what the Bible commands
+ * (the text that really orders it, with its reference), a person of the Bible who obeyed or disobeyed and what
+ * followed, and "por isso você age assim". Verses in own faithful wording marked "(adaptado)" (RN-53). It never
+ * scores, unlocks or counts anything (I44, I5): the Day's game ends before it. Lives in content/words/<Trilha>/NN.yaml.
+ */
+export const wordSchema = z
+  .strictObject({
+    ...regimeBlock,
+    regime: z.literal("estudo_fe"),
+    confessional: z.literal(true),
+    path: slug,
+    day_number: z.int().min(1).max(21),
+    /** "Agora veja o que a Bíblia manda": one or two commands, each the very verse that commands. */
+    commands: z.array(keyVerseSchema).min(1).max(2),
+    /** The person of the Bible and what happened (retold, short). */
+    person: z.strictObject({ name: text, reference: referenceSchema, text, verse: keyVerseSchema.optional() }),
+    /** Optional word of the sages (Talmud, Pirkei Avot): speaks for itself and needs the Revisor judeu (RN-89, F-13). */
+    sages: z.strictObject({ text, source: text }).optional(),
+    /** "Por isso você age assim": the life practice as the way to obey the command, never a command the text lacks. */
+    why: text,
+  })
+  .superRefine(requireEvidenceLevel);
+export type Word = z.infer<typeof wordSchema>;
+
 /** Prática de fé (RF-18): always side by side with a reflective version without invocation. */
 export const practiceSchema = z
   .strictObject({
@@ -466,6 +492,15 @@ export const encounterSchema = z.strictObject({
 });
 export type Encounter = z.infer<typeof encounterSchema>;
 
+/**
+ * content/lint/tradition-terms.yaml (RN-178 d, Revisão 3.2.2): names of traditions and their books that never go on a
+ * door plate, a phase header, a destination or a Tesouro title (I62). Whole word, accents ignored.
+ */
+export const traditionTermsSchema = z.strictObject({
+  terms: z.array(text).min(1),
+});
+export type TraditionTerms = z.infer<typeof traditionTermsSchema>;
+
 /** content/lint/guide-terms.yaml (RN-121, RN-142): words a Guia never says. `guides` limits an entry to those Guias. */
 export const guideTermsSchema = z.strictObject({
   terms: z
@@ -484,10 +519,17 @@ export type GuideTerms = z.infer<typeof guideTermsSchema>;
 
 // ---------------------------------------------------------------- catalogs and configuration
 
-/** Trecho (RN-115): consecutive Days `[first, last]` of a Trilha, optionally ending in a Guardião (J6). */
+/**
+ * Trecho (RN-115): consecutive Days `[first, last]` of a Trilha, optionally ending in a Guardião (J6).
+ * RN-177 (Revisão 3.2.2): no `title`. `place` (optional, at most 4 words) names where the phase happens, `arc` (at most
+ * 5 words) names what the person does there, `destination` (optional, RN-161) says where it leads. The interface
+ * shows "{ordinal} fase · {place, or arc}". Word limits and the plate lint (RN-178) live in journey.ts.
+ */
 const segmentSchema = z.strictObject({
   id: slug,
-  title: text,
+  place: text.optional(),
+  arc: text,
+  destination: text.optional(),
   days: z.tuple([z.int().min(1), z.int().min(1)]),
   boss_day: z.int().min(1).optional(),
   treasure: slug.optional(),

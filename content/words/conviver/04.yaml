@@ -1,0 +1,38 @@
+# Licença: TBD (F-11).
+# Palavra do Mestre (F-20, decisão do fundador de 12/12/2026). Rascunho do assistente: versículos em redação própria,
+# fiéis ao sentido e marcados "(adaptado)" (RN-53). Aguarda o Revisor evangélico.
+id: palavra-conviver-04
+status: draft
+regime: estudo_fe
+confessional: true
+tradition: biblia
+layer: texto
+references:
+  - { book: LUK, chapter: 6, verse_start: 35 }
+  - { book: GAL, chapter: 6, verse_start: 2 }
+  - { book: LUK, chapter: 10, verse_start: 30, verse_end: 37 }
+  - { book: LUK, chapter: 10, verse_start: 37 }
+review_domains: [biblical_evangelical, plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+promise_disclaimer: false
+topics: []
+path: conviver
+day_number: 4
+commands:
+  - reference: { book: LUK, chapter: 6, verse_start: 35 }
+    text: "Emprestem sem esperar receber nada de volta."
+    adapted: true
+  - reference: { book: GAL, chapter: 6, verse_start: 2 }
+    text: "Ajudem a carregar o peso uns dos outros."
+    adapted: true
+person:
+  name: "O bom samaritano"
+  reference: { book: LUK, chapter: 10, verse_start: 30, verse_end: 37 }
+  text: "Um homem estava ferido na estrada. Outros passaram reto. O samaritano parou, cuidou e pagou, sem esperar nada em troca."
+  verse:
+    reference: { book: LUK, chapter: 10, verse_start: 37 }
+    text: "Vá e faça o mesmo."
+    adapted: true
+why: "Por isso você ajuda sem esperar troca: Jesus manda fazer igual."

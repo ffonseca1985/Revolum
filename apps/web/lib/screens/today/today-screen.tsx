@@ -9,7 +9,10 @@ import { loadPath, loadPublishedDays } from "../../packs/pack-client";
 import { dayHref } from "../../path/days";
 import { PathSymbolIcon } from "../map/path-symbols";
 import { PlanetBackdrop } from "../planet/planet-backdrop";
-import { JourneyCard, WorldScene } from "../world/world";
+import { buttonClassName } from "@evolum/ui/button";
+import { SageArt, YouArt } from "../lesson/talk-art";
+import "../lesson/talk.css";
+import { WorldScene } from "../world/world";
 import "./today.css";
 
 /**
@@ -46,61 +49,79 @@ export function TodayScreen() {
   const pendingText = pending ? overview?.days.find((d) => d.dayNumber === pending[1].day_number)?.pack?.mission.main.text : undefined;
   const journey = path && overview ? { title: path.title, done: overview.days.filter((d) => d.state === "done").length, total: path.day_count } : null;
 
+  const purpose = suggested?.pack?.lesson?.purpose;
+  const go = suggested ? `${suggested.state === "in_progress" ? "Continuar" : "Ir para"} o Dia ${suggested.dayNumber}${suggested.pack ? `: ${suggested.pack.title}` : ""}` : null;
   return (
     <WorldScene sky="dawn" current="/today" backdrop={<PlanetBackdrop />}>
-      <div className="today-world">
-        <section className="world-card today-card" aria-labelledby="today-title">
-          <span className="world-kicker world-kicker--gold">Hoje</span>
-          <h1 id="today-title" className="today-card__title">
-            Olá!{suggested ? <span className="today-card__sub"> O caminho de hoje já está aceso.</span> : null}
-          </h1>
+      {/* Hoje sem cards (fundador, 12/12/2026: "quero algo vivo"): the Mestre waits on the planet and talks; the
+          choices are the person's replies. Same facts as before: the suggested Day, the Mission in progress (RF-58). */}
+      <div className="today-live">
+        <div className="today-live__sage" aria-hidden="true">
+          <SageArt />
+          <span className="talk__name">Mestre</span>
+        </div>
+        <section className="today-live__talk" aria-labelledby="today-title">
+          <div className="today-live__line" style={{ animationDelay: ".2s" }}>
+            <h1 id="today-title" className="today-live__hello">
+              Olá!{suggested ? <span className="today-live__sub"> O caminho de hoje já está aceso.</span> : null}
+            </h1>
+          </div>
           {overview === null ? null : suggested ? (
             <>
-              {path ? (
-                <div className="today-card__stop">
-                  <span className="today-card__symbol" style={{ background: path.color }}>
-                    <PathSymbolIcon symbol={path.symbol} color="#ffffff" glow={path.color} size={30} />
+              <p className="today-live__line" style={{ animationDelay: ".9s" }}>
+                {path ? (
+                  <span className="today-live__place" style={{ background: path.color }}>
+                    <PathSymbolIcon symbol={path.symbol} color="#ffffff" glow={path.color} size={22} />
                   </span>
-                  <span className="today-card__stop-text">
-                    <span className="world-kicker world-kicker--blue">Próxima parada</span>
-                    <strong>{path.title}</strong>
-                  </span>
-                </div>
+                ) : null}
+                Hoje, em <strong>{path?.title ?? "seu caminho"}</strong>: Dia {suggested.dayNumber}
+                {suggested.pack ? `, ${suggested.pack.title}` : ""}.
+              </p>
+              {purpose ? (
+                <p className="today-live__line" style={{ animationDelay: "1.6s" }}>
+                  {purpose}
+                </p>
               ) : null}
-              <Link href={dayHref(suggested.dayNumber)} className="today-card__go">
-                {suggested.state === "in_progress" ? "Continuar" : "Ir para"} o Dia {suggested.dayNumber}
-                {suggested.pack ? `: ${suggested.pack.title}` : ""}
-              </Link>
+              {pending && pendingText ? (
+                <p className="today-live__line today-live__line--mission" style={{ animationDelay: "2.3s" }}>
+                  E a sua Missão: {pendingText} Já deu para fazer?
+                </p>
+              ) : null}
             </>
           ) : overview.days.length === 0 ? (
-            <>
-              <h2 className="today-card__h2">Os Dias estão sendo preparados</h2>
-              <p>Quando o primeiro Dia ficar pronto, ele aparece aqui.</p>
-            </>
+            <p className="today-live__line" style={{ animationDelay: ".9s" }}>
+              Os Dias estão sendo preparados. Quando o primeiro ficar pronto, eu te chamo aqui.
+            </p>
           ) : (
-            <>
-              <h2 className="today-card__h2">Você fez todos os Dias publicados</h2>
-              <p>Novos Dias aparecem aqui quando ficarem prontos. Enquanto isso, você pode praticar na sua árvore.</p>
-            </>
+            <p className="today-live__line" style={{ animationDelay: ".9s" }}>
+              Você fez todos os Dias publicados. Novos Dias aparecem aqui; enquanto isso, você pode praticar na sua árvore.
+            </p>
           )}
         </section>
-
-        <div className="today-world__row">
-          {pending && pendingText ? (
-            <section className="world-card today-mission" aria-labelledby="today-mission">
-              <h2 id="today-mission" className="world-kicker">
-                Missão em andamento
-              </h2>
-              <p className="today-mission__text">{pendingText}</p>
-              <Link href={dayHref(pending[1].day_number)} className="today-mission__link">
-                Contar como foi
+        {overview !== null ? (
+          <div className="today-live__you">
+            <div className="today-live__replies">
+              <span className="talk__kicker talk__kicker--you">Você responde</span>
+              {suggested && go ? (
+                <Link href={dayHref(suggested.dayNumber)} className={buttonClassName("primary", true)}>
+                  {go}
+                </Link>
+              ) : null}
+              {pending && pendingText ? (
+                <Link href={dayHref(pending[1].day_number)} className={buttonClassName("secondary", true)}>
+                  Contar como foi a Missão
+                </Link>
+              ) : null}
+              <Link href={suggested ? "/learn" : "/tree"} className={buttonClassName("secondary", true)}>
+                {suggested ? "Prefiro andar pelo mapa" : "Praticar na minha árvore"}
               </Link>
-            </section>
-          ) : (
-            <span />
-          )}
-          {journey ? <JourneyCard journey={journey} /> : null}
-        </div>
+            </div>
+            <span className="today-live__traveler" aria-hidden="true">
+              <YouArt />
+            </span>
+          </div>
+        ) : null}
+        {journey ? <p className="sr-only">{`${journey.title}: ${journey.done} de ${journey.total} paradas feitas.`}</p> : null}
       </div>
     </WorldScene>
   );

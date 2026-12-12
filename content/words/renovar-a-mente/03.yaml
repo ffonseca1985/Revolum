@@ -1,0 +1,38 @@
+# Licença: TBD (F-11).
+# Palavra do Mestre (F-20, decisão do fundador de 12/12/2026). Rascunho do assistente: versículos em redação própria,
+# fiéis ao sentido e marcados "(adaptado)" (RN-53). Aguarda o Revisor evangélico.
+id: palavra-renovar-a-mente-03
+status: draft
+regime: estudo_fe
+confessional: true
+tradition: biblia
+layer: texto
+references:
+  - { book: EPH, chapter: 4, verse_start: 26 }
+  - { book: JAS, chapter: 1, verse_start: 19 }
+  - { book: GEN, chapter: 4, verse_start: 3, verse_end: 8 }
+  - { book: GEN, chapter: 4, verse_start: 7 }
+review_domains: [biblical_evangelical, plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+promise_disclaimer: false
+topics: []
+path: renovar-a-mente
+day_number: 3
+commands:
+  - reference: { book: EPH, chapter: 4, verse_start: 26 }
+    text: "Quando ficarem com raiva, não pequem. Não deixem o sol se pôr sobre a sua raiva."
+    adapted: true
+  - reference: { book: JAS, chapter: 1, verse_start: 19 }
+    text: "Estejam prontos para ouvir, demorem para falar e demorem para ficar com raiva."
+    adapted: true
+person:
+  name: "Caim"
+  reference: { book: GEN, chapter: 4, verse_start: 3, verse_end: 8 }
+  text: "Deus viu a raiva dele e avisou antes: domine isso. Caim deixou a raiva mandar e fez o pior com o próprio irmão."
+  verse:
+    reference: { book: GEN, chapter: 4, verse_start: 7 }
+    text: "O pecado está à porta, querendo dominar você, mas você deve dominá-lo."
+    adapted: true
+why: "Por isso você dá nome ao que sente antes de agir: a emoção avisa, mas quem decide o que fazer é você, obedecendo a Deus."

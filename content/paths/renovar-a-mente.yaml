@@ -11,6 +11,11 @@ symbol: sprout
 color: "#1f5f3f"
 day_count: 21
 segments:
-  - { id: primeiro-trecho, title: "Primeiro trecho", days: [1, 8], boss_day: 8, treasure: como-ler-uma-promocao }
-  - { id: segundo-trecho, title: "Segundo trecho", days: [9, 15] }
-  - { id: terceiro-trecho, title: "Terceiro trecho", days: [16, 21] }
+  # Proposta "da porta à volta para Casa" (12/12/2026, seção 2.3): nomes de lugar e destino em rascunho [V plain_language].
+  - { id: primeiro-trecho, place: "A feira", arc: "Olhar com atenção", destination: "Conferir se uma oferta vale a pena", days: [1, 8], boss_day: 8, treasure: como-ler-uma-promocao }
+  - { id: segundo-trecho, arc: "Escolher como agir", days: [9, 15] }
+  - { id: terceiro-trecho, arc: "Cuidar na prática", days: [16, 21] }
+# Bloco world (RN-165): destino da Região como capacidade na vida (RN-161), rascunho da proposta de 12/12/2026 [V].
+world:
+  kind: como_eu_penso
+  destination: "Cuidar do dinheiro e da cabeça com calma"

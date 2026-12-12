@@ -142,7 +142,8 @@ terms:
     kind: restricted_names
     scope: both
     patterns: ["Sefirot", "Sefirá", "Sefira", "Keter", "Chochmah", "Binah", "Da'at", "Chesed", "Gevurah", "Tiferet", "Netzach", "Hod", "Yesod", "Malchut", "chochmah_binah", "chesed_gevurah", "netzach_hod"]
-    allowed_paths: ["content/jewish/**", "apps/web/lib/screens/sefirot-map/**", "apps/web/lib/screens/tree-origin/**"]
+    allowed_paths: ["content/jewish/**", "apps/web/lib/screens/sefirot-map/**", "apps/web/lib/screens/tree-origin/**", "apps/web/lib/screens/world/art/sefirot.tsx", "apps/web/lib/screens/tree/tree-screen.tsx", "apps/web/lib/screens/tree/sefirot-near.tsx"]
+    # F-03a (12/12/2026): o fundador decidiu as Sefirot explícitas na Árvore; só nesses dois arquivos, fora os de antes.
     message: "nomes das Sefirot só aparecem no Mapa das Sefirot e nos Blocos da tradição judaica"
 
   # Acréscimos da Revisão 3 (§1, "Termos proibidos na interface"; J6). Nomes de Região, Trecho, Guardião e Dia: RN-141,
@@ -162,7 +163,7 @@ terms:
     kind: phrase
     scope: both
     content_fields: &campos-de-jogo
-      - { path: "content/paths/**", fields: ["title", "segments.*.title"] }
+      - { path: "content/paths/**", fields: ["title", "segments.*.place", "segments.*.arc", "segments.*.destination", "world.destination"] }
       - { path: "content/days/**", fields: ["title", "boss_frame.**", "discovery.**", "guide_lines.**"] }
       - { path: "content/treasures/**", fields: ["**"] }
       - { path: "content/guides/**", fields: ["**"] }

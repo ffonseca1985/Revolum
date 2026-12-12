@@ -1,0 +1,29 @@
+# Licença: TBD (F-11).
+# Palavra do Mestre (F-20, decisão do fundador de 12/12/2026). Rascunho do assistente: versículos em redação própria,
+# fiéis ao sentido e marcados "(adaptado)" (RN-53). Aguarda o Revisor evangélico.
+id: palavra-raciocinio-caminhos-05
+status: draft
+regime: estudo_fe
+confessional: true
+tradition: biblia
+layer: texto
+references:
+  - { book: LEV, chapter: 27, verse_start: 30 }
+  - { book: GEN, chapter: 14, verse_start: 18, verse_end: 20 }
+review_domains: [biblical_evangelical, plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+promise_disclaimer: false
+topics: []
+path: raciocinio-caminhos
+day_number: 5
+commands:
+  - reference: { book: LEV, chapter: 27, verse_start: 30 }
+    text: "A décima parte de tudo o que a terra produz pertence ao Senhor."
+    adapted: true
+person:
+  name: "Abraão"
+  reference: { book: GEN, chapter: 14, verse_start: 18, verse_end: 20 }
+  text: "Depois da batalha, Abraão separou a décima parte de tudo e entregou como oferta. Para isso, precisou dividir o todo em dez partes iguais."
+why: "Por isso você aprende a dividir o todo em partes iguais: dar a parte certa também é obedecer."

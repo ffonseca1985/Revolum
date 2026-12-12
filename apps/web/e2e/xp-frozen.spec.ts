@@ -47,7 +47,7 @@ for (const calm of [false, true]) {
   test(`I48: no screen shows "XP" (calm mode ${calm ? "on" : "off"})`, async ({ page }) => {
     await page.goto("/");
     await expectNoXp(page, "entry");
-    await page.getByRole("link", { name: "Começar agora" }).click();
+    await page.getByRole("link", { name: "Experimentar uma situação" }).click();
     await expect(page.getByRole("heading", { name: "O Evolum é para pessoas com 18 anos ou mais." })).toBeVisible();
     await expectNoXp(page, "18+ declaration");
     await declareAndSkipOnboarding(page);
@@ -62,7 +62,7 @@ for (const calm of [false, true]) {
       await expectNoXp(page, `Day 1, step ${step + 1}`);
       if (!(await playStep(page))) break;
     }
-    await expect(page.getByRole("heading", { name: "Lição concluída" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Você voltou para Casa" })).toBeVisible();
     await expectNoXp(page, "Fim natural");
 
     await page.getByRole("button", { name: "Ver a missão" }).click();

@@ -51,8 +51,8 @@ html[data-world] .learn-main ~ nav { display: none; }
 .world__orb { position: absolute; border-radius: 50%; }
 .world--dawn .world__orb { right: 12%; top: 34%; width: 150px; height: 150px; background: radial-gradient(#fff6d6, #ffc76b 60%, rgb(255 199 107 / 0) 72%); }
 .world--night .world__orb { display: none; }
-.world__backdrop { position: absolute; inset: 0; overflow: hidden; }
-.world__content { position: absolute; inset: 0; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; align-items: center;
+.world__backdrop { position: absolute; inset: 0; overflow: hidden; z-index: 0; }
+.world__content { position: absolute; inset: 0; z-index: 1; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; align-items: center;
   padding: calc(var(--site-header-row) + .5rem) clamp(.75rem, 2vw, 1.75rem) clamp(.75rem, 2vw, 1.75rem); gap: 1.25rem; }
 .world__content > .sky__islands { flex: none; }
 
@@ -81,3 +81,6 @@ html[data-world] .learn-main ~ nav { display: none; }
   .sky__label { min-height: 2.5rem; padding: 0 .75rem; font-size: .85rem; }
   .world__content { padding-top: calc(var(--site-header-row) + .25rem); }
 }
+
+.sky__tree { display: block; width: 96px; }
+.sky__tree svg { width: 100%; height: auto; }

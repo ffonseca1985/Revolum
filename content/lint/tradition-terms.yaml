@@ -1,0 +1,20 @@
+# RN-178 (d), Revisão 3.2.2, I62: termos de tradição que nunca vão numa placa de porta, cabeçalho de fase, destino ou
+# título de Tesouro. A fonte fica dentro do Dia (Abertura ou Bloco opcional). Palavra inteira, sem distinção de acento.
+# Nomes e abreviações de livros vêm de content/sources/books.yaml; nomes de figuras, de content/figures/.
+terms:
+  - "Torá"
+  - "Talmud"
+  - "Mishná"
+  - "Midrash"
+  - "Bíblia"
+  - "Evangelho"
+  - "Escritura"
+  - "Cabala"
+  - "Cabalá"
+  - "Avot"
+  - "Pirkei"
+  - "rabino"
+  - "Rabi"
+  - "profeta"
+  - "apóstolo"
+  - "salmo"

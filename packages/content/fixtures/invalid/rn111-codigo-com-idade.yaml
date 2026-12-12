@@ -18,7 +18,7 @@
       "segments": [
         {
           "id": "primeiro-trecho",
-          "title": "Primeiro trecho",
+          "arc": "Primeiro trecho",
           "days": [
             1,
             5

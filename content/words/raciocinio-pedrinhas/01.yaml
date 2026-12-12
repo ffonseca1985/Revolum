@@ -1,0 +1,29 @@
+# Licença: TBD (F-11).
+# Palavra do Mestre (F-20, decisão do fundador de 12/12/2026). Rascunho do assistente: versículos em redação própria,
+# fiéis ao sentido e marcados "(adaptado)" (RN-53). Aguarda o Revisor evangélico.
+id: palavra-raciocinio-pedrinhas-01
+status: draft
+regime: estudo_fe
+confessional: true
+tradition: biblia
+layer: texto
+references:
+  - { book: PRO, chapter: 4, verse_start: 7 }
+  - { book: JOS, chapter: 4, verse_start: 1, verse_end: 9 }
+review_domains: [biblical_evangelical, plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+promise_disclaimer: false
+topics: []
+path: raciocinio-pedrinhas
+day_number: 1
+commands:
+  - reference: { book: PRO, chapter: 4, verse_start: 7 }
+    text: "Procure a sabedoria; com tudo o que você tem, procure entender."
+    adapted: true
+person:
+  name: "Josué e as doze pedras"
+  reference: { book: JOS, chapter: 4, verse_start: 1, verse_end: 9 }
+  text: "Deus mandou tirar doze pedras do rio, uma para cada tribo. Quem olhava as pedras sabia quantas tribos havia, sem contar as pessoas uma por uma."
+why: "Por isso você procura a regra da figura em vez de contar uma por uma: a Bíblia manda buscar entender."

@@ -14,9 +14,10 @@
 .me-house__hill { position: absolute; left: 50%; top: 72%; translate: -50% 0; width: max(110rem, 140%); aspect-ratio: 1; border-radius: 50%;
   background: radial-gradient(circle at 50% 6%, #e2f4cf, #a9d68f 22%, #6fae6c 60%); box-shadow: 0 0 0 8px rgb(255 255 255 / .2); }
 .me-house__home, .me-house__lamp, .me-house__traveler { position: absolute; top: 72%; line-height: 0; transform-origin: 50% 100%; }
-.me-house__home { left: 50%; translate: -50% -100%; scale: 3.4; filter: drop-shadow(0 6px 8px rgb(20 32 58 / .2)); }
+.me-house__home { left: 50%; translate: -50% -100%; scale: 1.25; filter: drop-shadow(0 6px 8px rgb(20 32 58 / .2)); }
 .me-house__lamp { left: calc(50% - 13rem); translate: -50% -100%; scale: 2.4; }
-.me-house__traveler { left: calc(50% + 11rem); translate: -50% -100%; scale: 2.2; }
+.me-house__traveler { left: calc(50% + 11rem); translate: -50% -100%; width: 5.5rem; }
+.me-house__traveler svg { width: 100%; height: auto; }
 .me-house__home svg, .me-house__lamp svg, .me-house__traveler svg { display: block; overflow: visible; }
 
 @media (max-width: 63.99rem) {

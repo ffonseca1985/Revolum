@@ -17,7 +17,7 @@ export function OutsideIcon() {
 }
 
 /**
- * Fim natural (RF-54, replaces RF-14): a calm light, what was practiced, and the Mission in the spotlight as the next
+ * Fim natural (RF-54, replaces RF-14; "Você voltou para Casa", proposta de 12/12/2026): a calm light, what was practiced, and the Mission in the spotlight as the next
  * thing to do, off the screen. No XP, no daily cap (CA1, I48), and nothing starts by itself (CA2).
  * TODO: new Leaves and the Discovery of the Day (RF-43), and the Treasure (RF-45), with the content half of J6.
  */
@@ -26,7 +26,7 @@ export function LessonEnd({ practiced, mission, onMission }: { practiced: readon
     <div className="lesson-end flex flex-col gap-5">
       <div className="flex items-center gap-3">
         <span aria-hidden="true" className="lesson-end__light shrink-0" />
-        <h2 className="text-2xl font-semibold">Lição concluída</h2>
+        <h2 className="text-2xl font-semibold">Você voltou para Casa</h2>
       </div>
       <Practiced practiced={practiced} />
       <section className="lesson-mission">
@@ -41,7 +41,7 @@ export function LessonEnd({ practiced, mission, onMission }: { practiced: readon
         </Button>
       </section>
       <Link href="/learn" className={buttonClassName("secondary", true)}>
-        Voltar ao Mapa
+        Voltar para casa
       </Link>
       <p className="text-lg">Por hoje está bom? Até a próxima.</p>
     </div>

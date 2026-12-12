@@ -16,7 +16,7 @@ async function playRight(page: Page) {
   const main = page.getByRole("main");
   await main.getByRole("button", { name: "Começar a lição" }).click();
   await main.getByRole("button", { name: "Continuar" }).click();
-  const done = main.getByRole("heading", { name: "Lição concluída" });
+  const done = main.getByRole("heading", { name: "Você voltou para Casa" });
   const right = main.getByRole("button", { name: "Certa" });
   for (;;) {
     await expect(done.or(right)).toBeVisible();

@@ -1,7 +1,10 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { SceneryArt, TravelerArt } from "../planet/planet-art";
+import { SceneryArt } from "../planet/planet-art";
+import { HouseReal } from "../world/art/house-real";
+import { PersonReal } from "../world/art/people-real";
+import "../world/art/art.css";
 import { WorldScene } from "../world/world";
 import "./me-world.css";
 
@@ -14,10 +17,10 @@ function House() {
         <SceneryArt kind="lamp" tone={0} />
       </span>
       <span className="me-house__home">
-        <SceneryArt kind="house-a" tone={0} />
+        <HouseReal shape={1} tone={0} seed={2} />
       </span>
       <span className="me-house__traveler">
-        <TravelerArt />
+        <PersonReal />
       </span>
     </div>
   );

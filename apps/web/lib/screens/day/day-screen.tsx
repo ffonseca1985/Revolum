@@ -14,6 +14,7 @@ import { loadPack, loadPath } from "../../packs/pack-client";
 import { dayKey } from "../../path/days";
 import { LessonEnd } from "../lesson/lesson-end";
 import { LessonPlayer } from "../lesson/lesson-player";
+import { WordTalk } from "../lesson/word-talk";
 import { ReviewSession } from "../lesson/review-session";
 import { BossDay } from "../boss/boss-day";
 import { AgeDeclaration } from "../start/age-declaration";
@@ -35,6 +36,8 @@ type Loaded =
 type Phase =
   | { readonly kind: "core" }
   | { readonly kind: "end"; readonly outcome: LessonOutcome }
+  /** F-20: the Palavra do Mestre, between the lesson (or the Guardião) and what comes next. */
+  | { readonly kind: "word"; readonly then: Phase }
   | { readonly kind: "rest_review"; readonly plan: ReviewPlan; readonly label: string }
   | { readonly kind: "mission" }
   | { readonly kind: "optional" }
@@ -153,7 +156,11 @@ export function DayScreen({ day }: { day: number }) {
   const afterOptional = (): Phase => (currentPrefs.onboarding_after_lesson_seen ? { kind: "finished" } : { kind: "onboarding" });
   const afterMission = () => setPhase(isStory(pack.optional_block) ? { kind: "optional" } : afterOptional());
 
+  const withWord = (then: Phase): Phase => (pack.word ? { kind: "word", then } : then);
+
   switch (phase.kind) {
+    case "word":
+      return pack.word ? wrap(<WordTalk word={pack.word} onDone={() => setPhase(phase.then)} />) : null;
     case "end":
       return wrap(<LessonEnd practiced={phase.outcome.practiced} mission={pack.mission.main.text} onMission={afterCore} />);
     case "rest_review":
@@ -204,7 +211,7 @@ export function DayScreen({ day }: { day: number }) {
 
   // J6: the Guardião (RF-44); a done Day plays in replay (RF-55).
   if (pack.boss_frame) {
-    return wrap(<BossDay profileId={profile.profile_id} pack={pack} contentHash={hash} resume={loaded.resume} replay={loaded.done} frameOff={currentPrefs.frame_off} onMission={afterCore} />);
+    return wrap(<BossDay profileId={profile.profile_id} pack={pack} contentHash={hash} resume={loaded.resume} replay={loaded.done} frameOff={currentPrefs.frame_off} onMission={() => setPhase(withWord({ kind: "mission" }))} />);
   }
 
   if (pack.kind === "rest") {
@@ -229,7 +236,7 @@ export function DayScreen({ day }: { day: number }) {
       resume={loaded.resume}
       onComplete={(outcome) => {
         void requestPersistentStorageOnce();
-        setPhase({ kind: "end", outcome });
+        setPhase(withWord({ kind: "end", outcome }));
       }}
     />,
   );

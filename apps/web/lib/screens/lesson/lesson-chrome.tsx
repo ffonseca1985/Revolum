@@ -50,7 +50,7 @@ export function Voice({ children }: { children: ReactNode }) {
       <div className="lesson-voice__balloon talk__balloon talk__balloon--sage">{children}</div>
       <figcaption className="talk__figure">
         <SageArt />
-        <span className="talk__name">Vizinho sábio</span>
+        <span className="talk__name">Mestre</span>
       </figcaption>
     </figure>
   );

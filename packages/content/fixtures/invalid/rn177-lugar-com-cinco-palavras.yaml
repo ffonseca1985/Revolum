@@ -1,0 +1,2 @@
+# Fixture de teste (Revisão 3.2.2). JSON é YAML válido.
+{ "rule": "RN-177", "description": "lugar do Trecho com 5 palavras", "message": "lugar do Trecho", "patches": [ { "file": "content/paths/renovar-a-mente.yaml", "set": { "segments.0.place": "A grande feira da cidade" } } ] }

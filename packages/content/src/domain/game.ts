@@ -239,7 +239,11 @@ export function gameNameIssues(model: ContentModel): Issue[] {
   };
   for (const { file, value } of model.paths.values()) {
     check(file, "title", value.title, "Região");
-    value.segments.forEach((segment, index) => check(file, `segments.${index}.title`, segment.title, "Trecho"));
+    value.segments.forEach((segment, index) => {
+      if (segment.place) check(file, `segments.${index}.place`, segment.place, "Trecho");
+      check(file, `segments.${index}.arc`, segment.arc, "Trecho");
+      if (segment.destination) check(file, `segments.${index}.destination`, segment.destination, "Trecho");
+    });
   }
   for (const { file, value } of model.days) {
     check(file, "title", value.title, "Dia");

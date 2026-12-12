@@ -1,0 +1,29 @@
+# Licença: TBD (F-11).
+# Palavra do Mestre (F-20, decisão do fundador de 12/12/2026). Rascunho do assistente: versículos em redação própria,
+# fiéis ao sentido e marcados "(adaptado)" (RN-53). Aguarda o Revisor evangélico.
+id: palavra-raciocinio-pedrinhas-05
+status: draft
+regime: estudo_fe
+confessional: true
+tradition: biblia
+layer: texto
+references:
+  - { book: LAM, chapter: 3, verse_start: 40 }
+  - { book: LUK, chapter: 15, verse_start: 17, verse_end: 20 }
+review_domains: [biblical_evangelical, plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+promise_disclaimer: false
+topics: []
+path: raciocinio-pedrinhas
+day_number: 5
+commands:
+  - reference: { book: LAM, chapter: 3, verse_start: 40 }
+    text: "Examinemos os nossos caminhos e voltemos ao Senhor."
+    adapted: true
+person:
+  name: "O filho que voltou"
+  reference: { book: LUK, chapter: 15, verse_start: 17, verse_end: 20 }
+  text: "O filho mais novo gastou tudo longe de casa. Parou, pensou no caminho que tinha feito e voltou por ele até a casa do pai."
+why: "Por isso você aprende a começar pelo fim e voltar pelo caminho: examinar o caminho é o que a Bíblia manda."

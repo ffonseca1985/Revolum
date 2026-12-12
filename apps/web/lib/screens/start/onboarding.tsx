@@ -8,6 +8,9 @@ import { getSessionValue } from "../../local/meta-db";
 import { savePersonalAnswer } from "../../local/personal";
 import { writePrefs, type Prefs } from "../../local/profile-db";
 import { applyFontSize } from "./font-size";
+import { SageReal } from "../world/art/people-real";
+import { TreeReal } from "../world/art/tree-real";
+import "../world/art/art.css";
 
 /*
  * Onboarding (RF-03). Screen 1 comes before Day 1; screens 2 and 3 and the open question come after the first lesson,
@@ -27,6 +30,23 @@ export function OnboardingStart({ profileId, prefs, onDone }: { profileId: strin
   const [size, setSize] = useState(prefs.font_size);
   const finish = async (change: Partial<Prefs>) => onDone(await writePrefs(profileId, { ...change, onboarding_start_seen: true }));
   const preview = SIZES.find((s) => s.value === size)?.className ?? "text-lg";
+  // Chegada a Casa (proposta 12/12/2026): before the first question, the person sees where they are. Nothing stored;
+  // the tree already has water (RN-13), so it is never bare. "Pular" stays reachable on the next screen (CA3).
+  const [arrived, setArrived] = useState(false);
+
+  if (!arrived) {
+    return (
+      <div className="ev-glass flex flex-col items-center gap-4 rounded-3xl p-5 text-center">
+        <div aria-hidden="true" className="flex w-full items-end justify-center gap-2">
+          <span className="block w-24 shrink-0"><SageReal /></span>
+          <span className="block w-56 max-w-[60%]"><TreeReal growth={{ axes: [], roots: 0 }} /></span>
+        </div>
+        <h2 className="text-2xl font-semibold">Esta é a sua Casa</h2>
+        <p className="text-lg">Sua Árvore já tem água. Ela cresce com o que você praticar na vida, e nada do que crescer some.</p>
+        <Button onClick={() => setArrived(true)}>Continuar</Button>
+      </div>
+    );
+  }
 
   return (
     <div className="ev-glass flex flex-col gap-5 rounded-3xl p-5">

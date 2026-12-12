@@ -1,0 +1,38 @@
+# Licença: TBD (F-11).
+# Palavra do Mestre (F-20, decisão do fundador de 12/12/2026). Rascunho do assistente: versículos em redação própria,
+# fiéis ao sentido e marcados "(adaptado)" (RN-53). Aguarda o Revisor evangélico.
+id: palavra-perguntar-03
+status: draft
+regime: estudo_fe
+confessional: true
+tradition: biblia
+layer: texto
+references:
+  - { book: DEU, chapter: 19, verse_start: 15 }
+  - { book: EXO, chapter: 23, verse_start: 1 }
+  - { book: 1KI, chapter: 10, verse_start: 1, verse_end: 7 }
+  - { book: 1KI, chapter: 10, verse_start: 7 }
+review_domains: [biblical_evangelical, plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+promise_disclaimer: false
+topics: []
+path: perguntar
+day_number: 3
+commands:
+  - reference: { book: DEU, chapter: 19, verse_start: 15 }
+    text: "Uma testemunha só não basta; o caso se decide pelo que duas ou três testemunhas confirmarem."
+    adapted: true
+  - reference: { book: EXO, chapter: 23, verse_start: 1 }
+    text: "Não espalhem notícias falsas."
+    adapted: true
+person:
+  name: "A rainha de Sabá"
+  reference: { book: 1KI, chapter: 10, verse_start: 1, verse_end: 7 }
+  text: "Ela ouviu muita coisa sobre Salomão, mas não ficou só no ouvir dizer: viajou para ver com os próprios olhos e fazer as suas perguntas."
+  verse:
+    reference: { book: 1KI, chapter: 10, verse_start: 7 }
+    text: "Eu não acreditava, até que vim e vi com os meus próprios olhos."
+    adapted: true
+why: "Por isso você pergunta \"como você sabe?\": a Bíblia manda não passar adiante o que ninguém confirmou."

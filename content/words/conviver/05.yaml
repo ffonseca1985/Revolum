@@ -1,0 +1,33 @@
+# Licença: TBD (F-11).
+# Palavra do Mestre (F-20, decisão do fundador de 12/12/2026). Rascunho do assistente: versículos em redação própria,
+# fiéis ao sentido e marcados "(adaptado)" (RN-53). Aguarda o Revisor evangélico.
+id: palavra-conviver-05
+status: draft
+regime: estudo_fe
+confessional: true
+tradition: biblia
+layer: texto
+references:
+  - { book: PRO, chapter: 21, verse_start: 20 }
+  - { book: HEB, chapter: 13, verse_start: 5 }
+  - { book: GEN, chapter: 41, verse_start: 47, verse_end: 49 }
+review_domains: [biblical_evangelical, plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+promise_disclaimer: false
+topics: []
+path: conviver
+day_number: 5
+commands:
+  - reference: { book: PRO, chapter: 21, verse_start: 20 }
+    text: "Na casa do sábio há comida guardada, mas o tolo gasta tudo o que tem."
+    adapted: true
+  - reference: { book: HEB, chapter: 13, verse_start: 5 }
+    text: "Fiquem satisfeitos com o que vocês têm."
+    adapted: true
+person:
+  name: "José, no Egito"
+  reference: { book: GEN, chapter: 41, verse_start: 47, verse_end: 49 }
+  text: "Nos anos bons, José guardou uma parte de tudo. Quando chegaram os anos difíceis, ninguém passou fome."
+why: "Por isso você separa o que quer do que precisa e guarda um pouco: Deus manda cuidar bem do que ele te dá."

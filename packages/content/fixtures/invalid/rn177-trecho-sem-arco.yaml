@@ -1,0 +1,2 @@
+# Fixture de teste (Revisão 3.2.2). JSON é YAML válido.
+{ "rule": "schema", "description": "Trecho sem arc (RN-177)", "message": "esperava um texto", "patches": [ { "file": "content/paths/renovar-a-mente.yaml", "set": { "segments.1.arc": null } } ] }

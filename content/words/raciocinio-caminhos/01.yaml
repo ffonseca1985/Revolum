@@ -1,0 +1,29 @@
+# Licença: TBD (F-11).
+# Palavra do Mestre (F-20, decisão do fundador de 12/12/2026). Rascunho do assistente: versículos em redação própria,
+# fiéis ao sentido e marcados "(adaptado)" (RN-53). Aguarda o Revisor evangélico.
+id: palavra-raciocinio-caminhos-01
+status: draft
+regime: estudo_fe
+confessional: true
+tradition: biblia
+layer: texto
+references:
+  - { book: DEU, chapter: 25, verse_start: 13, verse_end: 15 }
+  - { book: AMO, chapter: 8, verse_start: 4, verse_end: 6 }
+review_domains: [biblical_evangelical, plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+promise_disclaimer: false
+topics: []
+path: raciocinio-caminhos
+day_number: 1
+commands:
+  - reference: { book: DEU, chapter: 25, verse_start: 13, verse_end: 15 }
+    text: "Não tenham na bolsa dois pesos, um grande e um pequeno. Tenham pesos exatos e honestos."
+    adapted: true
+person:
+  name: "Amós"
+  reference: { book: AMO, chapter: 8, verse_start: 4, verse_end: 6 }
+  text: "O profeta denunciou quem diminuía a medida, aumentava o preço e enganava os pobres no mercado."
+why: "Por isso você lê o valor de cada algarismo: trocar mil por cem é peso desonesto, mesmo sem querer."
