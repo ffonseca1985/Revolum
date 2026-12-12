@@ -1,0 +1,16 @@
+# Licença: TBD (F-11).
+# RASCUNHO gerado por `pnpm content:new-path` (RF-66). Nada aqui é publicado antes de os Dias existirem e serem assinados.
+# O construtor não escreve texto: destination e arrival ficam para pessoas, depois de olhar a fonte (I15, RF-66 CA3).
+code: teste-mundo
+title: "Teste"
+subject: vida_pratica
+audience: [adult]
+difficulty: 1
+symbol: panela
+color: "#3d5a80"
+day_count: 6
+segments:
+  - { id: primeiro-trecho, title: "Primeiro trecho", days: [1, 6], boss_day: 6 }
+world:
+  kind: como_eu_penso
+  # destination: "<capacidade na vida, escrita por pessoa>"   # RN-161
