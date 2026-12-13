@@ -8,6 +8,7 @@ confessional: true
 tradition: biblia
 layer: texto
 references:
+  - { book: DEU, chapter: 8, verse_start: 2 }
   - { book: 1TH, chapter: 5, verse_start: 21 }
   - { book: JOB, chapter: 4, verse_start: 7, verse_end: 8 }
   - { book: JOB, chapter: 42, verse_start: 7 }
@@ -32,3 +33,7 @@ person:
     text: "Vocês não falaram o que é certo a meu respeito, como falou o meu servo Jó."
     adapted: true
 why: "Por isso você procura o caso que não cabe antes de acreditar numa frase com \"todo\" ou \"nunca\": examinar é obediência."
+desert:
+  reference: { book: DEU, chapter: 8, verse_start: 2 }
+  text: "Lembre-se de todo o caminho pelo qual o Senhor, o seu Deus, conduziu você no deserto, para ensinar e conhecer o que havia no seu coração."
+  adapted: true

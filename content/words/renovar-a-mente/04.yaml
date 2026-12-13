@@ -8,6 +8,7 @@ confessional: true
 tradition: biblia
 layer: texto
 references:
+  - { book: MAT, chapter: 4, verse_start: 1 }
   - { book: MAT, chapter: 10, verse_start: 16 }
   - { book: LEV, chapter: 19, verse_start: 11 }
   - { book: GEN, chapter: 27, verse_start: 18, verse_end: 27 }
@@ -39,3 +40,7 @@ sages:
   text: "Os sábios do Talmud chamam o engano de \"roubar a mente\" de alguém: enganar já é roubo, mesmo sem levar dinheiro."
   source: "Talmud, Chulin 94a"
 why: "É o mesmo golpe de hoje: a voz não bate, e a pressa fala mais alto. Por isso você confirma antes de pagar. É obedecer à ordem de ser prudente e proteger quem você ama."
+desert:
+  reference: { book: MAT, chapter: 4, verse_start: 1 }
+  text: "Jesus foi levado pelo Espírito ao deserto, para ser tentado."
+  adapted: true

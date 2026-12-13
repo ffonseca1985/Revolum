@@ -8,6 +8,7 @@ confessional: true
 tradition: biblia
 layer: texto
 references:
+  - { book: EXO, chapter: 3, verse_start: 5 }
   - { book: PRO, chapter: 4, verse_start: 7 }
   - { book: JOS, chapter: 4, verse_start: 1, verse_end: 9 }
 review_domains: [biblical_evangelical, plain_language]
@@ -27,3 +28,7 @@ person:
   reference: { book: JOS, chapter: 4, verse_start: 1, verse_end: 9 }
   text: "Deus mandou tirar doze pedras do rio, uma para cada tribo. Quem olhava as pedras sabia quantas tribos havia, sem contar as pessoas uma por uma."
 why: "Por isso você procura a regra da figura em vez de contar uma por uma: a Bíblia manda buscar entender."
+desert:
+  reference: { book: EXO, chapter: 3, verse_start: 5 }
+  text: "Tire as sandálias dos pés, porque o lugar onde você está é terra santa."
+  adapted: true

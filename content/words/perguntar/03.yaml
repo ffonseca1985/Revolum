@@ -8,6 +8,7 @@ confessional: true
 tradition: biblia
 layer: texto
 references:
+  - { book: HOS, chapter: 2, verse_start: 14 }
   - { book: DEU, chapter: 19, verse_start: 15 }
   - { book: EXO, chapter: 23, verse_start: 1 }
   - { book: 1KI, chapter: 10, verse_start: 1, verse_end: 7 }
@@ -36,3 +37,7 @@ person:
     text: "Eu não acreditava, até que vim e vi com os meus próprios olhos."
     adapted: true
 why: "Por isso você pergunta \"como você sabe?\": a Bíblia manda não passar adiante o que ninguém confirmou."
+desert:
+  reference: { book: HOS, chapter: 2, verse_start: 14 }
+  text: "Vou levar você ao deserto e lá falarei ao seu coração."
+  adapted: true

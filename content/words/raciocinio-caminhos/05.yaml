@@ -8,6 +8,7 @@ confessional: true
 tradition: biblia
 layer: texto
 references:
+  - { book: DEU, chapter: 8, verse_start: 3 }
   - { book: LEV, chapter: 27, verse_start: 30 }
   - { book: GEN, chapter: 14, verse_start: 18, verse_end: 20 }
 review_domains: [biblical_evangelical, plain_language]
@@ -27,3 +28,7 @@ person:
   reference: { book: GEN, chapter: 14, verse_start: 18, verse_end: 20 }
   text: "Depois da batalha, Abraão separou a décima parte de tudo e entregou como oferta. Para isso, precisou dividir o todo em dez partes iguais."
 why: "Por isso você aprende a dividir o todo em partes iguais: dar a parte certa também é obedecer."
+desert:
+  reference: { book: DEU, chapter: 8, verse_start: 3 }
+  text: "Ninguém vive só de pão, mas de toda palavra que sai da boca do Senhor."
+  adapted: true

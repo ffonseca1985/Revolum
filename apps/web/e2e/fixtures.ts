@@ -68,6 +68,7 @@ function lesson(day: number, items: PackItem[], competencies: LessonPack["compet
     mission: mission(day),
     optional_block: null,
     word: null,
+    rest_desert: null,
     competencies,
     reviews: [],
   };

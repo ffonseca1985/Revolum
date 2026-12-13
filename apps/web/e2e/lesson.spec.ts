@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
-import { declareAndSkipOnboarding, playStep, playUntilEnd, readProfileStore, setCalmMode, waitForOfflineReady } from "./helpers";
+import { declareAndSkipOnboarding, playStep, playUntilEnd, readProfileStore, setCalmMode, waitForOfflineReady, passDesert } from "./helpers";
 
 /*
  * E6: Day 1 on the device, as a Visitor. Needs a preview build (EVOLUM_INCLUDE_DRAFT=1): Day 1 is still draft.
@@ -30,6 +30,7 @@ test("RF-02 CA1 and CA2: offline, without account, a Visitor finishes Day 1 and 
   await expect(page.getByRole("heading", { name: "O Evolum é para pessoas com 18 anos ou mais." })).toBeVisible();
   await declareAndSkipOnboarding(page);
   await expect(page.getByText("PREVIEW, conteúdo em revisão")).toBeVisible();
+  await passDesert(page);
   await page.getByRole("button", { name: "Começar a lição" }).click();
   await playUntilEnd(page);
   // Fim natural (RF-54): what was practiced, the Mission as an invitation off the screen, no number (I48).
@@ -72,6 +73,7 @@ test("RF-04 CA3: under 18 reaches no lesson; the help stays at hand", async ({ p
   await page.goto("/day/1");
   await page.getByRole("button", { name: "Tenho menos de 18" }).click();
   await expect(page.getByRole("heading", { name: "O Evolum ainda não atende menores de 18 anos." })).toBeVisible();
+  await passDesert(page);
   await expect(page.getByRole("button", { name: "Começar a lição" })).toHaveCount(0);
   await page.getByRole("main").getByRole("button", { name: "Preciso de ajuda agora" }).click();
   await expect(page.getByRole("dialog", { name: "Preciso de ajuda agora" })).toBeVisible();
@@ -82,6 +84,7 @@ test("RF-04 CA3: under 18 reaches no lesson; the help stays at hand", async ({ p
 test("RF-10 CA4: closing on item 3 and coming back returns to item 3", async ({ page }) => {
   await page.goto("/day/1");
   await declareAndSkipOnboarding(page);
+  await passDesert(page);
   await page.getByRole("button", { name: "Começar a lição" }).click();
   // The invitation screen, then items 1 and 2 (the Items come before the Microlição: cold pre-test).
   for (let i = 0; i < 3; i++) await playStep(page);
@@ -96,6 +99,7 @@ test("RF-10 CA4: closing on item 3 and coming back returns to item 3", async ({ 
 test("RN-28: Tentar de novo changes nothing recorded; I27: no timer", async ({ page }) => {
   await page.goto("/day/1");
   await declareAndSkipOnboarding(page);
+  await passDesert(page);
   await page.getByRole("button", { name: "Começar a lição" }).click();
   for (let i = 0; i < 2; i++) await playStep(page);
   // Item 2 (numeric), right after the invitation and item 1: a wrong answer, then another.
@@ -170,6 +174,7 @@ test("axe: Day 1 screens (declaration, onboarding, item, feedback, end)", async 
   await expect(page.getByRole("button", { name: "Tenho 18 anos ou mais" })).toBeVisible();
   await expectNoViolations(page);
   await page.getByRole("button", { name: "Tenho 18 anos ou mais" }).click();
+  await page.getByRole("button", { name: "Pular a história" }).click();
   await expect(page.getByRole("heading", { name: "Esta é a sua Casa" })).toBeVisible();
   await expectNoViolations(page);
   await page.getByRole("button", { name: "Continuar" }).click();

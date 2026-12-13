@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { declareAndSkipOnboarding, setCalmMode, waitForOfflineReady } from "./helpers";
+import { declareAndSkipOnboarding, setCalmMode, waitForOfflineReady, passDesert } from "./helpers";
 
 /*
  * J7 (RF-46, I42, I43): a Day with guide_lines shows the Guia's balloon and "Quem é este guia?"; the help screen shows
@@ -133,6 +133,7 @@ test("J7b: Pitágoras with his portrait in an arithmetic Day of Renovar a Mente;
 
   // Day 4 (the scam Day): no Guia at all.
   await page.goto("/day/4");
+  await passDesert(page);
   await expect(page.getByRole("button", { name: "Começar a lição" })).toBeVisible();
   await expect(page.locator("[data-guide]")).toHaveCount(0);
   await expect(page.getByText("Quem é este guia?")).toHaveCount(0);
@@ -152,6 +153,7 @@ test("J7b: a Guardião Day shows its Guia lines on the start screen, before the 
   await expect(main.getByRole("link", { name: "Pular o Guardião" })).toBeVisible();
 
   // Once the lesson starts, the Guia leaves: the Aquecimento, the frame and the Itens show none.
+  await passDesert(main);
   await main.getByRole("button", { name: "Começar a lição" }).click();
   await expect(main.getByRole("button", { name: "Não sei" }).or(main.getByRole("button", { name: "Continuar" })).first()).toBeVisible();
   await expect(main.locator("[data-guide]")).toHaveCount(0);

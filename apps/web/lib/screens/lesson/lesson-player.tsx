@@ -10,6 +10,8 @@ import { DayGuideLines } from "../guide/lazy-guide-lines";
 import { DiscernmentView } from "./discernment-view";
 import { ItemView } from "./item-view";
 import { GlowCard, LessonPhases } from "./lesson-chrome";
+import { DesertMoment } from "./desert-moment";
+import { guideLinesTime } from "./follow";
 import { MestreTalk, type MestreLine } from "./mestre-talk";
 import { MicrolessonScreen } from "./microlesson-screen";
 import { lessonSteps, toPlayable, type PlayableItem } from "./playable";
@@ -38,6 +40,9 @@ export function LessonPlayer({ profileId, pack, contentHash, resume: saved, onCo
   const [finishing, setFinishing] = useState(false);
   const [failed, setFailed] = useState(false);
   const lesson = pack.lesson;
+  // Passagem pelo deserto (fundador, 13/12/2026): every new task passes through the desert first. Memory only.
+  const desert = pack.word?.desert;
+  const [crossed, setCrossed] = useState(false);
   const steps = useMemo(() => (resume ? lessonSteps(pack, resume.variant, resume.review !== null) : []), [pack, resume]);
 
   if (!lesson) return null;
@@ -51,6 +56,10 @@ export function LessonPlayer({ profileId, pack, contentHash, resume: saved, onCo
   const narrated = true;
 
   const start = async (variant: LessonVariant) => save(await startLessonAttempt(profileId, pack, contentHash, variant));
+
+  if (!resume && desert && !crossed) {
+    return <DesertMoment desert={desert} seed={pack.day_number * 7 + pack.path.length} onDone={() => setCrossed(true)} />;
+  }
 
   if (!resume) {
     // O Mestre sugere a lição (fundador, 12/12/2026): what we learn today, what for, what you will have practiced, and
@@ -66,7 +75,7 @@ export function LessonPlayer({ profileId, pack, contentHash, resume: saved, onCo
     return (
       <div className="flex flex-col gap-5">
         <DayGuideLines pack={pack} />
-        <MestreTalk lines={opening} label="O Mestre apresenta a lição">
+        <MestreTalk lines={opening} label="O Mestre apresenta a lição" startAt={guideLinesTime(pack.guide_lines?.length ?? 0)}>
           <Button fullWidth onClick={() => void start("full")}>
             Começar a lição
           </Button>

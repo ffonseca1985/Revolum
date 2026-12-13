@@ -9,7 +9,7 @@
 > - `n-especificacao-revisao-3.md`: §2 (glossário), §4 (invariantes), §5 (RF), §6 (RNF), §7 (RN), §8 (dados), §9 (arquitetura), §10 (conteúdo), §11.2 (J13, J14), §11.3 a §11.6, §12.
 > - `p-matematico-adendo.md` inteiro. `00-pergunta-e-decisoes.md`, da confirmação do XP ao fim.
 > - Especificação 2.1: §9.2 (linha do Dia 8).
-> - Skill `.claude/skills/evolum-arte-e-movimento/SKILL.md` (versão de `c85f311`) e a proposta `projects/propostas/visual-a2-futurista-animada.html` (CSS de animação, laço e notas de projeto).
+> - Skill `.claude/skills/evolum-arte-e-movimento/SKILL.md` (versão de `c85f311`) e a proposta `projects/propostas/05-2026-12-06-visual-a2-futurista-animada.html` (CSS de animação, laço e notas de projeto).
 > - Código em `implementacao/integracao` (`c85f311`): `packages/economy/src/{index,composition}.ts`, `src/domain/{index,tree}.ts`, `package.json`; `.dependency-cruiser.cjs` (regra `xp-frozen`, escopo do `lint:deps`); `tests/architecture/i48-xp-frozen.test.ts`; `packages/items/src/registry.ts` (`RETIRED`, `isRetired`); `content/templates/meta.yaml`; `content/days/01.yaml`; `content/paths/renovar-a-mente.yaml`; `apps/web/lib/tree/{facts,read-tree}.ts`; `apps/web/lib/local/{attempts,profile-db}.ts`; `apps/web/lib/screens/practice/practice.tsx`; `docs/adr/`; `docs/foundation/decisoes-do-fundador.md`. Branch `implementacao/j4-orcamento` (`d87199f`, `apps/web/scripts/bundle-budget.ts`). `implementacao/j3-multi-trilha` ainda sem commit próprio.
 > **Convenções:** `.claude/skills/evolum-conselho/references/convencoes.md`. Marcas [H], [V], [F], [D2]. Classificação: **bloqueante** (impede a etapa indicada), **importante** (muda regra ou teste), **menor** (texto, forma).
 

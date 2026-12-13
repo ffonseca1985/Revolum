@@ -77,7 +77,7 @@
 
 **A-7 · Orçamento de bundle.** Decidido em §10.
 
-**A-8 · Arquivo da proposta A2.** A skill de arte cita `projects/propostas/visual-a2-futurista-animada.html`. Esse arquivo não está na branch de integração (há `visual-a-futurista.html`, `b`, `c`, `d` e `index.html`). **[V]** Quem tem o arquivo o versiona em `projects/propostas/` antes de J12, ou a skill corrige o caminho (E-36).
+**A-8 · Arquivo da proposta A2.** A skill de arte cita `projects/propostas/05-2026-12-06-visual-a2-futurista-animada.html`. Esse arquivo não está na branch de integração (há `01-2026-12-06-visual-a-futurista.html`, `b`, `c`, `d` e `index.html`). **[V]** Quem tem o arquivo o versiona em `projects/propostas/` antes de J12, ou a skill corrige o caminho (E-36).
 
 ---
 

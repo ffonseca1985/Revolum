@@ -4,6 +4,7 @@ import type { GuidePack, PackGuideLine } from "@evolum/content/domain";
 import { useEffect, useState } from "react";
 import { loadArt } from "../../packs/art-client";
 import { loadManifest, loadPack } from "../../packs/pack-client";
+import { GUIDE_PACE, GUIDE_START, useFollow } from "../lesson/follow";
 import { GuideBalloon, GuideIntro, type Portrait } from "./guide-balloon";
 
 interface LoadedGuide {
@@ -40,6 +41,8 @@ export function GuideLines({ lines, first }: { lines: readonly PackGuideLine[]; 
   const [guides, setGuides] = useState<Record<string, LoadedGuide> | null>(null);
   const codes = [...new Set(lines.map((line) => line.guide))];
   const key = codes.join(",");
+  // The screen follows each balloon as it appears (1.8 s apart, time to read), before the Mestre speaks.
+  const follow = useFollow(lines.map((_, i) => GUIDE_START + i * GUIDE_PACE));
 
   useEffect(() => {
     let live = true;
@@ -50,20 +53,30 @@ export function GuideLines({ lines, first }: { lines: readonly PackGuideLine[]; 
   }, [key]);
 
   if (!guides) return null;
+  // A conversa viva com o Guia (fundador, 13/12/2026: "está com muito formulário, deixe mais vivo"): the Guia stands at
+  // the side with a big portrait and the name; "Quem é este guia?" is a chip by the name; the lines come one after the
+  // other as chat balloons with a small avatar, like a conversation, never as stacked forms.
   return (
-    <section aria-label="Fala do Guia" className="flex flex-col gap-4">
+    <section aria-label="Fala do Guia" className="guide-talk">
       {codes.map((code) => {
         const loaded = guides[code];
         if (!loaded) return null;
         const { guide, portrait } = loaded;
         return (
-          <div key={code} className="flex flex-col gap-3">
+          <div key={code} className="guide-scene">
             <GuideIntro guide={guide} portrait={portrait} open={first.includes(code)} />
-            {lines
-              .filter((line) => line.guide === code)
-              .map((line) => (
-                <GuideBalloon key={line.text} name={guide.name} portrait={portrait} line={line} />
-              ))}
+            <div className="guide-scene__lines">
+              {lines
+                .filter((line) => line.guide === code)
+                .map((line) => {
+                  const index = lines.indexOf(line);
+                  return (
+                    <div key={line.text} ref={follow(index)}>
+                      <GuideBalloon name={guide.name} portrait={portrait} line={line} index={index} />
+                    </div>
+                  );
+                })}
+            </div>
           </div>
         );
       })}

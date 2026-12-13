@@ -51,3 +51,22 @@
 .region__way { min-height: 56px; display: inline-flex; align-items: center; justify-content: center; padding: 0 1rem; border-radius: 999px; background: #fff; color: #14203a; font-weight: 600; text-decoration: none; cursor: pointer; box-shadow: 0 6px 16px rgb(20 32 58 / .15), inset 0 0 0 1px #c9d6e8; }
 .region__way:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
 .region__bye { color: #2f4a3a; }
+
+/* A rua (RF-61, DF-11): praça, "Caminho sugerido", portas que mostram "Entrar" quando o viajante chega. */
+.region__back { align-self: flex-start; min-height: 40px; padding: 0 .9rem; border-radius: 999px; background: #eef3ff; color: #14203a; font-weight: 600; cursor: pointer; }
+.region__square { width: min(46rem, 100%); gap: .5rem; background: linear-gradient(#fffdf6, #fff6df); }
+.region__here { display: inline-block; width: 1.8rem; vertical-align: middle; margin-right: .4rem; }
+.region__here svg { width: 100%; height: auto; }
+.region__suggest { margin: 0; display: flex; align-items: center; gap: .5rem; font-size: 1.05rem; flex-wrap: wrap; }
+.region__arrow { display: inline-grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; background: #ffb547; color: #14203a; font-weight: 800; transform: rotate(90deg);
+  animation: region-nudge 1.6s ease-in-out infinite; }
+@keyframes region-nudge { 50% { translate: 0 4px; } }
+.region__stop { display: flex; flex-direction: column; gap: .35rem; }
+.region__stop[data-suggested] .region__stop-btn { border-color: #ffb547; box-shadow: 0 0 0 3px rgb(255 181 71 / .45); }
+.region__stop[data-here] .region__stop-btn { border-color: #3b5bdb; }
+.region__stop[data-soon] .region__stop-btn { cursor: default; }
+.region__enter { min-height: 48px; border-radius: 999px; background: #1f5f3f; color: #fff; font-weight: 700; cursor: pointer; box-shadow: 0 4px 0 #14402a; }
+.region__enter:focus-visible, .region__back:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
+.region__arcs { margin: 0; font-weight: 600; color: #5a4210; }
+.region__closed { width: min(46rem, 100%); gap: .4rem; background: #f1fbf4; }
+@media (prefers-reduced-motion: reduce) { .region__arrow { animation: none; } }

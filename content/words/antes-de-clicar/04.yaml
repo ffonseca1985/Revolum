@@ -8,6 +8,7 @@ confessional: true
 tradition: biblia
 layer: texto
 references:
+  - { book: DEU, chapter: 8, verse_start: 2 }
   - { book: MAT, chapter: 7, verse_start: 15, verse_end: 16 }
   - { book: NEH, chapter: 6, verse_start: 1, verse_end: 4 }
   - { book: NEH, chapter: 6, verse_start: 3 }
@@ -32,3 +33,7 @@ person:
     text: "Estou fazendo uma grande obra e não posso descer."
     adapted: true
 why: "Por isso você olha para o que o perfil pede, e não para a foto: a Bíblia manda reconhecer as pessoas pelos frutos."
+desert:
+  reference: { book: DEU, chapter: 8, verse_start: 2 }
+  text: "Lembre-se de todo o caminho pelo qual o Senhor, o seu Deus, conduziu você no deserto, para ensinar e conhecer o que havia no seu coração."
+  adapted: true

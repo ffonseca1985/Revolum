@@ -8,6 +8,7 @@ confessional: true
 tradition: biblia
 layer: texto
 references:
+  - { book: MRK, chapter: 1, verse_start: 35 }
   - { book: PRO, chapter: 6, verse_start: 6 }
   - { book: GEN, chapter: 41, verse_start: 25, verse_end: 32 }
 review_domains: [biblical_evangelical, plain_language]
@@ -27,3 +28,7 @@ person:
   reference: { book: GEN, chapter: 41, verse_start: 25, verse_end: 32 }
   text: "Sete vacas gordas, sete espigas cheias: José viu a regra por trás dos sonhos e soube o que viria nos anos seguintes."
 why: "Por isso você procura a regra do padrão: a Bíblia manda observar e aprender com o que Deus pôs no mundo."
+desert:
+  reference: { book: MRK, chapter: 1, verse_start: 35 }
+  text: "De madrugada, ainda escuro, Jesus se levantou, foi para um lugar deserto e ali orava."
+  adapted: true

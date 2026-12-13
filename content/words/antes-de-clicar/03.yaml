@@ -8,6 +8,7 @@ confessional: true
 tradition: biblia
 layer: texto
 references:
+  - { book: EXO, chapter: 3, verse_start: 5 }
   - { book: PRO, chapter: 18, verse_start: 17 }
   - { book: PRO, chapter: 14, verse_start: 15 }
   - { book: JOS, chapter: 9, verse_start: 3, verse_end: 15 }
@@ -36,3 +37,7 @@ person:
     text: "Eles examinaram as provisões, mas não consultaram o Senhor."
     adapted: true
 why: "Por isso você confere no extrato, e não na foto que o outro manda: prova trazida por quem pede pode ser montada."
+desert:
+  reference: { book: EXO, chapter: 3, verse_start: 5 }
+  text: "Tire as sandálias dos pés, porque o lugar onde você está é terra santa."
+  adapted: true

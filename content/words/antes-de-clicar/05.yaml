@@ -8,6 +8,7 @@ confessional: true
 tradition: biblia
 layer: texto
 references:
+  - { book: DEU, chapter: 8, verse_start: 3 }
   - { book: PRO, chapter: 13, verse_start: 11 }
   - { book: 1TI, chapter: 6, verse_start: 10 }
   - { book: 2KI, chapter: 5, verse_start: 20, verse_end: 27 }
@@ -31,3 +32,7 @@ person:
   reference: { book: 2KI, chapter: 5, verse_start: 20, verse_end: 27 }
   text: "Eliseu tinha recusado um presente. Geazi correu atrás do dinheiro fácil, mentiu para conseguir e perdeu muito mais do que ganhou."
 why: "Por isso você pergunta quem ganha com a promessa: o dinheiro fácil quase sempre é a isca."
+desert:
+  reference: { book: DEU, chapter: 8, verse_start: 3 }
+  text: "Ninguém vive só de pão, mas de toda palavra que sai da boca do Senhor."
+  adapted: true

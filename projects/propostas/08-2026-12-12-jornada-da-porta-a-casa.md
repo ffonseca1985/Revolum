@@ -1,6 +1,6 @@
 # Da porta à volta para Casa: proposta da jornada jogável
 
-Data: 12/12/2026. Base: Revisão 3.2.1 da especificação (rodada `2026-12-08-mundo-de-ideias`), o código em `master` com as mudanças ainda sem commit do planeta, o preview local e o [storyboard](storyboard-jornada.html).
+Data: 12/12/2026. Base: Revisão 3.2.1 da especificação (rodada `2026-12-08-mundo-de-ideias`), o código em `master` com as mudanças ainda sem commit do planeta, o preview local e o [storyboard](09-2026-12-12-storyboard-jornada.html).
 
 Marcas: **[H]** hipótese · **[V]** exige verificação (Revisor, conselheiro ou medida) · **[F]** pede decisão do fundador.
 
@@ -485,7 +485,7 @@ Observação em papel, sem tempo de tela, sem fé e sem tamanho da Árvore (I46,
 
 ## 7. Revisão de 12/12: rua das escolas e casas dos sábios
 
-Resposta à versão nova do pedido (`evolum-prompt-claude.md`) e do storyboard, que trouxeram a praça com setas, as Casas dos sábios e o espaço da Cabalá.
+Resposta à versão nova do pedido (`07-2026-12-12-evolum-prompt-claude.md`) e do storyboard, que trouxeram a praça com setas, as Casas dos sábios e o espaço da Cabalá.
 
 ### 7.1 Decisões do fundador (12/12/2026, ditas em conversa; a assinar)
 

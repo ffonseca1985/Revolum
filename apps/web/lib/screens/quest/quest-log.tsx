@@ -1,6 +1,7 @@
 "use client";
 
 import type { MapRegion, MapStop } from "@evolum/economy/domain";
+import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
 import { type MapLabels, stopTitle, treasureName } from "../map/labels";
 import "./quest-log.css";
@@ -96,6 +97,9 @@ export function QuestLog({ regions, labels, activePath, onOpenStop, onOpenRegion
               <li><strong>Enfrente o Guardião</strong> no fim de cada fase. Passando, você guarda uma ferramenta no Caderno.</li>
               <li><strong>Leve para a vida</strong>: a Missão é fazer fora da tela. Sua Árvore cresce com o que você pratica.</li>
             </ol>
+            <Link href="/travessia" className="quest__region">
+              Rever a travessia do começo
+            </Link>
           </section>
 
           <section aria-labelledby={`${titleId}-paths`}>

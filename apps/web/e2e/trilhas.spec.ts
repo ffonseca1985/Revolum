@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import { SECOND_PATH, servePacks } from "./fixtures";
-import { declareAndSkipOnboarding, playUntilEnd, readProfileStore } from "./helpers";
+import { declareAndSkipOnboarding, playUntilEnd, readProfileStore, passDesert } from "./helpers";
 
 /*
  * J3: multi-Trilha with one Trilha. The Trilha ativa is state of the profile, never part of a URL (RN-111); the device
@@ -47,6 +47,7 @@ test.describe("with fixture packs (no service worker)", () => {
     for (const day of published) {
       const response = await page.goto(`/day/${day}`);
       expect(response?.status(), `/day/${day}`).toBe(200);
+      await passDesert(page);
       await expect(page.getByRole("button", { name: day === 7 ? "Seguir" : "Começar a lição" })).toBeVisible();
       await expect(page.getByRole("heading", { name: "Em breve" })).toHaveCount(0);
     }
@@ -79,6 +80,7 @@ test.describe("with fixture packs (no service worker)", () => {
 
     // The Árvore is one per profile: a Day of the second Trilha grows it, and switching back keeps it (CA2, I5).
     await page.goto("/day/1");
+    await passDesert(page);
     await page.getByRole("button", { name: "Começar a lição" }).click();
     await playUntilEnd(page);
     const progress = ((await readProfileStore(page, "progress_cache")) as { lessons: Record<string, unknown> }[])[0];

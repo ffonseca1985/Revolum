@@ -8,6 +8,7 @@ confessional: true
 tradition: biblia
 layer: texto
 references:
+  - { book: HOS, chapter: 2, verse_start: 14 }
   - { book: JAS, chapter: 1, verse_start: 19 }
   - { book: PRO, chapter: 18, verse_start: 13 }
   - { book: JOS, chapter: 22, verse_start: 10, verse_end: 34 }
@@ -31,3 +32,7 @@ person:
   reference: { book: JOS, chapter: 22, verse_start: 10, verse_end: 34 }
   text: "Algumas tribos construíram um altar perto do rio. As outras acharam que era rebelião e quase foram à guerra. Antes, mandaram perguntar o que queria dizer aquilo: era um memorial de fé. A guerra não aconteceu."
 why: "Por isso você pergunta \"o que você quer dizer com isso?\" antes de brigar: a Bíblia manda ouvir primeiro."
+desert:
+  reference: { book: HOS, chapter: 2, verse_start: 14 }
+  text: "Vou levar você ao deserto e lá falarei ao seu coração."
+  adapted: true

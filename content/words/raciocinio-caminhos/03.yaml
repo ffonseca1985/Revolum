@@ -8,6 +8,7 @@ confessional: true
 tradition: biblia
 layer: texto
 references:
+  - { book: EXO, chapter: 13, verse_start: 21 }
   - { book: 1CO, chapter: 14, verse_start: 40 }
   - { book: NEH, chapter: 3, verse_start: 1, verse_end: 32 }
   - { book: NEH, chapter: 6, verse_start: 15 }
@@ -32,3 +33,7 @@ person:
     text: "O muro ficou pronto em cinquenta e dois dias."
     adapted: true
 why: "Por isso você quebra a conta difícil em partes fáceis: trabalho com ordem é obediência."
+desert:
+  reference: { book: EXO, chapter: 13, verse_start: 21 }
+  text: "De dia, o Senhor ia à frente do povo numa coluna de nuvem, para mostrar o caminho."
+  adapted: true

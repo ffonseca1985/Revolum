@@ -8,6 +8,7 @@ confessional: true
 tradition: biblia
 layer: texto
 references:
+  - { book: DEU, chapter: 8, verse_start: 3 }
   - { book: PRO, chapter: 27, verse_start: 23 }
   - { book: LUK, chapter: 14, verse_start: 28 }
   - { book: GEN, chapter: 41, verse_start: 34, verse_end: 36 }
@@ -31,3 +32,7 @@ person:
   reference: { book: GEN, chapter: 41, verse_start: 34, verse_end: 36 }
   text: "Nos anos de fartura, ele mandou guardar uma parte de cada colheita. Quando veio a fome, havia comida para o povo e para a própria família."
 why: "Por isso você anota para onde vai o dinheiro e guarda um pouco: a Bíblia manda conhecer o que você tem e calcular antes de gastar."
+desert:
+  reference: { book: DEU, chapter: 8, verse_start: 3 }
+  text: "Ninguém vive só de pão, mas de toda palavra que sai da boca do Senhor."
+  adapted: true

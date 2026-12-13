@@ -298,7 +298,7 @@ Divergem (IJ-8; ajustar a spec **e** a skill):
    - `anime.js`, `framer-motion` e `motion` na lista de §9.1 item 14.
    Proposta: entram em RNF-18 e RN-139. As testáveis viram teste em J6 e J12: ajuda sem animação ativa; `dependency-cruiser` com a lista completa.
 6. **Orçamento.** A skill fala em "40 KB gzip por tela [H]". RNF-01 fala em ≤ 150 KB de arte por Trilha, ≤ 12 KB por pose e ≤ 15 KB de JS da Moldura. As unidades são diferentes, mas não se contradizem. A skill já diz que o CI manda. Proposta: o ADR fixa um conjunto só de números.
-7. **Estilo.** A skill foi atualizada durante esta verificação. Ela registra que o fundador recusou pixel art ("não é Minecraft") e que a direção em evolução é a A, futurista animada (`projects/propostas/visual-a2-futurista-animada.html`). A "Direção escolhida" continua "Pendente [F]".
+7. **Estilo.** A skill foi atualizada durante esta verificação. Ela registra que o fundador recusou pixel art ("não é Minecraft") e que a direção em evolução é a A, futurista animada (`projects/propostas/05-2026-12-06-visual-a2-futurista-animada.html`). A "Direção escolhida" continua "Pendente [F]".
    - A Revisão 3 (§0 item 2, FJ-20) só sabe que o estilo está em aberto.
    - A 6b deve registrar: "pixel, 8/16-bit e voxel estão fora; a direção A está em avaliação; FJ-20 continua aberta". Assim J12 não começa sobre um estilo descartado.
    - O risco de m §3.5 item 3 ("tema escuro com neon fino falha no sol em tela barata") pesa mais agora. RN-139 item 3 (Lição legível ao sol) e o teste de RN-139 item 11 em Android de entrada passam a ser o portão real da direção A [H].

@@ -8,6 +8,7 @@ confessional: true
 tradition: biblia
 layer: texto
 references:
+  - { book: ISA, chapter: 40, verse_start: 3 }
   - { book: 1TH, chapter: 5, verse_start: 21 }
   - { book: ACT, chapter: 17, verse_start: 10, verse_end: 12 }
   - { book: ACT, chapter: 17, verse_start: 11 }
@@ -32,3 +33,7 @@ person:
     text: "Examinavam as Escrituras todos os dias, para ver se tudo era assim mesmo."
     adapted: true
 why: "Por isso você junta os sinais e confere antes de acreditar na próxima mensagem. Examinar é obediência, não desconfiança."
+desert:
+  reference: { book: ISA, chapter: 40, verse_start: 3 }
+  text: "Preparem no deserto o caminho do Senhor."
+  adapted: true

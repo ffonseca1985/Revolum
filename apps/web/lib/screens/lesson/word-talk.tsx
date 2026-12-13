@@ -25,6 +25,10 @@ export function WordTalk({ word, onDone }: { word: PackWord; onDone: () => void 
       <Button fullWidth onClick={onDone}>
         Entendi. Vou obedecer
       </Button>
+      {/* Proposta 10: every reading can be skipped without loss; F-20 keeps it in every Day (decisão [F] em aberto). */}
+      <Button variant="secondary" fullWidth onClick={onDone}>
+        Pular a leitura
+      </Button>
     </MestreTalk>
   );
 }

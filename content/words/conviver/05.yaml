@@ -8,6 +8,7 @@ confessional: true
 tradition: biblia
 layer: texto
 references:
+  - { book: DEU, chapter: 8, verse_start: 3 }
   - { book: PRO, chapter: 21, verse_start: 20 }
   - { book: HEB, chapter: 13, verse_start: 5 }
   - { book: GEN, chapter: 41, verse_start: 47, verse_end: 49 }
@@ -31,3 +32,7 @@ person:
   reference: { book: GEN, chapter: 41, verse_start: 47, verse_end: 49 }
   text: "Nos anos bons, José guardou uma parte de tudo. Quando chegaram os anos difíceis, ninguém passou fome."
 why: "Por isso você separa o que quer do que precisa e guarda um pouco: Deus manda cuidar bem do que ele te dá."
+desert:
+  reference: { book: DEU, chapter: 8, verse_start: 3 }
+  text: "Ninguém vive só de pão, mas de toda palavra que sai da boca do Senhor."
+  adapted: true

@@ -8,6 +8,7 @@ confessional: true
 tradition: biblia
 layer: texto
 references:
+  - { book: EXO, chapter: 13, verse_start: 21 }
   - { book: JAS, chapter: 1, verse_start: 22 }
   - { book: GEN, chapter: 6, verse_start: 14, verse_end: 22 }
   - { book: GEN, chapter: 6, verse_start: 22 }
@@ -32,3 +33,7 @@ person:
     text: "Noé fez tudo exatamente como Deus tinha mandado."
     adapted: true
 why: "Por isso você usa a regra para saber o que vem lá na frente: ouvir e fazer, como Noé, é obedecer."
+desert:
+  reference: { book: EXO, chapter: 13, verse_start: 21 }
+  text: "De dia, o Senhor ia à frente do povo numa coluna de nuvem, para mostrar o caminho."
+  adapted: true

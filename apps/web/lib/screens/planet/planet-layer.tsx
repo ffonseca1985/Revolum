@@ -69,10 +69,13 @@ interface Geometry {
 
 /** Horizon at about 40% of the height and the traveler just below the middle, on any window. */
 function geometryOf(w: number, h: number): Geometry {
-  const r = Math.max(h * 1.3, w * 0.78);
+  // Mini-mundo (fundador, 13/12/2026: "eu quero um mundo redondo, tipo um mini-mundo"): the planet is small enough for
+  // its round edge to show against the sky on both sides; the drawings shrink with it, so the world stays in scale.
+  const wide = Math.max(h * 1.3, w * 0.78);
+  const r = Math.min(Math.max(w * 0.45, h * 0.5), h * 1.05);
   const travelerY = h * 0.6;
   const cy = travelerY + r * P0[1];
-  const k = Math.min(1.05, Math.max(0.55, Math.min(w, h * 1.6) / 1400));
+  const k = Math.min(1.05, Math.max(0.55, Math.min(w, h * 1.6) / 1400)) * Math.max(0.6, Math.min(1, r / wide));
   return { w, h, cx: w / 2, cy, r, k, travelerY };
 }
 
@@ -361,9 +364,12 @@ export function PlanetLayer({ regions, garden, figures, profileId, journey, jour
         onPointerLeave={onPointerUp}
         onPointerCancel={onPointerUp}
       >
-        <SkyReal horizon={Math.max(0.2, Math.min(0.8, (geo.cy - geo.r) / geo.h))} />
+        <SkyReal horizon={0.97} />
         <SkyIslands current="/learn" />
         <div className="planet__globe" aria-hidden="true" style={{ left: geo.cx - geo.r, top: geo.cy - geo.r, width: geo.r * 2, height: geo.r * 2 }} />
+        {/* Mais dimensão (fundador, 13/12/2026): light on the sphere and haze on its far side, above the far houses and
+            below the near ones (sprites have z 10 to 110 by depth). Decoration only, never moves. */}
+        <div className="planet__haze" aria-hidden="true" style={{ left: geo.cx - geo.r, top: geo.cy - geo.r, width: geo.r * 2, height: geo.r * 2 }} />
         <svg className="planet__streets" width={geo.w} height={geo.h} viewBox={`0 0 ${geo.w} ${geo.h}`} aria-hidden="true">
           <defs>
             <clipPath id="planet-clip">

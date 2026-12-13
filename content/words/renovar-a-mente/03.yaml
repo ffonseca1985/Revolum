@@ -8,6 +8,7 @@ confessional: true
 tradition: biblia
 layer: texto
 references:
+  - { book: 1KI, chapter: 19, verse_start: 7 }
   - { book: EPH, chapter: 4, verse_start: 26 }
   - { book: JAS, chapter: 1, verse_start: 19 }
   - { book: GEN, chapter: 4, verse_start: 3, verse_end: 8 }
@@ -36,3 +37,7 @@ person:
     text: "O pecado está à porta, querendo dominar você, mas você deve dominá-lo."
     adapted: true
 why: "Por isso você dá nome ao que sente antes de agir: a emoção avisa, mas quem decide o que fazer é você, obedecendo a Deus."
+desert:
+  reference: { book: 1KI, chapter: 19, verse_start: 7 }
+  text: "Levante-se e coma, porque o caminho ainda é longo para você."
+  adapted: true

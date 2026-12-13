@@ -82,11 +82,6 @@ export function TodayScreen() {
                   {purpose}
                 </p>
               ) : null}
-              {pending && pendingText ? (
-                <p className="today-live__line today-live__line--mission" style={{ animationDelay: "2.3s" }}>
-                  E a sua Missão: {pendingText} Já deu para fazer?
-                </p>
-              ) : null}
             </>
           ) : overview.days.length === 0 ? (
             <p className="today-live__line" style={{ animationDelay: ".9s" }}>
@@ -94,9 +89,14 @@ export function TodayScreen() {
             </p>
           ) : (
             <p className="today-live__line" style={{ animationDelay: ".9s" }}>
-              Você fez todos os Dias publicados. Novos Dias aparecem aqui; enquanto isso, você pode praticar na sua árvore.
+              Você terminou os Dias abertos deste caminho. Pode escolher outro caminho no mapa, praticar na sua árvore ou contar como foi a Missão.
             </p>
           )}
+          {pending && pendingText ? (
+            <p className="today-live__line today-live__line--mission" style={{ animationDelay: "2.3s" }}>
+              E a sua Missão: {pendingText} Já deu para fazer?
+            </p>
+          ) : null}
         </section>
         {overview !== null ? (
           <div className="today-live__you">
@@ -112,9 +112,14 @@ export function TodayScreen() {
                   Contar como foi a Missão
                 </Link>
               ) : null}
-              <Link href={suggested ? "/learn" : "/tree"} className={buttonClassName("secondary", true)}>
-                {suggested ? "Prefiro andar pelo mapa" : "Praticar na minha árvore"}
+              <Link href="/learn" className={buttonClassName("secondary", true)}>
+                {suggested ? "Prefiro andar pelo mapa" : "Escolher outro caminho"}
               </Link>
+              {suggested ? null : (
+                <Link href="/tree" className={buttonClassName("secondary", true)}>
+                  Praticar na minha árvore
+                </Link>
+              )}
             </div>
             <span className="today-live__traveler" aria-hidden="true">
               <YouArt />

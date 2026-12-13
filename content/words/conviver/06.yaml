@@ -8,6 +8,7 @@ confessional: true
 tradition: biblia
 layer: texto
 references:
+  - { book: MRK, chapter: 1, verse_start: 35 }
   - { book: PRO, chapter: 18, verse_start: 13 }
   - { book: PRO, chapter: 18, verse_start: 17 }
   - { book: 1KI, chapter: 3, verse_start: 16, verse_end: 28 }
@@ -31,3 +32,7 @@ person:
   reference: { book: 1KI, chapter: 3, verse_start: 16, verse_end: 28 }
   text: "Duas mulheres gritavam que o bebê era delas. Salomão não decidiu por quem falava mais alto, e sim pelo que mostrou a verdade: a mãe de verdade preferiu perder a ver o filho ferido."
 why: "Por isso você olha o que aconteceu, e não quem grita mais: a Bíblia manda ouvir e examinar antes de decidir."
+desert:
+  reference: { book: MRK, chapter: 1, verse_start: 35 }
+  text: "De madrugada, ainda escuro, Jesus se levantou, foi para um lugar deserto e ali orava."
+  adapted: true

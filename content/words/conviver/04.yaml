@@ -8,6 +8,7 @@ confessional: true
 tradition: biblia
 layer: texto
 references:
+  - { book: DEU, chapter: 1, verse_start: 31 }
   - { book: LUK, chapter: 6, verse_start: 35 }
   - { book: GAL, chapter: 6, verse_start: 2 }
   - { book: LUK, chapter: 10, verse_start: 30, verse_end: 37 }
@@ -36,3 +37,7 @@ person:
     text: "Vá e faça o mesmo."
     adapted: true
 why: "Por isso você ajuda sem esperar troca: Jesus manda fazer igual."
+desert:
+  reference: { book: DEU, chapter: 1, verse_start: 31 }
+  text: "No deserto você viu como o Senhor, o seu Deus, carregou você, como um pai carrega o filho, por todo o caminho."
+  adapted: true

@@ -1,5 +1,8 @@
+"use client";
+
 import { Button, buttonClassName } from "@evolum/ui/button";
 import Link from "next/link";
+import { useState } from "react";
 import "./lesson.css";
 
 /** "Você praticou: …" with the competency names, never a number (RF-54, I48). */
@@ -22,6 +25,7 @@ export function OutsideIcon() {
  * TODO: new Leaves and the Discovery of the Day (RF-43), and the Treasure (RF-45), with the content half of J6.
  */
 export function LessonEnd({ practiced, mission, onMission }: { practiced: readonly string[]; mission: string; onMission: () => void }) {
+  const [closed, setClosed] = useState(false);
   return (
     <div className="lesson-end flex flex-col gap-5">
       <div className="flex items-center gap-3">
@@ -43,7 +47,17 @@ export function LessonEnd({ practiced, mission, onMission }: { practiced: readon
       <Link href="/learn" className={buttonClassName("secondary", true)}>
         Voltar para casa
       </Link>
-      <p className="text-lg">Por hoje está bom? Até a próxima.</p>
+      {/* Proposta 10: "Encerrar por hoje" is a visible way out, never a loss (no streak, no "volte amanhã"). */}
+      <Button variant="secondary" fullWidth onClick={() => setClosed(true)}>
+        Encerrar por hoje
+      </Button>
+      {closed ? (
+        <p role="status" className="text-lg">
+          Por hoje, a travessia para aqui. O que você praticou fica na sua Árvore. Até a próxima.
+        </p>
+      ) : (
+        <p className="text-lg">Por hoje está bom? Até a próxima.</p>
+      )}
     </div>
   );
 }

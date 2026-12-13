@@ -8,6 +8,7 @@ confessional: true
 tradition: biblia
 layer: texto
 references:
+  - { book: MAT, chapter: 4, verse_start: 1 }
   - { book: 1TH, chapter: 5, verse_start: 21 }
   - { book: PRO, chapter: 22, verse_start: 3 }
   - { book: GEN, chapter: 3, verse_start: 1, verse_end: 6 }
@@ -31,3 +32,7 @@ person:
   reference: { book: GEN, chapter: 3, verse_start: 1, verse_end: 6 }
   text: "A serpente ofereceu algo que parecia bom, bonito e vantajoso. Eva não conferiu com o que Deus tinha dito e aceitou a oferta."
 why: "Por isso, quando o prêmio é bom demais, você examina antes de clicar. Examinar é obedecer."
+desert:
+  reference: { book: MAT, chapter: 4, verse_start: 1 }
+  text: "Jesus foi levado pelo Espírito ao deserto, para ser tentado."
+  adapted: true

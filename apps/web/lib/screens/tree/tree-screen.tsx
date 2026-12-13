@@ -7,6 +7,7 @@ import { NEW_TREE, readTree } from "../../tree/read-tree";
 import { treeParts } from "./tree-drawing";
 import { TreeReal, treeGrowth } from "../world/art/tree-real";
 import { SefirotCard, SefirotSpots } from "./sefirot-near";
+import { TreeIsland } from "./tree-island";
 import type { Sefira } from "../world/art/sefirot";
 import "../world/art/art.css";
 import { treeLines } from "./tree-text";
@@ -56,6 +57,7 @@ export function TreeScreen() {
           <TreeReal growth={growth} sefirot="named" {...(view?.fresh ? { fresh: view.fresh } : {})} />
           <SefirotSpots near={near} onNear={setNear} />
         </div>
+        <TreeIsland />
       </div>
       <ul className="tree-world__parts" aria-label="O que tem na sua árvore">
         {treeLines(tree, view?.labels ?? {}).map((line) => (

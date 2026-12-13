@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { declareAndSkipOnboarding, playUntilEnd, readProfileStore, waitForOfflineReady } from "./helpers";
+import { declareAndSkipOnboarding, playUntilEnd, readProfileStore, waitForOfflineReady, passDesert } from "./helpers";
 
 /*
  * J5: the Árvore on the device. Needs a preview build (EVOLUM_INCLUDE_DRAFT=1): Day 1 is still draft.
@@ -25,6 +25,7 @@ test("J5 ready-when: offline, Tentei on the Day 1 mission grows a root that stay
   await page.goto("/");
   await page.getByRole("link", { name: "Experimentar uma situação" }).click();
   await declareAndSkipOnboarding(page);
+  await passDesert(page);
   await page.getByRole("button", { name: "Começar a lição" }).click();
   await playUntilEnd(page);
   await page.getByRole("button", { name: "Ver a missão" }).click();

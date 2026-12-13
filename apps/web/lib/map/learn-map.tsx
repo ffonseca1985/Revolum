@@ -76,6 +76,11 @@ export function LearnMap() {
   const still = useSyncExternalStore(onReducedMotion, reducedMotion, () => true);
 
   const figures = useMemo(() => figuresFor(encounters), [encounters]);
+  // Proposta 10: the game begins with the travessia. The first visit to the Mapa goes there once.
+  const firstVisit = active.status === "ready" && active.prefs !== null && active.prefs !== undefined && !active.prefs.travessia_seen;
+  useEffect(() => {
+    if (firstVisit) router.replace("/travessia");
+  }, [firstVisit, router]);
   const growth = useMemo(() => (view ? treeGrowth(view.tree) : undefined), [view]);
 
   useEffect(() => {
@@ -142,7 +147,7 @@ export function LearnMap() {
   // DF de 09/12/2026: no "Ver como lista" for now; the flat Mapa stays only for Modo calmo and reduced motion.
   const fresh = view.map.map.regions.every((r) => r.segments.every((s) => s.stops.every((stop) => stop.state === "new")));
   const quest = (
-    <QuestLog regions={view.map.map.regions} labels={view.map.labels} activePath={activePath} onOpenStop={openStop} onOpenRegion={enterRegion} startOpen={fresh} />
+    <QuestLog regions={view.map.map.regions} labels={view.map.labels} activePath={activePath} onOpenStop={openStop} onOpenRegion={enterRegion} startOpen={fresh && !firstVisit} />
   );
 
   if (planet) {

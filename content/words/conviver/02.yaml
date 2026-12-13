@@ -8,6 +8,7 @@ confessional: true
 tradition: biblia
 layer: texto
 references:
+  - { book: EXO, chapter: 13, verse_start: 21 }
   - { book: PHP, chapter: 2, verse_start: 4 }
   - { book: RUT, chapter: 2, verse_start: 1, verse_end: 12 }
 review_domains: [biblical_evangelical, plain_language]
@@ -27,3 +28,7 @@ person:
   reference: { book: RUT, chapter: 2, verse_start: 1, verse_end: 12 }
   text: "Rute chegou a uma cidade onde não conhecia ninguém. Trabalhou com gentileza, e Boaz se aproximou e perguntou quem ela era. Dali nasceu uma família."
 why: "Por isso, num lugar novo, você chega com gentileza e pergunta sobre o outro: a Bíblia manda olhar para os outros também."
+desert:
+  reference: { book: EXO, chapter: 13, verse_start: 21 }
+  text: "De dia, o Senhor ia à frente do povo numa coluna de nuvem, para mostrar o caminho."
+  adapted: true

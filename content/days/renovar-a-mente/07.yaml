@@ -11,7 +11,7 @@ day_number: 7
 kind: rest
 status: draft
 title: "Descanso possível"
-review_domains: [plain_language]
+review_domains: [plain_language, biblical_evangelical]
 reviews: []
 review_due_at: 2027-12-01
 sensitive_flags: []
@@ -28,3 +28,8 @@ screens:
 mission: d07.descanso
 optional_block: { kind: practice, ref: descanso-possivel }
 circle: semana-1
+# F-20a (13/12/2026): a pausa também começa no deserto. Mc 6:31 é o convite de Jesus ao descanso, em lugar deserto.
+desert:
+  reference: { book: MRK, chapter: 6, verse_start: 31 }
+  text: "Venham comigo para um lugar deserto e descansem um pouco."
+  adapted: true

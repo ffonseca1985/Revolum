@@ -31,3 +31,19 @@
 /* As Sefirot na Árvore (F-03a): steady light, the same for everyone; nothing lights up or goes out with progress. */
 .world-sefirot__name { font: 700 15px/1 var(--font-sans, system-ui), sans-serif; fill: #fffaf0; paint-order: stroke; stroke: #3a2a10; stroke-width: 3.5px; stroke-linejoin: round; }
 .world-sefirot__meaning { font: 500 12px/1 var(--font-sans, system-ui), sans-serif; fill: #fff3d6; paint-order: stroke; stroke: #3a2a10; stroke-width: 3px; stroke-linejoin: round; }
+
+/* O deserto da travessia: full-bleed, anchored to the ground. */
+.desert-real { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+/* Quem anda mexe as pernas (fundador, 13/12/2026): legs swing from the hip, arms swing the other way, the body bobs. */
+.world-person .pr-leg, .world-person .pr-arm { transform-box: view-box; }
+.world-person .pr-leg--l { transform-origin: 29px 98px; }
+.world-person .pr-leg--r { transform-origin: 40px 98px; }
+.world-person .pr-arm--l { transform-origin: 20px 46px; }
+.world-person .pr-arm--r { transform-origin: 50px 46px; }
+.world-person--walk { animation: pr-bob .32s ease-in-out infinite alternate; }
+.world-person--walk .pr-leg--l, .world-person--walk .pr-arm--r { animation: pr-swing .64s ease-in-out infinite alternate; }
+.world-person--walk .pr-leg--r, .world-person--walk .pr-arm--l { animation: pr-swing .64s ease-in-out infinite alternate-reverse; }
+@keyframes pr-swing { from { transform: rotate(16deg); } to { transform: rotate(-16deg); } }
+@keyframes pr-bob { from { transform: translateY(0); } to { transform: translateY(-2.5px); } }
+@media (prefers-reduced-motion: reduce) { .world-person--walk, .world-person--walk .pr-leg, .world-person--walk .pr-arm { animation: none; } }

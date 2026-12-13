@@ -15,6 +15,7 @@ import { dayKey } from "../../path/days";
 import { LessonEnd } from "../lesson/lesson-end";
 import { LessonPlayer } from "../lesson/lesson-player";
 import { WordTalk } from "../lesson/word-talk";
+import { DesertMoment } from "../lesson/desert-moment";
 import { ReviewSession } from "../lesson/review-session";
 import { BossDay } from "../boss/boss-day";
 import { AgeDeclaration } from "../start/age-declaration";
@@ -244,6 +245,9 @@ export function DayScreen({ day }: { day: number }) {
 
 /** Day of pause (RN-27): its screens and "Seguir", which marks it done on this device only. */
 function RestDay({ pack, onFollow }: { pack: LessonPack; onFollow: () => Promise<void> }) {
+  // F-20a: the pause begins in the desert too (Mc 6:31). Memory only.
+  const [crossed, setCrossed] = useState(false);
+  if (pack.rest_desert && !crossed) return <DesertMoment desert={pack.rest_desert} seed={pack.day_number * 7 + pack.path.length} onDone={() => setCrossed(true)} go="Seguir para a pausa" />;
   return (
     <>
       {(pack.rest_screens ?? []).map((screen) => (

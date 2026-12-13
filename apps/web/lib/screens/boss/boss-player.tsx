@@ -10,6 +10,9 @@ import type { FirstAnswer, LessonResume } from "../../local/profile-db";
 import { loadManifest, loadPack } from "../../packs/pack-client";
 import { DayGuideLines } from "../guide/lazy-guide-lines";
 import { GlowCard, LessonPhases, Voice } from "../lesson/lesson-chrome";
+import { MestreTalk } from "../lesson/mestre-talk";
+import { DesertMoment } from "../lesson/desert-moment";
+import { guideLinesTime } from "../lesson/follow";
 import { OutsideIcon, Practiced } from "../lesson/lesson-end";
 import { bossSteps, canAskHint, frameStart, hintsOf, hintText, type BossStep } from "./boss-flow";
 import { attemptStore, type BossKit } from "./store";
@@ -88,6 +91,8 @@ export function BossPlayer({ pack, contentHash, kit, resume: saved, replay, fram
   const [waiting, setWaiting] = useState(() => resume !== null && start !== null && resume.step >= start);
   const [treasure, setTreasure] = useState<TreasurePack | null>(null);
   const [outcome, setOutcome] = useState<LessonOutcome | null>(null);
+  // Passagem pelo deserto antes do Guardião (13/12/2026). Memory only.
+  const [crossed, setCrossed] = useState(false);
   const [finishing, setFinishing] = useState(false);
   const [failed, setFailed] = useState(false);
   const lesson = pack.lesson;
@@ -112,6 +117,10 @@ export function BossPlayer({ pack, contentHash, kit, resume: saved, replay, fram
 
   const skip = frameOn ? <SkipLink /> : null;
 
+  if (!resume && pack.word?.desert && !crossed) {
+    return <DesertMoment desert={pack.word.desert} seed={pack.day_number * 7 + pack.path.length} onDone={() => setCrossed(true)} />;
+  }
+
   if (!resume) {
     return (
       <div className="flex flex-col gap-5">
@@ -119,27 +128,22 @@ export function BossPlayer({ pack, contentHash, kit, resume: saved, replay, fram
         {/* RF-44 CA6, RF-46: the Guia speaks on the start screen, before the Aquecimento and outside the moldura. It
             may present the Guardião, never be it; the frame screens and the Itens show no Guia (lazy, RNF-01). */}
         <DayGuideLines pack={pack} />
-        <section className="flex flex-col gap-3">
-          <h2 className="text-xl font-semibold">Para que serve isso na sua vida</h2>
-          {narrated(pack) ? (
-            <Voice>
-              <p className="text-xl leading-relaxed">{lesson.purpose}</p>
-            </Voice>
-          ) : (
-            <GlowCard>
-              <p className="text-xl leading-relaxed">{lesson.purpose}</p>
-            </GlowCard>
-          )}
-          <div className="flex">
-            <kit.Listen text={lesson.purpose} />
-          </div>
-        </section>
-        <Button fullWidth onClick={() => void store.start("full").then(save)}>
-          Começar a lição
-        </Button>
-        <Button variant="secondary" fullWidth onClick={() => void store.start("short").then(save)}>
-          Versão de 3 minutos
-        </Button>
+        <MestreTalk
+          label="O Mestre apresenta o Guardião"
+          startAt={guideLinesTime(pack.guide_lines?.length ?? 0)}
+          lines={[
+            { text: `Hoje é dia de Guardião: ${pack.title}.` },
+            { text: lesson.purpose },
+            { text: "É um caso diferente, que pede o que você já praticou. Você pode pedir pista ou dizer Não sei. Vamos?" },
+          ]}
+        >
+          <Button fullWidth onClick={() => void store.start("full").then(save)}>
+            Começar a lição
+          </Button>
+          <Button variant="secondary" fullWidth onClick={() => void store.start("short").then(save)}>
+            Versão de 3 minutos
+          </Button>
+        </MestreTalk>
         {skip}
       </div>
     );

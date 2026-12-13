@@ -8,6 +8,7 @@ confessional: true
 tradition: biblia
 layer: texto
 references:
+  - { book: DEU, chapter: 8, verse_start: 3 }
   - { book: LUK, chapter: 3, verse_start: 11 }
   - { book: JHN, chapter: 6, verse_start: 9, verse_end: 13 }
 review_domains: [biblical_evangelical, plain_language]
@@ -27,3 +28,7 @@ person:
   reference: { book: JHN, chapter: 6, verse_start: 9, verse_end: 13 }
   text: "Um menino ofereceu cinco pães e dois peixes. Jesus mandou o povo sentar em grupos, repartiu tudo, e ainda sobraram doze cestos."
 why: "Por isso você aprende a repartir em partes iguais e a ver o que sobra: repartir é uma ordem de Deus."
+desert:
+  reference: { book: DEU, chapter: 8, verse_start: 3 }
+  text: "Ninguém vive só de pão, mas de toda palavra que sai da boca do Senhor."
+  adapted: true

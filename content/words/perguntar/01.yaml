@@ -8,6 +8,7 @@ confessional: true
 tradition: biblia
 layer: texto
 references:
+  - { book: EXO, chapter: 3, verse_start: 5 }
   - { book: PRO, chapter: 18, verse_start: 13 }
   - { book: PRO, chapter: 4, verse_start: 7 }
   - { book: ACT, chapter: 8, verse_start: 30, verse_end: 35 }
@@ -36,3 +37,7 @@ person:
     text: "Como posso entender, se ninguém me explicar?"
     adapted: true
 why: "Por isso você pergunta \"o que é?\" antes de concordar ou discordar: a Bíblia manda buscar entendimento."
+desert:
+  reference: { book: EXO, chapter: 3, verse_start: 5 }
+  text: "Tire as sandálias dos pés, porque o lugar onde você está é terra santa."
+  adapted: true

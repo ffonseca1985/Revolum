@@ -8,6 +8,7 @@ confessional: true
 tradition: biblia
 layer: texto
 references:
+  - { book: ISA, chapter: 40, verse_start: 3 }
   - { book: PRO, chapter: 11, verse_start: 1 }
   - { book: LEV, chapter: 19, verse_start: 35 }
   - { book: LUK, chapter: 19, verse_start: 1, verse_end: 10 }
@@ -36,3 +37,7 @@ person:
     text: "Se tirei alguma coisa de alguém com fraude, devolvo quatro vezes mais."
     adapted: true
 why: "Por isso você confere a conta e o troco: para não ser enganado e para nunca ficar com o que não é seu. Conta certa é obediência."
+desert:
+  reference: { book: ISA, chapter: 40, verse_start: 3 }
+  text: "Preparem no deserto o caminho do Senhor."
+  adapted: true

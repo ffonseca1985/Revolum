@@ -8,6 +8,7 @@ confessional: true
 tradition: biblia
 layer: texto
 references:
+  - { book: DEU, chapter: 1, verse_start: 31 }
   - { book: ROM, chapter: 13, verse_start: 8 }
   - { book: 2KI, chapter: 4, verse_start: 1, verse_end: 7 }
   - { book: 2KI, chapter: 4, verse_start: 7 }
@@ -32,3 +33,7 @@ person:
     text: "Vá, venda o azeite e pague as suas dívidas."
     adapted: true
 why: "Por isso você faz a conta do troco e da dívida com cuidado: a Bíblia manda devolver o que é do outro."
+desert:
+  reference: { book: DEU, chapter: 1, verse_start: 31 }
+  text: "No deserto você viu como o Senhor, o seu Deus, carregou você, como um pai carrega o filho, por todo o caminho."
+  adapted: true

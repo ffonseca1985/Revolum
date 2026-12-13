@@ -105,6 +105,8 @@ export interface Prefs {
   readonly onboarding_after_lesson_seen: boolean;
   /** RF-56: the Moldura off, for the frame test only (toggle in the `family` and `fase0` artifacts, J13). Device only. */
   readonly frame_off: boolean;
+  /** Proposta 10: the Exodus prologue was seen or skipped once (it opens the game; it can be seen again from the guide). */
+  readonly travessia_seen: boolean;
 }
 
 const DEFAULT_PREFS: Prefs = {
@@ -117,6 +119,7 @@ const DEFAULT_PREFS: Prefs = {
   onboarding_start_seen: false,
   onboarding_after_lesson_seen: false,
   frame_off: false,
+  travessia_seen: false,
 };
 
 /** Pending events (RF-30). Sent by the sync of E8, never in E6. */

@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { declareAndSkipOnboarding, playStep } from "./helpers";
+import { declareAndSkipOnboarding, playStep, passDesert } from "./helpers";
 
 /*
  * I48 and RF-28 CA1: the text "XP" appears on no screen, with or without calm mode. Walks the entry, Hoje, the Mapa
@@ -57,6 +57,7 @@ for (const calm of [false, true]) {
     }
 
     // The whole Day 1, screen by screen.
+    await passDesert(page);
     await page.getByRole("button", { name: "Começar a lição" }).click();
     for (let step = 0; step < 40; step++) {
       await expectNoXp(page, `Day 1, step ${step + 1}`);

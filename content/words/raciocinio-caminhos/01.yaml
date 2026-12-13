@@ -8,6 +8,7 @@ confessional: true
 tradition: biblia
 layer: texto
 references:
+  - { book: ISA, chapter: 40, verse_start: 3 }
   - { book: DEU, chapter: 25, verse_start: 13, verse_end: 15 }
   - { book: AMO, chapter: 8, verse_start: 4, verse_end: 6 }
 review_domains: [biblical_evangelical, plain_language]
@@ -27,3 +28,7 @@ person:
   reference: { book: AMO, chapter: 8, verse_start: 4, verse_end: 6 }
   text: "O profeta denunciou quem diminuía a medida, aumentava o preço e enganava os pobres no mercado."
 why: "Por isso você lê o valor de cada algarismo: trocar mil por cem é peso desonesto, mesmo sem querer."
+desert:
+  reference: { book: ISA, chapter: 40, verse_start: 3 }
+  text: "Preparem no deserto o caminho do Senhor."
+  adapted: true

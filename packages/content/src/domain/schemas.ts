@@ -276,6 +276,8 @@ export const restDaySchema = z.strictObject({
   kind: z.literal("rest"),
   screens: z.array(screenSchema).min(1),
   circle: slug.optional(),
+  /** A lembrança do deserto (F-20a): the pause also begins in the desert. Own wording, "(adaptado)" (RN-53). */
+  desert: z.strictObject({ reference: referenceSchema, text, adapted: z.boolean() }).optional(),
 });
 export type RestDay = z.infer<typeof restDaySchema>;
 
@@ -365,6 +367,11 @@ export const wordSchema = z
     sages: z.strictObject({ text, source: text }).optional(),
     /** "Por isso você age assim": the life practice as the way to obey the command, never a command the text lacks. */
     why: text,
+    /**
+     * Passagem pelo deserto (fundador, 13/12/2026: "toda nova tarefa tem que passar por uma referência do Deserto antes,
+     * porque é ali que a alma se eleva"). A desert passage the Mestre says before the lesson starts.
+     */
+    desert: keyVerseSchema.optional(),
   })
   .superRefine(requireEvidenceLevel);
 export type Word = z.infer<typeof wordSchema>;

@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { declareAndSkipOnboarding, playUntilEnd, setCalmMode, waitForOfflineReady } from "./helpers";
+import { declareAndSkipOnboarding, playUntilEnd, setCalmMode, waitForOfflineReady, passDesert } from "./helpers";
 
 /*
  * J6: the Mapa at /learn (RF-42, RF-43), its movement (RNF-18, IJ-11) and Modo calmo (I28). Needs a preview build
@@ -77,6 +77,7 @@ test("J6: offline, Day 1 done shows its Parada as feita on the Mapa; no request 
   await firstStop.getByRole("link").click();
   await expect(page).toHaveURL(/\/day\/1$/);
   await declareAndSkipOnboarding(page);
+  await passDesert(page);
   await page.getByRole("button", { name: "Começar a lição" }).click();
   await playUntilEnd(page);
   // RF-54: the back button names the Mapa.
@@ -205,6 +206,7 @@ for (const [width, height] of [
 
     await page.goto("/day/1");
     await declareAndSkipOnboarding(page);
+    await passDesert(page);
     await page.getByRole("button", { name: "Começar a lição" }).click();
     await playUntilEnd(page);
     await page.goto("/learn");

@@ -1,0 +1,23 @@
+/* A rua pintada: the picture with a live layer of real buttons. Text sits on solid pills (RNF-18 item 8). */
+.painted { position: relative; flex-shrink: 0; margin: 0; width: min(72rem, 100%); border-radius: 1.4rem; overflow: hidden; box-shadow: 0 18px 40px rgb(20 32 58 / .28); }
+.painted__img { display: block; width: 100%; height: auto; aspect-ratio: 1320 / 680; object-fit: cover; }
+.painted__traveler { position: absolute; width: clamp(1.1rem, 1.9vw, 1.8rem); translate: -50% -100%; transition: left 1.1s ease-in-out, top 1.1s ease-in-out;
+  filter: drop-shadow(-10px 4px 2px rgb(60 30 10 / .35)); }
+.painted__traveler svg { display: block; width: 100%; height: auto; }
+.painted__house { position: absolute; translate: -50% -50%; display: flex; flex-direction: column; align-items: center; gap: .35rem; }
+.painted__sign { display: grid; grid-template-columns: auto auto; grid-template-areas: "d n" "d p"; align-items: center; column-gap: .45rem; padding: .35rem .8rem .35rem .45rem;
+  border-radius: 999px; background: #fffaf0; color: #3a2412; box-shadow: 0 6px 16px rgb(40 20 8 / .35), inset 0 0 0 2px #e8c46a; cursor: pointer; text-align: left; }
+.painted__house[data-here] .painted__sign { box-shadow: 0 0 0 4px rgb(255 214 102 / .7), 0 6px 16px rgb(40 20 8 / .35), inset 0 0 0 2px #e8c46a; }
+.painted__diamond { grid-area: d; width: 1.3rem; height: 1.3rem; rotate: 45deg; border-radius: .25rem; background: linear-gradient(135deg, #ffe08a, #d49a1c); box-shadow: inset 0 0 0 2px #fff4c8; }
+.painted__name { grid-area: n; font-family: Georgia, "Times New Roman", serif; font-weight: 700; font-size: clamp(.85rem, 1.4vw, 1.05rem); line-height: 1.1; }
+.painted__practice { grid-area: p; font-size: clamp(.68rem, 1vw, .8rem); color: #6b4a22; }
+.painted__sign:focus-visible, .painted__enter:focus-visible { outline: 3px solid var(--color-focus, #f2b705); outline-offset: 3px; }
+.painted__enter { min-height: 44px; display: inline-flex; align-items: center; padding: 0 1.2rem; border-radius: 999px; background: #1f5f3f; color: #fff; font-weight: 700; text-decoration: none;
+  box-shadow: 0 4px 0 #14402a; cursor: pointer; animation: talk-rise .35s ease-out 1s both; }
+@media (prefers-reduced-motion: reduce) { .painted__traveler { transition: none; } .painted__enter { animation: none; } }
+@media (max-width: 47.99rem) {
+  .painted { border-radius: 1rem; }
+  .painted__practice { display: none; }
+  .painted__sign { padding: .25rem .6rem .25rem .35rem; }
+  .painted__diamond { width: 1rem; height: 1rem; }
+}

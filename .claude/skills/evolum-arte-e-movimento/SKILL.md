@@ -14,12 +14,12 @@ Regra-mãe: **movimento de vida, nunca de recompensa.** O que se mexe é o mundo
 ## Estado da direção de arte
 
 - O estilo visual ainda é decisão do fundador [F]. As propostas estão em `projects/propostas/` (A futurista, B feita à mão, C terra de luz, D pixel vivo). Quando ele escolher, registre a escolha, a paleta e as fontes na seção "Direção escolhida" abaixo e no ADR `docs/adr/arte-e-movimento.md`.
-- **O fundador recusou pixel art (06/12/2026):** "não é Minecraft". Quer futurista com animação: vetor, luz, camadas em profundidade, movimento fluido. A direção em evolução é a A (Futuro de papel e luz), versão animada em `projects/propostas/visual-a2-futurista-animada.html`. Não proponha pixel, 8/16-bit, voxel nem blocos.
+- **O fundador recusou pixel art (06/12/2026):** "não é Minecraft". Quer futurista com animação: vetor, luz, camadas em profundidade, movimento fluido. A direção em evolução é a A (Futuro de papel e luz), versão animada em `projects/propostas/05-2026-12-06-visual-a2-futurista-animada.html`. Não proponha pixel, 8/16-bit, voxel nem blocos.
 - As regras desta skill valem para **qualquer** estilo.
 
 ### Direção escolhida
 
-**A2, "Futuro de papel e luz, animada"** (`projects/propostas/visual-a2-futurista-animada.html`). O fundador respondeu "ok" em 06/12/2026 à pergunta "se você disser 'pode ser a A2', começo já", e pediu um time de agentes para implementar. Assinatura formal de FJ-20 pendente.
+**A2, "Futuro de papel e luz, animada"** (`projects/propostas/05-2026-12-06-visual-a2-futurista-animada.html`). O fundador respondeu "ok" em 06/12/2026 à pergunta "se você disser 'pode ser a A2', começo já", e pediu um time de agentes para implementar. Assinatura formal de FJ-20 pendente.
 - Paleta: tinta `#14203a`, texto suave `#4a5570`, papel `#f6f8fc`, cartão `#ffffff`, névoa `#e6edfa`, linha `#d5def0`, noite `#101a33`, neon `#6fe3ff`, sol `#ffb547` (acerto, luz acesa), sol suave `#fff1d6`, ajuda `#b42318`, foco `#3b5bdb`. Cores de Trilha: Mente `#1f5f3f`/`#86d1a8`, Raciocínio `#2f45a3`/`#9fb2ff`, Perguntar `#6b3e91`/`#d2aef0`.
 - Fonte: Lexend na proposta; no app, só se for servida do próprio domínio (nada de Google Fonts: privacidade e peso). Até lá, pilha do sistema arredondada.
 - Linguagem: camadas de papel recortado em profundidade, céu noturno com estrelas, linhas de luz da Árvore às regiões, brilho de holograma no cartão, pulso de luz no acerto (sem confete, moeda ou número).
@@ -34,7 +34,7 @@ Regra-mãe: **movimento de vida, nunca de recompensa.** O que se mexe é o mundo
 5. **Texto sempre legível:** texto de leitura fica sobre cartão sólido, nunca direto sobre fundo animado. Contraste AA (4,5:1 para texto, 3:1 para ícone e componente). Fonte de título pode ser geométrica; texto corrido sempre em fonte muito legível.
 6. **Sem padrões de vício** (c §10.2, I3, I46): sem streak, contador de dias, vidas, cronômetro (I27), ranking, sorteio, baú com suspense, roleta, "volte amanhã", guia triste ou cobrando, confete explosivo, tela tremendo no acerto, autoplay infinito. Nenhum número de XP nem a palavra "XP" na tela (XP congelado, decisão de 06/12/2026).
 7. **A Árvore e o mapa nunca regridem** (I5, I38): nada apaga, murcha, escurece ou some por inatividade. **Parada feita** acende e fica acesa. O estado vem sempre da projeção pura dos fatos locais (RN-114); **nada do Mapa é gravado**. A animação de acender roda só na transição vista na sessão, em memória; ao voltar, o estado final aparece direto.
-8. **Sem desenho das Sefirot** (I6, RN-85): nenhum mapa ou composição com 10 nós em 3 colunas. Fé nunca vira fase de jogo: o Jardim é cantinho de descanso, sem chefe, tesouro, contagem ou objetivo.
+8. **Sefirot só na Árvore, como estrutura fixa** (F-03a, 13/12/2026, emenda I6 e RN-85): as dez luzes nos três pilares, inteiras desde o primeiro dia e iguais para todos; nunca acendem com progresso, nunca pontuam, nunca viram mapa de jogo. Fé nunca vira fase de jogo: o Jardim é cantinho de descanso, sem chefe, tesouro, contagem ou objetivo.
 9. **Nada copiado** de jogo, personagem, sprite, cenário, música ou paleta existente (Castle of Illusion, World of Illusion, Disney, Nintendo etc.). Inspiração de sensação, desenho 100% original.
 10. **Guias** (Pitágoras, Sócrates e os próximos): sem caricatura, nunca tristes, nunca cobram, nunca dizem "senti sua falta", nunca pedem segredo. Fala imaginada sempre marcada como tal. Nunca aparecem na tela de ajuda.
 
@@ -44,7 +44,7 @@ Regra-mãe: **movimento de vida, nunca de recompensa.** O que se mexe é o mundo
 - Filtros SVG pesados (`feTurbulence`, `feDisplacementMap`, `blur`) só "assados" em imagem estática, nunca ao vivo em loop.
 - No máximo um laço `requestAnimationFrame` por tela, que **pausa** em `visibilitychange` (aba escondida) e quando a tela sai de vista (`IntersectionObserver`).
 - Partículas: no máximo 12 por tela. Parallax: no máximo 3 camadas.
-- Peso: manda o RNF-01 da Revisão 3 (≤ 150 KB de arte por Trilha, ≤ 12 KB por pose de guia, ≤ 15 KB de JS da Moldura), verificado no CI (J4). O ADR `arte-e-movimento.md` fixa um conjunto só de números. Arte em SVG vetorial; nada de PNG grande.
+- Peso: manda o RNF-01 da Revisão 3 (≤ 150 KB de arte por Trilha, ≤ 12 KB por pose de guia, ≤ 15 KB de JS da Moldura), verificado no CI (J4). O ADR `arte-e-movimento.md` fixa um conjunto só de números. Arte em SVG vetorial, com uma exceção (F-21, 13/12/2026): uma pintura por Região em WebP, até cerca de 250 KB (800 px para celular, até cerca de 100 KB), sempre sob uma camada viva em vetor e com a lista acessível embaixo. Nada de PNG.
 - `stroke-dashoffset` (linha de luz correndo) só em animação de uma vez, nunca em laço, um caminho por vez, medido em aparelho real; em laço contínuo, use máscara com `transform`. Decisão final no ADR.
 - Teste num Android de entrada antes de dar a arte como pronta.
 

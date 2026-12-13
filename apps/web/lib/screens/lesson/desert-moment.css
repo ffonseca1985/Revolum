@@ -1,0 +1,46 @@
+/* A lembrança do deserto: a full-screen moment before each Day. Only opacity and transform move. */
+.desert-moment { position: fixed; inset: 0; z-index: 60; overflow: hidden; background: #2c4a78; color: #fff8ec; display: grid; place-items: center;
+  animation: dm-in .9s ease-out both; }
+.desert-moment__land { position: absolute; inset: -3%; animation: dm-drift 18s ease-out both; }
+.desert-moment__light { position: absolute; inset: 0; background: radial-gradient(60% 50% at 76% 42%, rgb(255 236 190 / .55), transparent 70%),
+  linear-gradient(rgb(20 30 60 / .55), transparent 45%, rgb(40 22 10 / .35)); animation: dm-dawn 6s ease-out both; }
+.desert-moment__sand i { position: absolute; left: -10%; width: 22vw; height: 2px; border-radius: 2px; background: linear-gradient(90deg, transparent, rgb(255 230 190 / .5), transparent);
+  animation: dm-wind linear infinite; }
+.desert-moment__walker { position: absolute; left: 0; right: 0; bottom: 11%; height: 6rem; }
+.desert-moment__person { position: absolute; bottom: 0; width: clamp(2.2rem, 3.2vw, 3rem); animation: dm-walk 14s linear both; filter: drop-shadow(-26px 6px 3px rgb(60 30 10 / .35)); }
+.desert-moment__person svg { width: 100%; height: auto; display: block; }
+.desert-moment__steps { position: absolute; bottom: 2px; left: 6%; height: 4px; width: 0; background: repeating-linear-gradient(90deg, rgb(110 70 35 / .45) 0 6px, transparent 6px 22px);
+  animation: dm-steps 14s linear both; }
+.desert-moment__words { position: relative; width: min(44rem, calc(100% - 2rem)); display: flex; flex-direction: column; align-items: center; gap: .9rem; text-align: center;
+  text-shadow: 0 2px 10px rgb(30 15 5 / .65); margin-bottom: 14vh; padding: 2rem 1.5rem; isolation: isolate; }
+.desert-moment__words::before { content: ""; position: absolute; inset: -20% -15%; z-index: -1; background: radial-gradient(closest-side, rgb(40 20 8 / .55), rgb(40 20 8 / .25) 60%, transparent);
+  animation: dm-dawn 1.2s ease-out both; }
+.desert-moment__kicker { margin: 0; font-size: .82rem; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; color: #ffd9a0; animation: talk-rise .8s ease-out .5s both; }
+.desert-moment__verse { margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: clamp(1.6rem, 4vw, 2.6rem); line-height: 1.3; font-weight: 600; }
+.desert-moment__cite { margin: 0; font-weight: 600; color: #ffe6bf; animation: talk-rise .6s ease-out var(--go-at) both; }
+.desert-moment__go { min-height: 56px; padding: 0 1.8rem; border-radius: 999px; background: #fff8ec; color: #3a2412; font-weight: 700; font-size: 1.05rem; cursor: pointer; text-shadow: none;
+  box-shadow: 0 10px 30px rgb(30 15 5 / .4); animation: talk-rise .6s ease-out var(--go-at) both; }
+.desert-moment__go:focus-visible { outline: 3px solid #ffd27a; outline-offset: 4px; }
+@keyframes dm-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes dm-drift { from { transform: scale(1.08) translateY(1%); } to { transform: scale(1) translateY(0); } }
+@keyframes dm-dawn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes dm-wind { from { transform: translateX(0); opacity: 0; } 15% { opacity: 1; } to { transform: translateX(130vw); opacity: 0; } }
+@keyframes dm-walk { from { left: 6%; } to { left: 72%; } }
+@keyframes dm-steps { from { width: 0; } to { width: 66%; } }
+@media (prefers-reduced-motion: reduce) {
+  .desert-moment, .desert-moment__land, .desert-moment__light, .desert-moment__person, .desert-moment__steps { animation: none; }
+  .desert-moment__sand { display: none; }
+  .desert-moment__person { left: 40%; }
+}
+
+/* Mais dimensão (13/12/2026): light rays from the sun, a dark foreground that drifts faster than the land, and the
+   traveler's legs stop when the walk ends (22 swings of .64 s ≈ the 14 s walk). */
+.desert-moment__rays { position: absolute; inset: -40%; background: repeating-conic-gradient(from 0deg at 76% 42%, rgb(255 240 200 / .09) 0deg 4deg, transparent 4deg 14deg);
+  mask-image: radial-gradient(circle at 76% 42%, #000 0%, transparent 55%); -webkit-mask-image: radial-gradient(circle at 76% 42%, #000 0%, transparent 55%);
+  animation: dm-rays 40s linear infinite; }
+@keyframes dm-rays { to { transform: rotate(8deg); } }
+.desert-moment__fore { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; animation: dm-fore 18s ease-out both; }
+@keyframes dm-fore { from { transform: scale(1.14) translateX(-2%); } to { transform: none; } }
+.desert-moment__person .world-person--walk { animation-iteration-count: 44; }
+.desert-moment__person .world-person--walk .pr-leg, .desert-moment__person .world-person--walk .pr-arm { animation-iteration-count: 22; }
+@media (prefers-reduced-motion: reduce) { .desert-moment__rays, .desert-moment__fore { animation: none; } }

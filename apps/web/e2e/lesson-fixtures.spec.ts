@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import { servePacks } from "./fixtures";
-import { declareAndSkipOnboarding, playUntilEnd, readProfileStore } from "./helpers";
+import { declareAndSkipOnboarding, playUntilEnd, readProfileStore, passDesert } from "./helpers";
 
 // Page routes must see every pack request: no service worker here (offline packs come from Cache Storage).
 test.use({ serviceWorkers: "block" });
@@ -14,6 +14,7 @@ const progressOf = async (page: Page) => ((await readProfileStore(page, "progres
 /** Plays a fixture lesson answering every item right ("Certa"). */
 async function playRight(page: Page) {
   const main = page.getByRole("main");
+  await passDesert(main);
   await main.getByRole("button", { name: "Começar a lição" }).click();
   await main.getByRole("button", { name: "Continuar" }).click();
   const done = main.getByRole("heading", { name: "Você voltou para Casa" });
@@ -68,11 +69,13 @@ test("RF-13: the reviewable competency of Day 3 comes back on Day 8, with the pa
   expect((await progressOf(page))?.competencies["fixture.revisavel"]?.nextReviewOn).toBe("2027-03-02");
   // The Day 8 pack is fetched once, then the network goes away.
   await page.goto("/day/8");
+  await passDesert(page);
   await expect(page.getByRole("button", { name: "Começar a lição" })).toBeVisible();
   packs.setOnline(false);
 
   await page.clock.setFixedTime(new Date("2027-03-03T12:00:00"));
   await page.goto("/day/8");
+  await passDesert(page);
   await page.getByRole("button", { name: "Começar a lição" }).click();
   await page.getByRole("button", { name: "Continuar" }).click();
   for (let i = 0; i < 3; i++) {

@@ -1,4 +1,4 @@
-import { expect, type Page } from "@playwright/test";
+import { expect, type Locator, type Page } from "@playwright/test";
 
 /** Waits until the service worker controls the page and the packs are kept on the device (RF-30). */
 export async function waitForOfflineReady(page: Page) {
@@ -14,11 +14,21 @@ export async function waitForOfflineReady(page: Page) {
 /** Entry: 18+ declaration and onboarding screen 1 (skipped). */
 export async function declareAndSkipOnboarding(page: Page) {
   await page.getByRole("button", { name: "Tenho 18 anos ou mais" }).click();
+  await page.getByRole("button", { name: "Pular a história" }).click();
   await expect(page.getByRole("heading", { name: "Esta é a sua Casa" })).toBeVisible();
   await page.getByRole("button", { name: "Continuar" }).click();
   await expect(page.getByRole("heading", { name: "Como prefere aprender?" })).toBeVisible();
   await page.getByRole("button", { name: "Pular" }).click();
   await expect(page.getByRole("heading", { name: "Como prefere aprender?" })).toBeHidden();
+}
+
+/**
+ * A lembrança do deserto (F-20a): before every Day with a Palavra do Mestre, a full-screen desert moment with
+ * "Seguir para a lição". Fixture packs have none, so this waits briefly and moves on.
+ */
+export async function passDesert(scope: Page | Locator) {
+  const go = scope.getByRole("button", { name: /^Seguir para a (lição|pausa)$/ });
+  if (await go.isVisible({ timeout: 3_000 }).catch(() => false)) await go.click();
 }
 
 /** Plays one step of the lesson core with "Não sei" on every knowledge item. Returns false at the end. */
@@ -28,8 +38,14 @@ export async function playStep(page: Page): Promise<boolean> {
   const dontKnow = main.getByRole("button", { name: "Não sei" });
   const next = main.getByRole("button", { name: "Continuar" });
   const discernment = main.getByRole("group", { name: "Escolha uma opção" });
-  await expect(done.or(dontKnow).or(next).or(discernment).first()).toBeVisible();
+  // F-20: the Palavra do Mestre closes the lesson before "Você voltou para Casa".
+  const word = main.getByRole("button", { name: "Entendi. Vou obedecer" });
+  await expect(done.or(dontKnow).or(next).or(discernment).or(word).first()).toBeVisible();
   if (await done.isVisible()) return false;
+  if (await word.isVisible()) {
+    await word.click();
+    return true;
+  }
   if (await dontKnow.isVisible()) {
     await dontKnow.click();
     await main.getByRole("button", { name: "Seguir" }).click();

@@ -8,6 +8,7 @@ import { getSessionValue } from "../../local/meta-db";
 import { savePersonalAnswer } from "../../local/personal";
 import { writePrefs, type Prefs } from "../../local/profile-db";
 import { applyFontSize } from "./font-size";
+import { Travessia } from "./travessia";
 import { SageReal } from "../world/art/people-real";
 import { TreeReal } from "../world/art/tree-real";
 import "../world/art/art.css";
@@ -33,6 +34,18 @@ export function OnboardingStart({ profileId, prefs, onDone }: { profileId: strin
   // Chegada a Casa (proposta 12/12/2026): before the first question, the person sees where they are. Nothing stored;
   // the tree already has water (RN-13), so it is never bare. "Pular" stays reachable on the next screen (CA3).
   const [arrived, setArrived] = useState(false);
+  // Proposta 10: the short Exodus prologue comes first, once, and can be skipped (nothing stored).
+  const [crossed, setCrossed] = useState(prefs.travessia_seen);
+
+  if (!crossed)
+    return (
+      <Travessia
+        onDone={() => {
+          setCrossed(true);
+          void writePrefs(profileId, { travessia_seen: true });
+        }}
+      />
+    );
 
   if (!arrived) {
     return (
@@ -43,6 +56,7 @@ export function OnboardingStart({ profileId, prefs, onDone }: { profileId: strin
         </div>
         <h2 className="text-2xl font-semibold">Esta é a sua Casa</h2>
         <p className="text-lg">Sua Árvore já tem água. Ela cresce com o que você praticar na vida, e nada do que crescer some.</p>
+        <p className="text-lg">Daqui você sai para os lugares do mapa e volta para cá. Em cada lugar, a seta "Caminho sugerido" mostra por onde começar.</p>
         <Button onClick={() => setArrived(true)}>Continuar</Button>
       </div>
     );

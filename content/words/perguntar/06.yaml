@@ -8,6 +8,7 @@ confessional: true
 tradition: biblia
 layer: texto
 references:
+  - { book: MAT, chapter: 4, verse_start: 1 }
   - { book: 1JN, chapter: 4, verse_start: 1 }
   - { book: 1SA, chapter: 17, verse_start: 8, verse_end: 11 }
 review_domains: [biblical_evangelical, plain_language]
@@ -27,3 +28,7 @@ person:
   reference: { book: 1SA, chapter: 17, verse_start: 8, verse_end: 11 }
   text: "Golias falava com muita certeza, e todo o exército tremia. Davi examinou o que estava em jogo, não aceitou a ideia só porque soava forte e confiou em Deus."
 why: "Por isso você examina a frase dita com muita certeza: força na voz não é prova. A Bíblia manda examinar."
+desert:
+  reference: { book: MAT, chapter: 4, verse_start: 1 }
+  text: "Jesus foi levado pelo Espírito ao deserto, para ser tentado."
+  adapted: true

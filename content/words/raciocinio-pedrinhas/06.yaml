@@ -8,6 +8,7 @@ confessional: true
 tradition: biblia
 layer: texto
 references:
+  - { book: LUK, chapter: 5, verse_start: 16 }
   - { book: 1TH, chapter: 5, verse_start: 21 }
   - { book: ACT, chapter: 17, verse_start: 10, verse_end: 12 }
 review_domains: [biblical_evangelical, plain_language]
@@ -27,3 +28,7 @@ person:
   reference: { book: ACT, chapter: 17, verse_start: 10, verse_end: 12 }
   text: "Ouviram uma mensagem nova e conferiram nas Escrituras, todos os dias, se era verdade, antes de acreditar."
 why: "Por isso você confere a conta antes de acreditar nela: examinar é o que separa o palpite da resposta."
+desert:
+  reference: { book: LUK, chapter: 5, verse_start: 16 }
+  text: "Jesus se retirava para lugares desertos e orava."
+  adapted: true

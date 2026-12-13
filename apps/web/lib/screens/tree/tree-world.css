@@ -44,3 +44,18 @@
 .sefirot-near__teaching { margin: .3rem 0 0; padding: .7rem .85rem; border-radius: .9rem; background: #fff6da; box-shadow: inset 3px 0 0 #c99a3a; }
 .sefirot-near__teaching blockquote { margin: .25rem 0; font-family: var(--font-display, Georgia), serif; font-size: 1.08rem; line-height: 1.4; }
 .sefirot-near__teaching figcaption { font-size: .85rem; color: #6b5a30; }
+
+/* A ilha da Árvore (13/12/2026): the tree floats on its own small world, with depth and a slow drift. The island
+   sits under the drawing (outside the frame, so the Sefirot spots keep their places). */
+.tree-island { position: relative; z-index: 0; display: block; width: 118%; max-width: none; margin-top: -13%; overflow: visible; pointer-events: none;
+  filter: drop-shadow(0 30px 40px rgb(0 0 0 / .35)); }
+.sefirot-near__frame { z-index: 1; }
+.sefirot-near__frame, .tree-island { animation: tree-float 9s ease-in-out infinite; }
+@keyframes tree-float { 50% { transform: translateY(-8px); } }
+.tree-island__firefly { animation: firefly 4.2s ease-in-out infinite; }
+@keyframes firefly { 0%, 100% { opacity: .2; transform: translateY(0); } 50% { opacity: 1; transform: translateY(-8px); } }
+.tree-island__fall { animation: fall 2.4s ease-in-out infinite; }
+@keyframes fall { 50% { opacity: .55; } }
+/* Cards with depth, like the lessons. */
+.tree-world__part { box-shadow: inset 0 1px 0 rgb(255 255 255 / .8), 0 2px 4px rgb(10 16 40 / .2), 0 16px 34px rgb(10 16 40 / .35); }
+@media (prefers-reduced-motion: reduce) { .sefirot-near__frame, .tree-island__firefly, .tree-island__fall { animation: none; } }

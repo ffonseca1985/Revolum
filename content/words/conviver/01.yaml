@@ -8,6 +8,7 @@ confessional: true
 tradition: biblia
 layer: texto
 references:
+  - { book: HOS, chapter: 2, verse_start: 14 }
   - { book: ROM, chapter: 12, verse_start: 15 }
   - { book: NEH, chapter: 2, verse_start: 1, verse_end: 2 }
 review_domains: [biblical_evangelical, plain_language]
@@ -27,3 +28,7 @@ person:
   reference: { book: NEH, chapter: 2, verse_start: 1, verse_end: 2 }
   text: "O rei olhou para o rosto de Neemias e viu que ele estava triste. Perguntou o que tinha acontecido, e Neemias pôde contar e pedir ajuda."
 why: "Por isso você presta atenção na cara das pessoas e pergunta como elas estão: Deus manda sentir junto."
+desert:
+  reference: { book: HOS, chapter: 2, verse_start: 14 }
+  text: "Vou levar você ao deserto e lá falarei ao seu coração."
+  adapted: true

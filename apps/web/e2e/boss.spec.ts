@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { declareAndSkipOnboarding, readProfileStore, waitForOfflineReady } from "./helpers";
+import { declareAndSkipOnboarding, readProfileStore, waitForOfflineReady, passDesert } from "./helpers";
 
 /*
  * J6, "pronto quando": an adult goes from the Mapa to the Guardião of Trecho 1 (Day 8), faces it with "Não sei" only,
@@ -173,6 +173,7 @@ test("J6 pronto quando: from the Mapa, the Guardião with 'Não sei' only keeps 
   await declareAndSkipOnboarding(page);
   const main = page.getByRole("main");
   await expect(main.getByRole("link", { name: "Pular o Guardião" })).toBeVisible();
+  await passDesert(main);
   await main.getByRole("button", { name: "Começar a lição" }).click();
 
   // RN-145 order: Aquecimento → title and opening screens with the Tesouro announced → Microlição → frame Items.
@@ -231,6 +232,7 @@ test("J6 pronto quando: from the Mapa, the Guardião with 'Não sei' only keeps 
   await page.goto(`/day/${DAY}`);
   await main.getByRole("button", { name: "Fazer de novo" }).click();
   const before = await dumpDatabases(page);
+  await passDesert(main);
   await main.getByRole("button", { name: "Começar a lição" }).click();
   await playToEnd(page);
   await expect(main.getByRole("heading", { name: "Você jogou de novo" })).toBeVisible();
@@ -251,6 +253,7 @@ test("RF-44 CA3 and CA4: 'Pular o Guardião' goes back to the Mapa and loses not
   await page.goto(`/day/${DAY}`);
   await declareAndSkipOnboarding(page);
   const main = page.getByRole("main");
+  await passDesert(main);
   await main.getByRole("button", { name: "Começar a lição" }).click();
   while ((await stepKind(page)) !== "frame") {
     await main.getByRole("button", { name: "Não sei" }).click();
@@ -296,6 +299,7 @@ for (const mode of ["calm", "reduced"] as const) {
       expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
       expect(await page.evaluate(() => (window as unknown as { __rafCalls: number }).__rafCalls)).toBe(0);
     };
+    await passDesert(main);
     await main.getByRole("button", { name: "Começar a lição" }).click();
     while ((await stepKind(page)) !== "frame") {
       await main.getByRole("button", { name: "Não sei" }).click();
@@ -315,6 +319,7 @@ test("RF-56: with frame_off the Guardião is a common Parada (no title, no annou
   await page.reload();
   const plan = await readPlan(page);
   const main = page.getByRole("main");
+  await passDesert(main);
   await main.getByRole("button", { name: "Começar a lição" }).click();
   for (let i = 0; i < 40; i++) {
     const kind = await stepKind(page);

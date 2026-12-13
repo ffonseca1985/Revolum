@@ -110,6 +110,8 @@ export interface PackWord {
   readonly why: string;
   /** RN-50: the story narrates what happened; it is not a promise of result. */
   readonly promise_disclaimer: boolean;
+  /** Passagem pelo deserto, said by the Mestre before the lesson (F-20a). Null when not written. */
+  readonly desert: { readonly text: string; readonly adapted: boolean; readonly reference: PackReference } | null;
 }
 export type PackOptionalBlock = { readonly kind: OptionalBlock["kind"] } & Record<string, unknown>;
 
@@ -133,6 +135,8 @@ export interface LessonPack {
   readonly optional_block: PackOptionalBlock | null;
   /** Palavra do Mestre (F-20): the Bible's command, a person of the Bible and the why. Null when not written yet. */
   readonly word: PackWord | null;
+  /** F-20a: the desert passage of a Dia de pausa. Null on lesson Days (theirs is in `word`) or when not written. */
+  readonly rest_desert: PackWord["desert"];
   /** Competencies practiced in this Day; `reviewable: false` means no spaced review and no Folha (RN-29, RF-16 CA5). */
   readonly competencies: { readonly code: string; readonly axis: string; readonly label: string; readonly reviewable: boolean }[];
   /** Short signatures of the blocks in the pack. */
@@ -441,6 +445,7 @@ function packWord(word: Word, books: Books | undefined): PackWord {
     sages: word.sages ?? null,
     why: word.why,
     promise_disclaimer: word.promise_disclaimer,
+    desert: word.desert ? verseOf(word.desert, books) : null,
   };
 }
 
@@ -490,6 +495,7 @@ function compileDay(selected: SelectedDay, model: ContentModel, reviewable: Set<
         }
       : null,
     rest_screens: value.kind === "rest" ? value.screens : null,
+    rest_desert: value.kind === "rest" && value.desert ? verseOf(value.desert, books) : null,
     mission: {
       code: mission.value.code,
       when: mission.value.when ?? null,

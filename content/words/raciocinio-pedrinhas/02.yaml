@@ -8,6 +8,7 @@ confessional: true
 tradition: biblia
 layer: texto
 references:
+  - { book: DEU, chapter: 1, verse_start: 31 }
   - { book: GAL, chapter: 6, verse_start: 2 }
   - { book: MRK, chapter: 6, verse_start: 7, verse_end: 7 }
 review_domains: [biblical_evangelical, plain_language]
@@ -27,3 +28,7 @@ person:
   reference: { book: MRK, chapter: 6, verse_start: 7, verse_end: 7 }
   text: "Jesus chamou os doze discípulos e enviou todos de dois em dois. Doze pessoas viraram seis duplas, e ninguém foi sozinho."
 why: "Por isso você aprende a repartir em dois: juntar pares é um jeito de ninguém carregar o peso sozinho."
+desert:
+  reference: { book: DEU, chapter: 1, verse_start: 31 }
+  text: "No deserto você viu como o Senhor, o seu Deus, carregou você, como um pai carrega o filho, por todo o caminho."
+  adapted: true

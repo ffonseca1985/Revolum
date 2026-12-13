@@ -1,0 +1,20 @@
+/* A travessia: a small scene above the Mestre's conversation. */
+.travessia { display: flex; flex-direction: column; gap: 1rem; }
+.travessia__scene { border-radius: 1.4rem; overflow: hidden; box-shadow: 0 12px 28px rgb(20 32 58 / .18); }
+.travessia__frame { position: relative; aspect-ratio: 16 / 8; }
+.travessia__over { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.travessia__wave { transition: transform 1.2s ease-out; animation: trv-open 1.4s ease-out both; }
+.travessia__wave--l { --dx: -14px; }
+.travessia__wave--r { --dx: 14px; }
+@keyframes trv-open { from { transform: translateX(calc(var(--dx) * -2)); } to { transform: translateX(0); } }
+@media (prefers-reduced-motion: reduce) { .travessia__wave { animation: none; } }
+
+/* A travessia em tela cheia (13/12/2026): the painted scene behind everything, the conversation over its lower part. */
+.travessia { position: relative; padding-top: clamp(8rem, 34vh, 22rem); }
+.travessia__bg { position: fixed; inset: 0; z-index: 0; overflow: hidden; animation: trv-fade 1s ease-out both; }
+.travessia__bg .travessia__frame { position: absolute; inset: -2%; aspect-ratio: auto; animation: trv-closer 20s ease-out both; }
+.travessia__bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 40%, rgb(30 18 8 / .45) 100%); }
+.travessia > .mestre { position: relative; z-index: 1; }
+@keyframes trv-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes trv-closer { from { transform: scale(1.08); } to { transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { .travessia__bg, .travessia__bg .travessia__frame { animation: none; } }

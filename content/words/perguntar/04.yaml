@@ -8,6 +8,7 @@ confessional: true
 tradition: biblia
 layer: texto
 references:
+  - { book: EXO, chapter: 3, verse_start: 5 }
   - { book: PRO, chapter: 14, verse_start: 15 }
   - { book: 1SA, chapter: 1, verse_start: 12, verse_end: 17 }
 review_domains: [biblical_evangelical, plain_language]
@@ -27,3 +28,7 @@ person:
   reference: { book: 1SA, chapter: 1, verse_start: 12, verse_end: 17 }
   text: "Eli viu Ana mexendo os lábios sem som e teve um palpite: ela estava bêbada. Não era fato. Ana explicou que estava orando, e Eli a abençoou."
 why: "Por isso você separa fato, opinião e palpite antes de acreditar ou acusar: a Bíblia manda ser prudente."
+desert:
+  reference: { book: EXO, chapter: 3, verse_start: 5 }
+  text: "Tire as sandálias dos pés, porque o lugar onde você está é terra santa."
+  adapted: true

@@ -14,9 +14,9 @@ A pergunta tem três partes:
 
 ## Fontes
 
-- Pedido do fundador: [`projects/propostas/evolum-prompt-claude.md`](../../../propostas/evolum-prompt-claude.md).
-- Proposta: [`projects/propostas/jornada-da-porta-a-casa.md`](../../../propostas/jornada-da-porta-a-casa.md) (diagnóstico §1; telas §3; mapas §4; fatia §5; divergências D1 a D11 em §6.2; revisão de 12/12 em §7).
-- Storyboard: [`projects/propostas/storyboard-jornada.html`](../../../propostas/storyboard-jornada.html).
+- Pedido do fundador: [`projects/propostas/07-2026-12-12-evolum-prompt-claude.md`](../../../propostas/07-2026-12-12-evolum-prompt-claude.md).
+- Proposta: [`projects/propostas/08-2026-12-12-jornada-da-porta-a-casa.md`](../../../propostas/08-2026-12-12-jornada-da-porta-a-casa.md) (diagnóstico §1; telas §3; mapas §4; fatia §5; divergências D1 a D11 em §6.2; revisão de 12/12 em §7).
+- Storyboard: [`projects/propostas/09-2026-12-12-storyboard-jornada.html`](../../../propostas/09-2026-12-12-storyboard-jornada.html).
 - Base: Revisão 3.2.1 (`../2026-12-08-mundo-de-ideias/n-especificacao-revisao-3-2-1.md`) e Revisão 3.1 (`../../n-especificacao-implementacao.md`).
 
 ## Decisões do fundador (12/12/2026, ditas em conversa; a assinar)

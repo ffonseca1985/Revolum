@@ -8,6 +8,7 @@ confessional: true
 tradition: biblia
 layer: texto
 references:
+  - { book: MAT, chapter: 4, verse_start: 1 }
   - { book: PRO, chapter: 14, verse_start: 15 }
   - { book: PRO, chapter: 21, verse_start: 5 }
   - { book: GEN, chapter: 25, verse_start: 29, verse_end: 34 }
@@ -31,3 +32,7 @@ person:
   reference: { book: GEN, chapter: 25, verse_start: 29, verse_end: 34 }
   text: "Chegou com fome e com pressa e trocou o direito de filho mais velho por um prato de sopa. Foi o pior negócio da história dele."
 why: "Por isso você faz a conta antes de levar a oferta: a pressa engana, e a Bíblia manda ser prudente com o que Deus te deu."
+desert:
+  reference: { book: MAT, chapter: 4, verse_start: 1 }
+  text: "Jesus foi levado pelo Espírito ao deserto, para ser tentado."
+  adapted: true

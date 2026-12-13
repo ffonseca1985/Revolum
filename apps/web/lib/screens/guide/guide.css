@@ -164,3 +164,47 @@
     transform: scale(1.03);
   }
 }
+
+
+/*
+ * A conversa viva com o Guia (13/12/2026: "muito formulário, deixe mais vivo"). The Guia's chip and story card on top,
+ * then chat balloons with a tail and a small avatar, popping in one after the other with depth. Only transform and
+ * opacity animate; Modo calmo and reduced motion show everything at once.
+ */
+.guide-talk { display: flex; flex-direction: column; gap: 1.25rem; }
+.guide-scene { display: flex; flex-direction: column; gap: .9rem; perspective: 1400px; }
+.guide-scene__lines { display: flex; flex-direction: column; gap: .85rem; }
+
+/* "Quem é este guia?": a chip with the portrait, not a form row. */
+.guide-scene .guide-intro { background: transparent; box-shadow: none; align-self: flex-start; max-width: 40rem; }
+.guide-scene .guide-intro__toggle { width: auto; min-height: 2.75rem; padding: .3rem 1rem .3rem .3rem; border-radius: 999px; background: rgb(255 255 255 / .92);
+  font-size: 1rem; box-shadow: 0 2px 4px rgb(20 32 58 / .1), 0 10px 22px rgb(20 32 58 / .16); }
+.guide-scene .guide-intro__toggle .guide-mark { width: 2.4rem; height: 2.4rem; }
+.guide-scene .guide-intro__panel { margin-top: .6rem; border-top: 0; border-radius: 1.4rem; background: linear-gradient(180deg, #fffdf6, #fff6e2);
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--g-glow) 60%, #e8d4a0), 0 16px 34px rgb(20 32 58 / .2); animation: guide-pop .45s cubic-bezier(.2, .8, .3, 1.2) both; }
+
+/* Balloons: chat bubbles with an avatar at the side and a tail, no border box. */
+.guide-scene .guide-balloon { position: relative; display: grid; grid-template-columns: 3rem minmax(0, 1fr); align-items: end; gap: .6rem; max-width: 46rem;
+  animation: guide-pop .5s cubic-bezier(.2, .8, .3, 1.2) both; animation-delay: calc(var(--i, 0) * 1.8s + .4s); transform-origin: 0 100%; }
+.guide-scene .guide-balloon__who { grid-column: 1; grid-row: 1; flex-direction: column; gap: .2rem; align-self: end; }
+.guide-scene .guide-balloon__who > .text-lg { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.guide-scene .guide-balloon__who .guide-mark { width: 2.8rem; height: 2.8rem; }
+.guide-scene .guide-balloon__seal { position: absolute; top: -.7rem; left: 3.8rem; z-index: 1; font-size: .8rem; }
+.guide-scene .guide-balloon__body { grid-column: 2; grid-row: 1; position: relative; border: 0; border-radius: 1.5rem 1.5rem 1.5rem .35rem; padding: 1rem 1.2rem .7rem;
+  background: linear-gradient(180deg, #fff, #f7f9ff);
+  box-shadow: inset 0 1px 0 #fff, 0 2px 4px rgb(20 32 58 / .1), 0 14px 28px rgb(20 32 58 / .16), 0 0 0 2px color-mix(in srgb, var(--g-glow) 35%, transparent); }
+.guide-scene .guide-balloon__body::before { content: ""; position: absolute; left: -9px; bottom: 6px; width: 16px; height: 16px; background: #f7f9ff;
+  clip-path: polygon(100% 0, 100% 100%, 0 100%); }
+.guide-balloon__text { margin: 0; font-size: 1.15rem; line-height: 1.5; }
+.guide-balloon[data-speech="source"] .guide-balloon__text { font-family: Georgia, "Times New Roman", serif; font-size: 1.2rem; }
+.guide-scene .guide-balloon__ref { border-top: 0; padding-top: .2rem; margin-top: .3rem; font-size: .85rem; font-weight: 600; color: var(--g-accent); }
+.guide-balloon__listen { display: flex; align-items: center; gap: .5rem; margin-top: .5rem; }
+.guide-balloon__listen > button { min-height: 2.25rem; padding: 0 .8rem; font-size: .9rem; }
+.guide-balloon__hint { font-size: .78rem; color: var(--color-muted, #4a5570); }
+@keyframes guide-pop { from { opacity: 0; transform: translateZ(-90px) rotateX(14deg) translateY(10px) scale(.96); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .guide-scene .guide-balloon, .guide-scene .guide-intro__panel { animation: none; } }
+/* The story card reads like a portrait with a caption beside it, not a form. */
+.guide-scene .guide-intro__panel { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 1.1rem; row-gap: .25rem; align-items: start; padding: 1rem 1.2rem; }
+.guide-scene .guide-intro__panel > .guide-mark--large { grid-row: 1 / span 3; align-self: start; width: 6rem; height: 6rem; }
+.guide-scene .guide-intro__panel > p { grid-column: 2; margin: 0; }
+@media (max-width: 30rem) { .guide-scene .guide-intro__panel > .guide-mark--large { width: 4.5rem; height: 4.5rem; } }

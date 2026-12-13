@@ -44,22 +44,22 @@ function GuideMark({ name, portrait, large = false }: { name: string; portrait: 
  * quotation marks and the reference under it; `biographical` shows the plain text (I42). "Ouvir" reads it with the
  * phone's voice only after a tap, named "leitura do celular" (RF-46 CA3).
  */
-export function GuideBalloon({ name, portrait = null, line }: { name: string; portrait?: Portrait | null; line: PackGuideLine }) {
+export function GuideBalloon({ name, portrait = null, line, index = 0 }: { name: string; portrait?: Portrait | null; line: PackGuideLine; index?: number }) {
   const source = line.speech_kind === "source";
   return (
-    <figure className="guide-balloon" data-guide={line.guide} data-speech={line.speech_kind}>
+    <figure className="guide-balloon" data-guide={line.guide} data-speech={line.speech_kind} style={{ ["--i" as string]: index }}>
       <figcaption className="guide-balloon__who">
         <GuideMark name={name} portrait={portrait} />
         <span className="text-lg font-semibold">{name}</span>
         {line.speech_kind === "imagined" ? <span className="guide-balloon__seal">fala imaginada</span> : null}
       </figcaption>
       <div className="guide-balloon__body">
-        <p className="text-xl leading-relaxed">{source ? `“${line.text}”` : line.text}</p>
+        <p className="guide-balloon__text">{source ? `“${line.text}”` : line.text}</p>
         {source && line.reference ? <p className="guide-balloon__ref">{line.reference}</p> : null}
-      </div>
-      <div className="flex flex-wrap items-center gap-3">
-        <Listen text={line.text} />
-        <span className="text-base text-muted">leitura do celular</span>
+        <div className="guide-balloon__listen">
+          <Listen text={line.text} />
+          <span className="guide-balloon__hint">leitura do celular</span>
+        </div>
       </div>
     </figure>
   );

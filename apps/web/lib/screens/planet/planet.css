@@ -11,8 +11,24 @@
 .planet__stage:focus-visible { outline: 3px solid var(--color-focus); outline-offset: -6px; }
 
 .planet__globe { position: absolute; border-radius: 50%;
-  background: radial-gradient(circle at 50% 14%, #d9f0c4 0%, #b7dd9c 26%, #8fc47c 55%, #5f9a64 100%);
-  box-shadow: 0 0 0 10px rgb(255 255 255 / .25), 0 0 80px 20px rgb(255 236 200 / .45); }
+  /* Mais dimensão (13/12/2026). The globe is far bigger than the window (only its cap shows), so the light is drawn
+     in pixels from the rim, not in percent of the sphere: a darker band right at the horizon (the limb), then grass. */
+  background:
+    radial-gradient(circle at 50% 50%, transparent calc(100% - 9px), rgb(60 100 60 / .55) calc(100% - 2px)),
+    radial-gradient(circle at 50% 50%, transparent calc(100% - 150px), rgb(70 120 70 / .22) calc(100% - 20px), transparent 100%),
+    radial-gradient(circle at 70% 12%, rgb(255 244 205 / .55) 0%, transparent 38%),
+    radial-gradient(circle at 25% 75%, rgb(30 70 40 / .35) 0%, transparent 60%),
+    radial-gradient(circle at 50% 14%, #d9f0c4 0%, #b7dd9c 26%, #8fc47c 55%, #5f9a64 100%);
+  box-shadow: 0 0 0 6px rgb(255 255 255 / .28), 0 0 0 22px rgb(190 225 255 / .16), 0 0 80px 20px rgb(255 236 200 / .45); }
+/* Haze on the far side of the world, just under the horizon: the far houses fade into the air (aerial perspective);
+   a warm wash from the sun on the right gives the ground a direction of light. */
+.planet__haze { position: absolute; z-index: 32; border-radius: 50%; pointer-events: none;
+  background:
+    radial-gradient(circle at 50% 50%, transparent calc(100% - 110px), rgb(228 240 255 / .5) calc(100% - 12px), rgb(240 246 255 / .7) 100%),
+    linear-gradient(100deg, transparent 45%, rgb(255 226 160 / .12) 80%); }
+/* Each house, tree and lamp stands on its own shadow, cast away from the sun (upper right). */
+.planet__art::after { content: ""; position: absolute; z-index: -1; left: 50%; bottom: -3px; width: 78%; height: 12%; min-height: 6px; translate: -62% 0; border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(25 45 25 / .38), rgb(25 45 25 / .12) 60%, transparent); pointer-events: none; }
 .planet__streets { position: absolute; left: 0; top: 0; pointer-events: none; overflow: visible; }
 .planet__street { stroke: #f1e3bf; stroke-width: var(--street, 18px); }
 
@@ -28,7 +44,7 @@
 .planet__label--small { min-height: 2.25rem; padding: 0 .7rem; font-size: .78rem; font-weight: 500; background: rgb(20 32 58 / .8); color: #fff; }
 .planet__label:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
 
-.planet__traveler { position: absolute; z-index: 68; width: 34px; height: 54px; translate: -50% -100%; transform: scale(calc(var(--k, 1) * 1.6)); transform-origin: 50% 100%;
+.planet__traveler { position: absolute; z-index: 68; width: 34px; height: 54px; translate: -50% -100%; transform: scale(calc(var(--k, 1) * 2)); transform-origin: 50% 100%;
   pointer-events: none; animation: planet-idle 2.4s ease-in-out infinite; }
 @keyframes planet-idle { 50% { translate: -50% calc(-100% - 2px); } }
 
@@ -70,8 +86,9 @@
 @keyframes tv-shin { 0%, 100% { transform: rotate(4deg); } 30% { transform: rotate(8deg); } 55% { transform: rotate(18deg); } 72% { transform: rotate(58deg); } 88% { transform: rotate(24deg); } }
 @keyframes tv-arm { 0%, 100% { transform: rotate(24deg); } 50% { transform: rotate(-26deg); } }
 @keyframes tv-bob { from { transform: translateY(0); } to { transform: translateY(-1.4px); } }
-@keyframes tv-step { 0%, 100% { transform: translateY(0) scaleY(1); } 50% { transform: translateY(-1.8px) scaleY(.86); } }
-@keyframes tv-farm { 0%, 100% { transform: rotate(9deg); } 50% { transform: rotate(-9deg); } }
+/* Front and back views (13/12/2026: "as pernas têm que mexer"): each leg lifts, bends and swings in turn, clearly visible. */
+@keyframes tv-step { 0%, 100% { transform: translateY(0) scaleY(1) rotate(0deg); } 25% { transform: translateY(-3.6px) scaleY(.74) rotate(7deg); } 50% { transform: translateY(0) scaleY(1) rotate(0deg); } 75% { transform: translateY(.6px) scaleY(1.04) rotate(-4deg); } }
+@keyframes tv-farm { 0%, 100% { transform: rotate(18deg); } 50% { transform: rotate(-18deg); } }
 
 /* The small map (12/12/2026): the whole planet around the traveler, ahead always up; the marks are buttons. */
 .planet__minimap { position: absolute; z-index: 110; right: clamp(.75rem, 2vw, 1.75rem); top: calc(var(--site-header-row) + .75rem); --mr: 80px;
