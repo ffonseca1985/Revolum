@@ -1,0 +1,27 @@
+# Licença: TBD (F-11).
+# Revisado em 19/12/2026 com os pareceres d2, t, hb, q, p, r, h da rodada 2026-12-19-regioes-novas.
+# Sem achado nos pareceres: leitura de estudo com Variante sem Bíblia (d2 N13 a deixa como está).
+# Missão do Dia 1 de A Nova Aliança (proposta 17). Ler o versículo no seu capítulo. Sem custo, sem contato (I21).
+# religious_component: optional, porque a ação principal é ler um texto da Bíblia; a Variante sem custo não é religiosa.
+code: d01.nova_alianca_capitulo_inteiro
+day_number: 1
+status: draft
+review_domains: [plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+topics: []
+when: "Num momento calmo desta semana"
+duration_minutes: 10
+main:
+  text: "Escolha um versículo que você já ouviu muitas vezes, na igreja, no rádio ou no grupo da família, e leia o capítulo inteiro em que ele está."
+  costs_money: false
+  leaves_home: false
+  requires_contact: false
+variants:
+  no_cost:
+    text: "Pense numa frase solta que circulou no grupo da família esta semana e responda para você mesmo: de onde ela veio e o que vinha antes dela?"
+    costs_money: false
+    leaves_home: false
+    requires_contact: false
+religious_component: optional

@@ -1,0 +1,60 @@
+# Licença: TBD (F-11).
+# Palavra do Mestre (F-20, decisão do fundador de 12/12/2026; para a Trilha Negócios, decisão de 19/12/2026: "a palavra de
+# Deus em tudo"). Rascunho do assistente: versículos em redação própria, fiéis ao sentido e marcados "(adaptado)" (RN-53).
+# Aguarda o Revisor evangélico; os Revisores católico e pentecostal que a proposta 12 (§6) pede estão desligados (F-13).
+# Fica fora dos Itens, da correção e da moldura do Guardião; não dá progresso (I7, I44). Sem teologia da prosperidade:
+# a Palavra fala de trabalho justo, preparo e palavra cumprida, nunca de fé como garantia do negócio (D2).
+# Referência da proposta 12, §6: Pv 15:22 (Dia 6, Guardião). A Palavra fica fora da moldura do Guardião e dos Itens
+# (I44): o jogo do Dia termina antes dela.
+# Revisado em 19/12/2026 com os pareceres d2, t, hb, q, p, r, h da rodada 2026-12-19-regioes-novas.
+# Mandamento: Pv 8:33, ordem a todo leitor (d2 T2: Pv 15:22 é observação). d2 propunha Pv 19:20, mas Pv 19:20 e
+# Pv 15:22 já são os dois mandamentos de conexoes/05, que fica com Moisés e Jetro; Pv 8:33 diz o mesmo sem repetir a
+# Palavra vizinha. Pv 15:22 fica como segundo versículo, porque a proposta 12 (§6) o pede, com a redação de conexoes/05
+# (uma redação por versículo, d2 T3). Repetir o versículo entre Regiões vizinhas é decisão do editor [F] (hb §7).
+# Pessoa: Roboão antes da reunião com o povo (1Rs 12:1-16), troca de hb N-06. [F] contraexemplo: o texto reprova
+# Roboão; hb recomenda aceitar contraexemplos no campo `person`, e a decisão é do fundador. Moisés e Jetro saíram:
+# pessoa, versículo e deserto eram iguais aos de conexoes/05.
+# [V EVG] 1Rs 12:15 diz que a reviravolta "vinha do Senhor". Não usar isso para tirar a responsabilidade de Roboão nem
+# para dizer que o fracasso era vontade de Deus (hb N-06).
+# Deserto: Êx 19:10-11, o povo se prepara no deserto do Sinai para o terceiro dia: preparar-se para amanhã (hb N-06).
+# Fala de Deus com moldura ("O Senhor disse a Moisés"), nunca na voz do Mestre (d2 T1).
+id: palavra-negociar-06
+status: draft
+regime: estudo_fe
+confessional: true
+tradition: biblia
+layer: texto
+references:
+  - { book: EXO, chapter: 19, verse_start: 10, verse_end: 11 }
+  - { book: PRO, chapter: 8, verse_start: 33 }
+  - { book: PRO, chapter: 15, verse_start: 22 }
+  - { book: 1KI, chapter: 12, verse_start: 1, verse_end: 16 }
+  - { book: 1KI, chapter: 12, verse_start: 8 }
+review_domains: [biblical_evangelical, plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+promise_disclaimer: false
+topics: []
+path: negociar
+day_number: 6
+commands:
+  - reference: { book: PRO, chapter: 8, verse_start: 33 }
+    text: "Ouçam a instrução e sejam sábios; não a rejeitem."
+    adapted: true
+  - reference: { book: PRO, chapter: 15, verse_start: 22 }
+    text: "Sem conselho, os planos fracassam; com muitos conselheiros, eles dão certo."
+    adapted: true
+person:
+  name: "Roboão, antes da reunião com o povo"
+  reference: { book: 1KI, chapter: 12, verse_start: 1, verse_end: 16 }
+  text: "O povo pediu ao novo rei, Roboão, um jugo mais leve. Ele pediu três dias para responder e foi ouvir conselho. Os anciãos, que tinham servido o pai dele, disseram: sirva o povo e fale com bondade. Os amigos da mesma idade disseram: fale duro. Roboão largou o conselho dos mais velhos, falou duro na reunião, e o reino se dividiu."
+  verse:
+    reference: { book: 1KI, chapter: 12, verse_start: 8 }
+    text: "Mas ele deixou de lado o conselho que os anciãos lhe deram e foi consultar os jovens que tinham crescido com ele."
+    adapted: true
+why: "Por isso, antes da reunião, você mostra o seu preparo a alguém de confiança e ouve de verdade, também quem pensa diferente. Pedir conselho só para ouvir o que já queria não é ouvir."
+desert:
+  reference: { book: EXO, chapter: 19, verse_start: 10, verse_end: 11 }
+  text: "O Senhor disse a Moisés: vá ao povo e prepare-o hoje e amanhã. Que estejam prontos para o terceiro dia."
+  adapted: true

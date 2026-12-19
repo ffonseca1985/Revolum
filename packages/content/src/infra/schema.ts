@@ -218,7 +218,7 @@ export const review = contentSchema.table(
     index("review_lesson_version_id_idx").on(t.lessonVersionId),
     check(
       "review_domain",
-      sql`domain IN ('math_education', 'finance', 'mental_health', 'biblical_evangelical', 'biblical_catholic', 'biblical_pentecostal', 'jewish', 'plain_language', 'history', 'early_education')`,
+      sql`domain IN ('math_education', 'finance', 'mental_health', 'biblical_evangelical', 'biblical_catholic', 'biblical_pentecostal', 'jewish', 'plain_language', 'history', 'early_education', 'business_law')`,
     ),
   ],
 );

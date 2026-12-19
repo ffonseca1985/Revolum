@@ -1,0 +1,49 @@
+# Licença: TBD (F-11).
+# Revisado em 19/12/2026 com os pareceres d2, t, hb, q, p, r, h da rodada 2026-12-19-regioes-novas.
+# Palavra do Mestre (F-20; DF-22, 19/12/2026). Rascunho do assistente: versículos em redação própria, fiéis ao sentido e
+# marcados "(adaptado)" (RN-53). Aguarda o Revisor evangélico. Nunca entra nos Itens, na correção nem na moldura do
+# Guardião, e não dá progresso (I7, I44). Sem teologia da prosperidade (D2): manda agir, não promete retorno.
+# Pessoa: Moisés e Jetro (Êx 18:13-24) ficam aqui. Conflito hb × d2: hb C-05 diz "sem correção" (Jetro, sacerdote
+# estrangeiro, é o encaixe exato de "o sábio aprende com todos") e tira a duplicata de negociar/06 (N-06, Roboão); d2 C5
+# (S) sugeria Eliseu aqui. Vale hb, especialista da cena e com achado C do lado de negociar. [V] Se negociar/06 não
+# trocar Jetro, este arquivo troca para Eliseu e Elias (1Rs 19:19-21), a alternativa de d2.
+# Mandamentos (d2 T2, C5; r CX-7): Pv 15:22 (observação, e repetido em negociar/06) e Pv 19:20 ("aceite a correção", que
+# serve a quem controla e que d2 propõe para negociar/06) saíram. Entra Hb 13:7, ordem de verdade: "observem como
+# viveram" é também conferir o fruto de quem ensina (diligência do Dia 5).
+# Why (r CX-7): pesar o conselho, não obedecer a quem aconselha; ninguém de confiança decide por você.
+# Deserto: Êx 18:5, do mesmo capítulo (hb: sai de negociar/06, que passa a Êx 19:10-11).
+id: palavra-conexoes-05
+status: draft
+regime: estudo_fe
+confessional: true
+tradition: biblia
+layer: texto
+references:
+  - { book: EXO, chapter: 18, verse_start: 5 }
+  - { book: HEB, chapter: 13, verse_start: 7 }
+  - { book: EXO, chapter: 18, verse_start: 13, verse_end: 24 }
+review_domains: [biblical_evangelical, plain_language, mental_health]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+promise_disclaimer: false
+topics: []
+path: conexoes
+day_number: 5
+commands:
+  - reference: { book: HEB, chapter: 13, verse_start: 7 }
+    text: "Lembrem-se dos seus líderes, que lhes ensinaram a palavra de Deus; observem como viveram e imitem a sua fé."
+    adapted: true
+person:
+  name: "Moisés e Jetro"
+  reference: { book: EXO, chapter: 18, verse_start: 13, verse_end: 24 }
+  text: "Moisés julgava sozinho as questões do povo, da manhã até a noite. Jetro, o sogro dele, sacerdote de outro povo, viu e disse: \"Assim não está bom\". Mostrou que ele podia dividir o trabalho com homens capazes. Moisés, o grande líder, ouviu."
+  verse:
+    reference: { book: EXO, chapter: 18, verse_start: 24 }
+    text: "Moisés ouviu o sogro e fez tudo o que ele tinha dito."
+    adapted: true
+why: "Por isso você procura mentores e conselheiros, olha como eles vivem e pesa o que dizem, até o que não agrada. Até Moisés precisou de alguém de fora que lhe dissesse: assim não está bom. Conselho bom ajuda você a decidir; ninguém de confiança decide por você."
+desert:
+  reference: { book: EXO, chapter: 18, verse_start: 5 }
+  text: "Jetro foi ao encontro de Moisés no deserto, onde ele estava acampado, junto ao monte de Deus."
+  adapted: true

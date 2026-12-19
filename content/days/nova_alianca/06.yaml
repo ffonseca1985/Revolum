@@ -1,0 +1,160 @@
+# Licença: TBD (F-11).
+# Revisado em 19/12/2026 com os pareceres d2, t, hb, q, p, r, h da rodada 2026-12-19-regioes-novas.
+# A Nova Aliança, Dia 6: Guardião do Trecho "A promessa" (RN-115; proposta 17, §6). RASCUNHO sem assinatura.
+# O Guardião é um PROBLEMA PRÁTICO, não pessoa, povo, pecado, emoção nem figura bíblica (I39, proposta §4.1): um
+# caderno de anotações soltas de uma reunião de moradores. Cinco decisões; três pessoas anotaram cada uma de um jeito.
+# Quem joga escreve a ata: data, quem estava, o que se decidiu, quem faz, até quando, e acha o que ficou sem dono.
+# A ligação com a Bíblia (uma memória escrita, lida para o povo e reescrita quando foi queimada: Baruque, Jr 36)
+# fica FORA da moldura, na Palavra do Mestre (content/words/nova_alianca/06.yaml). Nenhum Item fala de fé (I44).
+# A Palavra trocou Lucas por Baruque, porque Lucas e Hc 2:2 já estão em negociar/04 (hb NA-06).
+# Regras do Dia do Guardião (RN-115, I39): regime techne, confessional false, sem sensitive_flags, sem content_warning.
+# Sem vida, tempo, pontuação nem derrota. O Tesouro é guardado por conclusão, também só com "Não sei" (I40).
+# Sem Aquecimento: a Trilha não tem slot pre/post (RF-34), então a moldura começa no slot 1 (RN-145).
+# Eixos E (comunicação) e D (direitos e acessos: a ata vale como registro da associação) [H].
+# Correção pelo método (proposta): cada Item confere uma parte da ata (data, decisão, dono, prazo, conferência).
+# O Guardião só pede o que foi ensinado: s2 ensina as cinco linhas da ata e que opinião não entra; o resto está na
+# moldura (g1 a g3) e nas anotações do caderno.
+# Slot 4 (p NA-02): o enunciado traz as cinco decisões, e a pessoa acha nas anotações quais não têm dono (N1, dentro
+# da Dificuldade 2), em vez de receber os números prontos. A resposta continua 2.
+# Slot 5: razões erradas plausíveis, não espantalhos (q P-1).
+#
+# Anotações da moldura (fixas, iguais para todos):
+#   Rita:  "sáb 14/6, 8h, mutirão da praça, eu abro o depósito; Jorge faz o cartaz; lâmpada do poste: ligar p/ prefeitura"
+#   Jorge: "mutirão sábado de manhã; cartaz comigo até quarta; vaquinha? não, sem dinheiro; sacos de lixo: ?"
+#   (salão da associação, não da igreja: a igreja não entra na moldura do Guardião; d2 N16, I39, I44)
+#   Ana:   "reunião 2/6 no salão da associação, 9 pessoas; Ana liga p/ prefeitura até sexta; próxima reunião 30/6"
+#   Decisões: (1) mutirão 14/6 às 8h, Rita abre o depósito; (2) cartaz, Jorge, até quarta; (3) lâmpada, Ana liga até sexta;
+#             (4) sacos de lixo: ninguém ficou responsável; (5) próxima reunião 30/6: falta quem avisa.
+id: nova_alianca-d06
+path: nova_alianca
+day_number: 6
+kind: lesson
+status: draft
+title: "A ata"
+regime: techne
+axes: [E, D]
+confessional: false
+tradition: evolum
+layer: metodo
+references: []
+review_domains: [plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+promise_disclaimer: false
+topics: []
+purpose: "Escrever o que se decidiu, com dono e prazo, evita briga depois e faz a decisão de um grupo sair do papel."
+microlesson:
+  screens:
+    - id: nova_alianca-d06-s1
+      text: "Neste trecho, você viu como um texto se entende pelo que vem antes, e como uma comunidade guarda a memória do que viveu. Agora isso vai servir numa reunião de bairro."
+    - id: nova_alianca-d06-s2
+      text: "Uma ata boa tem cinco linhas: quando e onde; quem estava; o que se decidiu, uma linha por decisão; quem faz e até quando; e o que ficou sem dono. Opinião e impressão não entram. No fim, alguém lê em voz alta, e todos conferem."
+  short_screens:
+    - id: nova_alianca-d06-c1
+      text: "Uma ata boa diz: quando e onde, quem estava, o que se decidiu, quem faz e até quando. O que ficou sem dono também vai escrito."
+items:
+  - slot: 1
+    source: authored
+    id: nova_alianca.d06.linha_da_ata
+    activity_kind: knowledge
+    item_type: choice
+    competency: nova_alianca.ata_da_reuniao
+    prompt: "Qual destas linhas pode entrar na ata da reunião?"
+    options:
+      - "Acho que o pessoal gostou da ideia do mutirão."
+      - "Decidido: mutirão de limpeza da praça no sábado, 14/6, às 8h."
+      - "A reunião foi boa, mas demorou."
+    answer: 1
+    explanation: "A ata registra o que se decidiu, com data e hora. Impressão e opinião não entram: cada um tem a sua."
+  - slot: 2
+    source: authored
+    id: nova_alianca.d06.sem_dono
+    activity_kind: knowledge
+    item_type: choice
+    competency: nova_alianca.tarefa_com_dono
+    prompt: "Nas anotações, ninguém escreveu quem compra os sacos de lixo do mutirão. O que a ata faz?"
+    options:
+      - "Deixa assim: na hora, alguém resolve."
+      - "Põe o nome de quem faltou à reunião."
+      - "Escreve \"sacos de lixo: sem responsável\" e leva para decidir."
+    answer: 2
+    explanation: "Tarefa sem dono costuma ficar sem fazer. Escrever \"sem responsável\" deixa o buraco à vista. Pôr o nome de quem não estava é decidir por ele."
+  - slot: 3
+    source: authored
+    id: nova_alianca.d06.ordem_da_ata
+    activity_kind: knowledge
+    item_type: sequence
+    competency: nova_alianca.ata_da_reuniao
+    prompt: "Ponha as partes da ata na ordem em que costumam aparecer."
+    steps:
+      - "Data, hora e lugar da reunião."
+      - "Quem estava presente."
+      - "O que se decidiu, uma linha por decisão."
+      - "Quem faz cada coisa e até quando."
+      - "Leitura em voz alta para todos conferirem."
+    explanation: "Primeiro quando e onde, depois quem estava, o que se decidiu, quem faz e até quando. No fim, todos ouvem e conferem."
+  - slot: 4
+    source: authored
+    id: nova_alianca.d06.quantas_sem_dono
+    activity_kind: knowledge
+    item_type: numeric
+    competency: nova_alianca.tarefa_com_dono
+    prompt: "As 5 decisões da reunião: mutirão no dia 14/6, às 8h (Rita abre o depósito); cartaz (Jorge, até quarta); lâmpada do poste (Ana liga para a prefeitura até sexta); sacos de lixo; aviso da próxima reunião, dia 30/6. Quantas decisões ficaram sem dono?"
+    answer: 2
+    explanation: "Rita, Jorge e Ana têm tarefa: 3 decisões com dono. Sacos de lixo e aviso da próxima reunião não têm nome: 5 − 3 = 2. As duas vão escritas na ata como pendentes."
+  - slot: 5
+    source: authored
+    id: nova_alianca.d06.versao_que_vale
+    activity_kind: knowledge
+    item_type: true_false_reason
+    competency: nova_alianca.ata_da_reuniao
+    prompt: "Uma semana depois, Rita e Jorge lembram a hora do mutirão de jeitos diferentes. Vale a lembrança de quem fala mais firme. Isso está certo?"
+    answer: false
+    reasons:
+      - "Vale o que foi escrito na hora, lido e conferido por todos: é para isso que serve a ata."
+      - "Vale a lembrança de quem organizou o mutirão, porque ela sabe melhor."
+      - "Sem ata, o certo é fazer outra reunião só para votar a hora de novo."
+    reason_answer: 0
+    explanation: "A memória de cada um muda com o tempo, até a de quem organizou. Outra reunião resolve, mas custa tempo de todos. A ata, lida no fim da reunião, é o que o grupo conferiu junto."
+short_slots: [1, 4]
+mission: d06.nova_alianca_ata
+boss_frame:
+  title: "O caderno de anotações soltas"
+  screens:
+    - id: nova_alianca-d06-g1
+      text: "No salão da esquina, os moradores se reuniram e decidiram cinco coisas. Uma semana depois, cada um lembra de um jeito. Ninguém escreveu a ata."
+    - id: nova_alianca-d06-g2
+      text: "Este é o Guardião deste trecho: um caderno com as anotações soltas de Rita, Jorge e Ana. Não é uma pessoa e não é um monstro. É uma bagunça que precisa virar ata."
+    - id: nova_alianca-d06-g3
+      text: "Separe o que se decidiu do que é opinião, ache o que ficou sem dono e ponha tudo em ordem. Pode pedir pista e pode tocar em \"Não sei\". Ao concluir, você guarda: Ata em cinco linhas."
+  starts_at_slot: 1
+  hints:
+    - slot: 1
+      steps:
+        - "Qual das linhas diz uma coisa que o grupo decidiu, e não o que alguém achou?"
+        - "Uma linha de ata tem o quê, quando e onde."
+        - "\"Decidido: mutirão de limpeza da praça no sábado, 14/6, às 8h\" é decisão com data e hora."
+    - slot: 2
+      steps:
+        - "Se ninguém foi escolhido para comprar os sacos, quem vai comprar?"
+        - "A ata pode mostrar o que ficou faltando, para o grupo decidir depois."
+        - "Escrever \"sacos de lixo: sem responsável\" deixa o problema à vista e leva para decidir."
+    - slot: 3
+      steps:
+        - "O que precisa vir primeiro para alguém saber de que reunião se trata?"
+        - "Depois de quando e onde, vem quem estava. As decisões vêm depois."
+        - "Data e lugar; presentes; decisões; quem faz e até quando; leitura para conferir."
+    - slot: 4
+      steps:
+        - "Procure, em cada decisão, o nome de quem faz."
+        - "Rita, Jorge e Ana têm tarefa. Quais decisões não têm nome?"
+        - "Sacos de lixo e aviso da próxima reunião: 2 decisões sem dono."
+    - slot: 5
+      steps:
+        - "A lembrança de alguém pode mudar com os dias?"
+        - "O que o grupo leu e conferiu no fim da reunião vale para todos."
+        - "Vale o que foi escrito na hora e conferido por todos. A afirmação está errada."
+discovery:
+  id: nova_alianca-d06-caderno-de-atas
+  caption: "Repare no caderno de capa dura na mesa do salão, aberto na primeira página. Muita associação de bairro guarda as atas assim, uma reunião depois da outra."

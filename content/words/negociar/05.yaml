@@ -1,0 +1,55 @@
+# Licença: TBD (F-11).
+# Palavra do Mestre (F-20, decisão do fundador de 12/12/2026; para a Trilha Negócios, decisão de 19/12/2026: "a palavra de
+# Deus em tudo"). Rascunho do assistente: versículos em redação própria, fiéis ao sentido e marcados "(adaptado)" (RN-53).
+# Aguarda o Revisor evangélico; os Revisores católico e pentecostal que a proposta 12 (§6) pede estão desligados (F-13).
+# Fica fora dos Itens, da correção e da moldura do Guardião; não dá progresso (I7, I44). Sem teologia da prosperidade:
+# a Palavra fala de trabalho justo, preparo e palavra cumprida, nunca de fé como garantia do negócio (D2).
+# Revisado em 19/12/2026 com os pareceres d2, t, hb, q, p, r, h da rodada 2026-12-19-regioes-novas.
+# Mandamento: 2Tm 2:15, ordem a todo trabalhador (d2 T2), citado inteiro: no contexto, Paulo fala a Timóteo de ensinar a
+# palavra da verdade; a aplicação ao preparo do trabalho é extensão [V EVG]. Pv 21:5, da proposta 12 (§6), é provérbio,
+# não promessa (RN-50, D2): passa a segundo versículo, com a redação de d2 T3 ("tendem ao proveito"), que não promete.
+# Pessoa: Davi (1Sm 17:38-47), que recusou a armadura que não tinha treinado e foi em nome do Senhor. O recorte vai até o
+# v. 47, porque o sentido da cena é "a batalha é do Senhor" (hb N-05, d2 G1); sem ele, vira lição de técnica. Num Dia de
+# negociação, o outro lado não é Golias: o texto serve pelo detalhe da armadura emprestada (hb N-05).
+# Deserto: Dt 8:2, lembrar todo o caminho do deserto: a revisão do caminho [V EVG]. Fica aqui (hb §7).
+id: palavra-negociar-05
+status: draft
+regime: estudo_fe
+confessional: true
+tradition: biblia
+layer: texto
+references:
+  - { book: DEU, chapter: 8, verse_start: 2 }
+  - { book: 2TI, chapter: 2, verse_start: 15 }
+  - { book: PRO, chapter: 21, verse_start: 5 }
+  - { book: 1SA, chapter: 17, verse_start: 38, verse_end: 47 }
+  - { book: 1SA, chapter: 17, verse_start: 45 }
+  - { book: 1SA, chapter: 17, verse_start: 39 }
+review_domains: [biblical_evangelical, plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+promise_disclaimer: false
+topics: []
+path: negociar
+day_number: 5
+commands:
+  - reference: { book: 2TI, chapter: 2, verse_start: 15 }
+    text: "Esforce-se para se apresentar a Deus aprovado, como trabalhador que não tem do que se envergonhar e que ensina corretamente a palavra da verdade."
+    adapted: true
+  - reference: { book: PRO, chapter: 21, verse_start: 5 }
+    text: "Os planos de quem trabalha com cuidado tendem ao proveito; a pressa leva à falta."
+    adapted: true
+person:
+  name: "Davi"
+  reference: { book: 1SA, chapter: 17, verse_start: 38, verse_end: 47 }
+  text: "Antes de enfrentar Golias, Davi vestiu a armadura do rei, tentou andar e tirou: não estava acostumado com ela. Foi com o que conhecia do trabalho com as ovelhas: o cajado, a funda e cinco pedras lisas do riacho. E disse em voz alta que ia em nome do Senhor, porque a vitória não vem da espada nem da lança."
+  verse:
+    reference: { book: 1SA, chapter: 17, verse_start: 39 }
+    text: "Não consigo andar com isto, porque não estou acostumado."
+    adapted: true
+why: "Por isso você ensaia com o que já sabe usar e revisa depois: a pressa engana. Davi se preparou com o que sabia fazer e confiou em Deus, não na armadura emprestada. Preparar-se bem é cuidar do trabalho que Deus lhe deu; o resultado não fica todo nas suas mãos."
+desert:
+  reference: { book: DEU, chapter: 8, verse_start: 2 }
+  text: "Lembre-se de todo o caminho pelo qual o Senhor, seu Deus, conduziu você no deserto durante esses quarenta anos."
+  adapted: true

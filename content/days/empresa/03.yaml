@@ -1,0 +1,110 @@
+# Licença: TBD (F-11).
+# Revisado em 19/12/2026 com os pareceres d2, t, hb, q, p, r, h da rodada 2026-12-19-regioes-novas.
+# Região Empresa, Dia 3 (proposta 14, Trecho 1): "Caixa é oxigênio". RASCUNHO sem assinatura.
+# Gerenciar o caixa: fluxo de caixa da semana e do mês, prazo de receber × prazo de pagar, capital de giro, reserva de
+# 3 a 6 meses de custo fixo. Contas com valores de verdade [V MAT].
+# Dois andares (h §2): o slot 1 é a semana do MEI da Rosana (Dia 2); os slots 2 e 3 são de empresa com equipe.
+# Nível (p E-08): o slot 3 pergunta quantos meses a reserva paga (divisão com resultado decimal, 2,5): N2. [V] o campo
+# numérico aceita "2,5" e "2.5" (o player mostra a resposta com vírgula).
+# r EM-2: a reserva de 3 a 6 meses pode parecer longe; a tela s4 diz que uma semana guardada já protege.
+# "Muita empresa quebra vendendo bem" saiu da explicação do slot 5: era frequência sem fonte (h EM-1); ficou o raciocínio.
+# Templates que a proposta quer depois (packages/items, determinísticos, com MAT; I15): `fluxo_de_caixa_buraco` (em que
+# semana falta dinheiro) para os slots 1 e 2. Até lá, Itens autorais.
+# Guia: a proposta põe Pitágoras; nenhum fact_ref existente em content/guides/pitagoras.yaml trata de caixa, então sem
+# guide_lines.
+# Palavra do Mestre: content/words/empresa/03.yaml (F-20).
+id: empresa-d03
+path: empresa
+day_number: 3
+kind: lesson
+status: draft
+title: "Caixa é oxigênio"
+regime: techne
+axes: [$, M]
+confessional: false
+tradition: evolum
+layer: metodo
+references: []
+review_domains: [finance, math_education, plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+promise_disclaimer: false
+topics: [dinheiro]
+purpose: "Olhar o caixa semana a semana mostra o aperto antes de ele chegar, quando ainda dá para agir."
+microlesson:
+  screens:
+    - id: empresa-d03-s1
+      text: "Uma empresa aguenta alguns meses sem lucro. Não aguenta uma semana sem dinheiro para pagar a equipe. Por isso se diz: caixa é oxigênio."
+    - id: empresa-d03-s2
+      text: "Fluxo de caixa é uma tabela simples. Uma linha por semana: quanto entra, quanto sai e quanto fica no fim. Olhe para a frente, as próximas 4 a 8 semanas, e não só para trás."
+      alt_text: "Semana 1: começa com R$ 5.000, entram R$ 3.000, saem R$ 6.500. Fica com R$ 1.500 para a semana 2."
+    - id: empresa-d03-s3
+      text: "Capital de giro é o dinheiro que a empresa precisa ter para pagar as contas enquanto o cliente não paga. Quanto mais longo o prazo do cliente, mais capital de giro você precisa."
+    - id: empresa-d03-s4
+      text: "Reserva é diferente: é o dinheiro guardado para o imprevisto. Uma regra comum é guardar de 3 a 6 meses de custo fixo, que é o que você paga mesmo sem vender nada: aluguel, salários, contador. Se isso parece longe, comece com uma semana. Cada semana guardada já protege."
+    - { id: empresa-d03-itens, kind: items }
+  short_screens:
+    - id: empresa-d03-c1
+      text: "Fluxo de caixa: por semana, o que entra, o que sai e o que fica. Capital de giro paga as contas enquanto o cliente não paga."
+    - { id: empresa-d03-c-itens, kind: items }
+items:
+  - slot: 1
+    source: authored
+    id: empresa.d03.saldo_de_sexta
+    activity_kind: knowledge
+    item_type: numeric
+    competency: gestao.fluxo_de_caixa
+    prompt: "Na segunda, a conta do MEI da Rosana tem R$ 1.500. Na quarta, entram R$ 900 das clientes. Na sexta, saem R$ 700 de material e R$ 1.200 da parcela da cadeira de atendimento. Com quanto ela fica na sexta, em reais?"
+    answer: 500
+    explanation: "R$ 1.500 + R$ 900 − R$ 700 − R$ 1.200 = R$ 500. Sobrou pouco: a semana que vem precisa de atenção. O método é o mesmo numa empresa com equipe, só os números crescem."
+  - slot: 2
+    source: authored
+    id: empresa.d03.capital_de_giro
+    activity_kind: knowledge
+    item_type: numeric
+    competency: gestao.fluxo_de_caixa
+    prompt: "A empresa gasta R$ 40.000 por mês para atender um cliente novo. O cliente só paga 60 dias depois. Quanto a empresa precisa ter para atravessar os 2 primeiros meses, em reais?"
+    answer: 80000
+    explanation: "2 × R$ 40.000 = R$ 80.000. Esse é o capital de giro: o dinheiro que banca a operação até o primeiro pagamento chegar."
+  - slot: 3
+    source: authored
+    id: empresa.d03.reserva
+    activity_kind: knowledge
+    item_type: numeric
+    competency: gestao.fluxo_de_caixa
+    prompt: "A empresa guardou R$ 30.000 de reserva. O custo fixo é de R$ 12.000 por mês. Quantos meses de custo fixo a reserva paga?"
+    answer: 2.5
+    explanation: "R$ 30.000 ÷ R$ 12.000 = 2,5: dois meses e meio. Fica abaixo dos 3 meses da regra comum. Para chegar a 3 meses, faltam R$ 6.000."
+  - slot: 4
+    source: authored
+    id: empresa.d03.caixa_sem_vender_mais
+    activity_kind: knowledge
+    item_type: choice
+    competency: gestao.ciclo_operacional
+    prompt: "Qual destas mudanças melhora o caixa sem vender nada a mais?"
+    options:
+      - "Combinar com o cliente de receber em 30 dias, e não em 60."
+      - "Dar mais prazo para o cliente pagar."
+      - "Pagar o fornecedor antes do vencimento, sem desconto."
+    answer: 0
+    explanation: "Receber mais cedo encurta o tempo em que a empresa banca a conta sozinha. As outras duas fazem o dinheiro sair antes ou voltar depois."
+  - slot: 5
+    source: authored
+    id: empresa.d03.lucro_mas_sem_caixa
+    activity_kind: knowledge
+    item_type: true_false_reason
+    competency: gestao.fluxo_de_caixa
+    prompt: "Uma empresa pode dar lucro no ano e mesmo assim ficar sem dinheiro para pagar a equipe num mês. Isso está certo?"
+    answer: true
+    reasons:
+      - "Porque o lucro é a conta do ano inteiro e o caixa é a conta de cada dia. Se o cliente paga tarde e a equipe recebe todo mês, falta dinheiro no meio do caminho."
+      - "Porque o lucro só pode ser usado depois que o contador fecha o balanço do ano."
+      - "Porque a lei não deixa usar o lucro para pagar salários."
+    reason_answer: 0
+    explanation: "Lucro não é caixa. Uma empresa pode vender bem e ficar sem dinheiro, se ele acaba antes de o cliente pagar."
+short_slots: [1, 3]
+mission: d03.empresa_fluxo_oito_semanas
+discovery:
+  id: empresa-d03-tabela-de-oito-linhas
+  caption: "Presa na porta da geladeira da firma, uma tabela de oito linhas. Na sexta linha, alguém circulou um número a lápis e escreveu ao lado: \"ligar para o cliente\"."

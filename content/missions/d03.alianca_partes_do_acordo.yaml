@@ -1,0 +1,26 @@
+# Licença: TBD (F-11).
+# Revisado em 19/12/2026 com os pareceres d2, t, hb, q, p, r, h da rodada 2026-12-19-regioes-novas.
+# Missão do Dia 3 de A Aliança (proposta 16). Ocupa o lugar da Missão do Dia 6 da proposta (acordo com as seis partes),
+# que saiu no corte (decisão 2) [V LS]. Sem contato e sem custo (I21). Nada vai para o app (I11, I12).
+code: d03.alianca_partes_do_acordo
+day_number: 3
+status: draft
+review_domains: [plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+topics: []
+when: "Hoje ou amanhã"
+duration_minutes: 10
+main:
+  text: "Escolha um combinado da sua casa, como quem lava a louça ou quem paga a internet. Confira se ele tem as seis partes: quem combina, o que já foi feito, o que cada um faz, onde fica escrito, quem viu e o que acontece se alguém falhar. Anote num papel a parte que falta."
+  costs_money: false
+  leaves_home: false
+  requires_contact: false
+variants:
+  no_cost:
+    text: "Escolha um combinado da sua casa e confira, de cabeça, qual das seis partes está faltando nele."
+    costs_money: false
+    leaves_home: false
+    requires_contact: false
+religious_component: none

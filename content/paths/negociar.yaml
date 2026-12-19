@@ -1,0 +1,42 @@
+# Licença: TBD (F-11).
+# Trilha Negócios: preparar, apresentar e fechar (proposta 12, projects/propostas/12-2026-12-19-trilha-negociar-e-apresentar.md,
+# versão 2). Decisões do fundador de 19/12/2026: 18 Dias em 3 Trechos de 6; conteúdo completo só do Trecho 1 (Dias 1 a 6,
+# Guardião no Dia 6); Palavra do Mestre em todo Dia, no modelo F-20, com passagem pelo deserto. RASCUNHO sem assinatura:
+# o build de produção não publica nada daqui.
+# Revisado em 19/12/2026 com os pareceres d2, t, hb, q, p, r, h da rodada 2026-12-19-regioes-novas. Regras aplicadas no
+# Trecho 1: no máximo um termo em inglês por Dia, depois do nome em português e nunca em Item (h §4); "margem de
+# contribuição" por extenso (p E-02); uma pessoa e cena bíblica por Região, sem repetir as outras cinco (hb §7) [F].
+# Princípio da Trilha (proposta 12, §0 e §1): "conteúdo de quem se prepara, para todos". Os nomes de verdade (preço por
+# valor, break-even, stakeholders, pitch, BATNA) com explicação simples; cenários de quem trabalha e empreende (contrato
+# com empresa, investidor, sociedade, oferta de emprego), com valores reais. Método, não mentalidade; nenhuma promessa de
+# renda (lint `curso-de-rico` em content/lint/terms.yaml). Se o princípio vale para o Evolum inteiro é a decisão 5 [F].
+#
+# Código neutro, sem idade nem dígito (RN-111, I33). audience só adulto (I17); versão 13–17 só depois de FJ-01.
+# Nomes "Negócios" / "Preparar", "Apresentar", "Fechar" e Dificuldade 3: de partida, decisões 2 e 3 da proposta [F].
+# subject: `negocios` de partida; content/subjects.yaml chega em J9 [F].
+# Símbolo: reuso de `triangle-dots` (o catálogo tem 5 símbolos, RN-138). Um símbolo próprio da Região (aperto de mão ou
+#   pasta de documentos, sem cifrão) fica pedido à sessão de design; até lá, o triângulo das Trilhas de Raciocínio.
+# Cor: #1e4d7a, azul-petróleo escuro, de partida; o content:check confere contraste e matiz (RN-138). Final: FJ-20.
+# Guia: nenhum na Trilha. A proposta pede Pitágoras nos Dias de números e Sócrates nos de pergunta; os Dias do Trecho 1
+#   ainda não têm guide_lines (falta fact_ref conferido pelo Revisor `history` para o tema) [V d3, history].
+# Revisor de direito ou de negócios: `business_law` não existe em REVIEW_DOMAINS (decisão 4 da proposta) [F]. Os Dias
+#   16 e 17 (sociedade, valuation, contrato) esperam essa decisão antes de serem escritos.
+code: negociar
+title: "Negócios"
+subject: negocios
+audience: [adult]
+difficulty: 3
+symbol: triangle-dots # Reuso provisório; símbolo próprio pedido à sessão de design.
+color: "#1e4d7a"
+day_count: 18
+segments:
+  - { id: preparar, place: "A sala de reunião", arc: "Preparar", destination: "Chegar preparado a uma reunião de negócio", days: [1, 6], boss_day: 6, treasure: ficha-de-preparo-de-reuniao }
+  # Trechos 2 e 3: só o segmento, sem Dias escritos (decisão de 19/12). O Guardião de cada um (Dia 12 "A banca" e Dia 18
+  # "O negócio") e o Tesouro ("Roteiro do pitch em 7 partes", "Checklist do negócio fechado") entram com boss_day e
+  # treasure quando os Dias e os arquivos de content/treasures/ forem escritos: treasure sem arquivo falha (RN-115).
+  - { id: apresentar, arc: "Apresentar", days: [7, 12] }
+  - { id: fechar, arc: "Fechar", days: [13, 18] }
+# Bloco world (RN-165): destino da Região como capacidade na vida (RN-161), rascunho [V plain_language].
+world:
+  kind: como_eu_penso
+  destination: "Preparar, apresentar e fechar um negócio com método"

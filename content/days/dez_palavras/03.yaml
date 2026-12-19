@@ -1,0 +1,156 @@
+# Licença: TBD (F-11).
+# Revisado em 19/12/2026 com os pareceres d2, t, hb, q, p, r, h da rodada 2026-12-19-regioes-novas.
+# Aplicados: r DP-1 (sensitive_flags: [abuso_poder]: o Dia nomeia o abuso espiritual; o app gera o bloco de proteção,
+# I23, RN-52); r DP-2 e h DP-1 (s7: a quem pedir ajuda, sem culpa e sem pressa; texto de r, que inclui o de h);
+# p DP-01 e r DP-9 (Item 3: o distrator "Descanso." saiu). Para o Item 3, r propõe "Medo: o líder tem medo de ficar
+# sozinho" e p propõe "Conta" com retorno por opção; ficou o de p, que testa o conceito da Lição e não atribui
+# sentimento a ninguém.
+# Sem Descoberta: Dia com sensitive_flags (RN-117). A Descoberta "sinal no cruzamento" saiu.
+# As Dez Palavras, Dia 3 (proposta 15, Dia 5: "Por medo, por prêmio ou por amor"). RASCUNHO sem assinatura.
+# Trecho 1 "Livres para quê", techne, último Dia do Trecho e sem Guardião (corte do fundador, 19/12/2026).
+# Estudo de ciência e método, não confissão: confessional: false. A parte sobre Deus (Deus amou primeiro, 1Jo 4:19) e a
+# Mishná (Avot 1:3, Antígono de Socó) ficam na Palavra do Mestre (content/words/dez_palavras/03.yaml), sob `jewish`.
+# Os quatro desvios da lei (proposta §1, contra-tese): medo, conta, arma e controle. Nenhuma pergunta sobre a vida de fé
+# da pessoa nem lista para marcar (I12, proposta §3 item 2). "Preciso de ajuda agora" segue à vista (I10).
+#   Contatos do bloco abuso_poder para abuso espiritual (Disque 100 cobre violação de direitos) [V mental_health].
+# Sem "legalismo" como resumo de tradição nenhuma (proposta §3 item 7).
+# Fontes a conferir:
+#   Teoria da autodeterminação: Deci e Ryan (1985; 2000); efeito de prêmio sobre motivação de dentro: meta-análise de
+#   Deci, Koestner e Ryan (1999) [V mental_health]
+#   Abuso espiritual como controle (proposta §6.2, "a lei como arma") [V mental_health, biblical_evangelical]
+# Sócrates foi sugerido para este Dia (proposta §4), mas não há fact_ref registrado para este tema: sem guide_lines.
+id: dez-palavras-d03
+path: dez_palavras
+day_number: 3
+kind: lesson
+status: draft
+title: "Por medo, por prêmio ou por amor"
+regime: techne
+axes: [E]
+confessional: false
+tradition: ciencia
+layer: ciencia
+evidence_level: "Teoria da autodeterminação (Deci e Ryan): muitos estudos, de laboratório e de campo, quase todos correlacionais fora do laboratório; meta-análise de 1999 sobre prêmios e motivação de dentro. Tendência, não lei [V mental_health]."
+references: []
+review_domains: [plain_language, mental_health, biblical_evangelical]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: [abuso_poder]
+promise_disclaimer: false
+topics: []
+purpose: "Saber por que você segue uma regra ajuda a manter o que importa e a perceber quando alguém usa a regra para prender você."
+microlesson:
+  screens:
+    - id: dez-palavras-d03-s1
+      text: "Ontem você viu regras que deixam a pessoa mais livre. Hoje, a pergunta é outra: por que você segue uma regra? Três motoristas param no sinal vermelho. A primeira para por medo da câmera e da multa. O segundo para porque o pai prometeu um presente se ele passar o ano sem multa. A terceira para porque não quer atropelar ninguém."
+    - id: dez-palavras-d03-s2
+      text: "Os três param. Agora tire a câmera e o presente. Quem continua parando? Só a terceira. A razão dela não depende de ninguém olhando."
+    - id: dez-palavras-d03-s3
+      text: "A psicologia tem nomes para isso. Motivação de fora: medo de castigo ou vontade de prêmio. Motivação de dentro: eu entendo o valor e escolho. A teoria da autodeterminação, de Edward Deci e Richard Ryan, estuda essa diferença há mais de 40 anos."
+      alt_text: "Motivação de fora vem de alguém: quem castiga ou quem premia. Motivação de dentro vem de você: você entendeu por que aquilo vale e decidiu."
+    - id: dez-palavras-d03-s4
+      text: "Os estudos mostram uma tendência. Quando a razão é só de fora, a pessoa costuma largar o hábito quando o castigo ou o prêmio some. Quando a razão é de dentro, o hábito tende a durar mais. É tendência, não garantia."
+    - id: dez-palavras-d03-s5
+      text: "A lei também pode virar prisão. Isso acontece de quatro jeitos. Primeiro, quando vira medo: obedecer só para não apanhar. Segundo, quando vira conta: obedecer para juntar pontos com Deus ou com as pessoas."
+    - id: dez-palavras-d03-s6
+      text: "Terceiro, quando vira arma: usar a regra para humilhar ou condenar o outro. Quarto, quando vira controle: um chefe, um parente ou um líder usa a regra para mandar na vida de alguém."
+      alt_text: "Medo, conta, arma e controle. Nos quatro casos, a regra deixou de proteger a liberdade e passou a prender alguém."
+    - id: dez-palavras-d03-s7
+      text: "Repare: nesses quatro casos, o problema não é a regra. É o motivo e o uso. A mesma regra que protege nas mãos certas machuca nas mãos erradas. Se alguém usa uma regra ou a fé para mandar na sua vida, a culpa não é sua. Você pode conversar com alguém de confiança de fora desse grupo ou tocar em \"Preciso de ajuda agora\". Não precisa decidir nada hoje."
+  short_screens:
+    - id: dez-palavras-d03-c1
+      text: "Motivação de fora: medo ou prêmio. Motivação de dentro: eu entendo e escolho. A de dentro tende a durar mais."
+    - id: dez-palavras-d03-c2
+      text: "A lei vira prisão quando vira medo, conta, arma ou controle. O problema é o uso, não a regra."
+items:
+  - slot: 1
+    source: authored
+    id: dez_palavras.d03.troco_e_camera
+    activity_kind: knowledge
+    item_type: choice
+    competency: liberdade.motivacao
+    prompt: "Ana devolve o troco a mais só quando tem câmera no caixa. Qual é a motivação dela?"
+    options:
+      - "De fora: medo de ser vista."
+      - "De dentro: ela acha certo devolver."
+      - "Nenhuma motivação."
+    answer: 0
+    explanation: "Se Ana só devolve com a câmera ligada, a razão vem de fora. Quem devolve por achar certo devolve com ou sem câmera."
+  - slot: 2
+    source: authored
+    id: dez_palavras.d03.qual_dura
+    activity_kind: knowledge
+    item_type: choice
+    competency: liberdade.motivacao
+    prompt: "Três pessoas leem para os filhos antes de dormir. Qual delas tende a manter o hábito por mais tempo?"
+    options:
+      - "Quem lê porque gosta desse momento com os filhos."
+      - "Quem lê só para ganhar um elogio na reunião da escola."
+      - "Quem lê só por medo da bronca da professora."
+    answer: 0
+    explanation: "Quem lê pelo valor do momento não depende de elogio nem de bronca. Os estudos mostram que essa razão de dentro tende a durar mais."
+  - slot: 3
+    source: authored
+    id: dez_palavras.d03.lider_controle
+    activity_kind: knowledge
+    item_type: choice
+    competency: liberdade.desvios_da_lei
+    prompt: "Um líder diz ao grupo: \"Quem discordar de mim está desobedecendo a Deus e vai ficar de fora.\" O que o líder faz com a regra?"
+    options:
+      - "Controle: usa a regra para mandar na vida das pessoas."
+      - "Conta: obedece para juntar pontos."
+      - "Nenhum desvio: é só um convite."
+    answer: 0
+    option_feedback:
+      - "Isso. Ele usa o nome de Deus e a ameaça de deixar alguém de fora para mandar no grupo."
+      - "Conta é de quem obedece para ser visto. Aqui é o líder que usa a regra sobre os outros."
+      - "Convite não ameaça deixar ninguém de fora."
+    explanation: "O líder usa o nome de Deus e a ameaça de deixar alguém de fora para mandar no grupo. Isso é a lei virando controle."
+  - slot: 4
+    source: authored
+    id: dez_palavras.d03.conta_de_pontos
+    activity_kind: knowledge
+    item_type: choice
+    competency: liberdade.desvios_da_lei
+    prompt: "Roberto ajuda o vizinho e depois lembra a todos quantas vezes já ajudou, para ser visto como o mais correto da rua. Qual desvio aparece aqui?"
+    options:
+      - "Arma."
+      - "Conta: obedecer para juntar pontos com as pessoas."
+      - "Medo."
+    answer: 1
+    explanation: "Roberto faz o bem para juntar pontos e ser visto. A ajuda virou conta. Ajudar não é ruim: o que entortou foi o motivo."
+  - slot: 5
+    source: authored
+    id: dez_palavras.d03.uso_errado
+    activity_kind: knowledge
+    item_type: true_false_reason
+    competency: liberdade.desvios_da_lei
+    prompt: "Se uma regra já foi usada para humilhar alguém, então toda regra é ruim."
+    answer: false
+    reasons:
+      - "O problema foi o uso da regra, não toda regra."
+      - "Toda regra serve para humilhar."
+      - "Só as regras escritas são boas."
+    reason_answer: 0
+    explanation: "A mesma regra protege nas mãos certas e machuca nas mãos erradas. O desvio está no motivo e no uso."
+  - slot: 6
+    source: authored
+    id: dez_palavras.d03.premio_para_comecar
+    activity_kind: discernment
+    item_type: choice
+    assessment_role: none
+    prompt: "Para começar um hábito novo, como guardar um pouco de dinheiro, vale usar um prêmio de fora?"
+    options:
+      - "Vale"
+      - "Não vale"
+      - "Depende"
+    positions:
+      - text: "Vale"
+        reasons: "No começo, a razão de dentro ainda é fraca. Um prêmio pequeno ajuda a dar os primeiros passos."
+      - text: "Não vale"
+        reasons: "Quem guarda só pelo prêmio tende a parar quando o prêmio acaba. Melhor começar pelo porquê."
+      - text: "Depende"
+        reasons: "Muita gente usa o prêmio para começar e, aos poucos, troca pelo motivo de dentro: a calma de ter uma reserva."
+        consequences: "O cuidado é não deixar o prêmio virar a única razão."
+short_slots: [1, 3]
+mission: d03.dez_palavras_tres_razoes

@@ -1,0 +1,22 @@
+# Licença: TBD (F-11).
+# Revisado em 19/12/2026 com os pareceres d2, t, hb, q, p, r, h da rodada 2026-12-19-regioes-novas.
+# "Margem de lucro", com sobrenome, para não colidir com a margem de contribuição de Negócios (p E-02, q E-4).
+# Tesouro do Guardião do Trecho "Casa em ordem" da Região Empresa (proposta 14; RN-115, RN-116). RASCUNHO sem assinatura.
+# Fixo, igual para todos, anunciado antes e guardado por conclusão, nunca por acerto (I40). Não é moeda nem coleção.
+# Os 7 números da semana do Dia 4: saldo, entradas e saídas das próximas 4 semanas, vendas da semana, contas a
+# receber, margem de lucro do mês e meses de reserva. Trilha adulta: outside_action = main.text da Missão do Dia 6 (RN-116).
+id: painel-do-dono
+status: draft
+review_domains: [finance, plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+topics: [dinheiro]
+name: "Painel do dono"
+page:
+  title: "Painel do dono: 7 números da semana"
+  sentences:
+    - "Caixa: o saldo de hoje e o que entra e o que sai nas próximas 4 semanas."
+    - "Vendas: quanto a empresa vendeu na semana e quanto os clientes ainda devem (contas a receber)."
+    - "Fôlego: a margem de lucro do mês e quantos meses de custo fixo a reserva paga."
+outside_action: "Numa folha, escreva os 7 números do Painel do dono e, ao lado de cada um, onde você acha esse número: extrato, caderno, sistema ou contador. Sem empresa ainda? Use os números de um negócio que você conhece ou os do caso do app."

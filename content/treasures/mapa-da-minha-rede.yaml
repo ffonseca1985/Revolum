@@ -1,0 +1,25 @@
+# Licença: TBD (F-11).
+# Revisado em 19/12/2026 com os pareceres d2, t, hb, q, p, r, h da rodada 2026-12-19-regioes-novas.
+# Tesouro do Guardião do Trecho 1 de Conexões, "Construir a rede" (proposta 13, §4; RN-115, RN-116). RASCUNHO sem
+# assinatura. Igual para todos, entregue por conclusão, nunca por acerto (I40). Não é moeda nem prêmio (I33).
+# A página é o método do mapa, não o mapa de quem joga: os nomes da rede ficam no papel ou no aparelho (RN-63, I11).
+# Em Trilha adulta, outside_action é o texto principal da Missão do Dia 6 (d06.conexoes_mensagem_sem_pedir).
+# Nome [V c]: "Mapa" sozinho é o Mapa do jogo; "Mapa da minha rede" é página do Caderno de descobertas.
+# Revisão de 19/12: laço forte é confiança, não família (r CX-2). Conflito com h CX-7, que mantinha "família e amigos
+# próximos": vale r, mais protetor (egressos, quem saiu de igreja abusiva, quem fugiu de casa). De h CX-7 e d2 C7 fica a
+# lista ampla dos laços fracos, para quem não frequenta igreja ver o seu lugar.
+id: mapa-da-minha-rede
+status: draft
+review_domains: [plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+topics: []
+name: "Mapa da minha rede"
+page:
+  title: "Mapa da minha rede"
+  sentences:
+    - "No meio, você. Perto, os laços fortes: quem está perto e em quem você confia. Mais longe, os laços fracos: colegas, vizinhos, gente do curso, da igreja, do time ou da associação."
+    - "Marque quem pode ser ponte para onde você quer chegar, e a quem você pode ajudar nesta semana."
+    - "Depois de cada conversa, mande uma mensagem curta com um detalhe dela. Prometeu algo? Entregue."
+outside_action: "Nesta semana, mande uma mensagem curta a um laço fraco do seu mapa, lembrando um detalhe de vocês e sem pedir nada."

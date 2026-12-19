@@ -1,0 +1,166 @@
+# Licença: TBD (F-11).
+# Revisado em 19/12/2026 com os pareceres d2, t, hb, q, p, r, h da rodada 2026-12-19-regioes-novas.
+# Aplicados: t T-09, T-10, T-11, T-12; d2 D4; hb D-01b; h DP-2. Divisão e contagem das Dez: t, d2 e hb propõem textos
+# diferentes; ficou um texto que mostra as três contagens (judaica, católica e luterana, evangélica reformada) como
+# iguais, para que o leitor judeu, o católico e o evangélico se reconheçam (d2 T6). Sem leitor católico, não sai de
+# draft (d2 T6, [F] F-13).
+# As Dez Palavras, Dia 1 (proposta 15, Dia 1: "Primeiro a saída, depois a lei"). RASCUNHO sem assinatura: o build de
+# produção não o publica. Trecho 1 "Livres para quê", techne, sem Guardião (corte do fundador, 19/12/2026).
+# Estudo, não confissão (proposta §3.1): a Lição ensina o que o texto diz e de onde vem; confessional: false. A parte
+# sobre Deus fica na Palavra do Mestre (content/words/dez_palavras/01.yaml), que não gera Item nem progresso (I7, I44).
+# Versículos em redação própria, "(adaptado)" (RN-53); nenhum texto bíblico licenciado.
+# Fontes a conferir:
+#   "Dez Palavras" é o nome que o texto dá (Dt 4:13; Êx 34:28); "Decálogo" vem do grego (deka logoi) [V biblical_evangelical]
+#   Êx 20:1-17 e Dt 5:6-21: o motivo do descanso muda (Êx 20:11, a criação; Dt 5:15, a escravidão no Egito) [V]
+#   Contagem judaica: "Eu sou o Senhor… que te tirou do Egito" é a primeira Palavra [V jewish]
+#   Contagens: judaica (1 = "Eu sou o Senhor…"; 2 = outros deuses + imagens; 5 e 5 nas tábuas, Mekhilta Bachodesh 8);
+#   católica e luterana (Agostinho: 1 = outros deuses + imagens; a cobiça vira duas; 3 e 7); evangélica reformada e
+#   ortodoxa (1 = outros deuses; 2 = imagens; 4 e 6) [V jewish, biblical_evangelical; leitor católico, d2 T6]
+#   "A maior parte diz não": sete "não" na contagem judaica, oito nas cristãs (t T-10) [V]
+#   Numeração (d2 T4): em várias Bíblias judaicas, Êx 20:1-17 aparece como 20:1-14 e Dt 5:6-21 como 5:6-18, porque
+#   "não mate… não dê falso testemunho" é um versículo só. As telas citam só o capítulo [V jewish].
+#   Torá = ensino, instrução (t T-12) [V jewish]
+# Guia: sem guide_lines (não há fact_ref registrado para este tema; RN-120).
+id: dez-palavras-d01
+path: dez_palavras
+day_number: 1
+kind: lesson
+status: draft
+title: "Primeiro a saída, depois a lei"
+regime: techne
+axes: [E]
+confessional: false
+tradition: biblia
+layer: texto
+references:
+  - { book: EXO, chapter: 20, verse_start: 1, verse_end: 17 }
+  - { book: DEU, chapter: 5, verse_start: 6, verse_end: 21 }
+  - { book: DEU, chapter: 4, verse_start: 13 }
+  - { book: EXO, chapter: 34, verse_start: 28 }
+review_domains: [plain_language, biblical_evangelical, jewish]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+promise_disclaimer: false
+topics: []
+purpose: "Saber de onde vêm as regras mais antigas da nossa vida juntos ajuda a ver a regra como proteção da liberdade, e não como prisão."
+microlesson:
+  screens:
+    - id: dez-palavras-d01-s1
+      text: "Uma pergunta antes de começar: regra prende ou liberta? Guarde a sua resposta. Hoje você vai olhar uma das listas de regras mais antigas do mundo. Não precisa ter fé para estudar: o texto é de todos."
+    - id: dez-palavras-d01-s2
+      text: "Os Dez Mandamentos têm outro nome, mais antigo: as Dez Palavras. É o nome que o próprio texto usa. Em grego, isso virou Decálogo, que quer dizer \"dez palavras\"."
+    - id: dez-palavras-d01-s3
+      text: "As Dez aparecem duas vezes na Bíblia: no Êxodo, capítulo 20, e no Deuteronômio, capítulo 5. O texto é quase igual. Uma diferença salta aos olhos: o motivo do descanso."
+      alt_text: "Há duas versões da lista. Uma está no livro do Êxodo. A outra, no livro do Deuteronômio. Quase tudo é igual. Muda a razão dada para o dia de descanso."
+    - id: dez-palavras-d01-s4
+      text: "No Êxodo, a razão do descanso é a criação: Deus fez o mundo e descansou no sétimo dia. No Deuteronômio, a razão é a memória: lembre que você foi escravo no Egito. Por isso, descanse e deixe descansar quem trabalha para você."
+    - id: dez-palavras-d01-s5
+      text: "Agora repare como a lista começa. Não começa com \"não\". No texto, Deus diz primeiro quem ele é e o que já fez (adaptado): \"Eu sou o Senhor, o seu Deus, que tirou você do Egito, da casa da escravidão.\""
+    - id: dez-palavras-d01-s6
+      text: "Primeiro vem a saída. Depois vem a lei. O povo não recebe a lei para sair da escravidão: ele já saiu. A lei vem para que ele não volte a ser escravo e não faça ninguém de escravo. Aliás, Torá, o nome hebraico desse ensino, quer dizer \"instrução\". Em português, costuma virar \"lei\"."
+      alt_text: "Pense numa pessoa que acabou de quitar uma dívida que a prendia. Primeiro ela ficou livre. Depois ela faz regras para não se endividar de novo. A regra vem para guardar a liberdade."
+    - id: dez-palavras-d01-s7
+      text: "Nem todos contam as Dez do mesmo jeito. Na contagem judaica, essa frase de abertura já é a primeira Palavra. Na católica, ela é a abertura, e a primeira Palavra junta \"não tenha outros deuses\" e \"não faça imagens\": no catecismo, \"amar a Deus sobre todas as coisas\". Em muitas igrejas evangélicas, os outros deuses são a primeira, e as imagens, a segunda. A conta muda; o texto é o mesmo, e a saída vem antes em todas."
+    - id: dez-palavras-d01-s8
+      text: "As Dez foram escritas em duas tábuas. O texto não diz o que ia em cada uma, e cada tradição divide de um jeito. Na divisão judaica, são cinco e cinco, e honrar pai e mãe fica na primeira tábua. Na católica, três e sete. Em muitas igrejas evangélicas, quatro e seis. Em todas, uma parte olha mais para Deus, e a outra, para a vida com os outros: vida, casamento, bens, verdade e cobiça."
+    - id: dez-palavras-d01-s9
+      text: "Duas palavras para guardar. Mandamento negativo é o que diz \"não faça\". Mandamento positivo é o que diz \"faça\", como \"lembre o dia de descanso\" e \"honre pai e mãe\". A maior parte das Dez diz \"não\". Mas todo \"não\" protege um \"sim\": \"não mate\" protege a vida."
+  short_screens:
+    - id: dez-palavras-d01-c1
+      text: "As Dez Palavras começam com a saída da escravidão, não com um \"não\". Primeiro a liberdade; depois a lei, para guardar essa liberdade."
+    - id: dez-palavras-d01-c2
+      text: "As tradições contam e dividem as Dez de jeitos diferentes, mas em todas uma parte olha para Deus e a outra, para a vida com os outros. E todo \"não\" protege um \"sim\"."
+items:
+  - slot: 1
+    source: authored
+    id: dez_palavras.d01.como_comeca
+    activity_kind: knowledge
+    item_type: choice
+    competency: liberdade.saida_antes_da_lei
+    prompt: "Como começam as Dez Palavras, no Êxodo?"
+    options:
+      - "Com \"não mate\"."
+      - "Com Deus dizendo quem é e que tirou o povo da escravidão."
+      - "Com uma lista de castigos para quem desobedecer."
+    answer: 1
+    explanation: "A lista abre com a saída do Egito. A primeira coisa dita não é uma ordem: é o que já foi feito em favor do povo."
+  - slot: 2
+    source: authored
+    id: dez_palavras.d01.antes_ou_depois
+    activity_kind: knowledge
+    item_type: true_false_reason
+    competency: liberdade.saida_antes_da_lei
+    prompt: "No texto, o povo recebe a lei antes de sair do Egito."
+    answer: false
+    reasons:
+      - "A lei vem depois da saída: o povo já estava livre quando a recebeu."
+      - "A lei foi a condição para o povo poder sair."
+      - "O texto não diz o que veio primeiro."
+    reason_answer: 0
+    explanation: "Primeiro a saída, depois a lei. A lei não compra a liberdade; ela protege a liberdade que o povo já tinha recebido."
+  - slot: 3
+    source: authored
+    id: dez_palavras.d01.motivo_do_descanso
+    activity_kind: knowledge
+    item_type: choice
+    competency: liberdade.saida_antes_da_lei
+    prompt: "No Deuteronômio, qual é a razão dada para o dia de descanso?"
+    options:
+      - "Lembrar que o povo foi escravo no Egito e não fazer escravos."
+      - "Trabalhar mais nos outros seis dias."
+      - "Não há razão: é só uma ordem."
+    answer: 0
+    explanation: "No Deuteronômio, o descanso é memória da escravidão: quem já foi escravo descansa e deixa descansar quem trabalha para ele."
+  - slot: 4
+    source: authored
+    id: dez_palavras.d01.segunda_tabua
+    activity_kind: knowledge
+    item_type: choice
+    competency: liberdade.duas_tabuas
+    prompt: "Qual destas Palavras fala da vida com os outros?"
+    options:
+      - "Não tenha outros deuses."
+      - "Não use o nome de Deus em vão."
+      - "Não furte."
+    answer: 2
+    explanation: "\"Não furte\" protege o que é do outro: é da parte que olha para a vida com os outros, em todas as divisões. As outras duas falam da relação com Deus."
+  - slot: 5
+    source: authored
+    id: dez_palavras.d01.nao_protege_sim
+    activity_kind: knowledge
+    item_type: choice
+    competency: liberdade.duas_tabuas
+    prompt: "\"Não dê falso testemunho\" é um mandamento negativo. Que \"sim\" ele protege?"
+    options:
+      - "A verdade e o bom nome das pessoas."
+      - "O direito de falar o que quiser de quem quiser."
+      - "O descanso da semana."
+    answer: 0
+    explanation: "Quem não mente sobre o outro protege a verdade e o nome dele. Todo \"não\" da lista guarda um \"sim\"."
+  - slot: 6
+    source: authored
+    id: dez_palavras.d01.regra_liberta
+    activity_kind: discernment
+    item_type: choice
+    assessment_role: none
+    prompt: "Uma regra que diz \"não\" pode deixar alguém mais livre?"
+    options:
+      - "Sim"
+      - "Não"
+      - "Depende da regra"
+    positions:
+      - text: "Sim"
+        reasons: "Uma rua onde ninguém rouba deixa todo mundo sair de casa com mais calma. O \"não\" de um protege a liberdade de muitos."
+      - text: "Não"
+        reasons: "Todo \"não\" tira alguma escolha de alguém. Quem pensa assim prefere regras poucas e bem explicadas."
+      - text: "Depende da regra"
+        reasons: "Uma regra pode proteger ou pode servir para controlar pessoas. Vale perguntar: quem ela protege, e de quê?"
+        consequences: "Essa pergunta volta no Dia 3, quando a lei vira prisão."
+short_slots: [1, 4]
+mission: d01.dez_palavras_quem_a_regra_protege
+# Descoberta (RN-117): detalhe fixo do cenário, igual para todos. Tábuas lisas, sem letra hebraica nem símbolo judaico
+# (proposta §3 item 8). Texto de partida [V plain_language].
+discovery:
+  id: dez-palavras-d01-portao-aberto
+  caption: "Repare no portão aberto, já para trás, no começo do caminho. Só depois dele aparecem as duas pedras lisas. Primeiro se passa pelo portão; depois se chega às pedras."

@@ -1,0 +1,57 @@
+# Licença: TBD (F-11).
+# Palavra do Mestre (F-20, decisão do fundador de 12/12/2026; para a Trilha Negócios, decisão de 19/12/2026: "a palavra de
+# Deus em tudo"). Rascunho do assistente: versículos em redação própria, fiéis ao sentido e marcados "(adaptado)" (RN-53).
+# Aguarda o Revisor evangélico; os Revisores católico e pentecostal que a proposta 12 (§6) pede estão desligados (F-13).
+# Fica fora dos Itens, da correção e da moldura do Guardião; não dá progresso (I7, I44). Sem teologia da prosperidade:
+# a Palavra fala de trabalho justo, preparo e palavra cumprida, nunca de fé como garantia do negócio (D2).
+# Referências da proposta 12, §6: Lc 10:7 (Dia 1) e Cl 3:23 (abertura da Trilha, que entra aqui como segundo mandamento).
+# Revisado em 19/12/2026 com os pareceres d2, t, hb, q, p, r, h da rodada 2026-12-19-regioes-novas.
+# Pessoa: Jacó diante de Labão (Gn 30:27-30), que mostra o valor do trabalho antes de falar em salário. [V EVG] Com o
+# v. 30 (Jacó atribui ao Senhor o crescimento) e a frase que avisa que Jacó não é modelo em tudo: depois vêm as ovelhas
+# malhadas (30:31-43) e Labão muda o salário dez vezes (31:7) (hb N-01, d2 G2). Boaz (Rt 2), outra saída de d2, não foi
+# usado: Rute já está em conexoes/02 e alianca/01 (regra de uma pessoa e cena por Região, hb §7 [F]).
+# why: o método fica de pé sem a Palavra; a Palavra não é autoridade do preço (h NG-5). "Sem vergonha" fica (r §4).
+# Cl 3:23 sem "só": "e não para as pessoas", como no grego (d2 T3). Lc 10:7 está no contexto do sustento dos enviados;
+# a aplicação ao preço é extensão [V EVG] (d2 G2).
+# Deserto: Êx 3:1, Moisés trabalhando como pastor para o sogro do outro lado do deserto [V EVG] (hb: a ligação é real).
+id: palavra-negociar-01
+status: draft
+regime: estudo_fe
+confessional: true
+tradition: biblia
+layer: texto
+references:
+  - { book: EXO, chapter: 3, verse_start: 1 }
+  - { book: LUK, chapter: 10, verse_start: 7 }
+  - { book: COL, chapter: 3, verse_start: 23 }
+  - { book: GEN, chapter: 30, verse_start: 27, verse_end: 30 }
+  - { book: GEN, chapter: 30, verse_start: 29, verse_end: 30 }
+  - { book: GEN, chapter: 31, verse_start: 7 }
+review_domains: [biblical_evangelical, plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+promise_disclaimer: false
+topics: []
+path: negociar
+day_number: 1
+commands:
+  - reference: { book: LUK, chapter: 10, verse_start: 7 }
+    text: "O trabalhador merece o seu salário."
+    adapted: true
+  - reference: { book: COL, chapter: 3, verse_start: 23 }
+    text: "Tudo o que vocês fizerem, façam de todo o coração, como para o Senhor, e não para as pessoas."
+    adapted: true
+person:
+  name: "Jacó"
+  reference: { book: GEN, chapter: 30, verse_start: 27, verse_end: 30 }
+  text: "Jacó trabalhou anos nos rebanhos de Labão, o sogro. Quando Labão pediu que ele dissesse o salário, Jacó mostrou primeiro o resultado: o rebanho era pequeno quando ele chegou e tinha crescido muito. E disse que o Senhor tinha abençoado Labão por onde ele passava. A história segue com esperteza dos dois lados: Jacó não é modelo em tudo."
+  verse:
+    reference: { book: GEN, chapter: 30, verse_start: 29, verse_end: 30 }
+    text: "Você sabe como eu trabalhei para você e como o seu rebanho cresceu comigo. O pouco que você tinha antes de eu chegar cresceu muito, e o Senhor abençoou você por onde eu passei."
+    adapted: true
+why: "Por isso você mostra o valor do seu trabalho sem vergonha e sem exagero, como Jacó mostrou o rebanho que cresceu. O trabalhador merece o seu salário, e o preço justo deixa o outro lado ganhando também."
+desert:
+  reference: { book: EXO, chapter: 3, verse_start: 1 }
+  text: "Moisés cuidava do rebanho de Jetro, seu sogro, e levou o rebanho para o outro lado do deserto."
+  adapted: true

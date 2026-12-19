@@ -1,0 +1,149 @@
+# Licença: TBD (F-11).
+# Revisado em 19/12/2026 com os pareceres d2, t, hb, q, p, r, h da rodada 2026-12-19-regioes-novas.
+# Conexões, Dia 5: "Mentor, conselheiro e padrinho" (proposta 13, §4, Trecho 1). RASCUNHO sem assinatura: o build de
+# produção não o publica. Texto de partida do assistente, a conferir por LS e por q.
+# Nomes de verdade: mentor × padrinho, "sponsor" (Sylvia Ann Hewlett, "Forget a Mentor, Find a Sponsor", 2013; o único
+# termo em inglês do Dia, só na tela, nunca nas opções, h §4, CX-8); rede de desenvolvimento, o "conselho consultivo
+# pessoal" (Monica Higgins e Kathy Kram, "developmental network", Academy of Management Review, 2001) [V LS, q X-4].
+# O conselheiro tem critério próprio (q X-4): é alguém de fora da sua área, a quem você pede opinião antes de uma decisão
+# grande; o mentor ensina um ofício.
+# Padrinho ≠ apadrinhamento (q X-3): o padrinho arrisca o nome porque viu o seu trabalho. A sigla popular de "quem indica"
+# não entra no texto: o lint promessas-e-mitos a bloqueia.
+# Diligência (h CX-1, B; r CX-6; q X-12): mentoria de verdade começa com conversa, não com boleto; desconfie de "mentor"
+# que cobra para começar, promete dinheiro fácil, apressa, afasta você de quem te conhece ou marca encontro a sós em
+# lugar fechado. Tela s6 e Item 5 (rede.diligencia). Revisão mental_health pedida por r (CX-6).
+# Dois andares (h §2): Seu Antônio e a oficina (quem começa) ao lado de Dona Célia e a reunião de promoção (chegada).
+# Jetro e Moisés (Êx 18) ficam só na Palavra do Mestre (content/words/conexoes/05.yaml); os Itens não citam a Bíblia.
+# O nome do possível mentor fica no papel ou no aparelho (RN-63, I11): nenhum campo de texto livre neste Dia.
+id: conexoes-d05
+path: conexoes
+day_number: 5
+kind: lesson
+status: draft
+title: "Mentor, conselheiro e padrinho"
+regime: techne
+axes: [E]
+confessional: false
+tradition: evolum
+layer: metodo
+references: []
+review_domains: [plain_language, mental_health]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+promise_disclaimer: false
+topics: []
+purpose: "Saber a diferença entre mentor, conselheiro e padrinho ajuda a procurar cada um, a pedir ajuda do jeito certo e a reconhecer a falsa mentoria."
+microlesson:
+  screens:
+    - id: conexoes-d05-s1
+      text: "Quem cresce no trabalho raramente cresce sozinho. Por trás, costuma haver três tipos de pessoa. Cada uma faz uma coisa diferente."
+    - id: conexoes-d05-s2
+      text: "O mentor ensina: mostra como se faz, responde dúvidas, conta o que aprendeu errando. O conselheiro não ensina um ofício: é alguém de fora da sua área a quem você pede opinião antes de uma decisão grande."
+    - id: conexoes-d05-s3
+      text: "O padrinho, em inglês sponsor, põe o nome dele na mesa quando você não está na sala: \"Esse trabalho é bom, dá a chance para ele\". O mentor fala com você. O padrinho fala de você. Padrinho não é favor de parente nem apadrinhamento: ele arrisca o nome dele porque viu o seu trabalho. Sem trabalho bom, ele não tem o que defender."
+      alt_text: "Pense numa reunião de promoção. Você não está lá. Quem fala bem do seu trabalho naquela sala, porque viu o que você fez, é seu padrinho."
+    - id: conexoes-d05-s4
+      text: "Pesquisadoras de carreira, como Monica Higgins e Kathy Kram, mostraram que quem cresce raramente tem um mentor só. Tem uma pequena rede: três a cinco pessoas de idades e áreas diferentes. Muita gente chama isso de conselho consultivo pessoal."
+    - id: conexoes-d05-s5
+      text: "Para pedir mentoria, não pergunte \"quer ser meu mentor?\". Peça pouco e concreto: 20 minutos, uma pergunta clara. Depois, volte contando o que você fez com o conselho. É assim que uma conversa vira relação."
+    - id: conexoes-d05-s6
+      text: "Confira antes de confiar. Mentoria de verdade começa com uma conversa, não com um boleto. Desconfie de \"mentor\" que cobra para começar, promete dinheiro fácil, tem pressa, quer você longe de quem te conhece ou marca encontro a sós em lugar fechado. Curso pago pode valer a pena: confira o que você compra como confere qualquer compra."
+  short_screens:
+    - id: conexoes-d05-c1
+      text: "O mentor ensina. O conselheiro, de fora, opina antes da decisão grande. O padrinho fala bem de você quando você não está na sala, porque viu o seu trabalho."
+    - id: conexoes-d05-c2
+      text: "Para pedir mentoria, peça 20 minutos e uma pergunta clara. Mentoria de verdade começa com conversa, não com boleto."
+items:
+  - slot: 1
+    source: authored
+    id: conexoes.d05.quem_e_padrinho
+    activity_kind: knowledge
+    item_type: choice
+    competency: rede.mentor_padrinho
+    prompt: "Dona Célia, gerente da empresa, viu Rafael resolver um problema difícil no estoque. Numa reunião de promoção em que ele não está, ela cita o nome dele. Nesse momento, ela é:"
+    options:
+      - "Mentora"
+      - "Conselheira"
+      - "Madrinha"
+    answer: 2
+    explanation: "Falar bem de alguém onde ele não está, e pôr o próprio nome junto, é o papel da madrinha ou do padrinho. Ela pôde fazer isso porque viu o trabalho dele."
+  - slot: 2
+    source: authored
+    id: conexoes.d05.quem_e_mentor
+    activity_kind: knowledge
+    item_type: choice
+    competency: rede.mentor_padrinho
+    prompt: "Seu Antônio tem uma oficina há 30 anos. Toda semana, ele mostra a Luan como fazer um orçamento e explica os erros que já cometeu. Ele é:"
+    options:
+      - "Mentor"
+      - "Conselheiro"
+      - "Padrinho"
+    answer: 0
+    explanation: "Ensinar como se faz e contar o que aprendeu errando é o papel do mentor. O conselheiro é de fora do ofício e opina antes de uma decisão grande."
+  - slot: 3
+    source: authored
+    id: conexoes.d05.pedido_de_mentoria
+    activity_kind: knowledge
+    item_type: choice
+    competency: rede.mentor_padrinho
+    prompt: "Qual mensagem tem mais chance de conseguir uma conversa com uma possível mentora?"
+    options:
+      - "\"Oi, quer ser minha mentora?\""
+      - "\"Olá, Marta. Vi sua palestra sobre compras na indústria. Estou começando na área e tenho uma dúvida sobre negociar com fornecedor. Você teria 20 minutos nesta semana ou na próxima?\""
+      - "\"Olá, Marta. Admiro muito o seu trabalho. Podemos tomar um café qualquer dia desses para conversar sobre a sua carreira?\""
+    answer: 1
+    explanation: "A segunda diz de onde vem o contato, pede pouco tempo e traz uma pergunta clara. A terceira é gentil, mas não diz o que você quer saber nem quanto tempo pede. \"Quer ser minha mentora?\" pede um compromisso grande a quem nem conhece você."
+  - slot: 4
+    source: authored
+    id: conexoes.d05.voltar_contando
+    activity_kind: knowledge
+    item_type: true_false_reason
+    competency: rede.mentor_padrinho
+    prompt: "\"Semanas depois da conversa, vale mandar uma mensagem contando o que você fez com o conselho.\" Isso está certo?"
+    answer: true
+    reasons:
+      - "Mostra que o tempo dela rendeu. É assim que uma conversa vira relação."
+      - "Assim ela fica devendo a você uma segunda conversa."
+      - "Serve para lembrar a ela que você ainda procura emprego."
+    reason_answer: 0
+    explanation: "Quem ajuda gosta de ver a ajuda dar fruto. Voltar contando, sem pedir nada, é o que faz alguém querer ajudar de novo."
+  - slot: 5
+    source: authored
+    id: conexoes.d05.anuncio_de_mentoria
+    activity_kind: knowledge
+    item_type: choice
+    competency: rede.diligencia
+    prompt: "Luan vê um anúncio: \"Mentoria com quem já chegou lá. Vagas só até hoje: R$ 997. Em três meses, você vai ganhar R$ 10 mil por mês.\" O que é sinal de alerta nesse anúncio?"
+    options:
+      - "Nada: mentoria boa costuma ser cara."
+      - "A cobrança antes de qualquer conversa, a pressa e a promessa de renda."
+      - "Só o preço: se custasse R$ 100, seria seguro."
+    answer: 1
+    explanation: "O alerta é o conjunto: cobrar antes de conhecer, apressar e prometer renda. Ninguém pode garantir quanto você vai ganhar. Mentoria de verdade começa com uma conversa; um curso pago se confere como qualquer compra."
+  - slot: 6
+    source: authored
+    id: conexoes.d05.conselho_dividido
+    activity_kind: discernment
+    item_type: choice
+    prompt: "Luan pediu conselho a três pessoas sobre aceitar uma vaga em outra cidade. Duas disseram \"vá\" e uma disse \"espere\". O que ele faz?"
+    options:
+      - "Vai, como disse a maioria"
+      - "Espera"
+      - "Pergunta a quem disse \"espere\" o que ela viu e decide depois"
+    positions:
+      - text: "Vai, como disse a maioria"
+        reasons: "Duas pessoas de confiança viram a chance como boa. Ouvir mais de um conselheiro serve para isso."
+        consequences: "Ele aproveita a chance, mas pode levar junto um risco que só uma pessoa viu."
+      - text: "Espera"
+        reasons: "Às vezes quem discorda viu um risco que os outros não viram."
+        consequences: "Ele evita um risco, mas a vaga pode não esperar por ele."
+      - text: "Pergunta a quem disse \"espere\" o que ela viu e decide depois"
+        reasons: "Conselho se pesa pelas razões, não se conta como voto. Uma pergunta: \"O que você viu que eu não vi?\""
+        consequences: "Ele decide com mais informação. A decisão continua sendo dele."
+short_slots: [1, 3]
+mission: d05.conexoes_pedir_mentoria
+# Descoberta (RN-117). [V LS]
+discovery:
+  id: conexoes-d05-cadeira-vazia
+  caption: "Repare na mesa de reunião pelo vidro da sala: uma cadeira está vazia. Muitas decisões sobre quem cresce numa empresa se tomam assim, com a pessoa fora da sala."

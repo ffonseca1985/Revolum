@@ -1,0 +1,115 @@
+# Licença: TBD (F-11).
+# Negócios, Dia 2: "Os números do negócio" (proposta 12, §3, Trecho 1 "Preparar"). Conteúdo de PARTIDA em DRAFT, sem
+# assinatura de Revisor: o build de produção não o publica. Revisores: FIN, MAT, LS. `business_law` [F].
+# Revisado em 19/12/2026 com os pareceres d2, t, hb, q, p, r, h da rodada 2026-12-19-regioes-novas.
+# Nomes de verdade: receita, custo fixo e variável, margem de contribuição, ponto de equilíbrio (break-even) e caixa,
+# cada um explicado na primeira vez. Um só termo em inglês no Dia (h NG-2): "unit economics" saiu e fica para um Dia do
+# Trecho 2 ou 3, já com o custo de conquistar cliente (q N-13).
+# Números de partida [V FIN, MAT]: custo fixo de R$ 18 mil por mês (três técnicos com encargos, aluguel de R$ 2 mil e a
+# prestação da van; R$ 9 mil era pouco para três salários, p N-05); R$ 450 por visita; R$ 150 de custo variável por
+# visita, com o imposto da nota (q N-5); margem de contribuição de R$ 300; ponto de equilíbrio de 60 visitas; março com
+# 70 visitas e R$ 3 mil de lucro. O slot 3 (margem, depois arredondar para cima: 18.000 ÷ 280 ≈ 64,3 → 65) é o Item
+# N2 do Dia (p N-06).
+# Itens: 5 autorais knowledge (máximo de RN-25). O Item que só pedia 450 − 150 saiu: o slot 3 calcula a margem de
+# contribuição dentro de uma conta maior. Templates futuros pedidos na proposta (§7): ponto_de_equilibrio, com assinatura MAT.
+# Guia: a proposta pede Pitágoras neste Dia; sem guide_lines até haver fact_ref conferido para o tema [V d3, history].
+id: negociar-d02
+path: negociar
+day_number: 2
+kind: lesson
+status: draft
+title: "Os números do negócio"
+regime: techne
+axes: [$, M]
+confessional: false
+tradition: evolum
+layer: metodo
+references: []
+review_domains: [business_law, finance, math_education, plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+promise_disclaimer: false
+topics: [dinheiro]
+purpose: "Conhecer a margem de contribuição e o ponto de equilíbrio ajuda a saber se um preço se paga e quanto o negócio precisa vender por mês."
+microlesson:
+  screens:
+    - id: negociar-d02-s1
+      text: "Camila sabe consertar ar-condicionado. Agora precisa saber outra coisa: os números da própria empresa. Banco, investidor e sócio perguntam por eles antes de tudo."
+    - id: negociar-d02-s2
+      text: "Receita é o que entra. Custo fixo vem todo mês, com ou sem cliente: aluguel da sala, salários, a prestação da van. Custo variável aparece a cada serviço: peças, gás, combustível e o imposto que sai em cada nota."
+    - id: negociar-d02-s3
+      text: "Margem de contribuição é o que cada serviço deixa depois de pagar o próprio custo variável. Camila cobra R$ 450 por visita e gasta R$ 150 nela, já com o imposto. Cada visita deixa R$ 300 para pagar o custo fixo."
+    - id: negociar-d02-s4
+      text: "Ponto de equilíbrio é quantas vendas pagam todo o custo fixo. Em inglês, break-even. Com R$ 18 mil de custo fixo e R$ 300 por visita: 18.000 ÷ 300 = 60 visitas por mês. Da 61ª em diante, começa o lucro. Se a divisão não der exata, arredonde para cima: meia visita não paga conta."
+      alt_text: "Pense num balde de R$ 18 mil que precisa encher todo mês. Cada visita põe R$ 300 dentro. Com 60 visitas, o balde enche. O que vem depois disso é lucro."
+    - id: negociar-d02-s5
+      text: "Uma coisa a mais: lucro não é caixa. Se a clínica paga em 30 dias, o lucro do mês só vira dinheiro na conta depois."
+  short_screens:
+    - id: negociar-d02-c1
+      text: "Margem de contribuição é o que cada venda deixa depois do custo variável dela. Ponto de equilíbrio é o custo fixo dividido por essa margem, arredondado para cima."
+items:
+  - slot: 1
+    source: authored
+    id: negociar.d02.qual_e_fixo
+    activity_kind: knowledge
+    item_type: choice
+    competency: negocio.margem_e_equilibrio
+    prompt: "Qual destes custos da empresa da Camila é fixo, isto é, vem todo mês, com ou sem cliente?"
+    options:
+      - "O gás usado em cada visita"
+      - "O aluguel da sala, R$ 2 mil todo mês"
+      - "O imposto da nota de cada visita"
+    answer: 1
+    explanation: "O aluguel vem todo mês, tenha a empresa 10 ou 70 visitas. Gás e imposto da nota só aparecem quando há visita: são custos variáveis."
+    option_feedback:
+      - "O gás só aparece quando há visita: é custo variável."
+      - "Isso. O aluguel vem todo mês, com ou sem visita: é custo fixo."
+      - "O imposto sai em cada nota: com mais visitas, mais imposto. É custo variável."
+  - slot: 2
+    source: authored
+    id: negociar.d02.ponto_de_equilibrio
+    activity_kind: knowledge
+    item_type: numeric
+    competency: negocio.margem_e_equilibrio
+    prompt: "O custo fixo da empresa é de R$ 18 mil por mês. Cada visita deixa R$ 300 de margem de contribuição. Quantas visitas por mês pagam todo o custo fixo?"
+    answer: 60
+    explanation: "R$ 18.000 ÷ R$ 300 = 60 visitas. Esse é o ponto de equilíbrio: com menos visitas, o mês fecha no prejuízo; com mais, fecha no lucro."
+  - slot: 3
+    source: authored
+    id: negociar.d02.arredondar_para_cima
+    activity_kind: knowledge
+    item_type: numeric
+    competency: negocio.margem_e_equilibrio
+    prompt: "E se Camila baixar o preço para R$ 430 por visita? O custo variável continua R$ 150 por visita, e o custo fixo, R$ 18 mil por mês. Quantas visitas por mês, no mínimo, pagam todo o custo fixo?"
+    answer: 65
+    explanation: "Primeiro a margem de contribuição: R$ 430 − R$ 150 = R$ 280 por visita. Depois, R$ 18.000 ÷ R$ 280 ≈ 64,3. Com 64 visitas, entram 64 × R$ 280 = R$ 17.920: faltam R$ 80. Por isso se arredonda para cima: 65 visitas, que deixam R$ 18.200. Baixar o preço em R$ 20 pede 5 visitas a mais por mês."
+  - slot: 4
+    source: authored
+    id: negociar.d02.lucro_de_marco
+    activity_kind: knowledge
+    item_type: numeric
+    competency: negocio.margem_e_equilibrio
+    prompt: "Em março, Camila fez 70 visitas a R$ 450. Cada uma deixou R$ 300 de margem de contribuição, e o custo fixo foi de R$ 18 mil. Qual foi o lucro do mês, em reais?"
+    answer: 3000
+    explanation: "70 × R$ 300 = R$ 21 mil de margem de contribuição. R$ 21 mil − R$ 18 mil de custo fixo = R$ 3 mil de lucro. As 10 visitas acima do ponto de equilíbrio fizeram o lucro."
+  - slot: 5
+    source: authored
+    id: negociar.d02.lucro_nao_e_caixa
+    activity_kind: knowledge
+    item_type: true_false_reason
+    competency: negocio.margem_e_equilibrio
+    prompt: "A empresa teve R$ 3 mil de lucro em março. Então esse dinheiro já está todo no caixa. Isso está certo?"
+    answer: false
+    reasons:
+      - "Se o cliente paga em 30 ou 60 dias, o lucro de março só vira dinheiro na conta depois. Lucro é a conta do mês; caixa é o dinheiro que já entrou."
+      - "O lucro só existe no fim do ano, quando o contador fecha as contas."
+      - "Lucro é a margem de contribuição de cada visita, e não o que sobra no mês."
+    reason_answer: 0
+    explanation: "Não está certo. O lucro do mês dá para calcular no mês, e ele é o que sobra depois do custo fixo. Mas o dinheiro só chega quando o cliente paga. Muita empresa com lucro fica sem dinheiro para as contas porque recebe depois de pagar. Por isso quem cuida de negócio olha o lucro e o caixa."
+short_slots: [1, 2]
+mission: d02.negociar_numeros
+# Descoberta (RN-117): detalhe fixo do cenário, não o resumo da lição. [V LS]
+discovery:
+  id: negociar-d02-linha-amarela
+  caption: "Na parede da oficina, uma folha impressa tem uma só linha marcada de amarelo: \"60 visitas\". Ao lado, à mão, alguém escreveu a data em que a empresa passou dela pela primeira vez."

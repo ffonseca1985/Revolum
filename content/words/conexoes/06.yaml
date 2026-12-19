@@ -1,0 +1,55 @@
+# Licença: TBD (F-11).
+# Revisado em 19/12/2026 com os pareceres d2, t, hb, q, p, r, h da rodada 2026-12-19-regioes-novas.
+# Palavra do Mestre (F-20; DF-22, 19/12/2026). Rascunho do assistente: versículos em redação própria, fiéis ao sentido e
+# marcados "(adaptado)" (RN-53). Aguarda o Revisor evangélico. Nunca entra nos Itens, na correção nem na moldura do
+# Guardião, e não dá progresso (I7, I44). Sem teologia da prosperidade (D2): manda agir, não promete retorno.
+# Dia do Guardião: a Palavra vem depois da moldura, fora dela, sem progresso (DF-22, I44).
+# Mandamentos (d2 C2, T2): Pv 18:16 ("o presente abre caminho") saiu: fica a um passo do suborno e do "o seu dom vai
+# abrir portas", e não é ordem. Êx 23:8 passa a commands.0. d2 propunha Pv 22:29 como commands.1; Pv 22:29 é observação,
+# e F-20 pede ordem: entra 1Pe 4:10, que manda servir com o dom recebido. [V d2] confere a troca.
+# Pessoa (hb §7, C-06): José saiu; era o quarto José das seis Regiões (negociar/02, empresa/03, dez_palavras/03) e a cena
+# já está no MVP. Entram Priscila e Áquila (At 18:1-3, 24-26): Paulo chega sozinho a Corinto, logo depois de Atenas (a
+# Palavra do Dia 4), e acha a sua rede no ofício; anos depois, o casal ensina Apolo em particular, sem expor. Não aparece
+# em nenhuma outra Palavra. [V EVG].
+# Deserto: Is 43:19, com a moldura "Deus diz, pelo profeta Isaías" (d2 T1). [F] hb: a proposta 17 usa Is 43:18-19 no Dia
+# 13 da Nova Aliança; resolver quando aquele Trecho for escrito.
+id: palavra-conexoes-06
+status: draft
+regime: estudo_fe
+confessional: true
+tradition: biblia
+layer: texto
+references:
+  - { book: ISA, chapter: 43, verse_start: 19 }
+  - { book: EXO, chapter: 23, verse_start: 8 }
+  - { book: 1PE, chapter: 4, verse_start: 10 }
+  - { book: ACT, chapter: 18, verse_start: 1, verse_end: 3 }
+  - { book: ACT, chapter: 18, verse_start: 24, verse_end: 26 }
+review_domains: [biblical_evangelical, plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+promise_disclaimer: false
+topics: []
+path: conexoes
+day_number: 6
+commands:
+  - reference: { book: EXO, chapter: 23, verse_start: 8 }
+    text: "Não aceite suborno, porque o suborno cega quem enxerga e torce as palavras dos justos."
+    adapted: true
+  - reference: { book: 1PE, chapter: 4, verse_start: 10 }
+    text: "Cada um sirva os outros com o dom que recebeu, como quem cuida bem da graça de Deus."
+    adapted: true
+person:
+  name: "Priscila e Áquila"
+  reference: { book: ACT, chapter: 18, verse_start: 1, verse_end: 26 }
+  text: "Paulo chegou sozinho a Corinto. Lá encontrou Áquila e Priscila, um casal que também tinha acabado de chegar e que fazia tendas, o mesmo ofício dele. Ficou com eles e trabalharam juntos. Anos depois, os dois ouviram Apolo pregar bem, mas sem saber tudo. Chamaram-no à parte e explicaram com mais cuidado."
+  verse:
+    reference: { book: ACT, chapter: 18, verse_start: 3 }
+    text: "Como tinha o mesmo ofício, ficou morando com eles e trabalhavam juntos: o ofício deles era fazer tendas."
+    adapted: true
+why: "Por isso o que você leva a um lugar novo é o seu trabalho, o seu saber e a sua ajuda, nunca uma propina: o suborno, a Bíblia proíbe. O ofício aproxima as pessoas, e o dom que você recebeu é para servir os outros."
+desert:
+  reference: { book: ISA, chapter: 43, verse_start: 19 }
+  text: "Deus diz, pelo profeta Isaías: \"Vou abrir um caminho no deserto.\""
+  adapted: true

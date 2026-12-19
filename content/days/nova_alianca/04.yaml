@@ -1,0 +1,145 @@
+# Licença: TBD (F-11).
+# Revisado em 19/12/2026 com os pareceres d2, t, hb, q, p, r, h da rodada 2026-12-19-regioes-novas.
+# A Nova Aliança, Dia 4: "Cinquenta dias depois" (proposta 17, §6). RASCUNHO sem assinatura.
+# Pentecostes é uma festa judaica (Shavuot), cinquenta dias depois da Páscoa (Lv 23:15-16). Em At 2 o Espírito vem
+# nessa festa; Pedro CITA Joel, de memória, não lê um rolo (hb NA-04); Paulo fala da carta escrita "não em tábuas de
+# pedra, mas em corações" (2Co 3:3).
+# [V jewish] Na tradição judaica, Shavuot está ligada à entrega da Torá no Sinai (t T-26: no Talmud, Shabat 86b; na
+# liturgia, "tempo da entrega da nossa Torá"). A tela diz "na tradição judaica" e não cita fonte rabínica: se o
+# Revisor pedir a fonte, entra como `sages` na Palavra, nunca aqui.
+# Contagem (p NA-01, [V jewish, history]): s2 e o Item 2 fixam que a contagem começa no dia seguinte à Páscoa. Assim a
+# resposta é só 50 (sem o erro da cerca, que dava 49). Lv 23:15 diz "desde o dia seguinte ao sábado"; qual sábado foi
+# disputado na tradição. "A partir do dia seguinte à Páscoa" segue a leitura rabínica e simplifica (t T-27: aceitável).
+# s6: a ligação Sinai–Atos 2 é dos leitores cristãos, com esse rótulo; e a própria Torá já pede a lei no coração
+# (Dt 6:6). Jeremias fala da MESMA lei, agora por dentro. Texto de t (T-26) com a ideia de d2 (N9).
+# Numeração (d2 T4): Jl 2:28 é Jl 3:1 no hebraico e em várias Bíblias católicas; a tela diz as duas.
+# Nunca contagem diária de 49 ou 50 dias (Ômer) nem desafio por dia (t T-27, I46).
+# Não narra milagre de cura nem de provisão; o "falar em outras línguas" é contado como o texto conta, sem promessa.
+# Fontes: At 2:1-41; Jl 2:28-32; Ez 36:26-27; 2Co 3:3; Lv 23:15-16; Jr 31:33; Dt 6:6.
+# Versículos em redação própria, marcados "(adaptado)" (RN-53).
+id: nova_alianca-d04
+path: nova_alianca
+day_number: 4
+kind: lesson
+status: draft
+title: "Cinquenta dias depois"
+regime: ethos
+axes: [E]
+confessional: false
+tradition: biblia
+layer: texto
+references:
+  - { book: ACT, chapter: 2, verse_start: 1, verse_end: 41 }
+  - { book: JOL, chapter: 2, verse_start: 28, verse_end: 32 }
+  - { book: EZK, chapter: 36, verse_start: 26, verse_end: 27 }
+  - { book: 2CO, chapter: 3, verse_start: 3 }
+  - { book: LEV, chapter: 23, verse_start: 15, verse_end: 16 }
+  - { book: JER, chapter: 31, verse_start: 33 }
+  - { book: DEU, chapter: 6, verse_start: 6 }
+review_domains: [biblical_evangelical, jewish, mental_health, plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+promise_disclaimer: false
+topics: []
+purpose: "Saber que Pentecostes nasceu numa festa judaica ajuda a ler Atos 2 como Pedro leu: uma promessa antiga cumprida."
+microlesson:
+  screens:
+    - id: nova_alianca-d04-s1
+      text: "Pentecostes é uma palavra grega. Quer dizer \"quinquagésimo\": o dia cinquenta. Antes de ser festa de igreja, era uma festa judaica, chamada Shavuot."
+    - id: nova_alianca-d04-s2
+      text: "A Torá manda contar sete semanas, a partir do dia seguinte à Páscoa, e fazer uma festa no dia cinquenta (Lv 23:15-16). Era a festa da colheita do trigo. Na tradição judaica, ela também lembra o dia em que a lei foi dada no Sinai."
+    - id: nova_alianca-d04-s3
+      text: "Em Atos 2, cinquenta dias depois da Páscoa em que Jesus morreu, Jerusalém está cheia de judeus de muitas terras, que vieram para a festa. Os seguidores de Jesus estão reunidos. O texto conta que o Espírito Santo veio sobre eles e que cada visitante os ouvia falar na própria língua."
+    - id: nova_alianca-d04-s4
+      text: "Pedro se levanta e cita um profeta, Joel, que fala em nome de Deus: \"Derramarei o meu Espírito sobre todas as pessoas; os seus filhos e as suas filhas vão profetizar\" (Jl 2:28, adaptado; em algumas Bíblias, Jl 3:1). Para Pedro, aquilo era a promessa antiga acontecendo."
+    - id: nova_alianca-d04-s5
+      text: "Pelo profeta Ezequiel, Deus tinha prometido: \"Porei o meu Espírito dentro de vocês\" (Ez 36:27, adaptado). Jeremias fala da lei escrita no coração (Jr 31:33). Paulo junta as duas imagens: a carta de Cristo está escrita \"não em tábuas de pedra, mas em corações\" (2Co 3:3, adaptado)."
+    - id: nova_alianca-d04-s6
+      text: "Repare na ligação que muitos leitores cristãos fazem: Shavuot lembra o Sinai, e em Atos 2 o Espírito vem nessa mesma festa. Para eles, é a promessa de Jeremias e de Ezequiel: a mesma lei, agora escrita por dentro. A Torá já pedia isso: \"Estas palavras estarão no seu coração\" (Dt 6:6, adaptado). O novo nasce dentro do calendário antigo, sem jogar fora o antigo."
+  short_screens:
+    - id: nova_alianca-d04-c1
+      text: "Pentecostes é o dia cinquenta depois da Páscoa: uma festa judaica, Shavuot, ligada na tradição judaica ao Sinai."
+    - id: nova_alianca-d04-c2
+      text: "Em Atos 2, o Espírito vem nessa festa, e Pedro cita o profeta Joel. Paulo fala da lei escrita no coração, como Jeremias, e a Torá já pedia isso (Dt 6:6)."
+items:
+  - slot: 1
+    source: authored
+    id: nova_alianca.d04.festa_de_quem
+    activity_kind: knowledge
+    item_type: choice
+    competency: nova_alianca.calendario_judaico
+    prompt: "Antes de Atos 2, Pentecostes já era uma festa. De quem?"
+    options:
+      - "Uma festa grega, por causa do nome."
+      - "Uma festa judaica, chamada Shavuot."
+      - "Uma festa criada pelos apóstolos depois de Jesus."
+    answer: 1
+    explanation: "O nome é grego, mas a festa é judaica: Shavuot, o dia cinquenta, mandado em Lv 23:15-16."
+  - slot: 2
+    source: authored
+    id: nova_alianca.d04.quantos_dias
+    activity_kind: knowledge
+    item_type: numeric
+    competency: nova_alianca.calendario_judaico
+    prompt: "A contagem começa no dia seguinte à Páscoa e vai por sete semanas inteiras. A festa é no dia seguinte ao fim da contagem. Quantos dias depois da Páscoa vem Pentecostes?"
+    answer: 50
+    explanation: "O primeiro dia da contagem é 1 dia depois da Páscoa. Sete semanas são 7 × 7 = 49 dias: a contagem acaba 49 dias depois da Páscoa. A festa vem no dia seguinte, 50 dias depois. Por isso o nome grego quer dizer \"quinquagésimo\"."
+  - slot: 3
+    source: authored
+    id: nova_alianca.d04.profeta_de_pedro
+    activity_kind: knowledge
+    item_type: choice
+    competency: nova_alianca.novo_no_antigo
+    prompt: "No discurso de Atos 2, que profeta Pedro cita para explicar o que estava acontecendo?"
+    options:
+      - "Ezequiel."
+      - "Jeremias."
+      - "Joel."
+    answer: 2
+    explanation: "Pedro cita Joel 2:28-32 (em algumas Bíblias, Jl 3:1-5): o Espírito derramado sobre todas as pessoas, filhos e filhas, jovens e velhos. Ezequiel e Jeremias também falam do Espírito e da lei no coração, mas o discurso cita Joel."
+  - slot: 4
+    source: authored
+    id: nova_alianca.d04.pedra_e_coracao
+    activity_kind: knowledge
+    item_type: true_false_reason
+    competency: nova_alianca.novo_no_antigo
+    prompt: "Quando Paulo diz que a carta de Cristo está escrita \"não em tábuas de pedra, mas em corações\" (2Co 3:3), ele usa imagens do Antigo Testamento. Isso está certo?"
+    answer: true
+    reasons:
+      - "As tábuas de pedra lembram o Sinai, e a lei no coração lembra Jeremias, Ezequiel e a própria Torá (Dt 6:6)."
+      - "As tábuas de pedra lembram as paredes do Templo, e o coração lembra os Salmos de Davi."
+      - "As duas imagens vêm das parábolas de Jesus nos Evangelhos."
+    reason_answer: 0
+    explanation: "Paulo junta o Sinai (tábuas de pedra) com as promessas de Jeremias e Ezequiel. E a Torá já pedia as palavras no coração (Dt 6:6): não é lei velha contra lei nova."
+  - slot: 5
+    source: authored
+    id: nova_alianca.d04.quem_estava_la
+    activity_kind: knowledge
+    item_type: choice
+    competency: nova_alianca.calendario_judaico
+    prompt: "Por que Jerusalém estava cheia de gente de muitas terras em Atos 2?"
+    options:
+      - "Porque era dia de festa judaica, e judeus de longe vinham a Jerusalém."
+      - "Porque o imperador tinha mandado fazer um recenseamento."
+      - "Porque havia uma feira de comércio."
+    answer: 0
+    explanation: "At 2:5-11 diz que judeus de muitas nações estavam em Jerusalém. Tinham vindo para a festa."
+short_slots: [1, 3]
+mission: d04.nova_alianca_cinquenta_dias
+discovery:
+  id: nova_alianca-d04-feixe-de-trigo
+  caption: "Repare nos feixes de trigo encostados no muro. Shavuot era a festa da colheita do trigo: a primeira farinha do ano chegava junto com a festa."
+editorial_checklist:
+  respectful_to_poorest:
+    answer: sim
+    justification: "Explica Pentecostes e Shavuot do zero, para quem só ouviu a palavra na igreja ou no rádio."
+  acknowledges_limits:
+    answer: sim
+    justification: "Conta o que o texto conta, sem prometer experiência nem milagre a quem lê, e marca a leitura cristã com rótulo."
+  collective_path:
+    answer: sim
+    justification: "Mostra uma festa de povo, feita em comunidade; a Missão é uma conta no calendário, sem custo nem contato."
+  flour_and_torah:
+    answer: sim
+    justification: "Liga a festa à colheita do trigo e à lei, sem promessa de bênção."

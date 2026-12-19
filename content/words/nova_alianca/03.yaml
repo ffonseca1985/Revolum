@@ -1,0 +1,57 @@
+# Licença: TBD (F-11).
+# Revisado em 19/12/2026 com os pareceres d2, t, hb, q, p, r, h da rodada 2026-12-19-regioes-novas.
+# Palavra do Mestre (F-20, decisão do fundador de 12/12/2026) de A Nova Aliança (proposta 17). Rascunho do assistente:
+# versículos em redação própria, fiéis ao sentido e marcados "(adaptado)" (RN-53). Aguarda o Revisor evangélico.
+# A Palavra fica fora do jogo: não pontua, não abre nada e não gera fato do Mapa (I7, I44). Passagem pelo deserto
+# (fundador, 13/12/2026) no campo desert.
+# Deserto: Êx 24:3-8, o sangue da aliança ao pé do monte (proposta §6, Dia 3).
+# Mandamentos trocados (d2 B2, bloqueio; r NA-6). Antes: Lc 22:19-20 ("Façam isto em memória de mim… meu sangue") e
+# 1Co 11:28 ("examine a si mesmo"). Problemas: (1) o Mestre falava na primeira pessoa de Jesus (d2 T1, §11 item 26);
+# (2) a ordem do sacramento ia a qualquer leitor, com "Vou obedecer", e nem todo leitor pode ou quer comungar (I7,
+# hospitalidade radical); (3) 1Co 11:28 fora do contexto alimenta escrupulosidade ("não sou digno, não vou").
+# Agora: Êx 13:8 e 1Co 11:33, ordens da mesma mesa (Páscoa e Corinto) que qualquer leitor pode cumprir. Lc 22:19-20
+# continua inteiro na Lição (s3, com "Isto é o meu corpo") e em `references`, como apoio.
+# `why` de d2 (B2): não supõe que todo leitor tem igreja.
+# person: "na mesma hora" (Lc 24:33), não "correndo"; referência Lc 24:13-35, que inclui a caminhada (hb NA-03).
+# `mental_health` em review_domains (r NA-6). [F] d2 T6: não sai de `draft` sem um leitor católico.
+id: palavra-nova_alianca-03
+status: draft
+regime: estudo_fe
+confessional: true
+tradition: biblia
+layer: texto
+references:
+  - { book: EXO, chapter: 24, verse_start: 8 }
+  - { book: EXO, chapter: 13, verse_start: 8 }
+  - { book: 1CO, chapter: 11, verse_start: 33 }
+  - { book: LUK, chapter: 22, verse_start: 19, verse_end: 20 }
+  - { book: LUK, chapter: 24, verse_start: 13, verse_end: 35 }
+  - { book: LUK, chapter: 24, verse_start: 30, verse_end: 31 }
+review_domains: [biblical_evangelical, mental_health, plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+promise_disclaimer: false
+topics: []
+path: nova_alianca
+day_number: 3
+commands:
+  - reference: { book: EXO, chapter: 13, verse_start: 8 }
+    text: "Naquele dia, conte ao seu filho: \"Faço isto por causa do que o Senhor fez por mim quando saí do Egito.\""
+    adapted: true
+  - reference: { book: 1CO, chapter: 11, verse_start: 33 }
+    text: "Por isso, meus irmãos, quando vocês se reunirem para comer, esperem uns pelos outros."
+    adapted: true
+person:
+  name: "Os dois discípulos de Emaús"
+  reference: { book: LUK, chapter: 24, verse_start: 13, verse_end: 35 }
+  text: "Caminharam com Jesus sem reconhecê-lo e o convidaram para jantar. Quando ele partiu o pão, os olhos deles se abriram. Na mesma hora, voltaram a Jerusalém para contar."
+  verse:
+    reference: { book: LUK, chapter: 24, verse_start: 30, verse_end: 31 }
+    text: "À mesa, ele pegou o pão, deu graças, partiu e deu a eles. Então os olhos deles se abriram, e o reconheceram."
+    adapted: true
+why: "Por isso você guarda a memória à mesa e não deixa ninguém de fora dela: a Bíblia manda contar aos filhos o que Deus fez e esperar uns pelos outros. Se você participa da ceia na sua igreja, ela vem dessa mesa: da Páscoa e do Sinai."
+desert:
+  reference: { book: EXO, chapter: 24, verse_start: 8 }
+  text: "Moisés pegou o sangue, aspergiu sobre o povo e disse: \"Este é o sangue da aliança que o Senhor fez com vocês.\""
+  adapted: true

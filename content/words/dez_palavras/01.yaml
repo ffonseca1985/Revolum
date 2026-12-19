@@ -1,0 +1,55 @@
+# Licença: TBD (F-11).
+# Revisado em 19/12/2026 com os pareceres d2, t, hb, q, p, r, h da rodada 2026-12-19-regioes-novas.
+# Aplicados: d2 T1 (moldura "Deus disse" em commands.0 e person.verse: o Mestre nunca fala como Deus, §11 item 26);
+# hb D-01 e d2 D5 (o bezerro com as consequências, a intercessão de Moisés e o nome revelado em Êx 34:6; a promessa do
+# povo vem de Êx 24:3, agora em references); d2 D6 ("o sábado, o dia de descanso").
+# Não aplicado: t T-08 (sages com Mekhilta ou Berakhot 8b), sugestão; pôr fonte judaica num bloco cristão é pergunta
+# aberta ao rabino real (parecer t, "Onde a decisão depende de um rabino real", item 2) [F].
+# Palavra do Mestre do Dia 1 de As Dez Palavras (F-20, decisão do fundador de 12/12/2026; modelo confirmado em
+# 19/12/2026 para a proposta 15). Rascunho do assistente: versículos em redação própria, fiéis ao sentido e marcados
+# "(adaptado)" (RN-53). Aguarda o Revisor evangélico. Não pontua, não abre nada e não conta nada (I7, I44).
+# Deserto (fundador, 13/12/2026): Êx 19:1-2, o povo chega ao deserto do Sinai logo depois da travessia do mar.
+# Graça antes de lei (proposta §1, passo 1; parecer d2): a lei não compra o amor de Deus. Nada de "obedeça e prospere".
+# [V biblical_evangelical] Êx 32 (o bezerro) e Êx 34:1 (as tábuas de novo): o que se quebrou não foi jogado fora.
+id: palavra-dez-palavras-01
+status: draft
+regime: estudo_fe
+confessional: true
+tradition: biblia
+layer: texto
+references:
+  - { book: EXO, chapter: 19, verse_start: 1, verse_end: 2 }
+  - { book: EXO, chapter: 20, verse_start: 2, verse_end: 3 }
+  - { book: DEU, chapter: 5, verse_start: 15 }
+  - { book: EXO, chapter: 24, verse_start: 3 }
+  - { book: EXO, chapter: 32, verse_start: 1, chapter_end: 34, verse_end: 7 }
+  - { book: EXO, chapter: 34, verse_start: 1 }
+  - { book: EXO, chapter: 34, verse_start: 6 }
+review_domains: [biblical_evangelical, plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+promise_disclaimer: false
+topics: []
+path: dez_palavras
+day_number: 1
+commands:
+  - reference: { book: EXO, chapter: 20, verse_start: 2, verse_end: 3 }
+    text: "Deus disse ao povo: \"Eu sou o Senhor, o seu Deus, que tirou você do Egito, da casa da escravidão. Não tenha outros deuses além de mim.\""
+    adapted: true
+  - reference: { book: DEU, chapter: 5, verse_start: 15 }
+    text: "Lembre que você foi escravo no Egito e que o Senhor, o seu Deus, tirou você de lá com mão forte. Por isso ele mandou você guardar o sábado, o dia de descanso."
+    adapted: true
+person:
+  name: "O povo no Sinai"
+  reference: { book: EXO, chapter: 32, verse_start: 1, chapter_end: 34, verse_end: 7 }
+  text: "Ao pé do monte, o povo prometeu fazer tudo o que Deus tinha dito. Pouco depois, fez um bezerro de ouro e se curvou diante dele. Moisés quebrou as tábuas, e o erro trouxe consequências duras. Moisés pediu perdão pelo povo. Deus mandou cortar tábuas novas, escreveu de novo as mesmas Palavras e disse quem é: compassivo e cheio de misericórdia."
+  verse:
+    reference: { book: EXO, chapter: 34, verse_start: 1 }
+    text: "Deus disse a Moisés: \"Corte duas tábuas de pedra como as primeiras, e eu escreverei nelas as palavras que estavam nas que você quebrou.\""
+    adapted: true
+why: "Por isso você recebe as regras como quem já foi tirado da escravidão: não para comprar o amor de Deus, mas para não voltar a ser escravo. Guardar a lei é guardar a liberdade."
+desert:
+  reference: { book: EXO, chapter: 19, verse_start: 1, verse_end: 2 }
+  text: "No terceiro mês depois da saída do Egito, o povo chegou ao deserto do Sinai e acampou ali, diante do monte."
+  adapted: true

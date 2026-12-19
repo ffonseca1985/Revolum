@@ -1,0 +1,63 @@
+# Licença: TBD (F-11).
+# Revisado em 19/12/2026 com os pareceres d2, t, hb, q, p, r, h da rodada 2026-12-19-regioes-novas.
+# Palavra do Mestre do Dia 3 de As Dez Palavras (F-20; Dia 5 da proposta 15). Rascunho do assistente: versículos em
+# redação própria, fiéis ao sentido e marcados "(adaptado)" (RN-53). Aguarda o Revisor evangélico, o Revisor judeu
+# (Veto, RN-89, por causa de `sages`) e o Revisor mental_health (r DP-3, DP-4). Não pontua, não abre nada e não conta
+# nada (I7, I44).
+# sages: Mishná, Pirkei Avot 1:3, Antígono de Socó (recebeu de Shimon, o Justo) [V jewish: texto-fonte e tradução de
+# pras; "temor do Céu" mantido como no original]. A fonte judaica fala por si (parecer t, §6.4).
+# why (t T-01, B; d2 D2; r DP-3): t, d2 e r propõem textos diferentes. Ficou uma síntese: sem "no amor não há medo"
+# (1Jo 4:18) logo depois do "temor do Céu", que soava como o Mestre corrigindo o sábio (t T-01, o mais protetor contra
+# o supersessionismo); "com reverência" diz o que é o temor do Céu (d2 D2, r DP-7); "pode obedecer" e "não só" tiram a
+# cobrança de motivo puro, e a última frase é a saída de graça para o escrupuloso (r DP-3). 1Jo 4:18 saiu de references.
+# person: José e a mulher de Potifar (Gn 39) saiu. É assédio de quem tem poder sobre um escravo (r DP-4, hb D-03, d2 D3);
+# José já aparece em empresa/03 e conexoes/06 e a cena de Gn 39 já é o Dia 3 do MVP (stories/jose.yaml; hb §7).
+# hb e r preferiam manter José com o texto corrigido; d2 prefere trocar (D3, saída a). Ficou a troca de d2, a mais
+# protetora (I12, I23: nenhuma cena de assédio sem bloco de proteção) e a que cumpre "uma vez por pessoa e cena nas
+# seis Regiões" (hb §7). Dn 3 casa com a Lição: um rei usa um decreto e a ameaça de castigo para mandar na fé do povo
+# (a lei como controle). O recorte para no v. 18, antes do livramento (3:24-27) e da promoção (3:30): eles não sabiam
+# o fim (contra a leitura de prosperidade, D2). Aviso ao editor: hb reservava Dn 3:17-18 para o item 12 do currículo
+# (Daniel); escolher outra cena lá [F].
+# desert (hb D-03): Êx 15:25 (Mara) saiu. O corte antes de Êx 15:26 ("se ouvir… nenhuma dessas doenças") escondia
+# justamente o versículo que põe a obediência sob promessa. Dt 1:31 fala de amor sem condição, como "Deus amou
+# primeiro"; texto igual ao das outras Palavras que usam Dt 1:31 (d2 T3).
+id: palavra-dez-palavras-03
+status: draft
+regime: estudo_fe
+confessional: true
+tradition: biblia
+layer: texto
+references:
+  - { book: DEU, chapter: 1, verse_start: 31 }
+  - { book: DEU, chapter: 6, verse_start: 5 }
+  - { book: 1JN, chapter: 4, verse_start: 19 }
+  - { book: DAN, chapter: 3, verse_start: 13, verse_end: 18 }
+  - { book: DAN, chapter: 3, verse_start: 17, verse_end: 18 }
+review_domains: [biblical_evangelical, plain_language, jewish, mental_health]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+promise_disclaimer: false
+topics: []
+path: dez_palavras
+day_number: 3
+commands:
+  - reference: { book: DEU, chapter: 6, verse_start: 5 }
+    text: "Ame o Senhor, o seu Deus, de todo o seu coração, de toda a sua alma e com todas as suas forças."
+    adapted: true
+person:
+  name: "Os três amigos de Daniel"
+  reference: { book: DAN, chapter: 3, verse_start: 13, verse_end: 18 }
+  text: "Na Babilônia, o rei mandou todos se curvarem diante de uma estátua de ouro, sob ameaça de castigo. Três jovens judeus, Sadraque, Mesaque e Abede-Nego (em Bíblias católicas, Sidrac, Misac e Abdênago), recusaram. Disseram ao rei que Deus podia livrá-los, mas que, mesmo que não livrasse, não iam se curvar. Não obedeciam para ganhar nada."
+  verse:
+    reference: { book: DAN, chapter: 3, verse_start: 17, verse_end: 18 }
+    text: "Eles disseram ao rei: \"O nosso Deus pode nos livrar. Mas, mesmo que não livre, saiba, ó rei, que não vamos servir os seus deuses.\""
+    adapted: true
+sages:
+  text: "Antígono de Socó dizia: não sejam como servos que servem ao seu senhor para receber recompensa; sejam como servos que servem sem esperar recompensa. E que o temor do Céu esteja sobre vocês."
+  source: "Mishná, Pirkei Avot 1:3"
+why: "Por isso você pode obedecer por amor e com reverência, e não só para ganhar prêmio. Deus amou primeiro, e quem ama não faz conta. Se ainda há medo em você, isso não afasta você de Deus: o amor cresce com o tempo."
+desert:
+  reference: { book: DEU, chapter: 1, verse_start: 31 }
+  text: "No deserto você viu como o Senhor, o seu Deus, carregou você, como um pai carrega o filho, por todo o caminho."
+  adapted: true

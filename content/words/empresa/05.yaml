@@ -1,0 +1,46 @@
+# Licença: TBD (F-11).
+# Revisado em 19/12/2026 com os pareceres d2, t, hb, q, p, r, h da rodada 2026-12-19-regioes-novas.
+# Mudanças da revisão (hb E-05, B; d2 E4): Salomão e os doze governadores (1Rs 4:7) saíram. O próprio texto chama
+# aquele sistema de jugo pesado (1Rs 12:4; ver 1Rs 5:13-14 e 1Sm 8:11-17): não serve de modelo de "ordem que serve às
+# pessoas". Entrou At 6:1-6: uma tarefa que se repete (a comida de cada dia), alguém sendo esquecido, e um jeito novo
+# de fazer, com gente escolhida e cada um sabendo a sua parte. O deserto (Nm 2:1-2) fica.
+# Palavra do Mestre (F-20; decisão do fundador de 19/12/2026 para a Região Empresa: a Palavra fica no modelo atual,
+# com a passagem pelo deserto antes da lição, decisão de 13/12/2026). Rascunho do assistente: versículos em redação
+# própria, fiéis ao sentido e marcados "(adaptado)" (RN-53). Lente da Região: mordomia. Sem teologia da prosperidade
+# (D2): a fé não garante venda e a riqueza não prova bênção. Fora dos Itens, da correção e da moldura (I7, I44).
+# Referências de partida da proposta 14 (seção 4); o Revisor confirma cada uma [V biblical_evangelical].
+id: palavra-empresa-05
+status: draft
+regime: estudo_fe
+confessional: true
+tradition: biblia
+layer: texto
+references:
+  - { book: NUM, chapter: 2, verse_start: 1, verse_end: 2 }
+  - { book: 1CO, chapter: 14, verse_start: 40 }
+  - { book: ACT, chapter: 6, verse_start: 1, verse_end: 6 }
+review_domains: [biblical_evangelical, plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+promise_disclaimer: false
+topics: []
+path: empresa
+day_number: 5
+commands:
+  - reference: { book: 1CO, chapter: 14, verse_start: 40 }
+    text: "Tudo seja feito com decência e ordem."
+    adapted: true
+person:
+  name: "Os apóstolos e os sete, na distribuição de cada dia"
+  reference: { book: ACT, chapter: 6, verse_start: 1, verse_end: 6 }
+  text: "Na igreja de Jerusalém, a comida era repartida todo dia entre as viúvas. Algumas estavam sendo esquecidas. Os apóstolos não fingiram que estava tudo bem: reuniram todos, pediram que escolhessem sete homens de confiança e entregaram a eles essa tarefa. Cada um sabia a sua parte, e ninguém mais ficou de fora."
+  verse:
+    reference: { book: ACT, chapter: 6, verse_start: 3 }
+    text: "Escolham entre vocês sete homens de boa fama, cheios do Espírito e de sabedoria, e nós os encarregaremos dessa tarefa."
+    adapted: true
+why: "Por isso você escreve o jeito de fazer as tarefas que se repetem: a ordem serve às pessoas, e não pesa sobre elas. Cada um sabendo a sua parte, ninguém fica esquecido, nem quem trabalha nem quem compra."
+desert:
+  reference: { book: NUM, chapter: 2, verse_start: 1, verse_end: 2 }
+  text: "No deserto, o Senhor disse a Moisés e a Arão: cada família vai acampar junto da sua bandeira, ao redor da tenda do encontro."
+  adapted: true

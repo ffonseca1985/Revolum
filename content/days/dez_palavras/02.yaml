@@ -1,0 +1,148 @@
+# Licença: TBD (F-11).
+# Revisado em 19/12/2026 com os pareceres d2, t, hb, q, p, r, h da rodada 2026-12-19-regioes-novas.
+# Aplicados: r DP-8 (mental_health: o Dia toca dívida, impulso e celular); t T-03 (cabeçalho alinhado à Palavra).
+# Fluxo: s1 liga o Dia 1 (a regra guarda a liberdade) ao Dia 2 (como a regra deixa alguém mais livre).
+# As Dez Palavras, Dia 2 (proposta 15, Dia 2: "Trilho, margem, regra do jogo"). RASCUNHO sem assinatura.
+# Trecho 1 "Livres para quê", techne. Com o corte do fundador (19/12/2026) o Dia 4 da proposta ("Linha clara") saiu;
+# o pré-compromisso e a linha clara entram aqui, em duas telas, porque são a ponte entre "liberdade para" e a vida.
+# Estudo de filosofia, não confissão: confessional: false. Os versículos (Gl 5:13-14; Sl 119:45) e a leitura
+# de Avot 6:2 ficam na Palavra do Mestre (content/words/dez_palavras/02.yaml), sob o Revisor `jewish`.
+# Fontes a conferir:
+#   Isaiah Berlin, "Dois conceitos de liberdade" (1958): liberdade negativa e positiva [V history]
+#   Epicteto, Discursos IV.1 (sobre a liberdade): não é livre quem é mandado pelos próprios desejos; foi escravo em Roma [V history]
+#   Homero, Odisseia, canto XII: Ulisses amarrado ao mastro diante das sereias [V history]
+#   Pré-compromisso e "linhas claras": George Ainslie, Breakdown of Will (2001) [V]
+#   Poupança com trava nas Filipinas: Ashraf, Karlan e Yin (2006), Quarterly Journal of Economics [V finance]
+# Sócrates foi sugerido para este Dia (proposta §4), mas não há fact_ref registrado para este tema: sem guide_lines.
+id: dez-palavras-d02
+path: dez_palavras
+day_number: 2
+kind: lesson
+status: draft
+title: "Trilho, margem, regra do jogo"
+regime: techne
+axes: [E]
+confessional: false
+tradition: filosofia
+layer: metodo
+references: []
+review_domains: [plain_language, history, finance, mental_health]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+promise_disclaimer: false
+topics: []
+purpose: "Entender os dois sentidos de liberdade ajuda a escolher regras que deixam você mais livre, e não menos."
+microlesson:
+  screens:
+    - id: dez-palavras-d02-s1
+      text: "Ontem você viu que a lista começa pela saída: a regra vem para guardar a liberdade. Hoje, veja como isso funciona. Um rio sem margem não fica mais livre: ele se espalha e vira brejo. Um jogo de futebol sem regra vira briga. A margem é o que deixa o rio correr."
+    - id: dez-palavras-d02-s2
+      text: "O trem é o exemplo mais claro. Fora do trilho, ele não vai para onde quer. Ele tomba. O trilho não é a prisão do trem: é o que deixa o trem chegar."
+    - id: dez-palavras-d02-s3
+      text: "O filósofo Isaiah Berlin separou dois sentidos de liberdade. Liberdade negativa, ou liberdade de: ninguém me impede. Liberdade positiva, ou liberdade para: eu consigo governar a mim mesmo e fazer o que escolhi."
+      alt_text: "Liberdade de é não ter ninguém no caminho. Liberdade para é conseguir andar o caminho que você escolheu. Uma pessoa pode ter a primeira e não ter a segunda."
+    - id: dez-palavras-d02-s4
+      text: "Dá para ter uma sem a outra. Uma pessoa pode não ter ninguém mandando nela e, mesmo assim, ser mandada pela dívida, pelo impulso de comprar ou pelo celular. Epicteto, um filósofo que foi escravo em Roma, ensinava que não é livre quem é mandado pelos próprios desejos."
+    - id: dez-palavras-d02-s5
+      text: "Quem sabe disso decide antes da hora difícil. Na Odisseia, de Homero, Ulisses pede aos marinheiros que o amarrem ao mastro antes de passar pelas sereias. Ele sabia que, na hora, ia querer ir até elas."
+    - id: dez-palavras-d02-s6
+      text: "Isso tem nome: pré-compromisso. É decidir com a cabeça fria e deixar a decisão pronta para a hora quente. Uma regra pessoal simples é uma linha clara: \"não compro parcelado sem fazer a conta\", \"celular fora do quarto à noite\"."
+    - id: dez-palavras-d02-s7
+      text: "Uma linha clara poupa força: quem já decidiu não precisa decidir de novo toda vez. Um estudo nas Filipinas ofereceu contas de poupança com trava, que só liberavam o dinheiro na data ou no valor escolhido pela pessoa. Quem aceitou a trava tendeu a poupar mais. É tendência, não promessa."
+  short_screens:
+    - id: dez-palavras-d02-c1
+      text: "Liberdade de: ninguém me impede. Liberdade para: eu governo a mim mesmo. O trilho não prende o trem; deixa o trem chegar."
+    - id: dez-palavras-d02-c2
+      text: "Pré-compromisso é decidir antes da hora difícil. Uma linha clara poupa a força de decidir de novo toda vez."
+items:
+  - slot: 1
+    source: authored
+    id: dez_palavras.d02.liberdade_negativa
+    activity_kind: knowledge
+    item_type: choice
+    competency: liberdade.de_e_para
+    prompt: "Qual frase descreve a liberdade negativa, a liberdade de?"
+    options:
+      - "Ninguém me impede de sair de casa."
+      - "Eu consigo cumprir o que planejei."
+      - "Eu sei o que quero da vida."
+    answer: 0
+    explanation: "Liberdade negativa é não ter ninguém no caminho. As outras duas frases falam de governar a si mesmo: liberdade positiva."
+  - slot: 2
+    source: authored
+    id: dez_palavras.d02.falta_qual
+    activity_kind: knowledge
+    item_type: choice
+    competency: liberdade.de_e_para
+    prompt: "Ninguém proíbe Carlos de guardar dinheiro. Mas ele compra tudo o que aparece no celular, mesmo querendo guardar. Que liberdade falta a ele?"
+    options:
+      - "Liberdade de: alguém o impede de guardar."
+      - "Liberdade para: governar a si mesmo e fazer o que escolheu."
+      - "Nenhuma: ele já é totalmente livre."
+    answer: 1
+    explanation: "Ninguém está no caminho de Carlos. O que falta é conseguir fazer o que ele mesmo escolheu: liberdade para."
+  - slot: 3
+    source: authored
+    id: dez_palavras.d02.qual_e_pre_compromisso
+    activity_kind: knowledge
+    item_type: choice
+    competency: liberdade.pre_compromisso
+    prompt: "Qual destas atitudes é um pré-compromisso?"
+    options:
+      - "Deixar o cartão em casa antes de ir à feira, para não gastar além da lista."
+      - "Decidir no caixa se vai levar mais coisas."
+      - "Comprar e ver depois se cabe no mês."
+    answer: 0
+    explanation: "Deixar o cartão em casa é decidir antes, com a cabeça fria. Nas outras duas, a decisão fica para a hora quente."
+  - slot: 4
+    source: authored
+    id: dez_palavras.d02.ulisses
+    activity_kind: knowledge
+    item_type: true_false_reason
+    competency: liberdade.pre_compromisso
+    prompt: "Ulisses pediu para ser amarrado ao mastro porque não queria chegar a lugar nenhum."
+    answer: false
+    reasons:
+      - "Ele queria passar pelas sereias sem afundar o navio; a corda guardava o que ele tinha decidido antes."
+      - "Ele não confiava nos marinheiros e queria vigiá-los."
+      - "Ele não sabia que as sereias estavam ali."
+    reason_answer: 0
+    explanation: "A corda não tirou a liberdade de Ulisses: protegeu a decisão que ele tomou antes, para chegar aonde queria."
+  - slot: 5
+    source: authored
+    id: dez_palavras.d02.margem
+    activity_kind: knowledge
+    item_type: choice
+    competency: liberdade.de_e_para
+    prompt: "Na imagem do rio, o que a margem faz?"
+    options:
+      - "Prende a água e impede o rio de ir a qualquer lugar."
+      - "Dá caminho à água, para o rio correr em vez de virar brejo."
+      - "Não faz diferença para o rio."
+    answer: 1
+    explanation: "Sem margem, a água se espalha e para. A margem é o que deixa o rio correr: uma regra boa faz o mesmo."
+  - slot: 6
+    source: authored
+    id: dez_palavras.d02.regra_rigida
+    activity_kind: discernment
+    item_type: choice
+    assessment_role: none
+    prompt: "Uma regra pessoal bem firme, como \"nunca compro parcelado\", deixa a pessoa mais livre ou mais presa?"
+    options:
+      - "Mais livre"
+      - "Mais presa"
+      - "Depende"
+    positions:
+      - text: "Mais livre"
+        reasons: "Quem já decidiu não gasta força discutindo consigo mesmo em cada loja. A regra protege o plano que a pessoa fez."
+      - text: "Mais presa"
+        reasons: "Uma regra sem exceção pode atrapalhar quando o parcelado sem juros vale a pena. Quem pensa assim prefere decidir caso a caso."
+      - text: "Depende"
+        reasons: "Muita gente usa a regra firme por um tempo, enquanto o impulso é forte, e depois troca por uma regra mais flexível."
+        consequences: "A pergunta que ajuda é: essa regra serve ao que eu escolhi, ou eu sirvo a ela?"
+short_slots: [1, 3]
+mission: d02.dez_palavras_linha_clara
+discovery:
+  id: dez-palavras-d02-trilho-na-curva
+  caption: "Repare no trilho que faz a curva perto do monte. Sem ele, o vagão de pedras não subiria. O trilho não segura o vagão: leva o vagão até em cima."

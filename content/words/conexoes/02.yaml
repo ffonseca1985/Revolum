@@ -1,0 +1,47 @@
+# Licença: TBD (F-11).
+# Revisado em 19/12/2026 com os pareceres d2, t, hb, q, p, r, h da rodada 2026-12-19-regioes-novas.
+# Palavra do Mestre (F-20; DF-22, 19/12/2026). Rascunho do assistente: versículos em redação própria, fiéis ao sentido e
+# marcados "(adaptado)" (RN-53). Aguarda o Revisor evangélico. Nunca entra nos Itens, na correção nem na moldura do
+# Guardião, e não dá progresso (I7, I44). Sem teologia da prosperidade (D2): manda agir, não promete retorno.
+# Rute 2 é a passagem da proposta 13 para o Dia 2: Rute chega a Boaz por quem já estava no campo. A referência para em
+# 2:7, antes de 2:12 (texto-promessa, RN-50). "Por acaso, diz o texto" (Rt 2:3; hb C-02). Rute também está em
+# alianca/01 (Rt 1-4) e no MVP (Dia 6, Rt 2:2-3), com outro ângulo: hb aceita.
+# Pv 27:10 é ordem de verdade (F-20) [V d2].
+# Why (r CX-3): "não despreze nenhum laço" saiu; laço que machuca não precisa entrar no mapa.
+# Deserto (hb C-02): Dt 8:2 saiu (quarto uso e sem ligação). Nm 10:29-31: Moisés pede a Hobabe, parente que conhece o
+# deserto, que seja os olhos do povo. É "quem você já conhece" no caminho.
+id: palavra-conexoes-02
+status: draft
+regime: estudo_fe
+confessional: true
+tradition: biblia
+layer: texto
+references:
+  - { book: NUM, chapter: 10, verse_start: 29, verse_end: 31 }
+  - { book: PRO, chapter: 27, verse_start: 10 }
+  - { book: RUT, chapter: 2, verse_start: 1, verse_end: 7 }
+review_domains: [biblical_evangelical, plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+promise_disclaimer: false
+topics: []
+path: conexoes
+day_number: 2
+commands:
+  - reference: { book: PRO, chapter: 27, verse_start: 10 }
+    text: "Não abandone o seu amigo, nem o amigo do seu pai."
+    adapted: true
+person:
+  name: "Rute"
+  reference: { book: RUT, chapter: 2, verse_start: 1, verse_end: 7 }
+  text: "Estrangeira e viúva, chegou a Belém sem conhecer ninguém além da sogra, Noemi. Foi recolher espigas num campo que, por acaso, diz o texto, era de Boaz, parente da família. Quando Boaz perguntou quem era a moça, foi o capataz do campo, que a viu trabalhar desde cedo, quem a apresentou."
+  verse:
+    reference: { book: RUT, chapter: 2, verse_start: 6, verse_end: 7 }
+    text: "É a moça que voltou de Moabe com Noemi. Ela pediu para recolher espigas e está trabalhando desde a manhã."
+    adapted: true
+why: "Por isso você olha com cuidado para quem já conhece, inclusive os amigos da sua família: a porta de Rute veio por gente que já estava no campo. Cuide dos laços bons que você tem. Laço que machuca não precisa entrar no seu mapa."
+desert:
+  reference: { book: NUM, chapter: 10, verse_start: 29, verse_end: 31 }
+  text: "No deserto, Moisés pediu a Hobabe, parente da sua mulher: \"Não nos deixe. Você conhece os lugares onde podemos acampar e vai ser os nossos olhos.\""
+  adapted: true

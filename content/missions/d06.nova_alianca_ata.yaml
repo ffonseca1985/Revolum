@@ -1,0 +1,32 @@
+# Licença: TBD (F-11).
+# Revisado em 19/12/2026 com os pareceres d2, t, hb, q, p, r, h da rodada 2026-12-19-regioes-novas.
+# Sem achado nos pareceres (r: I21 respeitado; variante solo sem contato).
+# Missão do Dia 6 de A Nova Aliança (Guardião "A ata"). Em Trilha adulta, main.text é a ação fora da tela do Tesouro
+# ata-em-cinco-linhas (RN-116). Sem custo; a ata fica no papel, nunca em campo de texto livre do app (RN-63, I12).
+code: d06.nova_alianca_ata
+day_number: 6
+status: draft
+review_domains: [plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+topics: []
+when: "Na próxima reunião de que você participar"
+duration_minutes: 10
+main:
+  text: "Na próxima reunião de que você participar, de família, de trabalho, de igreja ou de condomínio, anote a ata em cinco linhas e leia no fim para todos conferirem."
+  costs_money: false
+  leaves_home: true
+  requires_contact: true
+variants:
+  no_cost:
+    text: "Lembre a última vez em que sua casa decidiu alguma coisa junta e escreva no papel a ata em cinco linhas: quando, quem estava, o que se decidiu, quem faz e até quando."
+    costs_money: false
+    leaves_home: false
+    requires_contact: false
+  solo:
+    text: "Lembre a última vez em que sua casa decidiu alguma coisa junta e escreva no papel a ata em cinco linhas: quando, quem estava, o que se decidiu, quem faz e até quando."
+    costs_money: false
+    leaves_home: false
+    requires_contact: false
+religious_component: none

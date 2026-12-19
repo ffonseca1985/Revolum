@@ -1,0 +1,27 @@
+# Licença: TBD (F-11).
+# Revisado em 19/12/2026 com os pareceres d2, t, hb, q, p, r, h da rodada 2026-12-19-regioes-novas (sem achado).
+# Missão do Dia 1 de As Dez Palavras (proposta 15). RASCUNHO sem assinatura. Código estável (RN-39).
+# Sem contato, sem custo e sem sair de casa (I21). Nenhuma pergunta sobre falha ou pecado da pessoa (I12); nada é anotado
+# no app nem sai do aparelho (I11). A proposta §7 não lista Missão para este Dia: texto de partida [V plain_language].
+code: d01.dez_palavras_quem_a_regra_protege
+day_number: 1
+status: draft
+review_domains: [plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+topics: []
+when: "Hoje, em qualquer momento"
+duration_minutes: 2
+main:
+  text: "Repare numa regra da sua casa, do trabalho ou da rua. Pergunte a você mesmo: quem ela protege, e de quê?"
+  costs_money: false
+  leaves_home: false
+  requires_contact: false
+variants:
+  no_cost:
+    text: "Pense numa regra que você já seguiu hoje, como esperar a vez na fila. Pergunte a você mesmo: quem ela protege?"
+    costs_money: false
+    leaves_home: false
+    requires_contact: false
+religious_component: none

@@ -1,0 +1,48 @@
+# Licença: TBD (F-11).
+# Revisado em 19/12/2026 com os pareceres d2, t, hb, q, p, r, h da rodada 2026-12-19-regioes-novas.
+# Palavra do Mestre do Dia 1 de A Aliança (F-20; decisão do fundador de 19/12/2026: modelo F-20 nas propostas 13 a 17).
+# Rascunho do assistente: versículos em redação própria, fiéis ao sentido e marcados "(adaptado)" (RN-53). Aguarda o
+# Revisor evangélico. A Lição do Dia é estudo (confessional: false); aqui fica a parte de Deus: quem é o Deus que faz
+# aliança. Nunca entra nos Itens e não dá progresso (I7, I44).
+# Deserto (fundador, 13/12/2026): Jr 2:2, a aliança lembrada como o amor do tempo do deserto [V d2: leitura do versículo].
+# Revisão de 19/12/2026 (d2 T1): o deserto (Jr 2:2) e o versículo de Rute ganham a moldura de quem fala, para o Mestre
+# não falar com a voz de Deus nem de outra pessoa (§11 item 26). Rute repete Rt 2 em conexoes/02 e no MVP (Dia 6): hb
+# aceita, porque o ângulo é outro (aqui, o voto de Rt 1). Jr 2:2 como deserto volta na proposta 17 (Dia 16 da Nova
+# Aliança): resolver quando aquele Trecho for escrito (hb §7).
+# Leitura do Antigo Testamento como a Torá narra, sem leitura cristológica imposta ao texto (I29, hb).
+id: palavra-alianca-01
+status: draft
+regime: estudo_fe
+confessional: true
+tradition: biblia
+layer: texto
+references:
+  - { book: JER, chapter: 2, verse_start: 2 }
+  - { book: DEU, chapter: 7, verse_start: 9 }
+  - { book: RUT, chapter: 1, verse_start: 16, chapter_end: 4, verse_end: 17 }
+  - { book: RUT, chapter: 1, verse_start: 16 }
+review_domains: [biblical_evangelical, plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+promise_disclaimer: true # RN-50: a referência de Rute (1:16 a 4:17) cobre Rt 2:12, texto-promessa da lista.
+topics: []
+path: alianca
+day_number: 1
+commands:
+  - reference: { book: DEU, chapter: 7, verse_start: 9 }
+    text: "Saiba, então, que o Senhor, o seu Deus, é Deus fiel: ele guarda a aliança e o amor por mil gerações dos que o amam e guardam os seus mandamentos."
+    adapted: true
+person:
+  name: "Rute"
+  reference: { book: RUT, chapter: 1, verse_start: 16, chapter_end: 4, verse_end: 17 }
+  text: "Rute era estrangeira e viúva. Podia voltar para a casa da mãe. Escolheu ficar com a sogra, Noemi, com o povo dela e com o Deus dela. Trabalhou nos campos para sustentar as duas. Mais tarde, casou com Boaz e foi bisavó do rei Davi."
+  verse:
+    reference: { book: RUT, chapter: 1, verse_start: 16 }
+    text: "Rute disse a Noemi: \"Aonde você for, eu irei; onde você ficar, eu ficarei. O seu povo será o meu povo, e o seu Deus será o meu Deus.\""
+    adapted: true
+why: "Por isso você cuida dos laços que escolheu e cumpre a palavra que deu: a Bíblia manda conhecer o Deus fiel, que guarda a aliança."
+desert:
+  reference: { book: JER, chapter: 2, verse_start: 2 }
+  text: "Deus disse a Jerusalém, pelo profeta Jeremias: \"Eu me lembro do seu amor quando você era jovem, do seu carinho de noiva, quando você me seguia pelo deserto, numa terra onde nada se plantava.\""
+  adapted: true

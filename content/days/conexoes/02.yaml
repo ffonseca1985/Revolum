@@ -1,0 +1,127 @@
+# Licença: TBD (F-11).
+# Revisado em 19/12/2026 com os pareceres d2, t, hb, q, p, r, h da rodada 2026-12-19-regioes-novas.
+# Conexões, Dia 2: "Quem você já conhece" (proposta 13, §4, Trecho 1). RASCUNHO sem assinatura: o build de produção não
+# o publica. Texto de partida do assistente, a conferir por LS e por q.
+# Nome de verdade: laços fortes e laços fracos (Mark Granovetter, "The Strength of Weak Ties", American Journal of
+# Sociology, 1973; o estudo dos empregos achados por conhecidos é de "Getting a Job", 1974) [V LS, h: conferir a frase
+# "muitos acharam o emprego por conhecidos que viam pouco"]. Mapa de rede; ponte.
+# Laço forte é confiança e proximidade, não sangue (r CX-2): nem todo mundo tem a família como laço forte (egressos, quem
+# saiu de igreja abusiva, quem fugiu de casa). Conflito r CX-2 × h CX-7 (h escreve "família e amigos próximos" no
+# Tesouro): vale r, mais protetor; de h fica a lista ampla dos laços fracos ("da igreja, do time ou da associação",
+# também d2 C7).
+# No Brasil, para quem tem menos renda, os laços fortes pesam mais na busca de emprego (h §7, CX-5) [V Nadya Araujo
+# Guimarães, "À procura de trabalho", 2009]: a explicação do Item 3 soma os dois, sem dizer que a família "não serve".
+# O que conta é o laço chegar a outro lugar (q X-10; Nan Lin, recursos sociais) [V LS].
+# Dois andares (h §2): Rafael mudou de cidade há um ano (quem começa) e mira a logística de uma empresa grande (chegada).
+# Guia [V]: a proposta pede Pitágoras neste Dia (números do mapa). Nenhuma fala entrou: não há fact_ref de rede ou de
+# amizade registrado em content/guides/pitagoras.yaml. Quando houver, a fala fica em guide_lines e o Dia ganha `history`.
+# Item 2 é conta de somar com números pequenos (Eixo M junto do E) [V MAT]. O Item 5 deixou de ser `sequence`: a ordem
+# dos passos do mapa era arbitrária (q X-8).
+# Nomes de pessoas do mapa ficam no papel ou no aparelho (RN-63, I11): nenhum campo de texto livre neste Dia.
+id: conexoes-d02
+path: conexoes
+day_number: 2
+kind: lesson
+status: draft
+title: "Quem você já conhece"
+regime: techne
+axes: [E, M]
+confessional: false
+tradition: evolum
+layer: metodo
+references: []
+review_domains: [plain_language, math_education]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+promise_disclaimer: false
+topics: []
+purpose: "Desenhar o mapa da sua rede mostra quem você já conhece e quem pode ser a ponte para onde você quer chegar."
+microlesson:
+  screens:
+    - id: conexoes-d02-s1
+      text: "Rafael, 29 anos, mudou de cidade há um ano e acha que não conhece ninguém importante. Hoje ele vai desenhar o mapa da rede dele e descobrir que conhece mais gente do que pensa."
+    - id: conexoes-d02-s2
+      text: "Laço forte é quem está perto e em quem você confia: amigos próximos, alguém da família, quem você vê toda semana. Laço fraco é quem você conhece, mas vê pouco: um ex-colega, um vizinho, alguém do curso, da igreja, do time ou da associação."
+      alt_text: "Laço forte não é sangue: é confiança. Um parente distante pode ser laço fraco, e um amigo de anos pode ser laço forte."
+    - id: conexoes-d02-s3
+      text: "Nos anos 1970, o sociólogo Mark Granovetter perguntou a profissionais como eles tinham achado o emprego. Muitos acharam por meio de conhecidos que viam pouco, e não dos amigos mais próximos. Ele chamou isso de força dos laços fracos."
+      alt_text: "Seus amigos próximos andam nos mesmos lugares que você e ouvem as mesmas notícias. Um conhecido distante anda em outros lugares e ouve de vagas, cursos e pessoas que você não ouviria. O que conta não é ver pouco: é a pessoa andar num lugar diferente do seu."
+    - id: conexoes-d02-s4
+      text: "Ponte é a pessoa que liga você a um grupo onde você ainda não está. Quase sempre, a ponte é um laço fraco que anda num lugar diferente do seu."
+    - id: conexoes-d02-s5
+      text: "Para ver a sua rede, desenhe: você no meio da folha, perto quem você confia, mais longe quem você conhece e vê pouco. Escreva quantos nomes lembrar, sem meta. Depois, marque quem pode ser ponte para o lugar aonde você quer chegar."
+  short_screens:
+    - id: conexoes-d02-c1
+      text: "Laço forte: quem está perto e em quem você confia. Laço fraco: quem você conhece, mas vê pouco. As notícias novas costumam vir dos laços fracos."
+    - id: conexoes-d02-c2
+      text: "Ponte é quem liga você a um grupo onde você ainda não está. Desenhe sua rede, sem meta de nomes, e marque as pontes."
+items:
+  - slot: 1
+    source: authored
+    id: conexoes.d02.qual_laco_fraco
+    activity_kind: knowledge
+    item_type: choice
+    competency: rede.lacos_fortes_fracos
+    prompt: "Qual destas pessoas é um laço fraco?"
+    options:
+      - "A amiga de infância com quem você fala todo dia."
+      - "Um ex-colega de curso que você encontra duas vezes por ano."
+      - "O colega de casa em quem você confia."
+    answer: 1
+    explanation: "Laço fraco é quem você conhece, mas vê pouco. A amiga e o colega de casa estão perto e têm a sua confiança: são laços fortes."
+  - slot: 2
+    source: authored
+    id: conexoes.d02.contar_lacos_fracos
+    activity_kind: knowledge
+    item_type: numeric
+    competency: rede.lacos_fortes_fracos
+    prompt: "Rafael anotou no mapa: 2 parentes e 3 amigos em quem confia e que vê toda semana, 6 colegas do curso que vê de vez em quando e 5 pessoas da igreja que ele só cumprimenta no domingo. Quantos laços fracos ele tem?"
+    answer: 11
+    explanation: "Os laços fracos são os colegas do curso e as pessoas da igreja: 6 + 5 = 11. Os parentes e os amigos de confiança, 2 + 3 = 5, são laços fortes."
+  - slot: 3
+    source: authored
+    id: conexoes.d02.noticia_nova
+    activity_kind: knowledge
+    item_type: true_false_reason
+    competency: rede.lacos_fortes_fracos
+    prompt: "\"Os laços fracos costumam trazer notícias que os laços fortes não trazem.\" Isso está certo?"
+    answer: true
+    reasons:
+      - "Quem você vê pouco anda em outros lugares e ouve de outras vagas, cursos e pessoas."
+      - "Os conhecidos distantes têm mais dinheiro."
+      - "Quem vemos pouco é mais sincero."
+    reason_answer: 0
+    explanation: "Não é que o conhecido saiba mais. É que ele circula em outros grupos. Família e amigos próximos ajudam muito, e no Brasil muita vaga chega por eles. Os laços fracos somam notícias que eles não ouvem."
+  - slot: 4
+    source: authored
+    id: conexoes.d02.quem_e_ponte
+    activity_kind: knowledge
+    item_type: choice
+    competency: rede.lacos_fortes_fracos
+    prompt: "Rafael quer trabalhar com logística numa empresa grande. No mapa dele, quem pode ser a ponte?"
+    options:
+      - "A tia, que trabalha num hospital."
+      - "Um colega do curso cujo primo é supervisor num centro de distribuição."
+      - "O vizinho, que trabalha no mesmo mercado que Rafael."
+    answer: 1
+    explanation: "Ponte é quem liga você a um grupo onde você ainda não está. O colega do curso conhece alguém da logística. O vizinho anda no mesmo lugar que Rafael: traz as mesmas notícias."
+  - slot: 5
+    source: authored
+    id: conexoes.d02.para_que_a_ponte
+    activity_kind: knowledge
+    item_type: choice
+    competency: rede.lacos_fortes_fracos
+    prompt: "Rafael terminou o mapa. Para que serve marcar as pontes?"
+    options:
+      - "Para ver por quem ele pode chegar a um grupo onde ainda não está."
+      - "Para saber quem tem mais contatos e pedir favor a essa pessoa primeiro."
+      - "Para contar quantas pessoas ele conhece."
+    answer: 0
+    explanation: "A ponte liga você a um lugar novo. Não é quem tem mais contatos nem quem \"deve\" um favor: é quem anda onde você ainda não anda. E o mapa não é placar: um mapa pequeno também mostra pontes."
+short_slots: [1, 4]
+mission: d02.conexoes_mapa_da_rede
+# Descoberta (RN-117). [V LS]
+discovery:
+  id: conexoes-d02-fios-na-parede
+  caption: "Repare na parede da sala: um mapa de bairro com alfinetes e linhas de lã ligando um ponto a outro. Os fios mais compridos vão para longe. É por eles que chegam as notícias novas."

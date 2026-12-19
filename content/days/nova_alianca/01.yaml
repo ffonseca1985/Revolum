@@ -1,0 +1,175 @@
+# Licença: TBD (F-11).
+# Revisado em 19/12/2026 com os pareceres d2, t, hb, q, p, r, h da rodada 2026-12-19-regioes-novas.
+# A Nova Aliança, Dia 1: "Deus amou o mundo assim" (proposta 17, §2 e §6, Trecho 1). RASCUNHO sem assinatura.
+# DECISÃO DO FUNDADOR (19/12/2026), que prevalece sobre a proposta: a Trilha se centra no versículo João 3:16, e não em
+# Nicodemos. O Dia 1 abre com o versículo inteiro e lê cada parte: Deus amou; o mundo (todos, não um grupo); de tal
+# maneira; deu o Filho; todo aquele que crê; não se perca; vida eterna. Nicodemos e Nm 21 são só o contexto ("onde o
+# versículo foi dito"), numa tela. Os versículos 17 a 21 ficam para o Dia 2.
+# Texto do versículo: redação própria, fiel ao sentido e o mais perto possível da que o fundador citou, "(adaptado)".
+# O texto literal de Almeida precisa de fonte licenciada (RN-53) e não entra no repositório. A mesma redação vale em
+# todos os arquivos da Trilha (d2 T3: uma redação por versículo).
+# A Lição é ESTUDO (proposta §2 e §4.1): o que o texto diz, de onde vem e o que muda na vida. confessional: false.
+# A parte de Deus ("Deus amou você assim") fica na Palavra do Mestre (content/words/nova_alianca/01.yaml), fora dos
+# Itens e da correção (I7, I44). Nenhum "compartilhe com três pessoas" (§11 item 19).
+# Fontes: Jo 3:1-21; Nm 21:4-9; Jo 1:9-10; Jo 17:3; 1Jo 4:9-10; Lc 15:4-10.
+# [V d2] "de tal maneira": o grego houtōs quer dizer "assim, deste modo" e aponta para o versículo 14.
+# [V d2] "não se perca": o grego apolētai é o mesmo verbo da ovelha e da moeda perdidas (Lc 15:4-9).
+# Nicodemos é "mestre de Israel" (Jo 3:10), não "mestre da lei", que traduz o escriba (d2 N1, t T-20).
+# s2 conta a causa das serpentes (o povo falou contra Deus e contra Moisés, Nm 21:5-6), sem suavizar (hb NA-01b).
+# s6: o eco de Gn 22 (Akedá) NÃO entra. Conflito entre t (T-22: manter, com Hb 11:17 e uma frase sobre a Akedá) e hb
+# (NA-02b: a Akedá está na lista vermelha da Escola, fora de microlição para iniciante). Ficou hb, o mais protetor; t
+# mesmo aponta "tirar o eco" como saída limpa. "O Filho único" (d2 N15): católicos e evangélicos confessam
+# "Filho unigênito" no Credo e não leem redução.
+# s4, s7 e Item 3: sem "por origem", para não ecoar "Israel por nascimento × Igreja por fé" (t T-23).
+# "fariseu" (I29, F-R3): decidido pelo fundador em 19/12/2026. s2 usa a palavra no sentido histórico de Jo 3:1, com a
+# exceção deste arquivo em content/lint/terms.yaml; nunca como "hipócrita". [V jewish, biblical_evangelical]
+# Convite de João 3:16 (decisão 7 da proposta): o fundador deixou a escolha com a sessão de regras (19/12/2026). Não há
+# botão "Quero ver" / "Agora não" nem nada que registre resposta (I7, I11): o convite é uma frase aberta no `why` da
+# Palavra 01, sem pergunta de sim ou não, e quem quiser conversa com o grupo ou com alguém de confiança.
+# `jewish` em review_domains: a Lição descreve um líder judeu e lê Números (t T-21, RN-189).
+# Item 5 (discernimento): sem "Depende" e com consequências em todas as posições (q P-2).
+# Versículos em redação própria, marcados "(adaptado)" (RN-53).
+id: nova_alianca-d01
+path: nova_alianca
+day_number: 1
+kind: lesson
+status: draft
+title: "Deus amou o mundo assim"
+regime: ethos
+axes: [E]
+confessional: false
+tradition: biblia
+layer: texto
+references:
+  - { book: JHN, chapter: 3, verse_start: 16 }
+  - { book: JHN, chapter: 3, verse_start: 1, verse_end: 15 }
+  - { book: NUM, chapter: 21, verse_start: 4, verse_end: 9 }
+  - { book: JHN, chapter: 1, verse_start: 9, verse_end: 10 }
+  - { book: JHN, chapter: 17, verse_start: 3 }
+  - { book: 1JN, chapter: 4, verse_start: 9, verse_end: 10 }
+  - { book: LUK, chapter: 15, verse_start: 4, verse_end: 10 }
+review_domains: [biblical_evangelical, jewish, mental_health, plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+promise_disclaimer: false
+topics: []
+purpose: "Ler João 3:16 parte por parte, e saber onde ele foi dito, ajuda a entender o que o versículo diz e a não usá-lo como frase solta."
+microlesson:
+  screens:
+    - id: nova_alianca-d01-s1
+      text: "Quase todo brasileiro já ouviu este versículo: \"Deus amou o mundo de tal maneira que deu o seu Filho unigênito, para que todo aquele que nele crê não se perca, mas tenha a vida eterna\" (Jo 3:16, adaptado; muitas Bíblias dizem \"não pereça\"). Hoje você lê uma parte de cada vez."
+    - id: nova_alianca-d01-s2
+      text: "Primeiro, onde ele foi dito. É o fim de uma conversa à noite entre Jesus e Nicodemos, um fariseu e mestre de Israel (Jo 3:1-15). Os fariseus eram estudiosos sérios da Lei de Deus; Nicodemos veio com perguntas de verdade. Pouco antes, Jesus lembra uma história do deserto: o povo falou contra Deus e contra Moisés e foi picado por serpentes; Moisés ergueu uma serpente de bronze num poste, e quem olhava para ela vivia (Nm 21:5-9)."
+    - id: nova_alianca-d01-s3
+      text: "\"Deus amou.\" A iniciativa é de Deus. Ninguém precisou merecer primeiro. A primeira carta de João diz o mesmo: o amor não começou em nós (1Jo 4:10)."
+    - id: nova_alianca-d01-s4
+      text: "\"O mundo.\" Não é um grupo escolhido nem só os bons: é todo mundo. No livro de João, \"mundo\" muitas vezes é até o mundo que não recebeu Jesus (Jo 1:10). O amor alcança também quem rejeita."
+    - id: nova_alianca-d01-s5
+      text: "\"De tal maneira.\" No grego, a palavra quer dizer \"assim\", \"deste modo\". Ela aponta para o versículo 14, onde Jesus diz: como Moisés ergueu a serpente no deserto, assim o Filho do Homem será erguido. Não é só \"tanto\"; é \"deste jeito\"."
+    - id: nova_alianca-d01-s6
+      text: "\"Deu o seu Filho unigênito.\" Unigênito quer dizer \"único\": o Filho único. Dar o que é único custa. A primeira carta de João diz o mesmo: Deus enviou o seu Filho único ao mundo, para que tivéssemos vida por meio dele (1Jo 4:9, adaptado)."
+    - id: nova_alianca-d01-s7
+      text: "\"Todo aquele que nele crê.\" Crer, aqui, é confiar. O texto não pede que a pessoa mereça primeiro. \"Todo aquele\": ninguém fica de fora por causa de onde nasceu, da cor da pele ou do dinheiro."
+    - id: nova_alianca-d01-s8
+      text: "\"Não se perca.\" Em português, muitas Bíblias dizem \"não pereça\". No grego, é o mesmo verbo da ovelha perdida e da moeda perdida das parábolas de Jesus (Lc 15:4-9). Perder-se é ficar longe; o amor vai buscar."
+    - id: nova_alianca-d01-s9
+      text: "\"Tenha a vida eterna.\" No livro de João, vida eterna não começa só depois da morte. É conhecer a Deus e a Jesus, que ele enviou, e começa agora (Jo 17:3). Amanhã, o que vem logo depois: os versículos 17 a 21."
+  short_screens:
+    - id: nova_alianca-d01-c1
+      text: "João 3:16 fecha uma conversa à noite entre Jesus e Nicodemos. \"Deus amou\": a iniciativa é de Deus. \"O mundo\": todos, não um grupo. \"De tal maneira\": deste modo, como a serpente erguida no deserto."
+    - id: nova_alianca-d01-c2
+      text: "\"Deu o seu Filho único\"; \"todo aquele que crê\": quem confia, sem precisar merecer primeiro; \"não se perca\", como a ovelha que o pastor vai buscar; \"vida eterna\": conhecer a Deus e a Jesus, desde agora."
+items:
+  - slot: 1
+    source: authored
+    id: nova_alianca.d01.iniciativa
+    activity_kind: knowledge
+    item_type: choice
+    competency: nova_alianca.contexto_do_versiculo
+    prompt: "Em João 3:16, quem dá o primeiro passo?"
+    options:
+      - "A pessoa, quando decide crer."
+      - "Deus."
+      - "Os discípulos, quando anunciam."
+    answer: 1
+    explanation: "O versículo começa com \"Deus amou\". Crer vem depois, como resposta. A primeira carta de João diz o mesmo: o amor não começou em nós (1Jo 4:10)."
+  - slot: 2
+    source: authored
+    id: nova_alianca.d01.deste_modo
+    activity_kind: knowledge
+    item_type: choice
+    competency: nova_alianca.contexto_do_versiculo
+    prompt: "\"De tal maneira\" traduz uma palavra grega que quer dizer \"assim, deste modo\". Para que história esse \"assim\" aponta, no versículo 14?"
+    options:
+      - "O maná que caía do céu."
+      - "A água que saiu da rocha."
+      - "A serpente de bronze erguida no deserto."
+    answer: 2
+    explanation: "No versículo 14, Jesus compara: como Moisés ergueu a serpente no deserto, assim o Filho do Homem será erguido. O \"assim\" do 16 continua essa comparação. Maná e água da rocha também são histórias do deserto, mas não são as dessa conversa."
+  - slot: 3
+    source: authored
+    id: nova_alianca.d01.todo_aquele
+    activity_kind: knowledge
+    item_type: choice
+    competency: nova_alianca.contexto_do_versiculo
+    prompt: "Para quem é o \"todo aquele que nele crê\"?"
+    options:
+      - "Só para quem já frequenta uma igreja."
+      - "Para qualquer pessoa que confia, venha de onde vier."
+      - "Só para quem já deixou todos os erros para trás."
+    answer: 1
+    explanation: "\"Todo aquele\" não deixa ninguém de fora: nem pelo lugar onde nasceu, nem pela cor, nem pelo dinheiro. O que o texto pede é confiar, não merecer primeiro."
+  - slot: 4
+    source: authored
+    id: nova_alianca.d01.vida_agora
+    activity_kind: knowledge
+    item_type: true_false_reason
+    competency: nova_alianca.contexto_do_versiculo
+    prompt: "No livro de João, \"vida eterna\" é só o que vem depois da morte. Isso está certo?"
+    answer: false
+    reasons:
+      - "Em Jo 17:3, vida eterna é conhecer a Deus e a Jesus, que ele enviou, e isso começa agora."
+      - "Em João, vida eterna é o prêmio de quem cumpre todas as regras."
+      - "Em João, vida eterna quer dizer viver muitos anos nesta terra."
+    reason_answer: 0
+    explanation: "Em João, a vida eterna começa no presente: é conhecer a Deus e a Jesus (Jo 17:3; 5:24). Não é prêmio por cumprir regras nem vida longa."
+  - slot: 5
+    source: authored
+    id: nova_alianca.d01.versiculo_no_grupo
+    activity_kind: discernment
+    item_type: choice
+    assessment_role: none
+    prompt: "No grupo da família, alguém manda só um versículo, sem mais nada. O que você faz?"
+    options:
+      - "Leio e sigo o dia."
+      - "Procuro o capítulo para ver o contexto."
+      - "Pergunto a quem mandou de onde ele vem."
+    positions:
+      - text: "Leio e sigo o dia."
+        reasons: "Um versículo pode ser um bom lembrete, e nem toda mensagem pede estudo."
+        consequences: "A frase fica como lembrete. O sentido dela, no capítulo, fica para outro dia."
+      - text: "Procuro o capítulo para ver o contexto."
+        reasons: "Como hoje com João 3:16: quem falou, para quem e o que vinha antes. Assim a frase não vira outra coisa."
+        consequences: "Às vezes o capítulo muda o sentido que a frase solta parecia ter."
+      - text: "Pergunto a quem mandou de onde ele vem."
+        reasons: "Perguntar abre uma conversa e ajuda os dois a ler melhor, sem corrigir ninguém na frente do grupo."
+        consequences: "Às vezes quem mandou também não sabe, e vocês procuram o capítulo juntos."
+short_slots: [1, 3]
+mission: d01.nova_alianca_capitulo_inteiro
+discovery:
+  id: nova_alianca-d01-poste-de-bronze
+  caption: "Repare no poste com uma serpente de bronze, num canto da estrada. É a imagem de Números 21 que Jesus lembrou pouco antes de João 3:16."
+editorial_checklist:
+  respectful_to_poorest:
+    answer: sim
+    justification: "Explica o versículo mais conhecido do Brasil palavra por palavra (unigênito, vida eterna), sem supor estudo anterior."
+  acknowledges_limits:
+    answer: sim
+    justification: "Diz de onde vem cada leitura (grego, outros textos de João) e deixa os pontos discutidos para o Revisor."
+  collective_path:
+    answer: sim
+    justification: "Ensina a ler com outros (o grupo da família, o Círculo) e não pede decisão de fé nem conta quem crê."
+  flour_and_torah:
+    answer: sim
+    justification: "Estudo do texto sem promessa de bênção, sem ameaça e sem pedir que a pessoa compartilhe nada."

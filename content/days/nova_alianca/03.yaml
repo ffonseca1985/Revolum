@@ -1,0 +1,160 @@
+# Licença: TBD (F-11).
+# Revisado em 19/12/2026 com os pareceres d2, t, hb, q, p, r, h da rodada 2026-12-19-regioes-novas.
+# A Nova Aliança, Dia 3: "O cálice da nova aliança" (proposta 17, §1 passo 2 e §6). RASCUNHO sem assinatura.
+# A última ceia na Páscoa; "nova aliança no meu sangue" com a frase do Sinai (Êx 24:8) e a promessa de Jeremias
+# (Jr 31:31). Uma tela só lembra Jr 31: a explicação completa e as duas leituras ficam na proposta 16 (A Aliança).
+# Fontes: Lc 22:7-20; 1Co 11:23-26; Mc 14:24; Êx 12:14; Êx 13:8; Êx 24:3-8; Jr 31:31-33; Jo 18:28.
+# s1: "Segundo Mateus, Marcos e Lucas", porque João põe a ceia antes da festa (Jo 18:28); e "Pessach", para não
+# confundir com a Páscoa cristã (d2 N8, t T-25, hb NA-03).
+# s2 e legenda: contar aos filhos é Êx 13:8; a ordem fixa da noite (Hagadá) é posterior (t T-25).
+# s3: as palavras sobre o pão ("Isto é o meu corpo") entram, para que o católico reconheça a ceia; o evangélico as
+# lê em toda santa ceia (d2 N7).
+# s5: Jr 31:31 com o destinatário, "a casa de Israel e a casa de Judá", e a nota de que judeus e cristãos leem a
+# promessa de jeitos diferentes (t T-24). Os Dias de Rm 11 e "Sem o Antigo, não" (Trecho 3) são o contrapeso.
+# s6: [V jewish] a ceia pascal do século I não era o Sêder de hoje; o texto não descreve a ceia como Sêder (t T-25).
+# [V d2] Item 5: discernimento sem gabarito, para que católicos e evangélicos se reconheçam (F-13). O Evolum não diz
+# qual prática é a certa (proposta §4 item 8). Opção 2 sem supor que a pessoa tem igreja (h NA-1); consequências
+# em todas as posições, para nenhuma parecer premiada (q P-2).
+# [F] d2 T6: esta Lição não sai de `draft` sem um leitor católico, mesmo informal, enquanto F-13 não religar
+# `biblical_catholic`.
+# Versículos em redação própria, marcados "(adaptado)" (RN-53).
+id: nova_alianca-d03
+path: nova_alianca
+day_number: 3
+kind: lesson
+status: draft
+title: "O cálice da nova aliança"
+regime: ethos
+axes: [E]
+confessional: false
+tradition: biblia
+layer: texto
+references:
+  - { book: LUK, chapter: 22, verse_start: 7, verse_end: 20 }
+  - { book: 1CO, chapter: 11, verse_start: 23, verse_end: 26 }
+  - { book: MRK, chapter: 14, verse_start: 24 }
+  - { book: EXO, chapter: 12, verse_start: 14 }
+  - { book: EXO, chapter: 13, verse_start: 8 }
+  - { book: EXO, chapter: 24, verse_start: 3, verse_end: 8 }
+  - { book: JER, chapter: 31, verse_start: 31, verse_end: 33 }
+  - { book: JHN, chapter: 18, verse_start: 28 }
+review_domains: [biblical_evangelical, jewish, mental_health, plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+promise_disclaimer: false
+topics: []
+purpose: "Saber de onde vêm as palavras da ceia ajuda a entender por que o Novo Testamento não se lê sem o Antigo."
+microlesson:
+  screens:
+    - id: nova_alianca-d03-s1
+      text: "Segundo Mateus, Marcos e Lucas, a última refeição de Jesus com os amigos acontece numa festa judaica: a Páscoa, em hebraico Pessach. Ela lembra a saída do Egito, quando o povo deixou de ser escravo. O Evangelho de João conta a data de outro jeito: põe a ceia na véspera da Páscoa."
+    - id: nova_alianca-d03-s2
+      text: "A Páscoa é uma memória que se repete. Na Torá, os cinco primeiros livros da Bíblia, Deus manda: \"Este dia será para vocês um memorial; celebrem-no de geração em geração\" (Êx 12:14, adaptado). E manda contar aos filhos, à mesa, a história da saída do Egito (Êx 13:8)."
+    - id: nova_alianca-d03-s3
+      text: "Na ceia, Jesus pega o pão, dá graças, parte e diz: \"Isto é o meu corpo, entregue por vocês. Façam isto em memória de mim\" (Lc 22:19, adaptado). Depois, com o cálice: \"Este cálice é a nova aliança no meu sangue\" (Lc 22:20, adaptado)."
+    - id: nova_alianca-d03-s4
+      text: "Quem estava à mesa conhecia a frase. No Sinai, ao pé do monte, Moisés pegou o sangue de um sacrifício, aspergiu sobre o povo e disse: \"Este é o sangue da aliança\" (Êx 24:8, adaptado)."
+    - id: nova_alianca-d03-s5
+      text: "E \"aliança nova\" também é expressão do Antigo Testamento. O profeta Jeremias escreveu: \"Virão dias em que farei uma aliança nova com a casa de Israel e com a casa de Judá… porei a minha lei dentro deles e a escreverei no coração\" (Jr 31:31-33, adaptado). Judeus e cristãos leem essa promessa de jeitos diferentes; esta Região volta a isso mais adiante."
+    - id: nova_alianca-d03-s6
+      text: "Atenção a um detalhe: hoje, a ceia judaica da Páscoa se chama Sêder e segue uma ordem fixada depois, quando o Templo já tinha sido destruído. No tempo de Jesus, havia Templo e cordeiro. Por isso não se lê a última ceia como um Sêder de hoje."
+    - id: nova_alianca-d03-s7
+      text: "Hoje, as igrejas celebram essa ceia de jeitos diferentes: a missa, com a Eucaristia; a santa ceia; o partir do pão. As palavras vêm do mesmo lugar: de uma mesa de Páscoa e de uma aliança antiga."
+  short_screens:
+    - id: nova_alianca-d03-c1
+      text: "Segundo Lucas, a última ceia foi na Páscoa, a festa que lembra a saída do Egito. Jesus diz: \"Isto é o meu corpo\" e \"Este cálice é a nova aliança no meu sangue\" (Lc 22:19-20, adaptado)."
+    - id: nova_alianca-d03-c2
+      text: "\"Sangue da aliança\" é frase do Sinai (Êx 24:8), e \"aliança nova\" é promessa de Jeremias à casa de Israel e à casa de Judá (Jr 31:31). O novo usa as palavras do antigo."
+items:
+  - slot: 1
+    source: authored
+    id: nova_alianca.d03.festa_da_ceia
+    activity_kind: knowledge
+    item_type: choice
+    competency: nova_alianca.calendario_judaico
+    prompt: "Segundo Lucas, em que festa judaica aconteceu a última ceia de Jesus?"
+    options:
+      - "Pentecostes."
+      - "Páscoa."
+      - "Festa das Tendas."
+    answer: 1
+    explanation: "Lc 22:7-15 situa a ceia na Páscoa, a festa que lembra a saída do Egito. Pentecostes vem cinquenta dias depois; é o tema do próximo Dia."
+  - slot: 2
+    source: authored
+    id: nova_alianca.d03.o_que_lembra
+    activity_kind: knowledge
+    item_type: choice
+    competency: nova_alianca.calendario_judaico
+    prompt: "O que a Páscoa judaica lembra?"
+    options:
+      - "A saída do Egito, quando o povo deixou de ser escravo."
+      - "A entrega da lei no Sinai."
+      - "A volta do exílio na Babilônia."
+    answer: 0
+    explanation: "A Páscoa é a memória da saída do Egito. Êx 12:14 manda celebrá-la de geração em geração, e Êx 13:8 manda contar a história aos filhos."
+  - slot: 3
+    source: authored
+    id: nova_alianca.d03.sangue_da_alianca
+    activity_kind: knowledge
+    item_type: choice
+    competency: nova_alianca.novo_no_antigo
+    prompt: "Onde aparece primeiro a frase \"o sangue da aliança\"?"
+    options:
+      - "Na saída do Egito, na noite da primeira Páscoa."
+      - "Na carta de Paulo aos coríntios."
+      - "No Sinai, quando Moisés falou ao povo (Êx 24:8)."
+    answer: 2
+    explanation: "Em Êx 24:8, ao pé do Sinai, Moisés diz: \"Este é o sangue da aliança\". Na ceia, Jesus retoma a frase."
+  - slot: 4
+    source: authored
+    id: nova_alianca.d03.quem_prometeu
+    activity_kind: knowledge
+    item_type: choice
+    competency: nova_alianca.novo_no_antigo
+    prompt: "Quem fala primeiro, na Bíblia, de uma \"aliança nova\"?"
+    options:
+      - "O profeta Jeremias (Jr 31:31)."
+      - "O apóstolo Paulo."
+      - "Jesus, na última ceia."
+    answer: 0
+    explanation: "A expressão \"aliança nova\" está em Jr 31:31, no Antigo Testamento, numa promessa à casa de Israel e à casa de Judá. Na ceia, Jesus retoma a promessa."
+  - slot: 5
+    source: authored
+    id: nova_alianca.d03.jeitos_de_lembrar
+    activity_kind: discernment
+    item_type: choice
+    assessment_role: none
+    prompt: "Igrejas celebram a ceia de jeitos diferentes: missa, santa ceia, partir do pão. O que você pensa disso?"
+    options:
+      - "Cada igreja guarda a mesma memória do seu jeito."
+      - "A forma importa, e vale entender a de cada tradição."
+      - "Quero entender por que são diferentes."
+    positions:
+      - text: "Cada igreja guarda a mesma memória do seu jeito."
+        reasons: "As palavras vêm do mesmo lugar, a ceia de Lc 22 e 1Co 11. Isso aproxima quem celebra diferente."
+        consequences: "Isso aproxima, mas não apaga as diferenças reais, que cada igreja leva a sério."
+      - text: "A forma importa, e vale entender a de cada tradição."
+        reasons: "Católicos e evangélicos entendem a ceia de modos diferentes, e cada tradição tem razões e textos para o que faz."
+        consequences: "Perguntar a um padre, a um pastor ou a quem estuda o tema por que se faz assim é um bom estudo."
+      - text: "Quero entender por que são diferentes."
+        reasons: "Quem estuda a história da ceia vê séculos de debate sério. Entender o outro lado não obriga a mudar de igreja."
+        consequences: "Ler com calma ajuda a conversar sobre o tema sem briga."
+short_slots: [1, 3]
+mission: d03.nova_alianca_memoria_da_mesa
+discovery:
+  id: nova_alianca-d03-mesa-posta
+  caption: "Repare na mesa comprida posta à beira da estrada, com pão e um cálice. Na Páscoa, a Torá mandava contar aos filhos a história da saída do Egito (Êx 13:8)."
+editorial_checklist:
+  respectful_to_poorest:
+    answer: sim
+    justification: "Explica a Páscoa e a ceia do começo, para quem nunca teve aula sobre elas, sem pressupor igreja nem estudo."
+  acknowledges_limits:
+    answer: sim
+    justification: "Diz que a ceia do século I não era o Sêder de hoje, que João data a ceia de outro jeito, e deixa a diferença entre igrejas sem gabarito."
+  collective_path:
+    answer: sim
+    justification: "A memória à mesa é coletiva (família, amigos, igreja), e a Missão tem variante sozinho e sem custo."
+  flour_and_torah:
+    answer: sim
+    justification: "Estudo de onde vêm as palavras, sem promessa e sem dizer qual igreja está certa."

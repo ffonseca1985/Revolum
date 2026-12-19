@@ -1,0 +1,120 @@
+# Licença: TBD (F-11).
+# Negócios, Dia 5: "Ensaiar e revisar" (proposta 12, §3, Trecho 1 "Preparar"). Conteúdo de PARTIDA em DRAFT, sem
+# assinatura de Revisor: o build de produção não o publica. Revisores: MAT (Item 5), LS.
+# Revisado em 19/12/2026 com os pareceres d2, t, hb, q, p, r, h da rodada 2026-12-19-regioes-novas.
+# Nomes de verdade: ensaio; pré-mortem (Gary Klein, "Performing a Project Premortem", Harvard Business Review, 2007);
+# revisão depois da ação (after-action review, nascida no Exército dos Estados Unidos) [V LS: fontes e a forma de
+# citar]. Um só termo em inglês no Dia, depois do nome em português e fora dos Itens (h §4).
+# "Post-mortem" saiu da tela: não é o nome das quatro perguntas (q N-7) e, em português, é autópsia (h NG-1). q sugeria
+# citar post-mortem como nome da revisão de projeto; ficou h, que protege quem lê pouco e respeita o limite de um termo.
+# Pré-mortem no método de Klein: anotar todos os motivos, depois escolher (q N-6). r (NG-1) pedia "só o primeiro motivo"
+# por causa da ruminação; ficou o método de Klein com as travas de r: dois minutos, escolher um só, o resto fica no papel.
+# "Os 2 primeiros minutos pesam mais" saiu (sem fonte, q N-8); ficou "cuide bem do começo".
+# Medo de falar em público fica para o Dia 10, com r (proposta 12, §9).
+# Tom: a revisão olha o processo, não procura culpado; nada de "você vai arrasar".
+# Itens: 5 autorais knowledge; o slot 5 (conversão de tempo, 210 − 120) é o Item N2 do Dia (p §5). Razões erradas
+# plausíveis no slot 4 (q P-1).
+id: negociar-d05
+path: negociar
+day_number: 5
+kind: lesson
+status: draft
+title: "Ensaiar e revisar"
+regime: techne
+axes: [E, M]
+confessional: false
+tradition: evolum
+layer: metodo
+references: []
+review_domains: [math_education, plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+promise_disclaimer: false
+topics: []
+purpose: "Ensaiar antes e revisar depois ajuda a chegar seguro à reunião e a aprender alguma coisa com cada conversa."
+microlesson:
+  screens:
+    - id: negociar-d05-s1
+      text: "Faltam três dias para a reunião. Camila tem a conta, sabe quem decide e escreveu a página. Falta uma coisa que atletas, músicos e executivos fazem sempre: ensaiar."
+    - id: negociar-d05-s2
+      text: "Ensaio de verdade é em voz alta, com o relógio ligado. Cuide bem do começo: é ali que o outro decide se vai prestar atenção. E vale ensaiar a resposta da pergunta mais difícil, aquela que você torce para não ouvir."
+    - id: negociar-d05-s3
+      text: "Para saber o que ensaiar, faça um pré-mortem, técnica do psicólogo Gary Klein. Imagine que a reunião já aconteceu e deu errado. Em dois minutos, anote todos os motivos que vierem. Depois, escolha o mais provável e prepare hoje a resposta para ele. Os outros ficam no papel."
+    - id: negociar-d05-s4
+      text: "Depois da reunião, vem a revisão depois da ação. Ela nasceu no Exército dos Estados Unidos e hoje é usada também na aviação e em hospitais. Em inglês, after-action review. São quatro perguntas: o que eu esperava? o que aconteceu? por que foi diferente? o que mantenho e o que mudo?"
+      alt_text: "Exemplo da Camila: \"Eu esperava fechar o plano. Paulo pediu para pensar. Ele travou no preço porque não viu a conta da perda. Na próxima, a conta vem na primeira linha.\""
+    - id: negociar-d05-s5
+      text: "A revisão olha o jeito de fazer, não procura culpado. Quem revisa cada conversa importante leva alguma coisa nova para a próxima."
+  short_screens:
+    - id: negociar-d05-c1
+      text: "Antes da reunião: um pré-mortem e um ensaio em voz alta, com relógio e com a pergunta mais difícil. Depois dela: a revisão, com o que você esperava, o que aconteceu e o que muda."
+items:
+  - slot: 1
+    source: authored
+    id: negociar.d05.ensaio_de_verdade
+    activity_kind: knowledge
+    item_type: choice
+    competency: preparar.ensaio_e_revisao
+    prompt: "Qual destes é um ensaio de verdade para a reunião?"
+    options:
+      - "Ler a proposta uma vez, em silêncio"
+      - "Falar em voz alta, com o relógio ligado, e treinar a resposta da pergunta mais difícil"
+      - "Decorar a apresentação palavra por palavra"
+    answer: 1
+    explanation: "Ensaio é fazer como vai ser: em voz alta, no tempo certo, com a pergunta difícil. Ler em silêncio não treina a voz, e decorar palavra por palavra trava quando alguém interrompe."
+  - slot: 2
+    source: authored
+    id: negociar.d05.pre_mortem
+    activity_kind: knowledge
+    item_type: choice
+    competency: preparar.ensaio_e_revisao
+    prompt: "Qual destas perguntas é um pré-mortem?"
+    options:
+      - "Imagine que a reunião já deu errado: quais motivos explicam isso, e qual é o mais provável?"
+      - "Como vou comemorar quando fechar o contrato?"
+      - "Quem vai estar na reunião?"
+    answer: 0
+    explanation: "O pré-mortem imagina que deu errado antes de acontecer, anota os motivos e escolhe o mais provável. Assim dá tempo de preparar a resposta. As outras perguntas são úteis, mas não procuram o que pode dar errado."
+  - slot: 3
+    source: authored
+    id: negociar.d05.pergunta_de_revisao
+    activity_kind: knowledge
+    item_type: choice
+    competency: preparar.ensaio_e_revisao
+    prompt: "Depois da reunião, qual pergunta é da revisão depois da ação, e não de culpa?"
+    options:
+      - "Quem errou na reunião?"
+      - "Por que o cliente não entendeu nada?"
+      - "O que eu esperava, o que aconteceu e o que vou mudar na próxima?"
+    answer: 2
+    explanation: "A revisão compara o esperado com o que aconteceu e escolhe o que mudar. Procurar culpado, em você ou no cliente, não ensina o próximo passo."
+  - slot: 4
+    source: authored
+    id: negociar.d05.revisao_sem_culpa
+    activity_kind: knowledge
+    item_type: true_false_reason
+    competency: preparar.ensaio_e_revisao
+    prompt: "A revisão depois da reunião serve para descobrir quem foi o culpado. Isso está certo?"
+    answer: false
+    reasons:
+      - "A revisão olha o jeito de fazer para melhorar a próxima vez. Quem tem medo de ser culpado esconde o que aconteceu."
+      - "Na maioria das vezes, o erro foi do cliente, e não de quem apresentou."
+      - "A revisão só vale se for feita por outra pessoa, de fora."
+    reason_answer: 0
+    explanation: "Não está certo. Equipes que revisam bem falam do processo, não de culpados: nem de si, nem do cliente. Por isso as pessoas contam o que de fato aconteceu. E dá para revisar sozinho, com as quatro perguntas."
+  - slot: 5
+    source: authored
+    id: negociar.d05.cortar_segundos
+    activity_kind: knowledge
+    item_type: numeric
+    competency: preparar.ensaio_e_revisao
+    prompt: "Camila quer abrir a reunião em 2 minutos. No primeiro ensaio, gastou 3 minutos e meio. Quantos segundos ela precisa cortar?"
+    answer: 90
+    explanation: "3 minutos e meio são 210 segundos. 2 minutos são 120 segundos. 210 − 120 = 90 segundos. O relógio do ensaio mostra o que cortar."
+short_slots: [1, 2]
+mission: d05.negociar_ensaio
+# Descoberta (RN-117): detalhe fixo do cenário, não o resumo da lição. [V LS]
+discovery:
+  id: negociar-d05-cronometro-parado
+  caption: "No celular da Camila, o cronômetro parado em 1:58. Na lista de gravações, cinco arquivos com o mesmo nome e números diferentes no fim."

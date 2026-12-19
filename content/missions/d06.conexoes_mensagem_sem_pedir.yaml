@@ -1,0 +1,31 @@
+# Licença: TBD (F-11).
+# Revisado em 19/12/2026 com os pareceres d2, t, hb, q, p, r, h da rodada 2026-12-19-regioes-novas.
+# Missão do Dia 6 de Conexões (Guardião do Trecho 1), também a ação fora da tela do Tesouro "Mapa da minha rede"
+# (RN-116: em Trilha adulta, main.text é igual a outside_action de content/treasures/mapa-da-minha-rede.yaml).
+# Texto de partida do assistente [V LS]. Código estável (RN-39). Variante sem custo (I21) e solitária (RN-36).
+code: d06.conexoes_mensagem_sem_pedir
+day_number: 6
+status: draft
+review_domains: [plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+topics: []
+duration_minutes: 5
+main:
+  text: "Nesta semana, mande uma mensagem curta a um laço fraco do seu mapa, lembrando um detalhe de vocês e sem pedir nada."
+  costs_money: false
+  leaves_home: false
+  requires_contact: true
+variants:
+  no_cost:
+    text: "Escreva a mensagem que você mandaria a um laço fraco do seu mapa, com um detalhe de vocês e sem pedir nada. Mandar ou não é escolha sua."
+    costs_money: false
+    leaves_home: false
+    requires_contact: false
+  solo:
+    text: "Escreva a mensagem que você mandaria a um laço fraco do seu mapa, com um detalhe de vocês e sem pedir nada. Mandar ou não é escolha sua."
+    costs_money: false
+    leaves_home: false
+    requires_contact: false
+religious_component: none

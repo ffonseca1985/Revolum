@@ -1,0 +1,28 @@
+# Licença: TBD (F-11).
+# Missão do Dia 1 da Trilha Negócios (proposta 12, §3 e §4). Texto de partida em draft (FIN, LS). Código estável (RN-39).
+# Revisado em 19/12/2026 com os pareceres d2, t, hb, q, p, r, h da rodada 2026-12-19-regioes-novas.
+# "Quanto o cliente deixa de ganhar", não o que ele fatura (q N-1, p N-01).
+# Variante sem custo, sem sair de casa e sem contato (I21, RN-35). O que a pessoa escreve fica no papel ou no aparelho;
+# o app não pede nem guarda o texto (§11 item 9). Campo no Espaço pessoal: depende da lista de RN-63 [V o].
+code: d01.negociar_valor_do_problema
+day_number: 1
+status: draft
+review_domains: [finance, plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+topics: [dinheiro]
+when: "Hoje, quando tiver 10 minutos"
+duration_minutes: 10
+main:
+  text: "Pense num serviço que você faz ou gostaria de fazer. Escreva em três linhas: que problema ele resolve, quanto o cliente deixa de ganhar com esse problema por mês e que preço você cobraria."
+  costs_money: false
+  leaves_home: false
+  requires_contact: false
+variants:
+  no_cost:
+    text: "Faça as três linhas com o caso da Camila e das clínicas, sem olhar a Lição: o problema, quanto ele custa e o preço."
+    costs_money: false
+    leaves_home: false
+    requires_contact: false
+religious_component: none

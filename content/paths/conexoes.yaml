@@ -1,0 +1,46 @@
+# Licença: TBD (F-11).
+# Revisado em 19/12/2026 com os pareceres d2, t, hb, q, p, r, h da rodada 2026-12-19-regioes-novas.
+# Região "Conexões" (proposta 13, 19/12/2026): rede, companhia e valor. RASCUNHO sem assinatura: o build de produção não
+# publica nada daqui.
+# Decisões do fundador de 19/12/2026 (rodada 2026-12-19-regioes-novas, DF-20 a DF-22):
+#   (1) esqueleto da Trilha com os três Trechos; conteúdo completo só do Trecho 1 (Dias 1 a 6, Guardião no Dia 6);
+#   (2) teto de 21 Dias: esta tem 18, sem corte;
+#   (3) a Palavra de Deus vai na Palavra do Mestre (F-20, content/words/conexoes/NN.yaml), com a passagem pelo deserto,
+#       em todo Dia, inclusive no Dia do Guardião, fora da moldura e sem progresso (I7, I44).
+# Régua (proposta 12 e 13, §0): "conteúdo de quem se prepara, para todos". O que famílias bem relacionadas ensinam à mesa
+# de jantar, dado como método, com os nomes de verdade (capital social, laços fracos, mentor × padrinho). Nada de
+# pirâmide nem "indique e ganhe" (lint rede-de-piramide); "evitar" é sobre influência e conselho, nunca sobre o valor
+# da pessoa (hospitalidade radical; lint rotular-pessoas).
+# Diligência (h CX-1, B; q X-1, X-12; r CX-6): "rede", "mentor", "indicação" e "dar primeiro" são as palavras com que a
+# pirâmide e a "mentoria" paga recrutam. O Trecho 1 ensina a conferir antes de confiar, na voz de quem se prepara (como o
+# investidor que faz due diligence), não pelo medo: Dia 1 (rede não é pirâmide), Dia 3 (a reciprocidade usada para
+# vender), Dia 5 (mentor que cobra, promete ou isola) e o Guardião. Competência rede.diligencia.
+# Dois andares (h §2): cada Trecho mostra o caso de quem começa (curso técnico, CLT, cidade nova, igreja nova, oficina)
+# ao lado do caso de chegada (empresa grande, evento do setor), com o mesmo método e os mesmos nomes.
+# Inglês (h §4): no máximo um termo por Dia, depois do nome em português, nunca no enunciado nem nas opções de Item.
+# Regime (proposta §2): techne nos Trechos 1 e 2; o Trecho 3 é ethos, mas o Dia 18 (Guardião) é techne (RN-115; proposta
+# 15, decisão 6).
+# Guias [V]: a proposta pede Sócrates nos Dias de amizade e conselho e Pitágoras nos Dias de números (Dia 2). Nenhuma fala
+#   entrou: não há fact_ref sobre amizade (comunidade pitagórica, Aristóteles EN VIII) registrado em content/guides/.
+#   Pedido ao Revisor `history` e a d3: registrar esses fatos para os Dias 2 e 16.
+# Símbolo de partida: `speech-bubbles`, do catálogo de 5 (RN-138), o mesmo de Conviver. Pedido à sessão de design: um
+#   símbolo próprio para Conexões (sugestão: três pontos ligados por linhas, uma rede). Cor de partida #0f5e4f [V c],
+#   verde-azulado escuro, perto do #0b5f6b de Conviver: a sessão de design decide se as duas se distinguem no Mapa.
+code: conexoes
+title: "Conexões"
+subject: relacoes # content/subjects.yaml chega em J9.
+audience: [adult] # Versão 13–17 só depois de FJ-01 assinada, e sem o Dia 10 (proposta §2).
+difficulty: 2 # Entre Renovar a Mente e Negócios (proposta §2) [F].
+symbol: speech-bubbles # Provisório: símbolo próprio pedido à sessão de design.
+color: "#0f5e4f"
+day_count: 18
+segments:
+  # Nomes de partida da proposta §2 [F] [V plain_language]. Nenhum nome de livro, tradição ou figura (RN-178).
+  # Os Dias 7 a 18 ainda não existem: o Mapa mostra "Em breve". Tesouros dos Trechos 2 e 3 em draft (proposta §4).
+  - { id: construir-a-rede, arc: "Construir a rede", destination: "Conhecer gente de propósito e ajudar primeiro", days: [1, 6], boss_day: 6, treasure: mapa-da-minha-rede }
+  - { id: com-quem-andar, arc: "Com quem andar", destination: "Escolher bem a quem ouvir e com quem se associar", days: [7, 12] } # Guardião no Dia 12, Tesouro "perguntas-antes-de-confiar": entram quando o Trecho for escrito (DF-20; padrão de renovar-a-mente).
+  - { id: o-que-vale, arc: "O que vale", destination: "Pôr nome, palavra e caráter à frente do status", days: [13, 18] } # Guardião no Dia 18, Tesouro "o-que-vale-para-mim": entram quando o Trecho for escrito (DF-20; padrão de renovar-a-mente).
+# Bloco world (RN-165): destino da Região como capacidade na vida (RN-161), rascunho [V].
+world:
+  kind: como_eu_penso
+  destination: "Construir uma rede de confiança com método"

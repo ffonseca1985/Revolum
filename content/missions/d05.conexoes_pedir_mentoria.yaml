@@ -1,0 +1,32 @@
+# Licença: TBD (F-11).
+# Revisado em 19/12/2026 com os pareceres d2, t, hb, q, p, r, h da rodada 2026-12-19-regioes-novas.
+# Missão do Dia 5 de Conexões (proposta 13, §5). Código estável (RN-39). Variante sem custo obrigatória (I21, RN-35);
+# Variante solitária explícita (RN-36). O nome do possível mentor e a mensagem ficam no papel ou no aparelho: nenhum
+# campo de texto livre (RN-63, I11).
+# Revisão de 19/12: "alguém cujo trabalho você já viu" leva a diligência do Dia 5 para a ação (h CX-1, r CX-6).
+code: d05.conexoes_pedir_mentoria
+day_number: 5
+status: draft
+review_domains: [plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+topics: []
+duration_minutes: 10
+main:
+  text: "Escolha um possível mentor, alguém cujo trabalho você já viu, e mande a ele uma mensagem pedindo 20 minutos de conversa, com uma pergunta concreta."
+  costs_money: false
+  leaves_home: false
+  requires_contact: true
+variants:
+  no_cost:
+    text: "Escreva o nome de um possível mentor, alguém cujo trabalho você já viu, e a mensagem para pedir 20 minutos de conversa, com uma pergunta concreta. Não precisa mandar."
+    costs_money: false
+    leaves_home: false
+    requires_contact: false
+  solo:
+    text: "Escreva o nome de um possível mentor, alguém cujo trabalho você já viu, e a mensagem para pedir 20 minutos de conversa, com uma pergunta concreta. Não precisa mandar."
+    costs_money: false
+    leaves_home: false
+    requires_contact: false
+religious_component: none

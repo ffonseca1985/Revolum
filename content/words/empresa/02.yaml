@@ -1,0 +1,46 @@
+# Licença: TBD (F-11).
+# Revisado em 19/12/2026 com os pareceres d2, t, hb, q, p, r, h da rodada 2026-12-19-regioes-novas.
+# Mudanças da revisão: Abraão comprou o campo para enterrar Sara e recusou o presente, pagando às claras na porta da
+# cidade (hb E-02, d2 E5); referência ampliada para Gn 23:10-18. Deserto: saiu Mc 1:35, a mesma cena de Lc 5:16 no Dia 6
+# e com pouca ligação com abrir empresa (hb E-02); entrou Êx 25:9, o modelo antes da obra, com a moldura "Deus disse a
+# Moisés" porque Deus fala na primeira pessoa (d2 T1).
+# Palavra do Mestre (F-20; decisão do fundador de 19/12/2026 para a Região Empresa: a Palavra fica no modelo atual,
+# com a passagem pelo deserto antes da lição, decisão de 13/12/2026). Rascunho do assistente: versículos em redação
+# própria, fiéis ao sentido e marcados "(adaptado)" (RN-53). Lente da Região: mordomia. Sem teologia da prosperidade
+# (D2): a fé não garante venda e a riqueza não prova bênção. Fora dos Itens, da correção e da moldura (I7, I44).
+# Referências de partida da proposta 14 (seção 4); o Revisor confirma cada uma [V biblical_evangelical].
+id: palavra-empresa-02
+status: draft
+regime: estudo_fe
+confessional: true
+tradition: biblia
+layer: texto
+references:
+  - { book: EXO, chapter: 25, verse_start: 9 }
+  - { book: PRO, chapter: 24, verse_start: 27 }
+  - { book: ROM, chapter: 13, verse_start: 7 }
+  - { book: GEN, chapter: 23, verse_start: 10, verse_end: 18 }
+review_domains: [biblical_evangelical, plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+promise_disclaimer: false
+topics: []
+path: empresa
+day_number: 2
+commands:
+  - reference: { book: PRO, chapter: 24, verse_start: 27 }
+    text: "Prepare primeiro o seu trabalho lá fora, deixe pronto o seu campo, e depois construa a sua casa."
+    adapted: true
+  - reference: { book: ROM, chapter: 13, verse_start: 7 }
+    text: "Deem a cada um o que é devido: a quem se deve imposto, imposto; a quem se deve taxa, taxa."
+    adapted: true
+person:
+  name: "Abraão, na compra do campo"
+  reference: { book: GEN, chapter: 23, verse_start: 10, verse_end: 18 }
+  text: "Precisava de um campo para enterrar Sara, sua mulher. O dono quis dar de presente; Abraão fez questão de pagar. Mesmo de luto, fez tudo às claras: diante de testemunhas, na porta da cidade, pesou a prata pelo valor dito, e o campo ficou dele, com os limites ditos em público."
+why: "Por isso você abre a empresa do jeito certo, com papel, conta separada e imposto em dia: começar às claras é cuidar do que foi confiado, e dar a cada um o que é devido."
+desert:
+  reference: { book: EXO, chapter: 25, verse_start: 9 }
+  text: "No deserto, Deus disse a Moisés: \"Façam tudo exatamente conforme o modelo que eu vou mostrar a você.\""
+  adapted: true

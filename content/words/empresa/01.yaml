@@ -1,0 +1,43 @@
+# Licença: TBD (F-11).
+# Revisado em 19/12/2026 com os pareceres d2, t, hb, q, p, r, h da rodada 2026-12-19-regioes-novas.
+# Mudanças da revisão: Cl 3:23 na redação canônica, sem o "só" que o grego não tem (d2 E3, T3). Deserto: saiu Dt 8:2,
+# repetido em quatro Dias das Regiões (hb §7, E-01); entrou Js 5:12, o dia seguinte ao deserto, como o Dia 1 é o dia
+# seguinte ao contrato. Pessoa: Ne 4:9 junto (oravam e punham guarda), para a obra não virar só técnica (hb E-01).
+# Numeração [V biblical_evangelical, jewish] (d2 T4, hb E-01): Ne 4:9 e 4:16-17 são 4:3 e 4:10-11 no hebraico e em
+# várias Bíblias católicas; o schema ainda não mostra a outra numeração.
+# Palavra do Mestre (F-20; decisão do fundador de 19/12/2026 para a Região Empresa: a Palavra fica no modelo atual,
+# com a passagem pelo deserto antes da lição, decisão de 13/12/2026). Rascunho do assistente: versículos em redação
+# própria, fiéis ao sentido e marcados "(adaptado)" (RN-53). Lente da Região: mordomia. Sem teologia da prosperidade
+# (D2): a fé não garante venda e a riqueza não prova bênção. Fora dos Itens, da correção e da moldura (I7, I44).
+# Referências de partida da proposta 14 (seção 4); o Revisor confirma cada uma [V biblical_evangelical].
+id: palavra-empresa-01
+status: draft
+regime: estudo_fe
+confessional: true
+tradition: biblia
+layer: texto
+references:
+  - { book: JOS, chapter: 5, verse_start: 12 }
+  - { book: COL, chapter: 3, verse_start: 23 }
+  - { book: NEH, chapter: 4, verse_start: 9, verse_end: 17 }
+review_domains: [biblical_evangelical, plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+promise_disclaimer: false
+topics: []
+path: empresa
+day_number: 1
+commands:
+  - reference: { book: COL, chapter: 3, verse_start: 23 }
+    text: "Tudo o que vocês fizerem, façam de todo o coração, como para o Senhor, e não para as pessoas."
+    adapted: true
+person:
+  name: "Neemias e os construtores do muro"
+  reference: { book: NEH, chapter: 4, verse_start: 9, verse_end: 17 }
+  text: "Reconstruíam o muro de Jerusalém sob ameaça. Oraram a Deus e puseram guarda de dia e de noite. Depois, metade trabalhava e metade vigiava; quem carregava pedra usava uma mão na obra e a outra segurava a arma. Construíam e protegiam ao mesmo tempo."
+why: "Por isso você trata o aperto do dia seguinte como parte da obra, e não como sinal de fracasso: a empresa foi confiada a você, e cuidar dela é orar, construir e proteger ao mesmo tempo."
+desert:
+  reference: { book: JOS, chapter: 5, verse_start: 12 }
+  text: "No dia seguinte, o maná parou. O povo não teve mais maná e, naquele ano, comeu do que a terra de Canaã produziu."
+  adapted: true

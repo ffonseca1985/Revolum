@@ -1,0 +1,54 @@
+# Licença: TBD (F-11).
+# Revisado em 19/12/2026 com os pareceres d2, t, hb, q, p, r, h da rodada 2026-12-19-regioes-novas.
+# Palavra do Mestre (F-20; DF-22, 19/12/2026). Rascunho do assistente: versículos em redação própria, fiéis ao sentido e
+# marcados "(adaptado)" (RN-53). Aguarda o Revisor evangélico. Nunca entra nos Itens, na correção nem na moldura do
+# Guardião, e não dá progresso (I7, I44). Sem teologia da prosperidade (D2): manda agir, não promete retorno.
+# Lc 14:7-11 é a passagem da proposta 13 para o Dia 4. A ordem vem com a moldura "Jesus disse" (d2 T1): o Mestre cita,
+# não empresta a voz a Jesus.
+# Paulo em Atenas (hb C-04): At 17:17 diz que ele discutia todos os dias na praça; "antes de falar" contradizia o texto.
+# Ele foi levado ao Areópago (17:18-20), começou pelo altar e pelos poetas deles (17:23, 28), e o resultado foi modesto
+# (17:32-34). O versículo, na primeira pessoa de Paulo, ganha moldura.
+# Why (d2 C3, r CX-9, hb C-04): humildade não é tática para subir nem é se esconder. A frase de hb "deixar que os outros
+# chamem você para cima" saiu: d2 a lê como estratégia de carreira, e vale d2, mais protetor (I7).
+# Deserto (hb C-04, S): Lc 3:2 saiu (sem ligação com chegar a um lugar novo). Êx 2:15-21: Moisés chega estrangeiro a
+# Midiã, senta junto ao poço, ajuda as filhas do sacerdote e acaba convidado a comer. É o "venha mais para cima" de Lc
+# 14:10, e o sacerdote é Jetro, que volta na Palavra do Dia 5. [V EVG: o texto diz "terra de Midiã", não "deserto";
+# Êx 3:1 situa a região junto ao deserto.]
+id: palavra-conexoes-04
+status: draft
+regime: estudo_fe
+confessional: true
+tradition: biblia
+layer: texto
+references:
+  - { book: EXO, chapter: 2, verse_start: 15, verse_end: 21 }
+  - { book: LUK, chapter: 14, verse_start: 7, verse_end: 11 }
+  - { book: ACT, chapter: 17, verse_start: 16, verse_end: 34 }
+review_domains: [biblical_evangelical, plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+promise_disclaimer: false
+topics: []
+path: conexoes
+day_number: 4
+commands:
+  - reference: { book: LUK, chapter: 14, verse_start: 10 }
+    text: "Jesus disse aos convidados de um jantar: \"Quando for convidado, vá sentar no último lugar. Assim, quando chegar quem convidou, ele dirá: 'Amigo, venha mais para cima'.\""
+    adapted: true
+  - reference: { book: LUK, chapter: 14, verse_start: 11 }
+    text: "E completou: \"Quem se exalta será humilhado, e quem se humilha será exaltado.\""
+    adapted: true
+person:
+  name: "Paulo em Atenas"
+  reference: { book: ACT, chapter: 17, verse_start: 16, verse_end: 34 }
+  text: "Chegou sozinho a uma cidade grande, onde não conhecia ninguém. Andou pelas ruas e reparou no que o povo honrava. Conversava todos os dias na praça com quem aparecesse. Quando o levaram para falar diante do conselho da cidade, começou pelo que os próprios atenienses conheciam: um altar deles e versos dos seus poetas. Alguns zombaram; outros quiseram ouvir mais."
+  verse:
+    reference: { book: ACT, chapter: 17, verse_start: 23 }
+    text: "Paulo disse aos atenienses: \"Andando pela cidade e olhando com atenção os lugares do seu culto, encontrei também um altar com esta inscrição: 'Ao Deus desconhecido'.\""
+    adapted: true
+why: "Por isso você chega num lugar novo olhando antes, ouvindo mais do que falando e começando pelo que o outro já conhece. Não disputa o primeiro lugar. Humildade não é tática para subir nem é se esconder: você se apresenta com calma e diz o que sabe fazer. Quem dá o lugar é quem convida."
+desert:
+  reference: { book: EXO, chapter: 2, verse_start: 15, verse_end: 21 }
+  text: "Moisés fugiu para a terra de Midiã e sentou-se junto a um poço. Quando os pastores expulsaram as filhas do sacerdote, ele as defendeu e deu de beber ao rebanho delas. O pai perguntou: \"Onde está esse homem? Chamem-no para comer\"."
+  adapted: true

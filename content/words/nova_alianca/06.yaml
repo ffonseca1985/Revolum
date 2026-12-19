@@ -1,0 +1,51 @@
+# Licença: TBD (F-11).
+# Revisado em 19/12/2026 com os pareceres d2, t, hb, q, p, r, h da rodada 2026-12-19-regioes-novas.
+# Palavra do Mestre (F-20, decisão do fundador de 12/12/2026) de A Nova Aliança (proposta 17). Rascunho do assistente:
+# versículos em redação própria, fiéis ao sentido e marcados "(adaptado)" (RN-53). Aguarda o Revisor evangélico.
+# A Palavra fica fora do jogo: não pontua, não abre nada e não gera fato do Mapa (I7, I44). Passagem pelo deserto
+# (fundador, 13/12/2026) no campo desert.
+# Dia do Guardião: a Palavra fica fora da moldura (proposta §6, Dia 6; I44).
+# Deserto: Êx 17:14 SAIU (d2 N6, hb NA-06). O versículo continua com "apagarei a memória de Amaleque", guerra contra
+# um povo; logo antes da moldura, convidava a ler o Guardião como povo inimigo (I39). t (T-29) achava o recorte
+# aceitável; ficou d2 e hb, o mais protetor. Entra Nm 33:2: escrever no deserto, etapa por etapa, sem inimigo.
+# commands: Hc 2:2 SAIU. Era ordem a um profeta sobre a visão, não regra geral, e o `why` atribuía à Bíblia uma ordem
+# que ela não dá (d2 T2, F-20). Entra Ef 4:25, que manda falar a verdade ao próximo.
+# person: Lucas SAIU, porque Lucas e Hc 2:2 já estão em negociar/04 (hb NA-06, duplicação). Entra Baruque (Jr 36):
+# um registro escrito, lido para o povo e reescrito quando o rei o queimou. É uma ata que resiste.
+# [F] hb oferece a alternativa de manter Lucas aqui e trocar a pessoa de negociar/04 por Neemias; o padrão é Baruque.
+id: palavra-nova_alianca-06
+status: draft
+regime: estudo_fe
+confessional: true
+tradition: biblia
+layer: texto
+references:
+  - { book: NUM, chapter: 33, verse_start: 2 }
+  - { book: EPH, chapter: 4, verse_start: 25 }
+  - { book: JER, chapter: 36, verse_start: 1, verse_end: 32 }
+  - { book: JER, chapter: 36, verse_start: 32 }
+review_domains: [biblical_evangelical, plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+promise_disclaimer: false
+topics: []
+path: nova_alianca
+day_number: 6
+commands:
+  - reference: { book: EPH, chapter: 4, verse_start: 25 }
+    text: "Deixem a mentira, e cada um fale a verdade ao seu próximo, porque somos membros uns dos outros."
+    adapted: true
+person:
+  name: "Baruque, o escrivão de Jeremias"
+  reference: { book: JER, chapter: 36, verse_start: 1, verse_end: 32 }
+  text: "Jeremias ditou, e Baruque escreveu tudo num rolo. Depois leu o rolo em voz alta para o povo, no Templo. O rei mandou queimar o rolo, pedaço por pedaço. Jeremias ditou de novo, e Baruque escreveu tudo outra vez."
+  verse:
+    reference: { book: JER, chapter: 36, verse_start: 32 }
+    text: "Jeremias pegou outro rolo e o deu a Baruque, que escreveu nele, enquanto Jeremias ditava, todas as palavras do livro que o rei tinha queimado."
+    adapted: true
+why: "Por isso você escreve com clareza o que foi combinado e lê para todos conferirem: a Bíblia manda falar a verdade ao próximo, e a verdade escrita protege a comunidade. Baruque escreveu de novo o que tinham queimado."
+desert:
+  reference: { book: NUM, chapter: 33, verse_start: 2 }
+  text: "Por ordem do Senhor, Moisés escreveu os lugares de onde o povo partiu, etapa por etapa da viagem pelo deserto."
+  adapted: true

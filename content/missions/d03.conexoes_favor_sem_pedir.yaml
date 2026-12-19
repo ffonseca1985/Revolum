@@ -1,0 +1,29 @@
+# Licença: TBD (F-11).
+# Revisado em 19/12/2026 com os pareceres d2, t, hb, q, p, r, h da rodada 2026-12-19-regioes-novas.
+# Missão do Dia 3 de Conexões (proposta 13, §5). Código estável (RN-39). Variante sem custo obrigatória (I21, RN-35);
+# Missão "com alguém" tem Variante solitária explícita (RN-36).
+code: d03.conexoes_favor_sem_pedir
+day_number: 3
+status: draft
+review_domains: [plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+topics: []
+main:
+  text: "Faça um favor sem pedir nada em troca: mande uma vaga, apresente duas pessoas ou ensine a alguém algo que você sabe."
+  costs_money: false
+  leaves_home: false
+  requires_contact: true
+variants:
+  no_cost:
+    text: "Escreva o nome de duas pessoas que você poderia ajudar e como: uma vaga, uma apresentação ou algo que você sabe ensinar."
+    costs_money: false
+    leaves_home: false
+    requires_contact: false
+  solo:
+    text: "Escreva o nome de duas pessoas que você poderia ajudar e como: uma vaga, uma apresentação ou algo que você sabe ensinar."
+    costs_money: false
+    leaves_home: false
+    requires_contact: false
+religious_component: none

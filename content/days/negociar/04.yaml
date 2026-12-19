@@ -1,0 +1,117 @@
+# Licença: TBD (F-11).
+# Negócios, Dia 4: "Uma página" (proposta 12, §3, Trecho 1 "Preparar"). Conteúdo de PARTIDA em DRAFT, sem assinatura de
+# Revisor: o build de produção não o publica. Revisores: FIN (números do caso), LS. `business_law` [F].
+# Revisado em 19/12/2026 com os pareceres d2, t, hb, q, p, r, h da rodada 2026-12-19-regioes-novas.
+# Nomes de verdade: princípio da pirâmide, de Barbara Minto (The Minto Pyramid Principle), e memorando de uma página.
+# [V LS: grafia e a forma de apresentar a autora; conferir que ela é citada como fonte do método, não como personagem.]
+# A proposta (§3) não traz Itens de ordenar: o tipo `sequence` ainda não tem Dia publicado nem tela conferida, então a
+# ordem da página é um Item de escolha.
+# "Pirâmide" também é nome de golpe: a tela 2 diz logo o que a pirâmide é aqui (h NG-4). Nenhum termo em inglês na tela.
+# "Feito para evitar", nunca "evita": manutenção diminui a quebra, não a elimina (q N-10).
+# Itens: 5 autorais knowledge. Razões erradas plausíveis no slot 4 (q P-1).
+id: negociar-d04
+path: negociar
+day_number: 4
+kind: lesson
+status: draft
+title: "Uma página"
+regime: techne
+axes: [E, $]
+confessional: false
+tradition: evolum
+layer: metodo
+references: []
+review_domains: [finance, plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+promise_disclaimer: false
+topics: []
+purpose: "Escrever a ideia com a conclusão primeiro ajuda quem decide a entender a sua proposta em um minuto."
+microlesson:
+  screens:
+    - id: negociar-d04-s1
+      text: "Paulo recebe muitas propostas por mês. A maioria tem dez páginas e começa pela história da empresa. Ele lê o começo e para."
+    - id: negociar-d04-s2
+      text: "Quem decide lê com pressa. Por isso consultores e executivos escrevem com a conclusão primeiro: o que você propõe e o resultado. Os motivos vêm depois. Esse jeito se chama princípio da pirâmide, ensinado por Barbara Minto: a ideia principal fica em cima, e os motivos, embaixo."
+    - id: negociar-d04-s3
+      text: "A página tem quatro partes, nesta ordem: a conclusão; três motivos; os números que sustentam cada motivo; e o pedido, com o próximo passo e uma data."
+      alt_text: "Exemplo da Camila: \"Proponho um plano anual de R$ 9 mil, feito para evitar cerca de R$ 18 mil de perda com dias fechados.\" Depois, os motivos. No fim: \"Podemos fazer a primeira visita no dia 10?\""
+    - id: negociar-d04-s4
+      text: "Motivo forte tem número e fonte: \"a clínica ficou 3 dias fechada no verão, pela agenda da recepção\". \"Somos os melhores\" não é motivo, é opinião. O memorando de uma página obriga a escolher o que importa."
+  short_screens:
+    - id: negociar-d04-c1
+      text: "Escreva a conclusão primeiro, depois os motivos com números, e termine com um pedido claro e com data."
+items:
+  - slot: 1
+    source: authored
+    id: negociar.d04.primeira_linha
+    activity_kind: knowledge
+    item_type: choice
+    competency: preparar.conclusao_primeiro
+    prompt: "Qual frase deve abrir a página da proposta da Camila?"
+    options:
+      - "Minha empresa foi fundada em 2019 e tem três técnicos com certificado."
+      - "O ar-condicionado é um equipamento que precisa de cuidado constante."
+      - "Proponho um plano anual de R$ 9 mil, feito para evitar cerca de R$ 18 mil de perda com dias fechados."
+    answer: 2
+    explanation: "A primeira linha diz o que Camila propõe e o resultado para a clínica, com número. A história da empresa e a explicação do aparelho podem vir depois, se couberem."
+  - slot: 2
+    source: authored
+    id: negociar.d04.ordem_da_pagina
+    activity_kind: knowledge
+    item_type: choice
+    competency: preparar.conclusao_primeiro
+    prompt: "Em que ordem vão as partes da página?"
+    options:
+      - "História da empresa, lista de serviços, preço"
+      - "Conclusão, motivos com números, pedido com data"
+      - "Preço, desconto, história da empresa"
+    answer: 1
+    explanation: "Conclusão primeiro, depois os motivos com os números e, no fim, o pedido. Quem para de ler no meio já sabe o que foi proposto."
+  - slot: 3
+    source: authored
+    id: negociar.d04.motivo_forte
+    activity_kind: knowledge
+    item_type: choice
+    competency: preparar.conclusao_primeiro
+    prompt: "Qual destes é o motivo mais forte para a página?"
+    options:
+      - "No verão passado, a clínica ficou 3 dias fechada por ar quebrado, segundo a agenda da recepção."
+      - "Somos a melhor empresa de ar-condicionado da cidade."
+      - "Nosso atendimento é diferenciado."
+    answer: 0
+    explanation: "O primeiro tem número e fonte: dá para conferir. \"Melhor\" e \"diferenciado\" são opiniões que qualquer empresa pode escrever."
+  - slot: 4
+    source: authored
+    id: negociar.d04.sem_suspense
+    activity_kind: knowledge
+    item_type: true_false_reason
+    competency: preparar.conclusao_primeiro
+    prompt: "Numa proposta, é melhor deixar a conclusão para o fim, para criar suspense. Isso está certo?"
+    answer: false
+    reasons:
+      - "Quem decide lê com pressa e pode parar no meio. Se a conclusão está no fim, ela pode nunca ser lida."
+      - "A proposta deve começar pela história da empresa, para criar confiança."
+      - "A primeira linha deve ser só o preço, sem dizer o resultado."
+    reason_answer: 0
+    explanation: "Não está certo. Suspense é bom em história, não em proposta. Com a conclusão na primeira linha, quem lê sabe logo do que se trata e lê o resto procurando os motivos. A história da empresa pode vir depois, se couber. E preço sem resultado assusta: a conclusão diz o que se propõe e o que o cliente ganha."
+  - slot: 5
+    source: authored
+    id: negociar.d04.pedido_claro
+    activity_kind: knowledge
+    item_type: choice
+    competency: preparar.conclusao_primeiro
+    prompt: "Qual destes é um pedido claro para fechar a página?"
+    options:
+      - "Fico à disposição para qualquer dúvida."
+      - "Qualquer coisa, me chama."
+      - "Podemos fazer a primeira visita no dia 10 de fevereiro?"
+    answer: 2
+    explanation: "O pedido claro diz o próximo passo e a data, e pede uma resposta. \"Fico à disposição\" deixa tudo parado esperando o outro."
+short_slots: [1, 2]
+mission: d04.negociar_uma_pagina
+# Descoberta (RN-117): detalhe fixo do cenário, não o resumo da lição. [V LS]
+discovery:
+  id: negociar-d04-folha-aberta
+  caption: "Na mesa do Paulo, uma pilha de propostas grossas, todas fechadas. Só uma está aberta, com uma marca de caneta na primeira linha: a que tem uma folha só."

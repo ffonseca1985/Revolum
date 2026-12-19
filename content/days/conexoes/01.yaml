@@ -1,0 +1,148 @@
+# Licença: TBD (F-11).
+# Revisado em 19/12/2026 com os pareceres d2, t, hb, q, p, r, h da rodada 2026-12-19-regioes-novas.
+# Conexões, Dia 1: "Rede é capital" (proposta 13, §4, Trecho 1). RASCUNHO sem assinatura: o build de produção não o
+# publica. Texto de partida do assistente, a conferir por LS e por q (comunicação, dono da estrutura).
+# Régua (proposta §0): quem nasce numa família com contatos herda a rede; quem não herdou pode construir, e não tem culpa
+# de não ter herdado (r CX-4). Método, não mentalidade; nada de "puxar saco", nada de pirâmide.
+# Dois andares (h §2, CX-2): Bianca terminou um curso técnico (andar de quem começa) e mira uma empresa grande (andar de
+# chegada).
+# Nomes de verdade: os três capitais, como moldura de Pierre Bourdieu (econômico, cultural, social), não como lei (q X-7);
+# capital social [V LS: a definição curta "o valor que existe nas relações" segue Bourdieu e Putnam no sentido comum].
+# Diligência (h CX-1, B): rede não é pirâmide. Tela s6 e Item 5 ensinam os sinais de pirâmide como conferência de quem
+# se prepara, não como medo. [V LS, FIN]: "pirâmide financeira é crime no Brasil" (Lei 1.521/1951, art. 2º, IX).
+# Itens: razões erradas plausíveis, no formato "veredito certo, motivo errado" (q P-1); o discernimento sem "Depende" e
+# com consequências em mais de uma posição (q P-2).
+# A Palavra do Mestre deste Dia está em content/words/conexoes/01.yaml (F-20): fora dos Itens e sem progresso (I7, I44).
+id: conexoes-d01
+path: conexoes
+day_number: 1
+kind: lesson
+status: draft
+title: "Rede é capital"
+regime: techne
+axes: [E]
+confessional: false
+tradition: evolum
+layer: metodo
+references: []
+review_domains: [plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+promise_disclaimer: false
+topics: []
+purpose: "Saber que a rede é um capital, como o dinheiro e o saber, ajuda a construí-la de propósito e a reconhecer quem só usa a palavra para vender."
+microlesson:
+  screens:
+    - id: conexoes-d01-s1
+      text: "Bianca, 24 anos, terminou um curso técnico em administração à noite e quer trabalhar numa empresa grande. Um colega de turma, com as mesmas notas, foi chamado para entrevista antes de mandar currículo. Por quê? Alguém falou o nome dele na empresa."
+    - id: conexoes-d01-s2
+      text: "Um jeito útil de pensar vem do sociólogo Pierre Bourdieu: existem três capitais. Capital é aquilo que, bem cuidado, rende mais tarde. O dinheiro é um. O saber, o que você aprendeu e sabe fazer, é outro; ele o chamou de capital cultural. O terceiro é a rede: as pessoas que conhecem você e confiam em você."
+      alt_text: "Pense numa mesa com três pés: dinheiro, saber e rede. Com um pé só, a mesa cai. Quem cuida dos três fica de pé por mais tempo."
+    - id: conexoes-d01-s3
+      text: "A rede também tem nome: capital social. É o valor que existe nas relações: uma indicação, um conselho, uma porta aberta, um aviso na hora certa."
+    - id: conexoes-d01-s4
+      text: "Em muitas famílias, isso se aprende à mesa de jantar. Os pais apresentam, os tios indicam, os amigos da família abrem portas. Quem cresce assim recebe uma rede pronta."
+    - id: conexoes-d01-s5
+      text: "Quem não recebeu uma rede pronta não tem culpa disso. E pode construir. Rede não é puxar saco nem viver pedindo favor. É conhecer gente de propósito, ajudar primeiro e cuidar das relações com o tempo. Nos próximos dias, você vai aprender o método."
+    - id: conexoes-d01-s6
+      text: "Quem se prepara também confere. Rede não é pirâmide. Na pirâmide, você paga para entrar e ganha quando traz mais gente que também paga. O dinheiro vem de quem entra, não de alguém que quer comprar o produto. Quem cobra para você \"entrar na rede\" está vendendo, não abrindo porta."
+      alt_text: "Antes de entrar em qualquer \"rede\", pergunte: preciso pagar para entrar? O ganho vem de vender algo que as pessoas querem ou de trazer mais gente? Se o ganho vem de trazer gente, é sinal de pirâmide."
+  short_screens:
+    - id: conexoes-d01-c1
+      text: "Três capitais: dinheiro, saber e rede. A rede tem nome: capital social, o valor que existe nas relações."
+    - id: conexoes-d01-c2
+      text: "Quem não recebeu uma rede pronta pode construir. E rede não é pirâmide: quem cobra para você entrar está vendendo."
+items:
+  - slot: 1
+    source: authored
+    id: conexoes.d01.exemplo_capital_social
+    activity_kind: knowledge
+    item_type: choice
+    competency: rede.capital_social
+    prompt: "Qual destes é um exemplo de capital social?"
+    options:
+      - "R$ 2 mil guardados na poupança."
+      - "Um curso de planilhas que você concluiu."
+      - "Uma ex-professora que lembra de você e pode te indicar para uma vaga."
+    answer: 2
+    explanation: "Capital social é o valor que está nas relações. A poupança é capital em dinheiro; o curso é capital em saber. A professora que confia em você é rede."
+  - slot: 2
+    source: authored
+    id: conexoes.d01.qual_capital
+    activity_kind: knowledge
+    item_type: choice
+    competency: rede.capital_social
+    prompt: "Bianca sabe montar uma planilha de custos que o chefe dela usa todo mês. Esse é qual capital?"
+    options:
+      - "Dinheiro"
+      - "Saber"
+      - "Rede"
+    answer: 1
+    explanation: "Saber fazer uma planilha é capital em saber. Ele pode virar rede quando alguém lembra de Bianca porque ela ajudou com a planilha."
+  - slot: 3
+    source: authored
+    id: conexoes.d01.rede_so_herdada
+    activity_kind: knowledge
+    item_type: true_false_reason
+    competency: rede.capital_social
+    prompt: "\"Rede é coisa de quem nasceu em família rica. Quem não herdou não tem como construir.\" Isso está certo?"
+    answer: false
+    reasons:
+      - "Rede também se constrói: conhecendo gente de propósito, ajudando primeiro e cuidando das relações com o tempo."
+      - "Hoje, com a internet, ninguém precisa mais de indicação."
+      - "Quem é bom no que faz não precisa de rede: o trabalho aparece sozinho."
+    reason_answer: 0
+    explanation: "Herdar uma rede ajuda muito, mas não é o único caminho. Construir leva tempo, e mais tempo para quem começa sem. Demorar não quer dizer que você está fazendo errado."
+  - slot: 4
+    source: authored
+    id: conexoes.d01.intervalo_do_curso
+    activity_kind: knowledge
+    item_type: choice
+    competency: rede.capital_social
+    prompt: "No intervalo de um curso, Bianca tem 15 minutos. Qual escolha constrói capital social?"
+    options:
+      - "Ficar no celular até a aula voltar."
+      - "Conversar com dois colegas, perguntar o que cada um faz e guardar o nome deles."
+      - "Entregar o currículo para todo mundo, sem conversar."
+    answer: 1
+    explanation: "Conhecer alguém começa por perguntar e ouvir. Entregar currículo sem conversar é pedir antes de conhecer, e quase ninguém lembra de quem fez isso."
+  - slot: 5
+    source: authored
+    id: conexoes.d01.entrar_na_rede
+    activity_kind: knowledge
+    item_type: choice
+    competency: rede.diligencia
+    prompt: "Um conhecido convida Bianca para \"entrar na rede\" dele. Ela paga R$ 300 pelo kit de entrada e ganha um valor por cada pessoa nova que trouxer. O que isso é?"
+    options:
+      - "Rede de contatos: ele está abrindo uma porta para ela."
+      - "Revenda comum: o ganho vem de vender o kit a clientes."
+      - "Sinal de pirâmide: ela paga para entrar e o ganho vem de trazer mais gente."
+    answer: 2
+    explanation: "Na revenda comum, o dinheiro vem de quem compra o produto. Quando o ganho vem de trazer gente que também paga para entrar, é sinal de pirâmide. Rede de contatos não cobra entrada."
+  - slot: 6
+    source: authored
+    id: conexoes.d01.noite_livre
+    activity_kind: discernment
+    item_type: choice
+    prompt: "Bianca tem uma noite livre por semana. Neste semestre, onde ela põe essa noite?"
+    options:
+      - "Num curso novo"
+      - "Em encontros da área dela"
+      - "Pergunta a duas pessoas da área o que falta mais e decide depois"
+    positions:
+      - text: "Num curso novo"
+        reasons: "Saber é a base: sem saber fazer, a indicação não se sustenta. E no curso também se conhece gente."
+        consequences: "Ela fica mais preparada, mas a rede cresce devagar."
+      - text: "Em encontros da área dela"
+        reasons: "Quem já sabe o básico às vezes precisa mais de gente que conheça o trabalho dela do que de mais um certificado. Pode ser uma feira, uma associação ou um grupo de estudo gratuito."
+        consequences: "A rede cresce mais rápido, e ela precisa mostrar que sabe fazer o que diz."
+      - text: "Pergunta a duas pessoas da área o que falta mais e decide depois"
+        reasons: "Quem já trabalha na área vê de fora qual capital está mais fraco: o saber ou as pessoas."
+        consequences: "Ela perde uma ou duas semanas, mas escolhe com mais informação. E a pergunta já é uma conversa."
+short_slots: [1, 3]
+mission: d01.conexoes_tres_capitais
+# Descoberta (RN-117): detalhe fixo do cenário, algo que a pessoa percebe, não o resumo da lição. [V LS]
+discovery:
+  id: conexoes-d01-agenda-de-papel
+  caption: "Repare na agenda de papel em cima da mesa, gasta nas bordas. Muita gente que chegou longe guardava ali, a lápis, o nome de quem conheceu e onde. Antes do celular, a rede cabia num caderno."

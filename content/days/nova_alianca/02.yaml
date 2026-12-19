@@ -1,0 +1,150 @@
+# Licença: TBD (F-11).
+# Revisado em 19/12/2026 com os pareceres d2, t, hb, q, p, r, h da rodada 2026-12-19-regioes-novas.
+# A Nova Aliança, Dia 2: "Não para condenar" (proposta 17, §2 e §6). RASCUNHO sem assinatura.
+# DECISÃO DO FUNDADOR (19/12/2026): o Dia 1 lê João 3:16 parte por parte; o Dia 2 aprofunda o que vem logo depois,
+# os versículos 17 a 21 (não para condenar, mas para salvar; a luz e o julgamento), sem repetir o Dia 1.
+# Estudo, confessional: false (proposta §2). O versículo 16 nunca é usado para ameaçar sem os versículos 17 a 21, e os
+# versículos de julgamento não ficam escondidos (d2 N5: "esconder o julgamento é infidelidade do outro lado").
+# Nenhum "compartilhe com três pessoas" (§11 item 19). A parte de Deus fica na Palavra do Mestre do Dia 2.
+# [F] O convite "Quero ver" / "Agora não" (decisão 7 da proposta, F-20 em aberto) NÃO está construído aqui.
+# Fontes: Jo 3:16-21; Jo 1:9-10; Jo 8:12.
+# [V d2] Jo 3:18-19: o julgamento descrito como o que cada um faz diante da luz, sem ameaça nem leitura de castigo
+# para quem lê. Muitos estudiosos leem Jo 3:16-21 como comentário do evangelista, e não como fala de Jesus: a Lição
+# diz "o texto", sem atribuir.
+# Item 3: o distrator "só o povo de Israel" foi evitado de propósito (t T-23, contra o contraste Israel × Igreja).
+# Item 5 (discernimento): sem "Depende" e com consequências em todas as posições (q P-2).
+# Versículos em redação própria, marcados "(adaptado)" (RN-53).
+id: nova_alianca-d02
+path: nova_alianca
+day_number: 2
+kind: lesson
+status: draft
+title: "Não para condenar"
+regime: ethos
+axes: [E]
+confessional: false
+tradition: biblia
+layer: texto
+references:
+  - { book: JHN, chapter: 3, verse_start: 16, verse_end: 21 }
+  - { book: JHN, chapter: 1, verse_start: 9, verse_end: 10 }
+  - { book: JHN, chapter: 8, verse_start: 12 }
+review_domains: [biblical_evangelical, jewish, mental_health, plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+promise_disclaimer: false
+topics: []
+purpose: "Ler João 3:16 junto com os versículos 17 a 21 ajuda a ver que o texto fala de amor que salva, e a não usá-lo como ameaça."
+microlesson:
+  screens:
+    - id: nova_alianca-d02-s1
+      text: "Ontem você leu João 3:16 parte por parte. Hoje, o que vem logo depois. Um versículo não termina no ponto final: o texto continua."
+    - id: nova_alianca-d02-s2
+      text: "O versículo 17: \"Deus não mandou o seu Filho ao mundo para condenar o mundo, mas para que o mundo seja salvo por meio dele\" (Jo 3:17, adaptado). O motivo da vinda é salvar, não condenar."
+    - id: nova_alianca-d02-s3
+      text: "Repare na palavra \"mundo\", três vezes no mesmo versículo. É o mundo que, muitas vezes, não recebeu Jesus (Jo 1:10). E é esse mundo que Deus quer salvar."
+    - id: nova_alianca-d02-s4
+      text: "Os versículos 18 e 19 falam de julgamento. Quem crê não é condenado; quem não crê já está condenado. E o julgamento é este: a luz veio ao mundo, e cada um mostra o que faz diante dela (Jo 3:18-19, adaptado). Não é uma lista de castigos; é a escolha entre ficar no escuro ou vir para a luz."
+    - id: nova_alianca-d02-s5
+      text: "Os versículos 20 e 21 explicam: quem faz o mal foge da luz, para não ser visto; quem pratica a verdade vem para a luz (Jo 3:20-21, adaptado). Vir para a luz é deixar ver o que se faz, sem esconder."
+    - id: nova_alianca-d02-s6
+      text: "O texto não esconde o julgamento. Ele o põe depois do amor, e não no lugar dele. Quem usa o 16 para ameaçar esqueceu o 17. Quem lê o 16 sem o resto perde a parte da luz. Lido inteiro, o trecho fala de um amor que vem salvar e de uma luz que mostra o caminho."
+  short_screens:
+    - id: nova_alianca-d02-c1
+      text: "O versículo 17 vem junto com o 16: Deus não mandou o Filho para condenar o mundo, mas para que o mundo seja salvo."
+    - id: nova_alianca-d02-c2
+      text: "Os versículos 18 a 21 falam de julgamento, depois do amor: a luz veio ao mundo, e cada um mostra o que faz diante dela. João 3:16 não é ameaça."
+items:
+  - slot: 1
+    source: authored
+    id: nova_alianca.d02.versiculo_17
+    activity_kind: knowledge
+    item_type: choice
+    competency: nova_alianca.contexto_do_versiculo
+    prompt: "O que diz o versículo 17, logo depois do 16?"
+    options:
+      - "Que Deus não mandou o Filho para condenar o mundo, mas para que o mundo seja salvo."
+      - "Que quem não crê já está perdido, sem saída."
+      - "Que o Filho veio primeiro para julgar o mundo."
+    answer: 0
+    explanation: "Jo 3:17 diz que o Filho não veio para condenar, e sim para salvar. Por isso o 16 não se usa como ameaça."
+  - slot: 2
+    source: authored
+    id: nova_alianca.d02.a_luz
+    activity_kind: knowledge
+    item_type: choice
+    competency: nova_alianca.contexto_do_versiculo
+    prompt: "Em Jo 3:19, como o texto descreve o julgamento?"
+    options:
+      - "Como um castigo marcado para uma data."
+      - "A luz veio ao mundo, e cada um mostra o que faz diante dela."
+      - "Como uma lista de quem errou mais."
+    answer: 1
+    explanation: "Jo 3:19 fala de luz: o julgamento é o que cada um faz diante dela, ficar no escuro ou vir para a luz (Jo 3:20-21). Outros textos da Bíblia falam do juízo final; este versículo descreve o julgamento pela luz."
+  - slot: 3
+    source: authored
+    id: nova_alianca.d02.o_mundo
+    activity_kind: knowledge
+    item_type: choice
+    competency: nova_alianca.contexto_do_versiculo
+    prompt: "No livro de João, \"o mundo\" que Deus quer salvar muitas vezes é o quê?"
+    options:
+      - "Só quem já é da igreja."
+      - "Só a natureza: rios, montes e animais."
+      - "O mundo que não recebeu Jesus (Jo 1:10)."
+    answer: 2
+    explanation: "Em João, \"mundo\" muitas vezes é o mundo que não recebeu Jesus (Jo 1:10). É esse mundo que o versículo 17 diz que Deus quer salvar."
+  - slot: 4
+    source: authored
+    id: nova_alianca.d02.ameaca
+    activity_kind: knowledge
+    item_type: true_false_reason
+    competency: nova_alianca.contexto_do_versiculo
+    prompt: "João 3:16 pode ser lido sozinho, como ameaça a quem não crê. Isso está certo?"
+    answer: false
+    reasons:
+      - "O versículo 17 diz que o Filho não veio para condenar, e o julgamento vem depois do amor (Jo 3:17-19)."
+      - "Os versículos depois do 16 não falam de julgamento nenhum."
+      - "O versículo 16 só fala de quem já crê, e os outros não aparecem no texto."
+    reason_answer: 0
+    explanation: "Os versículos 18 a 21 falam, sim, de julgamento, e o 16 fala do mundo inteiro. Mas o 17 diz para que o Filho veio: salvar, não condenar. Lido inteiro, o trecho não é ameaça."
+  - slot: 5
+    source: authored
+    id: nova_alianca.d02.so_ameaca
+    activity_kind: discernment
+    item_type: choice
+    assessment_role: none
+    prompt: "Numa conversa, alguém diz: \"A Bíblia só fala de castigo.\" O que você faz?"
+    options:
+      - "Leio com a pessoa João 3:16 e o versículo 17."
+      - "Pergunto que texto ela leu e leio o capítulo com ela."
+      - "Deixo a conversa para outro dia."
+    positions:
+      - text: "Leio com a pessoa João 3:16 e o versículo 17."
+        reasons: "O 17 diz com todas as letras que o Filho não veio para condenar."
+        consequences: "A pessoa pode ter lido outro texto, e esse continua sem resposta."
+      - text: "Pergunto que texto ela leu e leio o capítulo com ela."
+        reasons: "Talvez ela tenha ouvido uma frase solta. Ler o capítulo inteiro ajuda os dois."
+        consequences: "Leva mais tempo, e pode aparecer um texto difícil, que pede estudo."
+      - text: "Deixo a conversa para outro dia."
+        reasons: "Nem toda hora é boa para discutir, e ninguém precisa ganhar a conversa."
+        consequences: "A pergunta fica em aberto, e pode voltar quando houver calma."
+short_slots: [1, 2]
+mission: d02.nova_alianca_versiculo_dezessete
+discovery:
+  id: nova_alianca-d02-lamparina-acesa
+  caption: "Repare na lamparina acesa numa janela, no começo da estrada. Em João 3, a luz veio ao mundo, e quem pratica a verdade vem para a luz (Jo 3:21)."
+editorial_checklist:
+  respectful_to_poorest:
+    answer: sim
+    justification: "Lê com calma um trecho que muita gente só ouviu como ameaça, sem supor estudo anterior e sem tratar a dúvida como falha."
+  acknowledges_limits:
+    answer: sim
+    justification: "Mostra também os versículos de julgamento (18 a 21), sem escondê-los, e deixa as leituras discutidas para o Revisor."
+  collective_path:
+    answer: sim
+    justification: "Não pede decisão de fé nem conta quem crê; o discernimento ensina a ler junto, sem precisar ganhar a conversa."
+  flour_and_torah:
+    answer: sim
+    justification: "Estudo do texto sem promessa de bênção, sem ameaça e sem pedir que a pessoa compartilhe nada."

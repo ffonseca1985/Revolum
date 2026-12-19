@@ -1,0 +1,51 @@
+# Licença: TBD (F-11).
+# Revisado em 19/12/2026 com os pareceres d2, t, hb, q, p, r, h da rodada 2026-12-19-regioes-novas.
+# Palavra do Mestre (F-20; DF-22, 19/12/2026). Rascunho do assistente: versículos em redação própria, fiéis ao sentido e
+# marcados "(adaptado)" (RN-53). Aguarda o Revisor evangélico. Nunca entra nos Itens, na correção nem na moldura do
+# Guardião, e não dá progresso (I7, I44). Sem teologia da prosperidade (D2): manda agir, não promete retorno.
+# Mandamento (d2 C1, B): Pv 11:25 saiu. Ele é o texto-prova da "alma generosa prosperará", não é ordem (d2 T2) e o leitor
+# ficava com ele, não com o "why". d2 propunha Pv 3:27, mas Pv 3:27 já é mandamento de alianca/03, uma das seis Regiões
+# (hb §7: não repetir). Entra Hb 13:16, ordem de fazer o bem e repartir, sem promessa de volta, que casa com o deserto de
+# Êx 16:18 (repartir o maná). [V d2] confere a troca. At 20:35 fica.
+# Barnabé (At 9:26-28), fiel ao texto (hb C-03). [F] Quando o item 36 do currículo dos Heróis for escrito, usar At
+# 15:36-40 para não repetir a cena. O deserto, Êx 16:18, é o versículo que Paulo cita para falar de repartir (2Co 8:15).
+id: palavra-conexoes-03
+status: draft
+regime: estudo_fe
+confessional: true
+tradition: biblia
+layer: texto
+references:
+  - { book: EXO, chapter: 16, verse_start: 18 }
+  - { book: HEB, chapter: 13, verse_start: 16 }
+  - { book: ACT, chapter: 20, verse_start: 35 }
+  - { book: ACT, chapter: 4, verse_start: 36, verse_end: 37 }
+  - { book: ACT, chapter: 9, verse_start: 26, verse_end: 28 }
+review_domains: [biblical_evangelical, plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+promise_disclaimer: false
+topics: []
+path: conexoes
+day_number: 3
+commands:
+  - reference: { book: HEB, chapter: 13, verse_start: 16 }
+    text: "Não se esqueçam de fazer o bem e de repartir com os outros o que vocês têm."
+    adapted: true
+  - reference: { book: ACT, chapter: 20, verse_start: 35 }
+    text: "Lembrem-se das palavras do Senhor Jesus: há mais felicidade em dar do que em receber."
+    adapted: true
+person:
+  name: "Barnabé"
+  reference: { book: ACT, chapter: 9, verse_start: 26, verse_end: 28 }
+  text: "Quando Saulo, que antes perseguia a igreja, chegou a Jerusalém, todos tinham medo dele. Barnabé foi quem o levou aos apóstolos e contou a história dele. Deu primeiro o seu nome e a sua confiança, sem pedir nada."
+  verse:
+    reference: { book: ACT, chapter: 9, verse_start: 27 }
+    text: "Barnabé o tomou consigo, levou-o aos apóstolos e contou como Saulo tinha visto o Senhor no caminho."
+    adapted: true
+why: "Por isso você reparte o que tem: ajuda, apresenta e ensina sem cobrar. Não para receber de volta: a Bíblia manda fazer o bem porque o bem é bom, não porque rende."
+desert:
+  reference: { book: EXO, chapter: 16, verse_start: 18 }
+  text: "No deserto, quem tinha recolhido muito maná não teve sobra, e quem tinha recolhido pouco não teve falta."
+  adapted: true

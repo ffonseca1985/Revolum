@@ -1,0 +1,22 @@
+# Licença: TBD (F-11).
+# Revisado em 19/12/2026 com os pareceres d2, t, hb, q, p, r, h da rodada 2026-12-19-regioes-novas.
+# Sem achado nos pareceres (d2: sem versículo nem fé, como I44 pede). As três frases batem com a tela s2 do Dia 6.
+# Tesouro do Guardião do Trecho "A promessa" de A Nova Aliança (RN-115, RN-116; proposta 17, §6). RASCUNHO sem assinatura.
+# Fixo, igual para todos, anunciado antes e guardado por conclusão, nunca por acerto (I40). Não é moeda nem coleção.
+# É um modelo para usar fora da tela: a ata do Guardião do Dia 6. Sem versículo e sem fé: a fé fica fora do jogo (I44).
+# Trilha só de adultos: a ação fora da tela é o texto da Missão do Dia 6 (RN-116), d06.nova_alianca_ata.
+id: ata-em-cinco-linhas
+status: draft
+review_domains: [plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+topics: []
+name: "Ata em cinco linhas"
+page:
+  title: "Ata em cinco linhas"
+  sentences:
+    - "Quando e onde foi a reunião, e quem estava."
+    - "O que se decidiu, uma linha por decisão, com quem faz e até quando."
+    - "O que ficou sem dono vai escrito como pendente; no fim, leia em voz alta para todos conferirem."
+outside_action: "Na próxima reunião de que você participar, de família, de trabalho, de igreja ou de condomínio, anote a ata em cinco linhas e leia no fim para todos conferirem."

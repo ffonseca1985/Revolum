@@ -1,0 +1,30 @@
+# Licença: TBD (F-11).
+# Revisado em 19/12/2026 com os pareceres d2, t, hb, q, p, r, h da rodada 2026-12-19-regioes-novas.
+# Missão do Dia 4 de Conexões. A proposta §5 não lista Missão para o Dia 4; texto de partida do assistente [V LS].
+# Código estável (RN-39). Variante sem custo obrigatória (I21, RN-35); Variante solitária explícita (RN-36).
+code: d04.conexoes_duas_frases
+day_number: 4
+status: draft
+review_domains: [plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+topics: []
+when: "No próximo curso, culto ou evento"
+main:
+  text: "No próximo curso, culto ou evento, apresente-se a uma pessoa nova em duas frases. Ao sair, anote o nome dela e um detalhe da conversa."
+  costs_money: false
+  leaves_home: true
+  requires_contact: true
+variants:
+  no_cost:
+    text: "Escreva sua apresentação em duas frases, com uma pergunta no fim. Treine em voz alta, sozinho, até sair sem ler."
+    costs_money: false
+    leaves_home: false
+    requires_contact: false
+  solo:
+    text: "Escreva sua apresentação em duas frases, com uma pergunta no fim. Treine em voz alta, sozinho, até sair sem ler."
+    costs_money: false
+    leaves_home: false
+    requires_contact: false
+religious_component: none

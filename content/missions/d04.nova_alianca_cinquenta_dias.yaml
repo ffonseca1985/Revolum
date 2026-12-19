@@ -1,0 +1,28 @@
+# Licença: TBD (F-11).
+# Revisado em 19/12/2026 com os pareceres d2, t, hb, q, p, r, h da rodada 2026-12-19-regioes-novas.
+# Missão do Dia 4 de A Nova Aliança: contar cinquenta dias no calendário, como se contava de Páscoa a Pentecostes.
+# Uma conta só, uma vez. Nunca contagem diária de 49 ou 50 dias (Ômer) nem desafio por dia (t T-27, I46): a conta é
+# no calendário de papel ou do celular, sem contagem no app.
+# Mesma convenção da Lição (p NA-01): a contagem começa amanhã; o dia 50 cai 50 dias depois de hoje.
+code: d04.nova_alianca_cinquenta_dias
+day_number: 4
+status: draft
+review_domains: [plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+topics: []
+when: "Hoje"
+duration_minutes: 5
+main:
+  text: "Num calendário, comece a contar amanhã e conte sete semanas inteiras. O dia seguinte é o dia cinquenta. Veja em que data ele cai e marque ali uma coisa boa que você quer fazer."
+  costs_money: false
+  leaves_home: false
+  requires_contact: false
+variants:
+  no_cost:
+    text: "De cabeça ou no papel: que dia da semana será daqui a 50 dias? Dica: 49 dias são sete semanas inteiras e caem no mesmo dia da semana de hoje."
+    costs_money: false
+    leaves_home: false
+    requires_contact: false
+religious_component: none

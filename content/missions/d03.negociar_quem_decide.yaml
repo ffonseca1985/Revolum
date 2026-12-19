@@ -1,0 +1,25 @@
+# Licença: TBD (F-11).
+# Missão do Dia 3 da Trilha Negócios (proposta 12, §3). Texto de partida em draft (LS). Código estável (RN-39).
+# Variante sem custo obrigatória (I21). A Missão não pede para falar com ninguém: é um mapa escrito.
+code: d03.negociar_quem_decide
+day_number: 3
+status: draft
+review_domains: [plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+topics: []
+when: "Antes de uma conversa importante"
+duration_minutes: 10
+main:
+  text: "Escolha uma conversa importante que você tem pela frente: uma proposta, uma entrevista, um pedido de aumento. Escreva quem decide, quem influencia e o que cada um ganha ou arrisca."
+  costs_money: false
+  leaves_home: false
+  requires_contact: false
+variants:
+  no_cost:
+    text: "Se não tem uma conversa marcada, faça o mapa de uma empresa que você conhece de fora, como um mercado do bairro ou uma escola: quem decide uma compra grande lá dentro?"
+    costs_money: false
+    leaves_home: false
+    requires_contact: false
+religious_component: none

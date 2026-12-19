@@ -1,0 +1,29 @@
+# Licença: TBD (F-11).
+# Revisado em 19/12/2026 com os pareceres d2, t, hb, q, p, r, h da rodada 2026-12-19-regioes-novas.
+# Missão do Dia 2 de Conexões (proposta 13, §5). Código estável (RN-39). Variante sem custo obrigatória (I21, RN-35).
+# Os nomes do mapa ficam no papel ou no aparelho, nunca no servidor (RN-63, I11, proposta §5). [V o]: a proposta pede
+# esses campos na lista de texto livre de RN-63, só local; enquanto n não decidir, a Missão não tem campo nenhum.
+# Revisão de 19/12: saiu a meta fixa de 10 + 10 laços, que vira prova de solidão para quem está isolado (q X-9, r CX-1,
+# h CX-3). Conflito: q propunha "até 10 de cada"; vale r e h, sem número nenhum, mais protetor. Laço forte é confiança,
+# não família (r CX-2). A Variante é menor (três nomes), não cópia da principal (h §5).
+code: d02.conexoes_mapa_da_rede
+day_number: 2
+status: draft
+review_domains: [plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+topics: []
+duration_minutes: 15
+main:
+  text: "Desenhe o mapa da sua rede numa folha: você no meio, perto quem você confia, mais longe quem você conhece e vê pouco. Escreva quantos nomes lembrar, sem meta. Marque quem pode ser ponte. Um mapa pequeno também mostra pontes."
+  costs_money: false
+  leaves_home: false
+  requires_contact: false
+variants:
+  no_cost:
+    text: "Escreva só três nomes: uma pessoa em quem você confia, um conhecido que você vê pouco e alguém que anda num lugar aonde você quer chegar. Se faltar um, tudo bem: é por ali que você começa. Qual deles pode ser ponte?"
+    costs_money: false
+    leaves_home: false
+    requires_contact: false
+religious_component: none

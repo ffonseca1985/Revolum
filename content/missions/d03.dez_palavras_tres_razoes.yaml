@@ -1,0 +1,28 @@
+# Licença: TBD (F-11).
+# Revisado em 19/12/2026 com os pareceres d2, t, hb, q, p, r, h da rodada 2026-12-19-regioes-novas.
+# Aplicado: r DP-6 ("uma vez" e "qualquer resposta serve": o exame de motivo não vira ruminação no escrupuloso).
+# Missão do Dia 3 de As Dez Palavras (proposta 15, Dia 5 original). RASCUNHO sem assinatura. Código estável (RN-39).
+# Só pensar: nada para anotar, contar ou marcar (I12); nenhuma pergunta sobre fé ou falha da pessoa (proposta §3 item 2).
+# A proposta §7 não lista Missão para este Dia: texto de partida [V plain_language, mental_health].
+code: d03.dez_palavras_tres_razoes
+day_number: 3
+status: draft
+review_domains: [plain_language, mental_health]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+topics: []
+when: "Hoje, na próxima regra que você seguir"
+duration_minutes: 2
+main:
+  text: "Na próxima regra que você seguir, no trânsito, em casa ou no trabalho, pense uma vez: estou seguindo por medo, por prêmio ou porque acho certo? Qualquer resposta serve: é só para reparar. Não precisa anotar nem contar para ninguém."
+  costs_money: false
+  leaves_home: false
+  requires_contact: false
+variants:
+  no_cost:
+    text: "Lembre uma regra que você seguiu ontem e pense uma vez: foi por medo, por prêmio ou porque acho certo? Qualquer resposta serve."
+    costs_money: false
+    leaves_home: false
+    requires_contact: false
+religious_component: none

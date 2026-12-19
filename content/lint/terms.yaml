@@ -50,6 +50,10 @@ terms:
     scope: both
     patterns: ["fariseu", "fariseus", "farisaico"]
     message: "\"fariseu\" não é sinônimo de hipócrita (I29); uso histórico só com exceção do editor"
+    # Revisão 3.2.4 (19/12/2026, fundador, F-R3): uso histórico de Jo 3:1. Nicodemos era fariseu e mestre de Israel; a
+    # tela diz quem eram os fariseus (estudiosos sérios da Torá), nunca "hipócrita". Só este arquivo.
+    exceptions:
+      - { path: content/days/nova_alianca/01.yaml, reason: "Jo 3:1, uso histórico; decisão do fundador em 19/12/2026 (F-R3)" }
 
   - id: ocultar-fe
     rule: RF-19
@@ -237,3 +241,80 @@ terms:
         adult_only: true
         reason: "Microlição de golpe adulto (Dia 4) ensina que quem aplica o golpe pede segredo (§1, Acréscimos da Revisão 3)"
     message: "termo de segredo entre a pessoa e alguém (I43, RN-121)"
+
+  # ---------------------------------------------------------------- Regiões novas de 19/12/2026 (propostas 12 a 17)
+  # "Conteúdo de quem se prepara" (proposta 12, §1): método, não mentalidade. O curso de "mentalidade de rico" é a
+  # imitação que se vende aos pobres; nenhum texto promete renda. Fixture por termo: packages/content/src/terms.test.ts.
+  - id: curso-de-rico
+    rule: RN-58a
+    kind: phrase
+    scope: both
+    patterns: ["mentalidade de rico", "lei da atração", "gatilho mental", "gatilhos mentais", "fique milionário", "renda garantida"]
+    message: "método, não mentalidade nem promessa de renda (proposta 12, §1; I9)"
+
+  # Proposta 13 (Conexões), §1: rede não é pirâmide.
+  - id: rede-de-piramide
+    rule: RN-58a
+    kind: phrase
+    scope: both
+    patterns: ["indique e ganhe", "monte sua rede e ganhe", "renda passiva com indicação", "marketing multinível"]
+    message: "rede de contatos não é pirâmide nem venda por indicação (proposta 13, §1)"
+
+  # Proposta 13, §1 itens 3 e 4: discernir influência, nunca rotular nem dar laudo de pessoa.
+  - id: rotular-pessoas
+    rule: RN-58a
+    kind: phrase
+    scope: both
+    patterns: ["corte relações tóxicas", "corte as pessoas tóxicas", "identifique o narcisista"]
+    message: "olhar comportamentos e frutos, sem rotular nem diagnosticar pessoas (proposta 13, §1; hospitalidade radical)"
+
+  # Proposta 14 (Empresa), §2: sem promessa de empreender e sem atalho fora da lei.
+  - id: empreender-sem-promessa
+    rule: RN-58a
+    kind: phrase
+    scope: both
+    patterns: ["seja seu próprio patrão", "independência financeira garantida", "pejotize", "sem pagar imposto", "dinheiro fácil de investidor"]
+    message: "empreender sem promessa de renda e dentro da lei (proposta 14, §2)"
+
+  # Propostas 15 a 17: lei e aliança sem ameaça nem barganha (D2, contra a teologia da prosperidade).
+  - id: lei-como-ameaca-ou-barganha
+    rule: RN-58a
+    kind: phrase
+    scope: both
+    patterns:
+      - "obedeça e prospere"
+      - "Deus vai te punir"
+      - "maldição hereditária"
+      - "honre seus pais mesmo que"
+      - "campanha da aliança"
+      - "aliança financeira"
+      - "semente da aliança"
+      - "dízimo e prospere"
+      - "se você não crer vai"
+    message: "lei e aliança sem ameaça e sem barganha com Deus (propostas 15 a 17; D2)"
+
+  # Propostas 15 a 17: nenhum texto de desprezo ao povo judeu nem de teologia da substituição dito como fato.
+  - id: antijudaismo
+    rule: RN-58a
+    kind: phrase
+    scope: both
+    patterns:
+      - "os judeus mataram"
+      - "deicida"
+      - "Deus rejeitou os judeus"
+      - "a Igreja substituiu Israel"
+      - "a aliança dos judeus acabou"
+      - "Deus trocou de povo"
+      - "lei dos judeus, graça dos cristãos"
+      - "o Antigo Testamento não vale mais"
+    message: "sem antijudaísmo nem substituição dita como fato (propostas 15 a 17; Rm 11:29; I34)"
+
+  # Propostas 15 e 17: palavras históricas que podem aparecer, mas o Revisor lê no contexto. Aviso, não bloqueio.
+  # "fariseu" não entra aqui: a entrada `fariseu` (I29) já o bloqueia, com exceção do editor por arquivo e campo.
+  - id: sinal-de-revisao-lei
+    rule: RN-58a
+    kind: phrase
+    scope: content
+    level: warning
+    patterns: ["legalista", "legalismo", "judaizante", "judaizantes", "lei morta"]
+    message: "palavra histórica que pede leitura do Revisor no contexto (jewish e biblical_*; propostas 15 e 17)"

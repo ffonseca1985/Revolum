@@ -64,6 +64,7 @@ const REVIEWER_BY_DOMAIN: Record<string, string> = {
   jewish: "rev-jud",
   plain_language: "rev-ls",
   history: "rev-hist",
+  business_law: "rev-law",
 };
 
 const SIGNED_FILE = /^content\/(days|missions|stories|practices|close-day|jewish\/blocks|circles|treasures|guides)\/|^content\/care\/(flags|forgiveness)\.yaml$/;

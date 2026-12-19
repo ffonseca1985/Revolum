@@ -1,0 +1,48 @@
+# Licença: TBD (F-11).
+# Revisado em 19/12/2026 com os pareceres d2, t, hb, q, p, r, h da rodada 2026-12-19-regioes-novas.
+# Palavra do Mestre (F-20, decisão do fundador de 12/12/2026) de A Nova Aliança (proposta 17). Rascunho do assistente:
+# versículos em redação própria, fiéis ao sentido e marcados "(adaptado)" (RN-53). Aguarda o Revisor evangélico.
+# A Palavra fica fora do jogo: não pontua, não abre nada e não gera fato do Mapa (I7, I44). Passagem pelo deserto
+# (fundador, 13/12/2026) no campo desert, com a moldura "Moisés disse".
+# Deserto: Nm 11:24-29, o Espírito sobre os setenta; "quem dera todo o povo fosse profeta" (proposta §6, Dia 4).
+# person.verse: At 2:36 SAIU. Estava cortado sem marca (faltava "a quem vocês crucificaram"), e o versículo inteiro, sem
+# mediação, reabre a leitura antijudaica do "deicídio" (hb NA-04, d2 N10). Duas trocas propostas: d2, At 2:17 (Joel);
+# hb, At 2:14 (Pedro se levanta). Ficou At 2:17: é o centro do discurso, casa com o deserto (Nm 11:29) e com a Lição;
+# a moldura "Pedro citou o profeta Joel… diz Deus" diz quem fala (d2 T1) e usa "citou", não "leu" (hb NA-04).
+# `why`: o fruto do Espírito não é meta de esforço; cresce em quem anda com ele (d2 N11, Gl 5:19-25).
+id: palavra-nova_alianca-04
+status: draft
+regime: estudo_fe
+confessional: true
+tradition: biblia
+layer: texto
+references:
+  - { book: NUM, chapter: 11, verse_start: 29 }
+  - { book: GAL, chapter: 5, verse_start: 22, verse_end: 25 }
+  - { book: ACT, chapter: 2, verse_start: 14, verse_end: 41 }
+  - { book: ACT, chapter: 2, verse_start: 17 }
+review_domains: [biblical_evangelical, plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+promise_disclaimer: false
+topics: []
+path: nova_alianca
+day_number: 4
+commands:
+  - reference: { book: GAL, chapter: 5, verse_start: 25 }
+    text: "Se vivemos pelo Espírito, andemos também pelo Espírito."
+    adapted: true
+person:
+  name: "Pedro"
+  reference: { book: ACT, chapter: 2, verse_start: 14, verse_end: 41 }
+  text: "Semanas antes, com medo, ele tinha negado que conhecia Jesus. Na festa judaica de Pentecostes, ficou de pé diante da multidão e falou com coragem, citando os profetas."
+  verse:
+    reference: { book: ACT, chapter: 2, verse_start: 17 }
+    text: "Pedro citou o profeta Joel: \"Nos últimos dias, diz Deus, derramarei o meu Espírito sobre todas as pessoas. Os seus filhos e as suas filhas vão profetizar.\""
+    adapted: true
+why: "Por isso você deixa o Espírito guiar o jeito de viver, no dia a dia. Amor, paciência, bondade e domínio de si são fruto do Espírito (Gl 5:22-23): crescem em quem anda com ele, não por esforço para merecer."
+desert:
+  reference: { book: NUM, chapter: 11, verse_start: 29 }
+  text: "Moisés disse: \"Quem dera todo o povo do Senhor fosse profeta, e o Senhor pusesse o seu Espírito sobre todos eles!\""
+  adapted: true

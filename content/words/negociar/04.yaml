@@ -1,0 +1,55 @@
+# Licença: TBD (F-11).
+# Palavra do Mestre (F-20, decisão do fundador de 12/12/2026; para a Trilha Negócios, decisão de 19/12/2026: "a palavra de
+# Deus em tudo"). Rascunho do assistente: versículos em redação própria, fiéis ao sentido e marcados "(adaptado)" (RN-53).
+# Aguarda o Revisor evangélico; os Revisores católico e pentecostal que a proposta 12 (§6) pede estão desligados (F-13).
+# Fica fora dos Itens, da correção e da moldura do Guardião; não dá progresso (I7, I44). Sem teologia da prosperidade:
+# a Palavra fala de trabalho justo, preparo e palavra cumprida, nunca de fé como garantia do negócio (D2).
+# Revisado em 19/12/2026 com os pareceres d2, t, hb, q, p, r, h da rodada 2026-12-19-regioes-novas.
+# Mandamento: Cl 4:6, uma ordem a todo leitor (d2 T2). Hc 2:2, que a proposta 12 (§6) pedia, saiu: é a ordem dada ao
+# profeta para escrever a visão, não regra geral de escrita (d2 T2), e repetia nova_alianca/06 (hb N-04). Segundo
+# versículo: Ec 12:10, o sábio que escreve com clareza (hb N-04). Cl 4:6 fala da conversa; a aplicação à página escrita
+# é extensão [V EVG].
+# Pessoa: Lucas (Lc 1:1-4), que investigou tudo e escreveu em ordem para que Teófilo tivesse certeza [V EVG]. Fica aqui;
+# nova_alianca/06 passa a outra pessoa (hb N-04, NA-06).
+# Deserto: Dt 1:5, Moisés começa a explicar a lei com clareza, ainda no caminho do deserto (hb N-04; Dt 1:1 era só a
+# moldura). [V EVG, `jewish`: a raiz ba'er, "tornar claro".]
+id: palavra-negociar-04
+status: draft
+regime: estudo_fe
+confessional: true
+tradition: biblia
+layer: texto
+references:
+  - { book: DEU, chapter: 1, verse_start: 5 }
+  - { book: COL, chapter: 4, verse_start: 6 }
+  - { book: ECC, chapter: 12, verse_start: 10 }
+  - { book: LUK, chapter: 1, verse_start: 1, verse_end: 4 }
+  - { book: LUK, chapter: 1, verse_start: 3 }
+review_domains: [biblical_evangelical, plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+promise_disclaimer: false
+topics: []
+path: negociar
+day_number: 4
+commands:
+  - reference: { book: COL, chapter: 4, verse_start: 6 }
+    text: "Que a conversa de vocês seja sempre agradável e temperada com sal, para que saibam como responder a cada um."
+    adapted: true
+  - reference: { book: ECC, chapter: 12, verse_start: 10 }
+    text: "O sábio procurou palavras agradáveis e escreveu com retidão palavras de verdade."
+    adapted: true
+person:
+  name: "Lucas"
+  reference: { book: LUK, chapter: 1, verse_start: 1, verse_end: 4 }
+  text: "Muita gente já tinha contado a história de Jesus. Lucas investigou tudo com cuidado, desde o começo, e escreveu em ordem para Teófilo, para que ele tivesse certeza do que tinha ouvido."
+  verse:
+    reference: { book: LUK, chapter: 1, verse_start: 3 }
+    text: "Depois de investigar tudo com cuidado desde o começo, decidi escrever para você em ordem."
+    adapted: true
+why: "Por isso você escreve a sua proposta com clareza e em ordem, pensando em quem vai ler: quem lê com pressa precisa entender o que você pede. Falar claro e verdadeiro é uma forma de respeito."
+desert:
+  reference: { book: DEU, chapter: 1, verse_start: 5 }
+  text: "Do outro lado do Jordão, na terra de Moabe, Moisés começou a explicar com clareza esta lei."
+  adapted: true

@@ -1,0 +1,61 @@
+# Licença: TBD (F-11).
+# Revisado em 19/12/2026 com os pareceres d2, t, hb, q, p, r, h da rodada 2026-12-19-regioes-novas.
+# Palavra do Mestre do Dia 3 de A Aliança (F-20; decisão do fundador de 19/12/2026). Rascunho do assistente: versículos
+# em redação própria, fiéis ao sentido e marcados "(adaptado)" (RN-53). Aguarda o Revisor evangélico.
+# Pessoa: o povo de Jerusalém no tempo do rei Zedequias (Jr 34:8-22). Fizeram aliança passando entre as metades de um
+# bezerro, libertaram os escravos hebreus e voltaram atrás. É a desobediência que o Dia 3 cita (Jr 34:18).
+# Revisão de 19/12/2026:
+# - person.verse com moldura "Deus disse, pelo profeta Jeremias" e oração completa (d2 T1 e A3).
+# - person.text: "quebrado", não "rasgado" (t T-18); a lei de libertar vinha de quem tirou o povo da escravidão
+#   (Jr 34:13; hb A-03), o que costura com o Dia 1 de As Dez Palavras; a palavra foi quebrada contra os mais fracos
+#   (d2 A3). Saiu "Pouco tempo depois, a cidade caiu". hb o achava fiel ao texto (34:17-22); d2 A3 e r AL-2 o leem como
+#   ameaça a quem lê. Ficou a leitura mais protetora (r, d2).
+# - commands: saiu Nm 30:2 ("cumpra tudo o que saiu da sua boca"), usado em igreja abusiva para cobrar voto e campanha
+#   (r AL-2). Entrou Pv 3:27, uma ordem real (F-20) que fala do que se deve a quem tem direito, como os escravos de Jr 34.
+#   [V d2, biblical_evangelical] a troca. Com isso sai também a questão de numeração de Nm 30:2/30:3 (d2 T4).
+# - why: promessa arrancada por pressão não é aliança; quem não conseguiu cumprir diz a verdade e combina de novo (r AL-2).
+#   mental_health em review_domains (r AL-2).
+# - desert com moldura de quem fala (d2 T1).
+# why: aliança com Deus não é barganha (proposta §2 item 1; Dt 7:7-8): ele deu primeiro.
+# Deserto: Êx 19:4-5, no deserto do Sinai (19:1-2): primeiro o que Deus fez, depois o pedido. É o prólogo histórico do Dia.
+id: palavra-alianca-03
+status: draft
+regime: estudo_fe
+confessional: true
+tradition: biblia
+layer: texto
+references:
+  - { book: EXO, chapter: 19, verse_start: 4, verse_end: 5 }
+  - { book: DEU, chapter: 4, verse_start: 9 }
+  - { book: PRO, chapter: 3, verse_start: 27 }
+  - { book: JER, chapter: 34, verse_start: 8, verse_end: 22 }
+  - { book: JER, chapter: 34, verse_start: 13 }
+  - { book: JER, chapter: 34, verse_start: 18 }
+review_domains: [biblical_evangelical, plain_language, mental_health]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+promise_disclaimer: false
+topics: []
+path: alianca
+day_number: 3
+commands:
+  - reference: { book: DEU, chapter: 4, verse_start: 9 }
+    text: "Tome cuidado e não esqueça as coisas que os seus olhos viram. Não as deixe sair do seu coração enquanto você viver. Ensine-as aos seus filhos e aos seus netos."
+    adapted: true
+  - reference: { book: PRO, chapter: 3, verse_start: 27 }
+    text: "Não negue o bem a quem tem direito a ele, quando estiver ao seu alcance fazê-lo."
+    adapted: true
+person:
+  name: "O povo de Jerusalém, no tempo do rei Zedequias"
+  reference: { book: JER, chapter: 34, verse_start: 8, verse_end: 22 }
+  text: "Com a cidade cercada, o povo fez uma aliança diante de Deus para libertar os escravos hebreus e passou entre as metades de um bezerro. Libertaram. Quando o perigo pareceu passar, voltaram atrás e escravizaram de novo quem tinham libertado. Jeremias lembrou que a lei de libertar vinha de Deus, que um dia tirou o povo da escravidão no Egito. Eles tinham cortado uma aliança e depois a quebrado: a palavra dada a Deus e aos mais fracos."
+  verse:
+    reference: { book: JER, chapter: 34, verse_start: 18 }
+    text: "Deus disse, pelo profeta Jeremias: \"Eles quebraram a minha aliança e não cumpriram as palavras que juraram diante de mim, quando cortaram o bezerro em dois e passaram entre as metades.\""
+    adapted: true
+why: "Por isso você lembra o que já recebeu e cumpre com justiça o que combinou, mesmo quando o aperto passa: a Bíblia manda não esquecer e não negar a ninguém o que é dele. Promessa arrancada por pressão, medo ou engano não é aliança. Se você não conseguiu cumprir, diga a verdade e combine de novo. E a aliança com Deus não é barganha: ele deu primeiro, de graça."
+desert:
+  reference: { book: EXO, chapter: 19, verse_start: 4, verse_end: 5 }
+  text: "Deus mandou Moisés dizer ao povo, no deserto do Sinai: \"Vocês viram o que eu fiz ao Egito e como carreguei vocês sobre asas de águia e os trouxe até mim. Agora, se ouvirem a minha voz e guardarem a minha aliança, vocês serão o meu povo especial.\""
+  adapted: true

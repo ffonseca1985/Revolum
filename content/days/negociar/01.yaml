@@ -1,0 +1,140 @@
+# Licença: TBD (F-11).
+# Negócios, Dia 1: "Quanto vale o problema que você resolve" (proposta 12, §3, Trecho 1 "Preparar"). Conteúdo de PARTIDA
+# em DRAFT, sem assinatura de Revisor: o build de produção não o publica. Revisores: FIN, MAT, LS. `business_law` [F].
+# Revisado em 19/12/2026 com os pareceres d2, t, hb, q, p, r, h da rodada 2026-12-19-regioes-novas.
+# Nome de verdade: preço por valor (value-based pricing), explicado na tela 2. Um só termo em inglês no Dia, depois do
+# nome em português e fora dos Itens (h §4).
+# Caso que atravessa o Trecho: Camila, 29 anos, dona de uma empresa de manutenção de ar-condicionado com três técnicos,
+# vai propor um plano anual a uma rede de quatro clínicas. Pessoas de ficção, sem marca nem empresa real (I24, I34).
+# Valores de partida [V FIN]: R$ 6 mil = o que a clínica central DEIXA DE GANHAR por dia fechado (consultas que não
+# voltam, já sem as remarcadas e sem o custo variável delas), não o faturamento do dia (q N-1, p N-01). 3 dias fechada
+# = R$ 18 mil. Plano de R$ 9 mil por ano para essa clínica. O Dia 6 usa os mesmos R$ 6 mil para a central (p N-02).
+# Teto do preço: a alternativa do cliente, além do valor do problema (q N-2; Nagle e Holden [V LS]).
+# Plano de manutenção diminui o risco de quebra, não o elimina: "feito para evitar", nunca "evita" (q N-10); o slot 4
+# cobra essa conta (N2, p §5).
+# Tom: preço justo é método, não ganância nem "mentalidade". Nenhuma promessa de venda ou de renda (proposta 12, §1).
+# A tela 5 abre a Região para quem vende o próprio trabalho sem CNPJ (h NG-3).
+# Itens: 5 autorais knowledge + 1 discernment. Razões erradas plausíveis, não espantalho (q P-1); `consequences` em mais
+# de uma posição do Item de discernimento (q P-2). Template futuro pedido na proposta (§7): preco_por_valor, com
+# assinatura MAT; até lá, Itens autorais com números fixos.
+# Guia: nenhum (ver content/paths/negociar.yaml).
+id: negociar-d01
+path: negociar
+day_number: 1
+kind: lesson
+status: draft
+title: "Quanto vale o problema que você resolve"
+regime: techne
+axes: [$, M]
+confessional: false
+tradition: evolum
+layer: metodo
+references: []
+review_domains: [finance, math_education, plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+promise_disclaimer: false
+topics: [dinheiro]
+purpose: "Saber quanto vale o problema que você resolve ajuda a cobrar um preço justo e a explicar esse preço ao cliente com números."
+microlesson:
+  screens:
+    - id: negociar-d01-s1
+      text: "Camila, 29 anos, tem uma empresa de manutenção de ar-condicionado com três técnicos. Na semana que vem, ela apresenta uma proposta a uma rede de quatro clínicas. E vem a pergunta de sempre: quanto cobrar?"
+    - id: negociar-d01-s2
+      text: "O jeito comum é somar o custo e pôr um pouco em cima. As escolas de negócio ensinam outra pergunta: quanto o cliente perde sem você, e quanto ganha com você? Isso se chama preço por valor. Em inglês, value-based pricing."
+    - id: negociar-d01-s3
+      text: "Quando o ar quebra no verão, a sala da clínica fecha. Algumas consultas são remarcadas; outras se perdem. O que a clínica deixa de ganhar com as perdidas é o valor do problema, não tudo o que ela fatura no dia. O preço justo fica entre o seu custo e esse valor."
+      alt_text: "Pense numa régua com três marcas. Embaixo, o seu custo. Em cima, quanto o problema custa ao cliente. O preço fica no meio: você ganha, e o cliente também sai ganhando."
+    - id: negociar-d01-s4
+      text: "Preço por valor não é cobrar o máximo. O cliente sempre compara: com a perda de hoje e com a outra empresa que ele poderia chamar. O preço justo cobre o seu custo, fica abaixo do valor do problema e se explica pela diferença entre você e essa alternativa. E diga a verdade: manutenção diminui as quebras, não garante que nunca haverá uma."
+    - id: negociar-d01-s5
+      text: "Isso vale também para quem vende o próprio trabalho, sem empresa: a diarista, o eletricista, a manicure, o motorista. A pergunta é a mesma: quanto o cliente perde sem você?"
+  short_screens:
+    - id: negociar-d01-c1
+      text: "Antes de dar o preço, pergunte: quanto o cliente perde sem você, e qual é a alternativa dele? O preço justo fica entre o seu custo e esse valor."
+items:
+  - slot: 1
+    source: authored
+    id: negociar.d01.pergunta_do_valor
+    activity_kind: knowledge
+    item_type: choice
+    competency: negocio.preco_por_valor
+    prompt: "Antes de dar o preço às clínicas, qual pergunta leva Camila ao preço por valor?"
+    options:
+      - "Quanto me custa fazer o serviço?"
+      - "Quanto a clínica perde sem o serviço, e quanto ganha com ele?"
+      - "Quanto cobra o concorrente mais barato?"
+    answer: 1
+    explanation: "O preço por valor começa pelo cliente: quanto ele perde sem você e quanto ganha com você. O custo é o piso do preço; o concorrente, que é a alternativa do cliente, limita o teto. Mas o primeiro passo é saber quanto o problema custa a este cliente."
+    option_feedback:
+      - "O custo é o piso do preço, não o valor. Ele diz quanto você gasta, não quanto o cliente ganha."
+      - "Isso. É a pergunta do preço por valor: olhar o problema do lado do cliente."
+      - "O concorrente importa: é a alternativa do cliente e limita o preço. Mas ele vem depois. Primeiro, Camila precisa saber quanto o problema custa a esta clínica."
+  - slot: 2
+    source: authored
+    id: negociar.d01.custo_do_problema
+    activity_kind: knowledge
+    item_type: numeric
+    competency: negocio.preco_por_valor
+    prompt: "Pela agenda da recepção, cada dia com a sala fechada faz a clínica central deixar de ganhar R$ 6 mil, já tirando as consultas remarcadas. No verão passado, ela ficou 3 dias fechada porque o ar quebrou. Quanto esse problema custou à clínica, em reais?"
+    answer: 18000
+    explanation: "3 dias × R$ 6 mil = R$ 18 mil. Esse é o valor do problema: o que a clínica deixou de ganhar, e não tudo o que ela fatura num dia. É o número que Camila leva para a reunião, com a fonte: a agenda da recepção."
+  - slot: 3
+    source: authored
+    id: negociar.d01.cliente_a_frente
+    activity_kind: knowledge
+    item_type: numeric
+    competency: negocio.preco_por_valor
+    prompt: "O plano anual da Camila para essa clínica custa R$ 9 mil. Se ele evitar os 3 dias fechados, quanto a clínica fica à frente no ano, em reais?"
+    answer: 9000
+    explanation: "R$ 18 mil que a clínica deixa de perder − R$ 9 mil do plano = R$ 9 mil. A clínica paga e ainda fica à frente. É essa conta que torna o preço fácil de aprovar."
+  - slot: 4
+    source: authored
+    id: negociar.d01.sem_garantia
+    activity_kind: knowledge
+    item_type: numeric
+    competency: negocio.preco_por_valor
+    prompt: "Camila é honesta: o plano diminui as quebras, mas não garante zero. Digamos que, com o plano, a clínica fique 1 dia fechada no ano, em vez de 3. Cada dia fechado custa R$ 6 mil, e o plano custa R$ 9 mil. Quanto a clínica fica à frente no ano, em reais?"
+    answer: 3000
+    explanation: "Sem o plano: 3 × R$ 6 mil = R$ 18 mil de perda. Com o plano: 1 × R$ 6 mil = R$ 6 mil. A perda cai R$ 12 mil. Tirando os R$ 9 mil do plano: R$ 12 mil − R$ 9 mil = R$ 3 mil à frente. Mesmo sem promessa de zero quebra, a conta fecha. É essa conta honesta que Camila mostra."
+  - slot: 5
+    source: authored
+    id: negociar.d01.nao_e_o_maximo
+    activity_kind: knowledge
+    item_type: true_false_reason
+    competency: negocio.preco_por_valor
+    prompt: "Cobrar pelo valor quer dizer cobrar o máximo que o cliente conseguir pagar. Isso está certo?"
+    answer: false
+    reasons:
+      - "O preço fica entre o seu custo e o valor do problema, e a alternativa do cliente também o limita: o cliente precisa sair ganhando, senão não fecha nem volta."
+      - "O preço certo é sempre o custo mais uma porcentagem fixa."
+      - "O preço tem de ser igual ao do concorrente."
+    reason_answer: 0
+    explanation: "Não está certo. Preço por valor é um preço justo para os dois lados: cobre o seu custo, deixa margem para você e ainda deixa o cliente à frente. Custo mais porcentagem esquece o cliente; copiar o concorrente esquece a diferença do seu serviço. E quem negocia sempre com as mesmas empresas vive de reputação."
+  - slot: 6
+    source: authored
+    id: negociar.d01.por_visita_ou_plano
+    activity_kind: discernment
+    item_type: choice
+    prompt: "Paulo, o gerente da rede, pergunta se dá para pagar só por visita, quando o ar quebrar, em vez do plano anual. O que Camila faz?"
+    options:
+      - "Aceita cobrar só por visita"
+      - "Mantém só o plano anual"
+      - "Oferece as duas opções, com a conta de cada uma"
+    positions:
+      - text: "Aceita cobrar só por visita"
+        reasons: "Fecha mais rápido e não assusta quem nunca contratou um plano. Mas a clínica continua correndo o risco de fechar no verão."
+        consequences: "A conversa fica leve, e a relação começa. A conta dos dias fechados continua com a clínica."
+      - text: "Mantém só o plano anual"
+        reasons: "O plano é o que diminui os dias fechados, que é o problema que vale mais. Mas pode parecer rígido para quem ainda não confia na empresa."
+        consequences: "Se a rede aceitar, o problema maior fica coberto. Se recusar, Camila sai sem contrato nenhum."
+      - text: "Oferece as duas opções, com a conta de cada uma"
+        reasons: "Duas opções lado a lado deixam o cliente comparar o custo de cada caminho com os números dele."
+        consequences: "Quem escolhe entre opções claras costuma entender melhor o que está comprando. O Trecho de fechar volta a esse jeito de oferecer."
+short_slots: [1, 2]
+mission: d01.negociar_valor_do_problema
+# Descoberta (RN-117): detalhe fixo do cenário, não o resumo da lição. [V LS]
+discovery:
+  id: negociar-d01-agenda-riscada
+  caption: "Na mesa da recepção da clínica, a agenda de papel tem três dias riscados de cima a baixo, com a mesma anotação a lápis: \"ar quebrado, remarcar quem der\"."

@@ -1,0 +1,32 @@
+# Licença: TBD (F-11).
+# Revisado em 19/12/2026 com os pareceres d2, t, hb, q, p, r, h da rodada 2026-12-19-regioes-novas.
+# Missão do Dia 1 de A Aliança (proposta 16). A proposta não traz Missão para os Dias 1 a 3; esta é de partida [V LS].
+# I21: Variante sem custo, sem sair de casa e sem contato. Nada pede para revelar falha ou fé (I7, I12); nenhum texto
+# vai para o app: o que a pessoa anota fica no papel dela.
+code: d01.alianca_laco_escolhido
+day_number: 1
+status: draft
+review_domains: [plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+topics: []
+when: "Hoje ou amanhã"
+duration_minutes: 10
+main:
+  text: "Lembre de um laço que você escolheu, sem ser de sangue: um afilhado, um amigo antigo, um vizinho que virou família. Faça hoje um gesto pequeno que mostre esse laço, como uma mensagem, uma visita ou uma ajuda."
+  costs_money: false
+  leaves_home: false
+  requires_contact: true
+variants:
+  no_cost:
+    text: "Lembre de um laço que você escolheu, sem ser de sangue. Anote num papel o que esse laço pede de você."
+    costs_money: false
+    leaves_home: false
+    requires_contact: false
+  solo:
+    text: "Lembre de um laço que você escolheu, sem ser de sangue. Anote num papel o que esse laço pede de você."
+    costs_money: false
+    leaves_home: false
+    requires_contact: false
+religious_component: none

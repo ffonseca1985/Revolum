@@ -1,0 +1,145 @@
+# Licença: TBD (F-11).
+# Revisado em 19/12/2026 com os pareceres d2, t, hb, q, p, r, h da rodada 2026-12-19-regioes-novas.
+# A Aliança, Dia 2 (proposta 16, Trecho 1, Dia 2): "Contrato ou aliança?". RASCUNHO sem assinatura de Revisor: o build
+# de produção não o publica.
+# O que se aprende (proposta §1.1 e §4): contrato troca interesses e acaba na falha; aliança cria um "nós" e busca
+# restaurar quem falhou, sem fingir que não houve dano. Onde cada um serve: aluguel é contrato; família, aliança;
+# sociedade de empresa precisa dos dois. Liga com as propostas 12 e 14 (contratos e sócios).
+# A distinção é do rabino Jonathan Sacks (The Home We Build Together, 2007) [V jewish: obra e passo]. Revisão de
+# 19/12/2026 (t T-05, T-06, T-07): autor moderno não cabe em `sages`; Sacks sai da Palavra e é citado aqui, pelo nome,
+# como as outras Lições citam Berlin ou Epicteto. Paráfrase sem aspas. Por isso `jewish` entrou em review_domains.
+# Cuidado (proposta §2 item 8, r AL-1, h AL-1, d2): aliança não vira "aguente tudo". A tela s4 e o Item 3 dizem que
+# restaurar não é fingir nem aguentar calado e que, quando há violência, a segurança vem primeiro; a versão curta (c1)
+# diz o mesmo, porque pula a s4. mental_health em review_domains (r AL-1). Sem sensitive_flags: r não pede bloco aqui.
+# Cenário de dois andares (h §2, §3): a s5 põe a lanchonete e a empresa com equipe lado a lado. Item 3 com justificativas
+# erradas plausíveis (p DP-02). O Dia não fala de casamento: esse tema fica para o Dia 17 (proposta Dia 22), com r e d2.
+# Guia: Sócrates nos Dias de pergunta (proposta §3). Só fala source (com passo) e biographical com fact_ref já usado
+# em Perguntar (I42; na Trilha de adultos não há fala imaginada). [V d3, history] o passo do Críton e a paráfrase.
+id: alianca-d02
+path: alianca
+day_number: 2
+kind: lesson
+status: draft
+title: "Contrato ou aliança?"
+regime: techne
+axes: [E, D]
+confessional: false
+tradition: biblia
+layer: aplicacao
+references: []
+review_domains: [biblical_evangelical, jewish, plain_language, history, mental_health]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+promise_disclaimer: false
+topics: []
+purpose: "Separar contrato de aliança ajuda a saber o que cobrar num acordo e o que cuidar numa relação."
+microlesson:
+  screens:
+    - id: alianca-d02-s1
+      text: "Seu Antônio aluga um quarto para Marcos. Os dois assinam um papel: R$ 600 por mês, todo dia 10. Se Marcos para de pagar, o aluguel acaba. É justo. Agora pense: se o filho de Seu Antônio perde o emprego, ele põe o filho na rua?"
+    - id: alianca-d02-s2
+      text: "Contrato troca interesses: eu dou isto, você me dá aquilo. Vale enquanto os dois cumprem. Quando um falha, o contrato acaba, e está certo que acabe. Contrato bem feito protege todo mundo."
+    - id: alianca-d02-s3
+      text: "Aliança cria um nós. Quem entra não pergunta só \"o que eu ganho?\", mas também \"a quem eu pertenço?\". O rabino Jonathan Sacks, que foi rabino-chefe no Reino Unido, explicava assim: o contrato junta interesses; a aliança junta pessoas. Por isso, quando alguém falha, a aliança procura um caminho de volta."
+      alt_text: "No contrato, a pergunta é: o que eu recebo em troca? Na aliança, a pergunta é: quem somos nós, juntos? Por isso a falha, no contrato, encerra; na aliança, chama para consertar."
+    - id: alianca-d02-s4
+      text: "Caminho de volta não é fingir que nada aconteceu. Nem aguentar tudo calado. Restaurar começa por reconhecer o dano, consertar o que dá e combinar o que muda. Quando há violência, ficar em segurança vem primeiro: aliança não obriga ninguém a ficar onde é ferido."
+    - id: alianca-d02-s5
+      text: "Os dois servem. Aluguel é contrato. Família é aliança. Dois sócios numa lanchonete, ou numa empresa com vinte funcionários, precisam dos dois: o papel que diz quem faz o quê e a confiança que nenhum papel consegue escrever. Agora é com você. Vale tocar em \"Não sei\"."
+  short_screens:
+    - id: alianca-d02-c1
+      text: "Contrato troca interesses e acaba quando alguém falha. Aliança cria um nós e procura um caminho de volta, sem fingir que não houve dano. Quando há violência, a segurança vem primeiro."
+    - id: alianca-d02-c2
+      text: "Aluguel é contrato. Família é aliança. Sociedade de empresa precisa dos dois."
+items:
+  - slot: 1
+    source: authored
+    id: alianca.d02.qual_e_contrato
+    activity_kind: knowledge
+    item_type: choice
+    competency: alianca.contrato_ou_alianca
+    prompt: "Qual destes é um contrato?"
+    options:
+      - "O aluguel de um quarto, com valor e data de pagamento"
+      - "Cuidar da mãe que ficou doente"
+      - "Criar um sobrinho como filho"
+    answer: 0
+    explanation: "No aluguel, cada lado dá uma coisa e recebe outra: dinheiro por moradia. É troca de interesses, e tem fim combinado. Cuidar da mãe e criar o sobrinho são laços: são aliança."
+  - slot: 2
+    source: authored
+    id: alianca.d02.atraso
+    activity_kind: knowledge
+    item_type: choice
+    competency: alianca.contrato_ou_alianca
+    prompt: "Marcos não pagou o aluguel por três meses. Num contrato, o que é justo?"
+    options:
+      - "O contrato pode acabar, do jeito que o papel diz"
+      - "Seu Antônio tem de aceitar para sempre, sem receber"
+      - "Marcos passa a ser da família de Seu Antônio"
+    answer: 0
+    explanation: "Contrato vale enquanto os dois cumprem. Se um falha, o outro pode encerrar, seguindo o que foi combinado e a lei. Isso não é maldade: é o contrato funcionando."
+  - slot: 3
+    source: authored
+    id: alianca.d02.falha_na_alianca
+    activity_kind: knowledge
+    item_type: true_false_reason
+    competency: alianca.contrato_ou_alianca
+    prompt: "\"Numa aliança, quando alguém falha, o certo é fingir que nada aconteceu.\" Verdadeiro ou falso?"
+    answer: false
+    reasons:
+      - "A aliança procura um caminho de volta, e esse caminho começa por reconhecer o dano."
+      - "Na aliança, o melhor é não tocar no assunto; falar do dano é que quebra o laço."
+      - "Quem falha numa aliança tem de sair na hora, como num contrato."
+    reason_answer: 0
+    explanation: "Fingir não conserta nada. A aliança chama para restaurar: reconhecer o que aconteceu, reparar o que der e combinar o que muda. Se há violência, a primeira coisa é a segurança, não a volta."
+  - slot: 4
+    source: authored
+    id: alianca.d02.lanchonete
+    activity_kind: knowledge
+    item_type: choice
+    competency: alianca.contrato_ou_alianca
+    prompt: "Duas amigas vão abrir uma lanchonete juntas. Do que elas precisam?"
+    options:
+      - "Só da amizade: papel é sinal de desconfiança"
+      - "Só do papel: amizade atrapalha negócio"
+      - "Dos dois: um contrato que diga quem faz o quê e a confiança de quem cuida da outra"
+    answer: 2
+    explanation: "Sociedade precisa de papel claro (quem põe o dinheiro, quem trabalha, como se divide o lucro e como se sai) e de confiança. Um não substitui o outro."
+    option_feedback:
+      - "Papel não é desconfiança. Ele protege a amizade quando aparece uma dúvida sobre dinheiro."
+      - "Sem confiança, nenhum papel dá conta de tudo o que acontece num negócio."
+      - "Isso. Contrato e aliança juntos."
+  - slot: 5
+    source: authored
+    id: alianca.d02.emprestimo_na_familia
+    activity_kind: discernment
+    item_type: choice
+    prompt: "Dona Rosa emprestou R$ 300 para a irmã. Já faz quatro meses, e a irmã não pagou. O que Dona Rosa faz?"
+    options:
+      - "Cobra, como num contrato"
+      - "Deixa a dívida para lá, pela família"
+      - "Depende"
+    positions:
+      - text: "Cobra, como num contrato"
+        reasons: "O empréstimo foi uma troca combinada. Cobrar com respeito não quebra o laço; às vezes o que quebra é a mágoa guardada."
+      - text: "Deixa a dívida para lá, pela família"
+        reasons: "Para Dona Rosa, a irmã vale mais que os R$ 300. Se o dinheiro não faz falta, ela pode escolher não cobrar."
+      - text: "Depende"
+        reasons: "Depende de quanto o dinheiro faz falta, de a irmã poder pagar e de como as duas conversam. Dá para cobrar com calma e combinar parcelas sem romper o laço."
+        consequences: "Escrever o combinado, mesmo entre irmãs, evita briga depois."
+short_slots: [1, 4]
+mission: d02.alianca_contrato_ou_alianca
+# Falas do Guia (RN-120, I42). Rascunho, como o resto do Dia.
+# fact_ref da fala biographical: o mesmo de content/days/perguntar/01.yaml (Platão, Apologia 17c; Xenofonte, Memoráveis I.1.10).
+guide_lines:
+  - guide: socrates
+    speech_kind: biographical
+    fact_ref: "Platão, Apologia 17c; Xenofonte, Memoráveis I.1.10"
+    text: "Sócrates viveu em Atenas há mais de 2.400 anos e conversava na praça do mercado."
+  - guide: socrates
+    speech_kind: source
+    # [V d3, history] Paráfrase: as Leis lembram a Sócrates os acordos que ele fez com a cidade, sem ser forçado nem
+    # enganado, vivendo nela por setenta anos. Conferir o passo e a idade.
+    reference: "Platão, Críton 52d–e"
+    text: "No Críton, de Platão, as Leis de Atenas lembram a Sócrates que ele fez um acordo com a cidade, sem ser forçado nem enganado, e viveu nele a vida inteira."

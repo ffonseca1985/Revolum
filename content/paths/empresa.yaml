@@ -1,0 +1,47 @@
+# Licença: TBD (F-11).
+# Revisado em 19/12/2026 com os pareceres d2, t, hb, q, p, r, h da rodada 2026-12-19-regioes-novas.
+# Regras desta revisão para toda a Região: dois andares por Trecho (h §2: o MEI da Rosana e a empresa da Camila, com o
+# mesmo método); no máximo um termo em inglês por Dia, depois do nome em português, nunca em enunciado nem opção de
+# Item (h §4); razões de true_false_reason num formato único, "Porque ...", todas a favor do veredito certo, uma certa
+# e as outras plausíveis e erradas (q P-1); "margem" sempre com sobrenome (p E-02); todo Dia com eixo M tem ao menos um
+# Item N2 ou mais (p §5).
+# Região "Empresa" (proposta 14, 19/12/2026): começa no dia seguinte ao contrato assinado da Região Negócios (proposta 12).
+# RASCUNHO. Régua do fundador: "conteúdo de quem se prepara, para todos" (a mesa de jantar do filho de empresário).
+# Lente da Região: mordomia. A empresa é confiada ao dono; a Palavra do Mestre de cada Dia fica em content/words/empresa/
+# (modelo F-20, decisão do fundador de 19/12/2026), fora dos Itens, da correção e da moldura do Guardião (I7, I44).
+#
+# Corte para 18 Dias (decisão do fundador de 19/12/2026: máximo de 21 Dias por Trilha; decisão 2 da proposta, "cortar
+# para 18 Dias, juntando 'Crescer' e 'Durar'"). Os Trechos 1 e 2 ficam como na proposta. O Trecho 3 junta os Trechos 3 e 4.
+# Mapa do corte (Dia da proposta → Dia novo):
+#   1–12 → 1–12 (iguais)
+#   13 "Ser CEO e os outros cargos" + parte de 14 "Como o mercado trata você"  → 13
+#   15 "Expandir" + 19 "Crescer sem quebrar" (techne)                          → 14 "Crescer sem quebrar"
+#   16 "A escada da startup" + 17 "Quanto você entrega pelo dinheiro"          → 15 "A escada do capital"
+#   20 "Governança" + 21 "Quando a empresa fica grande" (ethos)                → 16 "Governança e humildade"
+#   23 "Sucessão e legado" + 22 "O dono também descansa" (ethos)               → 17 "Descanso, sucessão e legado"
+#   18 Guardião "A rodada" (techne)                                            → 18 Guardião
+# Saem: o resto do Dia 14 (mercado), o Guardião 24 "Dez anos depois" e o Tesouro "Plano de dez anos". [F] confirmar.
+# O Dia 17 pode tocar em esgotamento do dono: se r pedir, entra sensitive_flags e mental_health (proposta, Dia 22) [V].
+#
+# Símbolo e cor de partida (RN-138). O catálogo tem 5 símbolos; `sprout` é reuso provisório. Pedido à sessão de design:
+# um símbolo próprio da Região (sugestão: uma casa com uma planta de construção, ou um livro-caixa). Não criar aqui.
+# Revisor `business_law` ainda não existe (decisão 6 da proposta, [F]); os Dias usam finance e plain_language até lá.
+code: empresa
+title: "Empresa"
+subject: vida_pratica
+audience: [adult]
+difficulty: 3 # "Indo longe" (RN-136): N2 a N6.
+symbol: sprout
+color: "#3d4a5c"
+day_count: 18
+segments:
+  # Nomes de partida da proposta 14 [F]; arcos e destinos em rascunho [V plain_language].
+  - { id: casa-em-ordem, arc: "Casa em ordem", destination: "Saber se o caixa aguenta o próximo mês", days: [1, 6], boss_day: 6, treasure: painel-do-dono }
+  # Guardião no Dia 12 ("A equipe de dez") e Tesouro "Mapa de delegação" (id mapa-de-delegacao): boss_day e treasure
+  # entram quando o Trecho 2 for escrito, porque o check exige o arquivo do Tesouro (RN-115).
+  - { id: liderar-pessoas, arc: "Liderar pessoas", destination: "Delegar e corrigir com clareza e justiça", days: [7, 12] }
+  # Guardião no Dia 18 ("A rodada") e Tesouro "A escada do capital" (id escada-do-capital): entram com o Trecho 3.
+  - { id: crescer-e-durar, arc: "Crescer e durar", destination: "Crescer sem quebrar e preparar quem vem depois", days: [13, 18] }
+world:
+  kind: como_eu_penso
+  destination: "Tocar uma empresa com caixa, equipe e contas em ordem"

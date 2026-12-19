@@ -1,0 +1,34 @@
+# Licença: TBD (F-11).
+# Revisado em 19/12/2026 com os pareceres d2, t, hb, q, p, r, h da rodada 2026-12-19-regioes-novas.
+# Missão do Dia 5 de A Nova Aliança (proposta 17, §7). Ninguém precisa revelar a pergunta (I7, I12).
+# A pergunta pode ser sobre um texto estudado, sobre a Bíblia ou sobre fé: a parte de fé é opcional, e a Missão não
+# vira um ato de fé que gera progresso (d2 N13, I7). [V o, n] se concluir Missão gera fato do Mapa.
+# A proposta previa "anotar a pergunta no aparelho"; o app não tem campo de texto livre fora da lista de RN-63, então a
+# Variante usa o papel. [V o] se o Espaço pessoal ganhar um campo local para isso.
+code: d05.nova_alianca_pergunta_de_fe
+day_number: 5
+status: draft
+review_domains: [plain_language, mental_health]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+topics: []
+when: "Esta semana"
+duration_minutes: 10
+main:
+  text: "Escolha uma pergunta que você sempre quis fazer, sobre um texto que estudou, sobre a Bíblia ou sobre fé, e leve ao Círculo ou a alguém de confiança."
+  costs_money: false
+  leaves_home: false
+  requires_contact: true
+variants:
+  no_cost:
+    text: "Escreva num papel uma pergunta que você sempre quis fazer, sobre qualquer coisa que estudou, e guarde num lugar seu. Ela pode esperar a hora que você quiser."
+    costs_money: false
+    leaves_home: false
+    requires_contact: false
+  solo:
+    text: "Escreva num papel uma pergunta que você sempre quis fazer, sobre qualquer coisa que estudou, e guarde num lugar seu. Ela pode esperar a hora que você quiser."
+    costs_money: false
+    leaves_home: false
+    requires_contact: false
+religious_component: optional

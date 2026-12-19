@@ -1,0 +1,52 @@
+# Licença: TBD (F-11).
+# Revisado em 19/12/2026 com os pareceres d2, t, hb, q, p, r, h da rodada 2026-12-19-regioes-novas.
+# Palavra do Mestre (F-20, decisão do fundador de 12/12/2026) de A Nova Aliança (proposta 17). Rascunho do assistente:
+# versículos em redação própria, fiéis ao sentido e marcados "(adaptado)" (RN-53). Aguarda o Revisor evangélico.
+# A Palavra fica fora do jogo: não pontua, não abre nada e não gera fato do Mapa (I7, I44). Passagem pelo deserto
+# (fundador, 13/12/2026) no campo desert.
+# Deserto: Os 11:1-4, o filho tirado do Egito e ensinado a andar (proposta §6, Dia 2), com a moldura "Deus diz, pelo
+# profeta Oseias" para o Mestre não falar na primeira pessoa de Deus (d2 T1).
+# [F] O convite de João 3:16 ("Quero ver" / "Agora não", decisão 7 da proposta) depende de F-20, ainda em aberto:
+# esta Palavra não tem botão nem pergunta. O `why` não é apelo de decisão de fé: o mandamento é amar (1Jo 4:11), e
+# Jo 3:16 é o motivo (d2 N4). Se o convite vier, h pede: uma vez só na Trilha, respostas do mesmo tamanho, nada
+# guardado fora do aparelho (h NA-2).
+# person.verse: o versículo da pessoa vem da cena da pessoa (Lc 23:42-43), não de Jo 3:16 (d2 N3, hb NA-02).
+# Jo 3:16-17 fica em `references` e nas Lições dos Dias 1 e 2 (Dia 1: o versículo 16; Dia 2: os versículos 17 a 21,
+# decisão do fundador de 19/12/2026).
+id: palavra-nova_alianca-02
+status: draft
+regime: estudo_fe
+confessional: true
+tradition: biblia
+layer: texto
+references:
+  - { book: HOS, chapter: 11, verse_start: 1, verse_end: 4 }
+  - { book: JHN, chapter: 3, verse_start: 16, verse_end: 17 }
+  - { book: 1JN, chapter: 4, verse_start: 11 }
+  - { book: LUK, chapter: 23, verse_start: 39, verse_end: 43 }
+  - { book: LUK, chapter: 23, verse_start: 42, verse_end: 43 }
+review_domains: [biblical_evangelical, plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+promise_disclaimer: false
+topics: []
+path: nova_alianca
+day_number: 2
+commands:
+  - reference: { book: 1JN, chapter: 4, verse_start: 11 }
+    text: "Amados, se Deus nos amou assim, nós também devemos amar uns aos outros."
+    adapted: true
+person:
+  name: "O homem crucificado ao lado de Jesus"
+  reference: { book: LUK, chapter: 23, verse_start: 39, verse_end: 43 }
+  text: "Muitos o chamam de bom ladrão. Ele não tinha nada de bom para mostrar e não tinha mais tempo. Só pediu para ser lembrado."
+  verse:
+    reference: { book: LUK, chapter: 23, verse_start: 42, verse_end: 43 }
+    text: "Ele disse: \"Jesus, lembra-te de mim quando entrares no teu Reino.\" Jesus respondeu: \"Hoje mesmo você estará comigo no paraíso.\""
+    adapted: true
+why: "Por isso você ama os outros sem esperar que mereçam primeiro: Deus amou primeiro, de graça, e a Bíblia manda amar porque fomos amados."
+desert:
+  reference: { book: HOS, chapter: 11, verse_start: 1, verse_end: 4 }
+  text: "Deus diz, pelo profeta Oseias: \"Quando Israel era menino, eu o amei, e do Egito chamei o meu filho. Fui eu quem o ensinou a andar, segurando-o pelos braços.\""
+  adapted: true

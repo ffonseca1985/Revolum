@@ -1,0 +1,28 @@
+# Licença: TBD (F-11).
+# Revisado em 19/12/2026 com os pareceres d2, t, hb, q, p, r, h da rodada 2026-12-19-regioes-novas.
+# Missão do Dia 1 de Conexões (proposta 13). A proposta §5 não lista Missão para o Dia 1; texto de partida do assistente
+# [V LS]. Código estável (RN-39). Variante sem custo obrigatória (I21, RN-35).
+# O que a pessoa escreve fica no papel dela: nenhum campo de texto livre (RN-63, I11).
+# Revisão de 19/12: "o que você já tem" de dinheiro dói em quem deve; vem depois e é opcional (r CX-10). A Variante
+# não repete mais a principal: usa o caso de Bianca, para quem não quer olhar a própria vida hoje (q P-3, h §5).
+code: d01.conexoes_tres_capitais
+day_number: 1
+status: draft
+review_domains: [plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+topics: []
+duration_minutes: 10
+main:
+  text: "Num papel, faça três colunas: dinheiro, saber e rede. Em cada uma, escreva uma coisa que você quer construir este ano e, se lembrar, uma que você já tem, mesmo pequena."
+  costs_money: false
+  leaves_home: false
+  requires_contact: false
+variants:
+  no_cost:
+    text: "Pense em Bianca, do Dia 1. Num papel, faça três colunas, dinheiro, saber e rede, e, em cada uma, escreva algo que ela pode construir neste ano."
+    costs_money: false
+    leaves_home: false
+    requires_contact: false
+religious_component: none

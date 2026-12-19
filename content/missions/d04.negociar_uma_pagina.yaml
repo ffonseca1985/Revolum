@@ -1,0 +1,26 @@
+# Licença: TBD (F-11).
+# Missão do Dia 4 da Trilha Negócios (proposta 12, §5). Texto de partida em draft (LS). Código estável (RN-39).
+# A Missão já é sem custo e sem contato; a Variante obrigatória (I21) só encurta. O texto fica no papel ou no aparelho
+# (§11 item 9). Campo no Espaço pessoal: depende da lista de RN-63 [V o].
+code: d04.negociar_uma_pagina
+day_number: 4
+status: draft
+review_domains: [plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+topics: []
+when: "Hoje, quando tiver 15 minutos"
+duration_minutes: 15
+main:
+  text: "Escreva uma ideia sua em uma página: a conclusão na primeira linha, três motivos com um número cada e, no fim, o pedido com uma data."
+  costs_money: false
+  leaves_home: false
+  requires_contact: false
+variants:
+  no_cost:
+    text: "Se a página inteira for muito agora, escreva só a primeira linha: o que você propõe e o resultado, em uma frase."
+    costs_money: false
+    leaves_home: false
+    requires_contact: false
+religious_component: none

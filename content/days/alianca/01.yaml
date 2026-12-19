@@ -1,0 +1,143 @@
+# Licença: TBD (F-11).
+# Revisado em 19/12/2026 com os pareceres d2, t, hb, q, p, r, h da rodada 2026-12-19-regioes-novas.
+# A Aliança, Dia 1 (proposta 16, Trecho 1, Dia 1): "Uma promessa que cria família". RASCUNHO sem assinatura de
+# Revisor: o build de produção não o publica.
+# A Lição é estudo (proposta §2.1): ensina o que a palavra quer dizer, de onde vem o nome "Testamento" e o que muda na
+# vida. confessional: false. A parte de Deus (oração, quem Deus é) fica na Palavra do Mestre, content/words/alianca/01.yaml.
+# Fontes: Rt 1:16 (Rute escolhe o povo de Noemi); Lv 26:12 (a fórmula da aliança). Versículos em redação própria,
+# marcados "(adaptado)" (RN-53). Palavras: berit (hebraico), diathēkē (grego), testamentum (latim) [V jewish, LS: grafia
+# e explicação]. Regra de nome (proposta §1.4): "Antigo Testamento" com a explicação do nome; para o judaísmo, Tanakh,
+# sem "antigo" e sem "acabou" (lint antijudaismo).
+# Revisão de 19/12/2026: berit passa a "compromisso jurado que liga duas partes" e, muitas vezes, cria família (t T-14,
+# d2 A1; d2 propunha "compromisso solene que cria um laço": ficou a redação de t, mais precisa, com a ideia de laço de d2).
+# A tela de Rute diz que o livro não usa berit e que a palavra de Rute MANTEVE a família, que já existia pelo casamento
+# (hb A-01). O nome hebraico do "amor leal" não aparece: é nome de Sefirá na lista RN-94 (content/lint/terms.yaml) e só
+# pode estar em content/jewish/ (I6); fica só a tradução. Tanakh × Antigo Testamento com o cânon católico (t T-15) e
+# versão curta com o contrapeso (t T-16). A sugestão de d2 A2 (Rm 11:29 na tela do Tanakh) não entrou: a Lição é estudo
+# (confessional: false) e o Trecho 3 volta ao tema; fica para lá [V d2]. Itens true_false_reason com justificativas
+# erradas plausíveis (p DP-02).
+# promise_disclaimer: true por cautela [V d2]: o Dia cita a fórmula "Eu serei o Deus de vocês", dita a Israel; não é
+# promessa de resultado para quem lê (RN-50). Sem Guia: a proposta põe Sócrates só nos Dias de pergunta.
+id: alianca-d01
+path: alianca
+day_number: 1
+kind: lesson
+status: draft
+title: "Uma promessa que cria família"
+regime: techne
+axes: [E]
+confessional: false
+tradition: biblia
+layer: texto
+references:
+  - { book: RUT, chapter: 1, verse_start: 16 }
+  - { book: LEV, chapter: 26, verse_start: 12 }
+review_domains: [biblical_evangelical, jewish, plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+promise_disclaimer: true
+topics: []
+purpose: "Saber o que é uma aliança ajuda a ler a Bíblia por dentro e a pesar os compromissos que você assume na vida."
+microlesson:
+  screens:
+    - id: alianca-d01-s1
+      text: "Cláudia criou o sobrinho desde os três anos, quando a irmã morreu. Não era a mãe dele. Ninguém a obrigou. Ela disse \"eu fico com ele\" e cumpriu. Hoje ele a chama de mãe."
+    - id: alianca-d01-s2
+      text: "A Bíblia conta uma história parecida. Rute era estrangeira e ficou viúva. A sogra, Noemi, ia voltar sozinha para a terra dela. Rute não tinha obrigação nenhuma. Mesmo assim, disse: \"O seu povo será o meu povo, e o seu Deus será o meu Deus\" (Rute 1:16, adaptado)."
+    - id: alianca-d01-s3
+      text: "Para compromissos assim, a Bíblia tem uma palavra: aliança. Em hebraico, berit. Aliança é um compromisso jurado que liga duas partes. Pode ligar dois reis, dois povos ou duas pessoas. Muitas vezes, ela cria família onde não havia laço de sangue."
+      alt_text: "Parente de sangue nasce parente. Na aliança, a pessoa escolhe pertencer e promete cumprir. Foi o que Cláudia fez com o sobrinho."
+    - id: alianca-d01-s4
+      text: "O livro de Rute não usa a palavra berit. Fala de amor leal. Mas o gesto de Rute mostra o que uma aliança faz. Com a morte do marido, o laço com a sogra podia acabar ali. A palavra de Rute manteve as duas como uma só família."
+      alt_text: "Rute já era da família pelo casamento. Quando o marido morreu, ela podia ir embora. Escolheu ficar e prometeu cumprir."
+    - id: alianca-d01-s5
+      text: "A palavra viajou. Em grego virou diathēkē; em latim, testamentum. Por isso as duas partes da Bíblia cristã se chamam Antigo e Novo Testamento: antiga e nova aliança."
+      alt_text: "\"Testamento\", aqui, não é papel de herança. É a palavra latina para aliança. Novo Testamento quer dizer nova aliança."
+    - id: alianca-d01-s6
+      text: "Um cuidado com o nome. Para o judaísmo, esses livros não são \"antigos\": são a Bíblia inteira, chamada Tanakh, e a aliança com Israel continua viva. O Tanakh tem os mesmos textos do Antigo Testamento das Bíblias evangélicas, em outra ordem. A Bíblia católica tem sete livros a mais. Vamos ver isso com calma mais adiante."
+    - id: alianca-d01-s7
+      text: "Na Bíblia, Deus resume a aliança com o povo numa frase: \"Eu serei o Deus de vocês, e vocês serão o meu povo\" (Levítico 26:12, adaptado). Não é um negócio. É um nós. Agora é com você. Vale tocar em \"Não sei\"."
+  short_screens:
+    - id: alianca-d01-c1
+      text: "Aliança, em hebraico berit, é um compromisso jurado que liga duas partes e, muitas vezes, cria família. A palavra de Rute manteve a família com a sogra."
+    - id: alianca-d01-c2
+      text: "\"Testamento\" vem do latim e quer dizer aliança. Para o judaísmo, esses livros são o Tanakh, e a aliança com Israel continua."
+items:
+  - slot: 1
+    source: authored
+    id: alianca.d01.berit
+    activity_kind: knowledge
+    item_type: choice
+    competency: alianca.o_que_e
+    prompt: "O que quer dizer a palavra hebraica berit?"
+    options:
+      - "Aliança: um compromisso jurado que liga duas partes"
+      - "Contrato de compra e venda"
+      - "Anel de ouro"
+    answer: 0
+    explanation: "Berit é aliança: um compromisso jurado que liga duas partes. Muitas vezes, cria família. O anel de casamento ganhou o nome de aliança por causa disso, mas a palavra é mais antiga que o anel."
+    option_feedback:
+      - "Isso. Berit é aliança, um compromisso jurado que liga duas partes."
+      - "Contrato de compra e venda troca interesses. Aliança liga as partes num laço. Vamos ver a diferença amanhã."
+      - "O anel herdou o nome. A palavra fala do compromisso, não do objeto."
+  - slot: 2
+    source: authored
+    id: alianca.d01.rute_e_noemi
+    activity_kind: knowledge
+    item_type: true_false_reason
+    competency: alianca.o_que_e
+    prompt: "\"Rute e Noemi eram parentes de sangue.\" Verdadeiro ou falso?"
+    answer: false
+    reasons:
+      - "Noemi era a sogra de Rute: o laço veio do casamento, e a palavra de Rute o manteve."
+      - "Eram só vizinhas, sem nenhum laço de família."
+      - "Rute trabalhava na casa de Noemi como empregada."
+    reason_answer: 0
+    explanation: "Rute era estrangeira e nora de Noemi. Quando o marido morreu, o laço podia acabar, e ela podia ir embora. Escolheu ficar. A palavra dela manteve a família."
+  - slot: 3
+    source: authored
+    id: alianca.d01.testamento
+    activity_kind: knowledge
+    item_type: choice
+    competency: alianca.o_que_e
+    prompt: "Por que a segunda parte da Bíblia cristã se chama Novo Testamento?"
+    options:
+      - "Porque testamentum, em latim, traduz a palavra aliança"
+      - "Porque é um documento de herança"
+      - "Porque foi registrada num cartório"
+    answer: 0
+    explanation: "A palavra aliança passou do hebraico (berit) para o grego (diathēkē) e para o latim (testamentum). Novo Testamento quer dizer nova aliança."
+  - slot: 4
+    source: authored
+    id: alianca.d01.parecido
+    activity_kind: knowledge
+    item_type: choice
+    competency: alianca.o_que_e
+    prompt: "Qual destes é mais parecido com uma aliança, no sentido da Bíblia?"
+    options:
+      - "Assumir criar uma criança que não é sua filha de sangue"
+      - "Comprar um celular em dez parcelas"
+      - "Pagar a conta de luz do mês"
+    answer: 0
+    explanation: "Na aliança, alguém se compromete a pertencer e a cuidar, sem ser obrigado pelo sangue. Parcela e conta de luz são trocas: você paga e recebe."
+  - slot: 5
+    source: authored
+    id: alianca.d01.palavra_ou_papel
+    activity_kind: discernment
+    item_type: choice
+    prompt: "Um vizinho diz: \"Palavra dada vale tanto quanto papel assinado.\" Você concorda?"
+    options:
+      - "Concordo"
+      - "Não concordo"
+      - "Depende"
+    positions:
+      - text: "Concordo"
+        reasons: "Quem cumpre a palavra não precisa de papel para ser confiável. Muita família e muito negócio de bairro viveu assim por anos."
+      - text: "Não concordo"
+        reasons: "Memória falha e gente muda de ideia. O papel protege os dois lados quando surge dúvida, e a lei pede papel em várias coisas."
+      - text: "Depende"
+        reasons: "Depende do tamanho do compromisso e de quem está envolvido. Dá para ter palavra firme e, mesmo assim, escrever o que é importante."
+        consequences: "No Dia 3, você vai ver as partes que um bom acordo tem, com ou sem papel."
+short_slots: [1, 3]
+mission: d01.alianca_laco_escolhido

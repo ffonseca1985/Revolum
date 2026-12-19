@@ -1,0 +1,25 @@
+# Licença: TBD (F-11).
+# Tesouro do Guardião do Trecho 1 (Preparar) da Trilha Negócios (proposta 12, §3; RN-115, RN-116). Texto de partida em
+# DRAFT (FIN, MAT, LS). Igual para todos, entregue por conclusão, nunca por acerto (I40). Sem versículo: a Camada de fé
+# fica fora do jogo (I44).
+# Revisado em 19/12/2026 com os pareceres d2, t, hb, q, p, r, h da rodada 2026-12-19-regioes-novas.
+# Os 6 campos da ficha são as ferramentas que os Dias 1 a 5 praticaram: (1) o número certo (valor do problema, a
+# alternativa do cliente, o seu piso e a margem de contribuição), (2) quem decide, (3) o que essa pessoa ganha ou
+# arrisca, (4) a página com a conclusão primeiro, (5) o pré-mortem e (6) a revisão depois da ação. A "pergunta de
+# abertura" saiu: nenhum Dia a ensina (q N-9). O piso entrou no campo 1 (q N-12, S): o Dia 1 ensina que o custo é o piso. Em Trilha adulta, outside_action é o texto principal da Missão do Dia 6
+# (d06.negociar_ficha_de_preparo), conferido pelo content:check.
+id: ficha-de-preparo-de-reuniao
+status: draft
+review_domains: [finance, math_education, plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+topics: [dinheiro]
+name: "Ficha de preparo de reunião"
+page:
+  title: "Ficha de preparo de reunião"
+  sentences:
+    - "O número certo: quanto o problema custa ao cliente, qual é a alternativa dele, o seu piso de preço e a margem de contribuição que o negócio deixa para você."
+    - "As pessoas: quem decide, o que essa pessoa ganha ou arrisca e a página de uma folha, com a conclusão na primeira linha."
+    - "A conversa: antes, o motivo mais provável de dar errado e a sua resposta para ele (pré-mortem); depois, o que você esperava, o que aconteceu e o que muda."
+outside_action: "Antes da sua próxima reunião, entrevista ou conversa de negócio, preencha a ficha numa folha: o número, quem decide, o que essa pessoa ganha ou arrisca, a página, o pré-mortem e, depois, a revisão."

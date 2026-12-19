@@ -1,0 +1,137 @@
+# Licença: TBD (F-11).
+# Revisado em 19/12/2026 com os pareceres d2, t, hb, q, p, r, h da rodada 2026-12-19-regioes-novas.
+# A Aliança, Dia 3 (proposta 16, Trecho 1, Dia 3): "Cortar uma aliança". RASCUNHO sem assinatura de Revisor: o build de
+# produção não o publica. Último Dia do Trecho 1, que ficou sem Guardião no corte (decisão 2): é Lição comum.
+# O que se aprende (proposta §1.1 e §4): karat berit, "cortar uma aliança", e o rito dos animais cortados (Jr 34:18;
+# Gn 15:9-10); os tratados do mundo antigo (hititas, assírios) e suas partes; por que os Dez Mandamentos começam com o
+# que Deus já fez (Êx 20:2); a diferença da Bíblia (Dt 7:7-8): a aliança começa com um presente, não com uma cobrança.
+# Fontes a conferir: George Mendenhall (1954) e a forma dos tratados hititas [V history, biblical_evangelical]. A lista
+# das partes segue a proposta §1.1 (quem fala, prólogo histórico, obrigações, guarda e leitura do texto, testemunhas,
+# bênçãos e maldições); os estudiosos divergem no número e no nome das partes [V]. O texto diz "os estudiosos notaram",
+# sem nome, e não usa a arqueologia para provar nem para derrubar a fé (proposta §2 item 4).
+# Gn 15 (só Deus passa entre as metades) é a cena central do Dia 7 da Trilha (proposta Dia 10). Revisão de 19/12/2026
+# (hb A-03): a s2 já diz, numa frase, que ali só Deus passa, enquanto Abrão dorme (Gn 15:12, 17); é a melhor prova do
+# que a s6 ensina. O Dia 7 conta a cena inteira. Abrão, e não Abraão, porque o nome muda em Gn 17 (t T-17).
+# Outras mudanças de 19/12/2026: a origem do nome karat berit é "uma explicação comum", não certeza (t T-17); o molde
+# com prólogo histórico é sobretudo o dos tratados hititas, e o Deuteronômio também tem exigências e maldições (Dt 28)
+# [V history] (hb A-03); o Item 5 continua o caso do muro do Item 4, para não repetir o discernimento do Dia 1.
+# promise_disclaimer: true por cautela [V d2]: o Dia cita Dt 7:7-8 (o amor de Deus por Israel), lido como texto, não
+# como promessa de resultado para quem lê (RN-50).
+id: alianca-d03
+path: alianca
+day_number: 3
+kind: lesson
+status: draft
+title: "Cortar uma aliança"
+regime: techne
+axes: [D]
+confessional: false
+tradition: biblia
+layer: texto
+references:
+  - { book: JER, chapter: 34, verse_start: 18 }
+  - { book: GEN, chapter: 15, verse_start: 9, verse_end: 17 }
+  - { book: EXO, chapter: 20, verse_start: 2 }
+  - { book: DEU, chapter: 7, verse_start: 7, verse_end: 8 }
+  - { book: DEU, chapter: 28, verse_start: 1, verse_end: 68 }
+review_domains: [biblical_evangelical, jewish, plain_language, history]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+promise_disclaimer: true
+topics: []
+purpose: "Conhecer as partes de um acordo antigo ajuda a ler a Bíblia e a montar hoje um combinado claro, que não deixa ninguém no prejuízo."
+microlesson:
+  screens:
+    - id: alianca-d03-s1
+      text: "Em hebraico, fazer uma aliança se diz karat berit. Ao pé da letra: cortar uma aliança. Uma explicação comum é que o nome vem de um rito antigo. Cortavam animais ao meio, e quem fazia o juramento passava entre as metades."
+      alt_text: "Passar entre os animais cortados era como dizer: se eu quebrar a minha palavra, que me aconteça o mesmo. Era um juramento com o corpo inteiro."
+    - id: alianca-d03-s2
+      text: "O profeta Jeremias lembra esse rito quando o povo quebra uma aliança que tinha feito: passaram entre as metades de um bezerro e depois voltaram atrás (Jeremias 34:18). O livro de Gênesis também descreve os animais cortados, no tempo de Abrão, que depois se chamou Abraão. Ali, quem passa entre as metades é só Deus, enquanto Abrão dorme (Gênesis 15:12, 17)."
+    - id: alianca-d03-s3
+      text: "O mundo antigo já conhecia esse tipo de acordo. Reis fortes, como os dos hititas e dos assírios, faziam tratados com povos menores. Os estudiosos notaram que muitos desses tratados, sobretudo os dos hititas, seguiam um molde, com partes fixas."
+    - id: alianca-d03-s4
+      text: "As partes eram estas: quem fala; o que ele já fez pelo outro, chamado prólogo histórico; o que cada lado deve fazer; onde o texto fica guardado e quando é lido; quem são as testemunhas; e o que acontece se alguém cumprir ou falhar."
+      alt_text: "Pense num acordo de vizinhos. Quem combina. O que já foi feito antes. O que cada um faz. Onde fica anotado. Quem viu. E o que acontece se alguém não cumprir."
+    - id: alianca-d03-s5
+      text: "Agora repare como começam os Dez Mandamentos. Deus fala primeiro: \"Eu sou o Senhor, o seu Deus, que tirou você do Egito, da casa da escravidão\" (Êxodo 20:2, adaptado). Primeiro vem o que Deus já fez. Só depois vem o que ele pede."
+    - id: alianca-d03-s6
+      text: "E há uma diferença. Nos tratados, o rei forte prendia o povo fraco para cobrar tributo. O Deuteronômio também tem exigências e maldições (Deuteronômio 28). Mas o motivo dado é outro: Moisés diz ao povo que ele não foi escolhido por ser grande, mas porque foi amado (Deuteronômio 7:7-8). Ali, a aliança começa com um presente, não com uma cobrança."
+    - id: alianca-d03-s7
+      text: "Hoje, um bom combinado ainda tem essas partes: quem combina, o que já foi feito, o que cada um faz, onde fica escrito, quem viu e o que acontece se alguém falhar. Agora é com você. Vale tocar em \"Não sei\"."
+  short_screens:
+    - id: alianca-d03-c1
+      text: "Karat berit quer dizer cortar uma aliança. Uma explicação comum liga o nome a um rito: quem jurava passava entre animais cortados ao meio."
+    - id: alianca-d03-c2
+      text: "Os tratados antigos começavam pelo que o rei já tinha feito. Os Dez Mandamentos também: primeiro o que Deus fez, depois o que ele pede."
+items:
+  - slot: 1
+    source: authored
+    id: alianca.d03.karat_berit
+    activity_kind: knowledge
+    item_type: choice
+    competency: alianca.partes_do_acordo
+    prompt: "O que quer dizer karat berit, ao pé da letra?"
+    options:
+      - "Cortar uma aliança"
+      - "Assinar um cheque"
+      - "Quebrar uma promessa"
+    answer: 0
+    explanation: "Karat é cortar; berit é aliança. Uma explicação comum liga o nome ao rito antigo: quem jurava passava entre animais cortados ao meio."
+  - slot: 2
+    source: authored
+    id: alianca.d03.prologo
+    activity_kind: knowledge
+    item_type: choice
+    competency: alianca.partes_do_acordo
+    prompt: "Nos tratados antigos, como se chama a parte que conta o que o rei já tinha feito pelo outro povo?"
+    options:
+      - "Prólogo histórico"
+      - "Lista de testemunhas"
+      - "Maldição"
+    answer: 0
+    explanation: "Prólogo é o que vem antes. O prólogo histórico lembra o que já aconteceu entre os dois, antes de dizer o que se pede."
+  - slot: 3
+    source: authored
+    id: alianca.d03.ordem_dos_mandamentos
+    activity_kind: knowledge
+    item_type: sequence
+    competency: alianca.partes_do_acordo
+    prompt: "Ponha na ordem em que o texto dos Dez Mandamentos começa."
+    steps:
+      - "Quem fala: eu sou o Senhor, o seu Deus"
+      - "O que ele já fez: tirei você do Egito, da casa da escravidão"
+      - "O que ele pede: os mandamentos"
+    explanation: "Primeiro quem fala, depois o que já fez, por fim o que pede. A lei vem depois da libertação, como nos tratados vinha depois do prólogo histórico."
+  - slot: 4
+    source: authored
+    id: alianca.d03.muro
+    activity_kind: knowledge
+    item_type: choice
+    competency: alianca.partes_do_acordo
+    prompt: "Dois vizinhos combinaram consertar o muro que divide as casas: \"Eu pago metade, você paga metade.\" O que falta nesse combinado?"
+    options:
+      - "Dizer quando cada um paga, onde fica anotado e o que acontece se alguém não pagar"
+      - "Dar um nome ao muro"
+      - "Nada: o combinado está completo"
+    answer: 0
+    explanation: "O combinado diz o que cada um faz, mas não diz quando, onde fica escrito nem o que acontece se alguém falhar. São essas partes que evitam briga depois."
+  - slot: 5
+    source: authored
+    id: alianca.d03.de_boca
+    activity_kind: discernment
+    item_type: choice
+    prompt: "Os vizinhos do muro se conhecem há vinte anos. Combinar só de boca basta?"
+    options:
+      - "Basta"
+      - "Não basta"
+      - "Depende"
+    positions:
+      - text: "Basta"
+        reasons: "Entre vizinhos que se conhecem há anos, a palavra costuma valer. Pedir papel pode soar como desconfiança."
+      - text: "Não basta"
+        reasons: "Quando tem dinheiro no meio, a memória de cada um puxa para o seu lado. Um bilhete com data e valor protege os dois."
+      - text: "Depende"
+        reasons: "Depende do valor, do tempo que o combinado vai durar e de quanto os dois se conhecem. Dá para combinar de boca e mandar uma mensagem com o resumo."
+short_slots: [1, 2]
+mission: d03.alianca_partes_do_acordo

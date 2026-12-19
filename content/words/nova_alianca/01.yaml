@@ -1,0 +1,55 @@
+# Licença: TBD (F-11).
+# Revisado em 19/12/2026 com os pareceres d2, t, hb, q, p, r, h da rodada 2026-12-19-regioes-novas.
+# Palavra do Mestre (F-20, decisão do fundador de 12/12/2026) de A Nova Aliança (proposta 17). Rascunho do assistente:
+# versículos em redação própria, fiéis ao sentido e marcados "(adaptado)" (RN-53). Aguarda o Revisor evangélico.
+# A Palavra fica fora do jogo: não pontua, não abre nada e não gera fato do Mapa (I7, I44). Passagem pelo deserto
+# (fundador, 13/12/2026) no campo desert.
+# DECISÃO DO FUNDADOR (19/12/2026): o Dia 1 é sobre João 3:16. O versículo-chave da Palavra é Jo 3:16, em
+# person.verse, na cena de Nicodemos, onde ele foi dito. Texto em redação própria, perto da que o fundador citou;
+# o texto literal de Almeida precisa de fonte licenciada (RN-53). Mesma redação da Lição do Dia 1 (d2 T3).
+# [V d2] A moldura "Jesus disse a Nicodemos" segue a leitura comum (e as Bíblias de letras vermelhas). Muitos
+# estudiosos leem Jo 3:16-21 como comentário do evangelista; se o Revisor preferir, a moldura vira "Está escrito no
+# Evangelho de João:". Qualquer das duas evita que o Mestre fale na primeira pessoa de Deus ou de Jesus (d2 T1).
+# Deserto: Nm 21:8-9, a serpente erguida, que Jesus lembra em Jo 3:14, logo antes do 16 (proposta §6, Dia 1).
+# commands: Jo 3:7 com "Jesus disse a Nicodemos" (d2 T1) e "de novo, do alto", que o evangélico reconhece (d2 N2).
+# person.text: texto de hb (NA-01), e não o de d2 (N1), que dizia "não desistiu": isso não está em Jo 3 e contradiz a
+# Lição do Dia 5 ("o texto não diz o que ele decidiu naquela noite"). Ficou o mais fiel ao texto.
+# `why`: nascer de novo é obra de Deus, não tarefa (d2 N2), e pedir ajuda a pessoas e a serviços também faz parte do
+# caminho (r NA-7: dependência, depressão).
+# [F] O botão "Entendi. Vou obedecer" sob João 3:16 e "nascer de novo" (d2 T5) é código e decisão do fundador.
+id: palavra-nova_alianca-01
+status: draft
+regime: estudo_fe
+confessional: true
+tradition: biblia
+layer: texto
+references:
+  - { book: NUM, chapter: 21, verse_start: 8, verse_end: 9 }
+  - { book: JHN, chapter: 3, verse_start: 7 }
+  - { book: JHN, chapter: 3, verse_start: 16 }
+  - { book: JHN, chapter: 3, verse_start: 1, verse_end: 16 }
+review_domains: [biblical_evangelical, plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+promise_disclaimer: false
+topics: []
+path: nova_alianca
+day_number: 1
+commands:
+  - reference: { book: JHN, chapter: 3, verse_start: 7 }
+    text: "Jesus disse a Nicodemos: \"Não se espante por eu dizer: vocês precisam nascer de novo, do alto.\""
+    adapted: true
+person:
+  name: "Nicodemos"
+  reference: { book: JHN, chapter: 3, verse_start: 1, verse_end: 16 }
+  text: "Era mestre de Israel e um dos líderes do povo judeu. Foi de noite procurar Jesus, com respeito e com perguntas. Foi nessa conversa que ouviu João 3:16. O texto não diz o que ele decidiu naquela noite; ele volta a aparecer mais adiante."
+  verse:
+    reference: { book: JHN, chapter: 3, verse_start: 16 }
+    text: "Jesus disse a Nicodemos: \"Deus amou o mundo de tal maneira que deu o seu Filho unigênito, para que todo aquele que nele crê não se perca, mas tenha a vida eterna.\""
+    adapted: true
+why: "Por isso você não fica só na frase solta: lê a conversa inteira e leva a sua pergunta a Jesus, como Nicodemos. Deus amou primeiro, e nascer de novo é obra dele, não esforço seu: ele faz nascer o que você não consegue mudar sozinho. Pedir ajuda a pessoas de confiança e a profissionais também faz parte do caminho. Se esse amor chamou você hoje, você pode responder a Deus com as suas palavras, quando quiser; ninguém aqui vai perguntar nem anotar."
+desert:
+  reference: { book: NUM, chapter: 21, verse_start: 8, verse_end: 9 }
+  text: "Moisés fez uma serpente de bronze e a pôs num poste. Quem tinha sido picado olhava para ela e vivia."
+  adapted: true

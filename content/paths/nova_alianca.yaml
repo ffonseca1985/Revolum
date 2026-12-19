@@ -1,0 +1,47 @@
+# Licença: TBD (F-11).
+# Revisado em 19/12/2026 com os pareceres d2, t, hb, q, p, r, h da rodada 2026-12-19-regioes-novas.
+# Decisão do fundador (19/12/2026): a Trilha se centra no versículo João 3:16. Dia 1 lê o versículo parte por parte
+# (Nicodemos e Nm 21 só como contexto); Dia 2 lê os versículos 17 a 21. Nicodemos volta no Dia 5.
+# t (pergunta 3 ao fundador) [F]: o Trecho 1 não deveria ir a leitores, nem em teste, antes dos Dias 14 e 15 (Rm 11 e
+# "Sem o Antigo, não"), sem a correção de Jr 31:31 (já feita no Dia 3).
+# Região "A Nova Aliança" (proposta 17, 19/12/2026): João 3:16, os primeiros cristãos ("o Caminho", At 9:2) e a antiga
+# aliança. RASCUNHO: todos os Dias em draft, sem assinatura. Base: projects/propostas/17-2026-12-19-regiao-nova-alianca.md.
+# Decisões do fundador de 19/12/2026: (1) Trilha com todos os Trechos, conteúdo completo só do Trecho 1 (Dias 1 a 6,
+# com Guardião e Tesouro); (2) no máximo 21 Dias por Trilha: vale o corte da proposta (decisão 3 dela); (3) a fé fica na
+# Palavra do Mestre de cada Dia (modelo F-20, content/words/nova_alianca/), nunca nos Itens, na correção nem na moldura
+# do Guardião (I7, I44). O convite "Quero ver" / "Agora não" do Dia 2 (decisão 7 da proposta) segue aberto em F-20 [F].
+#
+# CORTE E NUMERAÇÃO (decisão 3 da proposta 17). Original (24 Dias) → novo:
+#   Trecho 1 "A promessa":         1→1, 2→2, 3→3, 4→4, 5→5, 6 (Guardião "A ata")→6
+#   Trecho 2 "O Caminho":          7→7, 9→8, 11→9, 12 (Guardião "O mutirão")→10      (caem 8 e 10)
+#   Trecho 3 "Uma mesa para todos": 13→11, 14→12, 15→13, 16→14, 17→15, 18 (Guardião "A mesa da festa")→16
+#   Trecho 4 "No mundo":           19→17, 20→18, 23→19, 24 (Guardião "O convite")→20  (caem 21 e 22)
+# ATENÇÃO [F]: a proposta chama o corte de "18 Dias", mas os cortes que ela mesma lista dão 6 + 4 + 6 + 4 = 20 Dias.
+# Este arquivo aplica os cortes listados (20 Dias, dentro do máximo de 21). Para chegar a 18, falta decidir que dois
+# Dias do Trecho 3 caem; os Dias 14 e 15 novos (Rm 11 e "Sem o Antigo, não") são a defesa contra o antijudaísmo e
+# não deveriam cair sem d2 e t.
+# Com o corte saem também as Missões dos Dias originais 8, 10 e 22 (proposta §7); as de 13 e 20 vão para 11 e 18.
+#
+# Símbolo: `lamparina` é de partida, reusado do catálogo (RN-138). Pedido à sessão de design um símbolo próprio
+# (estrada, mesa ou oliveira; proposta §8), sem cruz como selo e sem símbolo judaico como enfeite (parecer t §6.1).
+# Cor de partida #7a2e6b (vinho); a final depende de FJ-20 e de RN-138.
+code: nova_alianca
+title: "A Nova Aliança"
+subject: historia_da_fe # [H] subject novo; content/subjects.yaml chega em J9.
+audience: [adult]
+difficulty: 2 # O Trecho 3 é o mais difícil (proposta §5).
+symbol: lamparina
+color: "#7a2e6b"
+day_count: 20
+segments:
+  # Nomes de lugar, arco e destino em rascunho [V plain_language]. Sem livro, figura nem termo de tradição (RN-178).
+  - { id: primeiro-trecho, place: "A promessa", arc: "Ler o texto no contexto", destination: "Entender de onde vem um versículo famoso", days: [1, 6], boss_day: 6, treasure: ata-em-cinco-linhas }
+  # Trechos 2 a 4: só a entrada. Guardiões previstos (todos techne, RN-115): Dia 10 "O mutirão" (Tesouro "Ajuda sem
+  # briga e sem golpe"), Dia 16 "A mesa da festa" ("Uma mesa onde todos comem"), Dia 20 "O convite" ("Convite sem
+  # empurrão"). boss_day e treasure entram junto com o Dia e o arquivo do Tesouro (RN-115 exige os dois).
+  - { id: segundo-trecho, place: "O Caminho", arc: "Ver como viviam os primeiros", days: [7, 10] }
+  - { id: terceiro-trecho, place: "Uma mesa para todos", arc: "Ler antigo e novo juntos", days: [11, 16] }
+  - { id: quarto-trecho, place: "No mundo", arc: "Viver bem entre os vizinhos", days: [17, 20] }
+world:
+  kind: como_eu_penso
+  destination: "Entender de onde vem a fé dos primeiros cristãos"

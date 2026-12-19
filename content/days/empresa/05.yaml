@@ -1,0 +1,104 @@
+# Licença: TBD (F-11).
+# Região Empresa, Dia 5 (proposta 14, Trecho 1): "O jeito da casa". RASCUNHO sem assinatura.
+# Organizar: escrever os processos que se repetem (vender, entregar, cobrar, pagar), checklist, contratos guardados,
+# agenda do dono com tempo para pensar, ferramenta simples antes da cara. Nome de verdade: POP (procedimento
+# operacional padrão). Sem eixo M: o Dia não tem conta.
+# Revisado em 19/12/2026 com os pareceres d2, t, hb, q, p, r, h da rodada 2026-12-19-regioes-novas.
+# Nomes de verdade (q E-11) [V LS]: Atul Gawande, "The Checklist Manifesto" (2009; edição brasileira a conferir); Michael Gerber,
+# "O mito do empreendedor" (trabalhar sobre o negócio, e não só no negócio); matriz de Eisenhower (urgente × importante).
+# Inglês: um termo, checklist, depois do nome em português (h §4). Item 2 sem frequência sem fonte (q E-12).
+# Palavra do Mestre: content/words/empresa/05.yaml (F-20). Sem guide_lines (proposta: Protagonista; sem fact_ref).
+id: empresa-d05
+path: empresa
+day_number: 5
+kind: lesson
+status: draft
+title: "O jeito da casa"
+regime: techne
+axes: [$]
+confessional: false
+tradition: evolum
+layer: metodo
+references: []
+review_domains: [finance, plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+promise_disclaimer: false
+topics: [dinheiro]
+purpose: "Escrever o jeito de fazer as tarefas que se repetem tira o dono do meio de tudo e evita erro caro."
+microlesson:
+  screens:
+    - id: empresa-d05-s1
+      text: "Algumas tarefas se repetem toda semana: vender, entregar, cobrar, pagar. Se só o dono sabe fazer, tudo para quando ele falta."
+    - id: empresa-d05-s2
+      text: "Escreva o passo a passo de cada uma. Nas empresas, isso se chama POP: procedimento operacional padrão. Pode ser uma lista curta de conferir, colada perto de quem faz. Em inglês, checklist. O médico Atul Gawande mostrou que uma lista assim reduz erro até em cirurgia."
+      alt_text: "Exemplo de cobrar: 1. emitir a nota; 2. mandar o boleto ou a chave Pix; 3. conferir no extrato se caiu; 4. marcar como pago na planilha."
+    - id: empresa-d05-s3
+      text: "Guarde os contratos e as notas num lugar só, com o mesmo nome em cada pasta. Papel perdido vira briga e multa."
+    - id: empresa-d05-s4
+      text: "Ponha na agenda do dono duas horas por semana sem atender ninguém, para pensar no caixa, nas pessoas e no rumo. Michael Gerber chama isso de trabalhar sobre o negócio, e não só no negócio. E comece com ferramenta simples: caderno e planilha. Sistema caro só vale quando o processo já está claro."
+    - { id: empresa-d05-itens, kind: items }
+  short_screens:
+    - id: empresa-d05-c1
+      text: "Tarefa que se repete ganha um passo a passo escrito, o POP. Ferramenta simples primeiro."
+    - { id: empresa-d05-c-itens, kind: items }
+items:
+  - slot: 1
+    source: authored
+    id: empresa.d05.o_que_e_pop
+    activity_kind: knowledge
+    item_type: choice
+    competency: gestao.processos
+    prompt: "O que é um POP, procedimento operacional padrão?"
+    options:
+      - "Um passo a passo escrito de uma tarefa que se repete, para qualquer pessoa da equipe fazer igual."
+      - "Uma reunião longa toda segunda-feira."
+      - "Um programa de computador caro."
+    answer: 0
+    explanation: "O POP é o jeito da casa no papel. Com ele, a tarefa sai igual, mesmo quando quem sempre fazia está de folga."
+  - slot: 2
+    source: authored
+    id: empresa.d05.primeiro_passo_da_cobranca
+    activity_kind: knowledge
+    item_type: choice
+    competency: gestao.processos
+    prompt: "No processo de cobrar o cliente, qual passo vem primeiro?"
+    options:
+      - "Marcar como pago na planilha."
+      - "Emitir a nota fiscal do serviço entregue."
+      - "Conferir no extrato se o dinheiro caiu."
+    answer: 1
+    explanation: "Primeiro a nota, depois o boleto ou a chave Pix, depois conferir o extrato e por fim marcar como pago. Marcar como pago antes de conferir o extrato é um erro que custa caro."
+  - slot: 3
+    source: authored
+    id: empresa.d05.ferramenta_cara
+    activity_kind: knowledge
+    item_type: true_false_reason
+    competency: gestao.processos
+    prompt: "Comprar um sistema caro resolve a bagunça da empresa. Isso está certo?"
+    answer: false
+    reasons:
+      - "Porque, sem um processo claro, o sistema só registra a bagunça mais rápido. Primeiro o jeito de fazer, depois a ferramenta."
+      - "Porque sistema caro só serve para empresa grande."
+      - "Porque a equipe não vai aprender a usar."
+    reason_answer: 0
+    explanation: "A ferramenta ajuda quando o processo já está claro. Caderno e planilha bastam para começar."
+  - slot: 4
+    source: authored
+    id: empresa.d05.tempo_para_pensar
+    activity_kind: knowledge
+    item_type: choice
+    competency: gestao.processos
+    prompt: "Por que vale o dono reservar duas horas por semana sem atender ninguém?"
+    options:
+      - "Para descansar do cliente chato."
+      - "Para olhar o caixa, as pessoas e o rumo, que no corre-corre ficam sempre para depois."
+      - "Para a equipe aprender a se virar sem ele."
+    answer: 1
+    explanation: "No dia a dia, o urgente engole o importante. Separar os dois tem nome: matriz de Eisenhower. Um horário fixo protege o trabalho que só o dono pode fazer."
+short_slots: [1, 3]
+mission: d05.empresa_um_processo
+discovery:
+  id: empresa-d05-lista-no-quadro
+  caption: "Ao lado do quadro de chaves, uma lista plastificada com quatro passos. No canto, uma letra diferente: alguém da equipe acrescentou um quinto passo, e o dono deixou."

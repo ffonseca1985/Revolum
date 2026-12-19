@@ -689,6 +689,11 @@ export const termsSchema = z.strictObject({
       exceptions: z.array(termException).optional(),
       /** Exceptions accepted only with a signature of this domain. */
       exceptions_require: z.enum(REVIEW_DOMAINS).optional(),
+      /**
+       * `warning` marks a term for the Revisor without failing the build: a historical word that may appear but must be
+       * read in context ("fariseu", "legalista"; propostas 15 e 17 de 19/12/2026). Default `error`.
+       */
+      level: z.enum(["error", "warning"]).optional(),
       message: text,
     }),
   ),

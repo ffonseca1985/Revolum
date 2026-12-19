@@ -31,5 +31,10 @@ flags:
   luto:
     - { text: "Perder alguém dói. Não existe jeito certo nem prazo para sentir essa falta." }
     - { contact: cvv }
+  # Revisão 3.2.4 (19/12/2026, fundador; r NA-5): Dia que fala de doença e de cura.
+  doenca:
+    - { text: "Muita gente ora com fé e não é curada. Isso não é falta de fé." }
+    - { text: "Siga o tratamento que o seu médico indicou." }
+    - { service: ubs }
   infertilidade:
     - { text: "Muitas pessoas oram e não têm filhos. Isso não é falta de fé." }

@@ -1,0 +1,45 @@
+# Licença: TBD (F-11).
+# Revisado em 19/12/2026 com os pareceres d2, t, hb, q, p, r, h da rodada 2026-12-19-regioes-novas.
+# Mudanças da revisão: Lc 16:2 saiu. É a fala do patrão ao administrador desonesto, não uma ordem ao leitor (d2 E1;
+# r também anotou o tom de cobrança). Pv 27:23 passa a ser o primeiro mandamento; entrou 1Co 4:2. Esdras e Nm 1:1-2
+# ficam (hb E-04; a duplicata de Nm 1 sai de negociar/02).
+# Palavra do Mestre (F-20; decisão do fundador de 19/12/2026 para a Região Empresa: a Palavra fica no modelo atual,
+# com a passagem pelo deserto antes da lição, decisão de 13/12/2026). Rascunho do assistente: versículos em redação
+# própria, fiéis ao sentido e marcados "(adaptado)" (RN-53). Lente da Região: mordomia. Sem teologia da prosperidade
+# (D2): a fé não garante venda e a riqueza não prova bênção. Fora dos Itens, da correção e da moldura (I7, I44).
+# Referências de partida da proposta 14 (seção 4); o Revisor confirma cada uma [V biblical_evangelical].
+id: palavra-empresa-04
+status: draft
+regime: estudo_fe
+confessional: true
+tradition: biblia
+layer: texto
+references:
+  - { book: NUM, chapter: 1, verse_start: 1, verse_end: 2 }
+  - { book: 1CO, chapter: 4, verse_start: 2 }
+  - { book: PRO, chapter: 27, verse_start: 23 }
+  - { book: EZR, chapter: 8, verse_start: 24, verse_end: 34 }
+review_domains: [biblical_evangelical, plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+promise_disclaimer: false
+topics: []
+path: empresa
+day_number: 4
+commands:
+  - reference: { book: PRO, chapter: 27, verse_start: 23 }
+    text: "Conheça bem como estão as suas ovelhas e cuide dos seus rebanhos."
+    adapted: true
+  - reference: { book: 1CO, chapter: 4, verse_start: 2 }
+    text: "O que se pede de quem administra é que seja fiel."
+    adapted: true
+person:
+  name: "Esdras, na volta para Jerusalém"
+  reference: { book: EZR, chapter: 8, verse_start: 24, verse_end: 34 }
+  text: "Entregou a prata e o ouro da viagem a homens de confiança, tudo pesado na saída. Na chegada, pesaram de novo, contaram tudo e registraram por escrito. Nada ficou sem conta."
+why: "Por isso você lê os números da empresa toda semana: o dinheiro de clientes, funcionários e sócios passa pela sua mão, e de quem administra o que é de outros se pede que seja fiel e preste contas."
+desert:
+  reference: { book: NUM, chapter: 1, verse_start: 1, verse_end: 2 }
+  text: "No deserto do Sinai, o Senhor falou a Moisés: façam a contagem de todo o povo, família por família, nome por nome."
+  adapted: true

@@ -1,5 +1,5 @@
 import { blockHash } from "./hash.ts";
-import { error, type Issue } from "./issues.ts";
+import { error, warning, type Issue } from "./issues.ts";
 import type { ParsedFile, UiSourceFile } from "./model.ts";
 import type { Reviewer, TermEntry, Terms } from "./schemas.ts";
 
@@ -209,7 +209,8 @@ function adultOnlyExceptionIssues(entry: TermEntry, content: readonly ParsedFile
 }
 
 function segmentHits(entry: TermEntry, segment: TextSegment, reviewers: readonly Reviewer[], context: TermContext): Issue[] {
-  const found = (detail: string) => [error(segment.file, entry.rule, `${entry.message}: "${detail}" em "${quote(segment.text)}"`, segment.field)];
+  const report = entry.level === "warning" ? warning : error;
+  const found = (detail: string) => [report(segment.file, entry.rule, `${entry.message}: "${detail}" em "${quote(segment.text)}"`, segment.field)];
   const text = normalize(segment.text);
   switch (entry.kind) {
     case "unicode_range": {

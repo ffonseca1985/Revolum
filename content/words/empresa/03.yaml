@@ -1,0 +1,45 @@
+# Licença: TBD (F-11).
+# Revisado em 19/12/2026 com os pareceres d2, t, hb, q, p, r, h da rodada 2026-12-19-regioes-novas.
+# Mudanças da revisão: deserto Êx 16:4 (o maná de cada dia, que não se guardava) contradizia um Dia sobre reserva
+# (d2 E2, hb E-03); entrou Êx 16:22-24, a porção dobrada guardada no sexto dia para o descanso, que não estragou.
+# Pessoa: José (Gn 41:33-36) saiu. Conflito de pareceres: hb E-03 recomendava manter José aqui como a única cópia nas
+# Regiões novas; o pedido da revisão (coordenação, 19/12/2026) foi trocar, porque Gn 41 já é o Dia 3 do MVP e José
+# aparece em quatro Palavras (hb §7, d2 E6). Ficou a escolha que menos repete: Ágabo e a igreja de Antioquia (At
+# 11:27-30), que se prepararam para a fome antes de ela chegar [V biblical_evangelical]. Sem o nome de Barnabé, que já
+# é a pessoa de conexoes/03.
+# Palavra do Mestre (F-20; decisão do fundador de 19/12/2026 para a Região Empresa: a Palavra fica no modelo atual,
+# com a passagem pelo deserto antes da lição, decisão de 13/12/2026). Rascunho do assistente: versículos em redação
+# própria, fiéis ao sentido e marcados "(adaptado)" (RN-53). Lente da Região: mordomia. Sem teologia da prosperidade
+# (D2): a fé não garante venda e a riqueza não prova bênção. Fora dos Itens, da correção e da moldura (I7, I44).
+# Referências de partida da proposta 14 (seção 4); o Revisor confirma cada uma [V biblical_evangelical].
+id: palavra-empresa-03
+status: draft
+regime: estudo_fe
+confessional: true
+tradition: biblia
+layer: texto
+references:
+  - { book: EXO, chapter: 16, verse_start: 22, verse_end: 24 }
+  - { book: PRO, chapter: 6, verse_start: 6, verse_end: 8 }
+  - { book: ACT, chapter: 11, verse_start: 27, verse_end: 30 }
+review_domains: [biblical_evangelical, plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+promise_disclaimer: false
+topics: []
+path: empresa
+day_number: 3
+commands:
+  - reference: { book: PRO, chapter: 6, verse_start: 6, verse_end: 8 }
+    text: "Vá olhar a formiga e aprenda com ela: ninguém manda nela, e mesmo assim ela junta no verão o alimento que vai comer depois."
+    adapted: true
+person:
+  name: "A igreja de Antioquia, antes da fome"
+  reference: { book: ACT, chapter: 11, verse_start: 27, verse_end: 30 }
+  text: "O profeta Ágabo avisou que viria uma grande fome. Antes de ela chegar, os discípulos de Antioquia decidiram que cada um, conforme podia, separaria ajuda para os irmãos da Judeia. Separaram e mandaram por mãos de confiança. Pensaram no aperto enquanto ainda havia tempo."
+why: "Por isso você olha o caixa semana a semana e guarda reserva nos meses bons: prever o aperto é ser fiel com o que foi confiado, e não falta de fé. E quem guarda a tempo também pode ajudar quem passa aperto."
+desert:
+  reference: { book: EXO, chapter: 16, verse_start: 22, verse_end: 24 }
+  text: "No sexto dia, no deserto, o povo recolheu o dobro de pão. Moisés disse: amanhã é dia de descanso; guardem para amanhã o que sobrar. Guardaram, e não estragou."
+  adapted: true

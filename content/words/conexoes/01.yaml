@@ -1,0 +1,54 @@
+# Licença: TBD (F-11).
+# Revisado em 19/12/2026 com os pareceres d2, t, hb, q, p, r, h da rodada 2026-12-19-regioes-novas.
+# Palavra do Mestre (F-20; DF-22, 19/12/2026). Rascunho do assistente: versículos em redação própria, fiéis ao sentido e
+# marcados "(adaptado)" (RN-53). Aguarda o Revisor evangélico. Nunca entra nos Itens, na correção nem na moldura do
+# Guardião, e não dá progresso (I7, I44). Sem teologia da prosperidade (D2): manda agir, não promete retorno.
+# Mandamento (d2 T2): Ec 4:9-12, a passagem da proposta 13, é observação, não ordem. Gl 6:2 passa a commands.0 e Ec 4:9-10
+# fica como commands.1. [F] Gl 6:2 também está em conviver/04 e raciocinio-pedrinhas/02 (fora das seis Regiões).
+# Neemias (hb C-01, d2 C4): ele orou antes de pedir (Ne 2:4) e deu a Deus o crédito do sim do rei (2:8); "cada família
+# ergueu um pedaço do muro" é Ne 3, e a referência agora chega até lá. Neemias também está em empresa/01, em outro
+# episódio (Ne 4): hb aceita. [F] Ne 2 diante do rei também está em conviver/01 (MVP).
+# Deserto (hb C-01): Os 2:14 saiu (sem ligação com rede, repetido em alianca/02 e com primeira pessoa divina sem moldura,
+# d2 T1). Nm 11:17, a primeira opção de hb, é a cena de nova_alianca/04 (Nm 11:29); vale a alternativa de hb, Êx 17:12:
+# Arão e Hur sustentam os braços de Moisés, três juntos, como o cordão de Ec 4:12.
+# Why (r CX-5): quem hoje está só não é condenado por Ec 4:10.
+id: palavra-conexoes-01
+status: draft
+regime: estudo_fe
+confessional: true
+tradition: biblia
+layer: texto
+references:
+  - { book: EXO, chapter: 17, verse_start: 12 }
+  - { book: GAL, chapter: 6, verse_start: 2 }
+  - { book: ECC, chapter: 4, verse_start: 9, verse_end: 10 }
+  - { book: NEH, chapter: 2, verse_start: 1, chapter_end: 3, verse_end: 32 }
+  - { book: NEH, chapter: 2, verse_start: 18 }
+review_domains: [biblical_evangelical, plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+promise_disclaimer: false
+topics: []
+path: conexoes
+day_number: 1
+commands:
+  - reference: { book: GAL, chapter: 6, verse_start: 2 }
+    text: "Ajudem a carregar o peso uns dos outros."
+    adapted: true
+  - reference: { book: ECC, chapter: 4, verse_start: 9, verse_end: 10 }
+    text: "Dois são melhores do que um, porque o trabalho dos dois rende mais. Se um cair, o outro o levanta. Ai de quem está sozinho e cai, sem ninguém para levantá-lo."
+    adapted: true
+person:
+  name: "Neemias"
+  reference: { book: NEH, chapter: 2, verse_start: 1, chapter_end: 3, verse_end: 32 }
+  text: "Servia o rei da Pérsia, longe da sua terra. Quando soube que os muros de Jerusalém estavam no chão, orou e pediu licença e ajuda ao rei. O rei deu, e Neemias disse que foi porque a mão de Deus estava sobre ele. Chegando lá, não reconstruiu sozinho: chamou o povo, e cada família ergueu um pedaço do muro."
+  verse:
+    reference: { book: NEH, chapter: 2, verse_start: 18 }
+    text: "Eles disseram: \"Vamos começar a reconstruir\". E puseram mãos à obra."
+    adapted: true
+why: "Por isso você cuida da sua rede de propósito: a Bíblia não chama ninguém para andar sozinho. Se hoje você está só, isso não é castigo: rede começa com uma pessoa. Rede não é usar gente. É gente que carrega o peso junto e levanta quem cai."
+desert:
+  reference: { book: EXO, chapter: 17, verse_start: 12 }
+  text: "No deserto, as mãos de Moisés ficaram pesadas. Arão e Hur puseram uma pedra para ele sentar e seguraram as mãos dele, um de cada lado, até o pôr do sol."
+  adapted: true

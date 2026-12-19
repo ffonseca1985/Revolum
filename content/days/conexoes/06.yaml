@@ -1,0 +1,153 @@
+# Licença: TBD (F-11).
+# Revisado em 19/12/2026 com os pareceres d2, t, hb, q, p, r, h da rodada 2026-12-19-regioes-novas.
+# Conexões, Dia 6: Guardião do Trecho "Construir a rede" (proposta 13, §4; RN-115). RASCUNHO sem assinatura.
+# O Guardião é um LUGAR, não pessoa nem criatura (I39): o salão de um evento com 200 crachás. Quem joga o atravessa com o
+# que viu nos Dias 1 a 5, na ordem do evento: achar a ponte (Dia 2), apresentar-se em duas frases (Dia 4), dar primeiro
+# (Dia 3), conferir antes de entrar numa "rede" (Dia 1, com a defesa do Dia 3) e reconhecer o mentor (Dia 5).
+# Mudanças de 19/12 (q X-5, X-6): saiu o slot da divisão 120 ÷ 15, que o Trecho nunca ensinou e que media a rede pelo
+# número de conversas, o contrário do método; o eixo M saiu com ele (p: as contas restantes do Trecho conferem). Entrou
+# o slot do mentor (Dia 5), no fim, e o slot da pirâmide (Dia 1, h CX-1). O slot do eletricista promete enviar o
+# contato à noite; a manutenção do contato depois do evento fica na Missão e no Tesouro, que já a ensinam.
+# Dois andares (h CX-4): o salão pode ser um evento do setor, uma feira de empregos ou a festa da associação.
+# Nenhum Item pergunta sobre a rede real de quem joga (RN-63, I11).
+# Regras do Dia do Guardião (RN-115, I39): regime techne, confessional false, sem sensitive_flags, sem content_warning.
+# Sem vida, tempo de jogo, pontuação nem derrota. O Tesouro "Mapa da minha rede" é guardado por conclusão, também só com
+# "Não sei" (I40).
+# Sem Aquecimento: Trilha sem slot pre/post (RF-34), então a moldura começa no slot 1 (RN-145).
+# Palavra do Mestre deste Dia (Priscila e Áquila; Êx 23:8 e 1Pe 4:10, no lugar de Pv 18:16, d2 C2): content/words/
+# conexoes/06.yaml, fora da moldura e depois dela, sem progresso (DF-22, I44). [V n]: a proposta §3 pergunta se isso faz
+# do Dia 6 um "Dia de fé"; pela DF-22, não.
+# Nome "Mapa da minha rede" [V c]: "Mapa" sozinho é o Mapa do jogo; aqui é a página do Caderno de descobertas.
+id: conexoes-d06
+path: conexoes
+day_number: 6
+kind: lesson
+status: draft
+title: "O evento do setor"
+regime: techne
+axes: [E]
+confessional: false
+tradition: evolum
+layer: metodo
+references: []
+review_domains: [plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+promise_disclaimer: false
+topics: []
+purpose: "Juntar tudo num evento de verdade, achar a ponte, se apresentar, ajudar, conferir antes de confiar e reconhecer quem ensina, faz a rede crescer de propósito."
+microlesson:
+  screens:
+    - id: conexoes-d06-s1
+      text: "Neste trecho, você viu: a rede é capital, e rede não é pirâmide; os laços fracos trazem o novo; dar primeiro abre portas, e presente com pressa pode ser isca; duas frases bastam para se apresentar; mentor, conselheiro e padrinho são papéis diferentes. Agora tudo isso vai servir junto."
+  short_screens:
+    - id: conexoes-d06-c1
+      text: "Num evento: ache a ponte, apresente-se em duas frases, ajude sem pedir nada, confira antes de entrar em qualquer \"rede\" e mantenha contato depois."
+items:
+  - slot: 1
+    source: authored
+    id: conexoes.d06.quem_procurar_primeiro
+    activity_kind: knowledge
+    item_type: choice
+    competency: rede.lacos_fortes_fracos
+    prompt: "Na lista de inscritos, você reconhece Paula, uma ex-colega de curso que hoje trabalha numa das empresas que te interessam. Qual é o melhor primeiro passo?"
+    options:
+      - "Procurar Paula, saber como ela está e perguntar se ela pode te apresentar a alguém do time dela."
+      - "Ir direto ao palestrante principal, que está cercado de gente."
+      - "Falar primeiro com os dois amigos que vieram com você, para ganhar coragem."
+    answer: 0
+    explanation: "Paula é um laço fraco que anda onde você ainda não anda: pode ser a ponte para o time dela. Os amigos que vieram com você ajudam a ficar calmo, mas trazem as mesmas notícias que você já tem."
+  - slot: 2
+    source: authored
+    id: conexoes.d06.apresentacao_no_estande
+    activity_kind: knowledge
+    item_type: choice
+    competency: rede.chegar_e_apresentar
+    prompt: "Paula te apresenta a Márcio, coordenador de compras. Qual apresentação você usa?"
+    options:
+      - "\"Prazer, Márcio. Trabalho com estoque numa rede de farmácias e quero crescer em compras. Como é o trabalho do seu time?\""
+      - "\"Prazer. Vocês estão contratando?\""
+      - "\"Prazer, Márcio. Trabalho com estoque, quero crescer em compras e trouxe o meu currículo. Posso te entregar?\""
+    answer: 0
+    explanation: "Duas frases, com o nome dele, dizem quem você é e o que procura. A pergunta no fim deixa Márcio falar do que ele conhece. Entregar o currículo na primeira conversa é pedir antes de conhecer."
+  - slot: 3
+    source: authored
+    id: conexoes.d06.eletricista
+    activity_kind: knowledge
+    item_type: choice
+    competency: rede.dar_primeiro
+    prompt: "Na conversa, Márcio comenta que a loja nova da empresa precisa de um eletricista de confiança. Você conhece um, que já fez um bom serviço na sua casa. O que você faz?"
+    options:
+      - "Dizer que manda hoje à noite o contato do eletricista, com o serviço que ele fez, sem pedir nada."
+      - "Só passar o contato se Márcio prometer te indicar para uma vaga."
+      - "Não falar nada: indicar alguém é arriscar o seu nome."
+    answer: 0
+    explanation: "É dar primeiro: você resolve um problema dele e ajuda o eletricista. Você viu o trabalho dele, então pode indicar com honestidade. Cobrar uma vaga em troca transforma ajuda em negócio. E prometeu, cumpra: mande o contato à noite."
+  - slot: 4
+    source: authored
+    id: conexoes.d06.convite_no_cafe
+    activity_kind: knowledge
+    item_type: choice
+    competency: rede.diligencia
+    prompt: "Na mesa do café, um homem simpático te dá um cartão e diz: \"Entre na minha rede. A entrada é R$ 500, e você ganha por cada pessoa que trouxer. Mas tem que ser hoje.\" O que você faz?"
+    options:
+      - "Entro hoje: ele foi gentil e é um contato novo."
+      - "Agradeço e digo não: pagar para entrar e ganhar trazendo gente é sinal de pirâmide."
+      - "Peço o número da conta para pagar depois do evento, com calma."
+    answer: 1
+    explanation: "Rede de contatos não cobra entrada. Quando o ganho vem de trazer gente que também paga, é sinal de pirâmide, e a pressa é para você não conferir. Dá para agradecer e dizer não com educação."
+  - slot: 5
+    source: authored
+    id: conexoes.d06.o_que_marcio_oferece
+    activity_kind: knowledge
+    item_type: choice
+    competency: rede.mentor_padrinho
+    prompt: "No fim da conversa, Márcio diz: \"Me manda uma mensagem semana que vem que eu te mostro como o meu time monta uma cotação.\" Nesse momento, ele está se oferecendo para ser:"
+    options:
+      - "Mentor"
+      - "Padrinho"
+      - "Conselheiro"
+    answer: 0
+    explanation: "Mostrar como se faz é o papel do mentor. Padrinho seria Márcio falar bem de você numa reunião em que você não está, e isso só vem depois de ele conhecer o seu trabalho. Agora, mande a mensagem na semana que vem, com um detalhe da conversa."
+short_slots: [1, 4]
+mission: d06.conexoes_mensagem_sem_pedir
+boss_frame:
+  title: "Duzentos crachás"
+  screens:
+    - id: conexoes-d06-g1
+      text: "Um salão cheio. Duzentas pessoas, duzentos crachás, um café no canto. Pode ser um evento do setor, uma feira de empregos ou a festa da associação: o método é o mesmo. Na porta, a vontade é dar meia-volta."
+    - id: conexoes-d06-g2
+      text: "Este é o Guardião deste trecho: o salão cheio. Não é uma pessoa e não é um monstro. É um lugar para atravessar com método."
+    - id: conexoes-d06-g3
+      text: "Use o que você viu: quem pode ser ponte? como se apresentar? o que oferecer? quando conferir antes de confiar? quem pode ensinar você? Pode pedir pista e pode tocar em \"Não sei\". Ao concluir, você guarda: Mapa da minha rede."
+  starts_at_slot: 1
+  hints:
+    - slot: 1
+      steps:
+        - "Lembre do Dia 2: quem liga você a um grupo onde você ainda não está?"
+        - "Paula trabalha numa das empresas. Ela é um laço fraco que pode ser ponte."
+        - "Procurar Paula e pedir que ela te apresente a alguém do time é o melhor primeiro passo."
+    - slot: 2
+      steps:
+        - "Lembre do Dia 4: quantas frases tem uma boa apresentação, e como ela termina?"
+        - "Duas frases: quem você é e o que procura. Depois, uma pergunta sobre a outra pessoa."
+        - "\"Prazer, Márcio. Trabalho com estoque... Como é o trabalho do seu time?\" segue o método."
+    - slot: 3
+      steps:
+        - "Lembre do Dia 3: o que é dar primeiro?"
+        - "Dar primeiro é ajudar sem cobrar. Qual opção ajuda sem pedir nada em troca?"
+        - "Mandar o contato do eletricista, dizendo o serviço que ele fez, é dar primeiro."
+    - slot: 4
+      steps:
+        - "Lembre do Dia 1: o que separa uma rede de contatos de uma pirâmide?"
+        - "Na pirâmide, você paga para entrar e ganha trazendo mais gente. E a pressa serve para você não conferir."
+        - "Agradecer e dizer não é a escolha de quem confere antes de confiar."
+    - slot: 5
+      steps:
+        - "Lembre do Dia 5: o mentor fala com você; o padrinho fala de você."
+        - "Márcio vai te mostrar como o time faz. Isso é ensinar."
+        - "Ensinar como se faz é o papel do mentor."
+discovery:
+  id: conexoes-d06-mesa-do-cafe
+  caption: "Repare na mesa do café, no canto do salão. Era ali que as conversas começavam mais fácil: com um copo na mão, ninguém precisa de motivo para dizer \"bom dia\"."

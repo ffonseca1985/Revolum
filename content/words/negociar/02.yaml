@@ -1,0 +1,52 @@
+# Licença: TBD (F-11).
+# Palavra do Mestre (F-20, decisão do fundador de 12/12/2026; para a Trilha Negócios, decisão de 19/12/2026: "a palavra de
+# Deus em tudo"). Rascunho do assistente: versículos em redação própria, fiéis ao sentido e marcados "(adaptado)" (RN-53).
+# Aguarda o Revisor evangélico; os Revisores católico e pentecostal que a proposta 12 (§6) pede estão desligados (F-13).
+# Fica fora dos Itens, da correção e da moldura do Guardião; não dá progresso (I7, I44). Sem teologia da prosperidade:
+# a Palavra fala de trabalho justo, preparo e palavra cumprida, nunca de fé como garantia do negócio (D2).
+# Revisado em 19/12/2026 com os pareceres d2, t, hb, q, p, r, h da rodada 2026-12-19-regioes-novas.
+# Referência da proposta 12, §6: Pv 27:23 (Dia 2). Mesma redação de empresa/04 e renovar-a-mente/02 (uma redação por
+# versículo, d2 T3). A repetição do mandamento entre Regiões vizinhas é decisão do editor [F] (hb §7).
+# Pessoa: o construtor da torre, na parábola de Jesus (Lc 14:28-33), troca de hb N-02. José saiu: a mesma cena (Gn 41:34)
+# está em empresa/03, em stories/jose.yaml e no Dia 3 do MVP, e "até não dar para medir" (Gn 41:49) estava fora do
+# recorte. A parábola é lida no contexto: Jesus usa a conta do construtor para falar do custo de segui-lo (v. 33).
+# [V EVG] Lc 14:28 também é mandamento em renovar-a-mente/02 (Trilha do MVP, fora das seis); aqui o versículo usa a
+# mesma redação de lá (d2 T3). Se o editor quiser evitar o eco, a saída é tirar a parábola daqui [F].
+# Deserto: Êx 38:21-25, a conta da tenda do encontro, feita no deserto por ordem de Moisés (hb N-02). Nm 1:1-2 fica em
+# empresa/04. O recorte cobre o ouro (v. 24) e a prata (v. 25); o bronze (v. 29) ficou fora do texto [V EVG].
+id: palavra-negociar-02
+status: draft
+regime: estudo_fe
+confessional: true
+tradition: biblia
+layer: texto
+references:
+  - { book: EXO, chapter: 38, verse_start: 21, verse_end: 25 }
+  - { book: PRO, chapter: 27, verse_start: 23 }
+  - { book: LUK, chapter: 14, verse_start: 28, verse_end: 33 }
+  - { book: LUK, chapter: 14, verse_start: 28 }
+review_domains: [biblical_evangelical, plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+promise_disclaimer: false
+topics: []
+path: negociar
+day_number: 2
+commands:
+  - reference: { book: PRO, chapter: 27, verse_start: 23 }
+    text: "Conheça bem como estão as suas ovelhas e cuide dos seus rebanhos."
+    adapted: true
+person:
+  name: "O construtor da torre, numa parábola de Jesus"
+  reference: { book: LUK, chapter: 14, verse_start: 28, verse_end: 33 }
+  text: "Jesus contou de um homem que queria construir uma torre. Antes de começar, ele se senta e faz a conta do custo, para ver se tem o bastante para terminar. Quem não faz a conta deixa o alicerce pela metade, e todo mundo ri. Jesus usou essa conta, que todos conheciam, para falar do custo de segui-lo."
+  verse:
+    reference: { book: LUK, chapter: 14, verse_start: 28 }
+    text: "Quem vai construir uma torre senta primeiro e calcula o custo, para ver se tem o bastante para terminar."
+    adapted: true
+why: "Por isso você conhece os números do seu negócio antes de prometer: custo, margem de contribuição e caixa. Fazer a conta antes de começar era coisa que todo mundo sabia no tempo de Jesus. Cuidar bem do que está nas suas mãos começa por saber quanto é."
+desert:
+  reference: { book: EXO, chapter: 38, verse_start: 21, verse_end: 25 }
+  text: "Esta é a conta da tenda do encontro, feita por ordem de Moisés: quanto ouro e quanta prata foram usados na obra."
+  adapted: true

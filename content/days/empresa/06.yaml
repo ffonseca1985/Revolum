@@ -1,0 +1,200 @@
+# Licença: TBD (F-11).
+# Revisado em 19/12/2026 com os pareceres d2, t, hb, q, p, r, h da rodada 2026-12-19-regioes-novas.
+# Região Empresa, Dia 6: Guardião do Trecho "Casa em ordem" (proposta 14; RN-115). RASCUNHO sem assinatura.
+# O Guardião é um ENIGMA, uma frase a examinar, nunca pessoa nem criatura (I39): na parede do escritório da Camila, uma
+# faixa diz "CONTRATO ASSINADO É DINHEIRO NO BOLSO". Quem joga a desmonta com o fluxo de caixa do contrato.
+# Moldura (proposta 14; h EM-2: é o contrato da Camila com o hospital, o andar de chegada do Dia 1): contrato de R$ 300
+# mil em 3 entregas mensais; o cliente paga R$ 100 mil por entrega, 60 dias depois dela; a equipe, os fornecedores e o
+# pró-labore da Camila custam R$ 80 mil por mês, pagos no próprio mês (p E-04: saiu "prazo de 30 dias", que se
+# contradizia); caixa inicial de R$ 100 mil, sem reserva à parte. Fluxo (mil reais): mês 1: 100 − 80 = 20; mês 2:
+# 20 − 80 = −60; mês 3: −60 + 100 − 80 = −40; mês 4: −40 + 100 = 60; mês 5: 60 + 100 = 160. Lucro do contrato:
+# 300 − 240 = 60. Falta dinheiro nos meses 2 e 3; o maior buraco é o do mês 2, R$ 60 mil.
+# Com o cliente pagando em 30 dias: mês 1: 20; mês 2: 20 + 100 − 80 = 40; mês 3: 60; mês 4: 160; nunca fica negativo.
+# [V MAT e FIN]
+# O que o Guardião cobra: Dia 1 (ciclo, slot 5), Dia 2 (pró-labore como custo, tela g3 e slot 1, q E-9), Dia 3 (fluxo
+# de caixa, slots 1, 2 e 6), Dia 4 (DRE × caixa, slots 3 e 4). O Dia 5 (processo) fica fora: aceitável num Guardião de
+# caixa (q E-9). RN-25 limita a 5 Itens knowledge: o antigo slot 1 (só o mês 1) entrou no slot 1 novo, que faz os
+# meses 1 e 2 em sequência (N2).
+# Pareceres sobre o slot 3 antigo ("de −60.000 até zero faltam quanto?", que se respondia sozinho e tinha a pista 2
+# entregando a resposta): q E-6 pedia trocá-lo por DRE × caixa; p E-01 pedia "em quais meses o caixa fica negativo",
+# porque ninguém fazia a conta do mês 3. Os dois entram: slot 2 = meses no vermelho (p), slot 3 = mês da venda na DRE
+# (q). Os distratores do slot 2 são todos diferentes da resposta (RN-32; p E-01, colisão do "faltam 40 mil").
+# Antecipação de recebível com o risco da coobrigação (q E-7) e a maquininha de cartão (h EM-7) [V FIN].
+# Terceira saída do slot 6: q E-8 pedia uma "reserva guardada à parte" na moldura; p E-05 pedia trocar a reserva por um
+# aporte dos donos. Ficou o aporte (p): o caso começa com R$ 100 mil e não tem reserva, e a Missão do Dia 6 monta o
+# Painel com "nenhuma reserva" (p E-10). Assim nenhum número da moldura aparece do nada.
+# "Caixa negativo" dito como é na vida real: cheque especial ou conta garantida (q E-10) [V FIN].
+# Regras do Dia do Guardião (RN-115, I39): techne, confessional false, sem sensitive_flags, sem content_warning. Sem vida,
+# tempo, pontuação nem derrota. Tesouro "Painel do dono" guardado por conclusão, também só com "Não sei" (I40).
+# Sem Aquecimento (nenhum slot pre/post): a moldura começa no slot 1 (RN-145). O slot 6 é discernimento (sem pista).
+# Nenhuma pista no passo 1 ou 2 entrega a resposta; o passo 3 resolve (p §1 item 5).
+# A Palavra do Mestre do Dia (content/words/empresa/06.yaml) fica fora da moldura (I39, I44; decisão do fundador de
+# 19/12/2026: modelo F-20).
+# Template pedido para depois (p §4, packages/items, MAT): `fluxo_de_caixa_buraco` v1 (N3) nos slots 1 e 2.
+id: empresa-d06
+path: empresa
+day_number: 6
+kind: lesson
+status: draft
+title: "O primeiro mês"
+regime: techne
+axes: [$, M]
+confessional: false
+tradition: evolum
+layer: metodo
+references: []
+review_domains: [business_law, finance, math_education, plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+promise_disclaimer: false
+topics: [dinheiro]
+purpose: "Montar o fluxo de caixa de um contrato grande mostra o mês em que falta dinheiro, a tempo de escolher a saída."
+microlesson:
+  screens:
+    - id: empresa-d06-s1
+      text: "Nesta parte do caminho, você viu: o ciclo de caixa, a empresa em ordem, o fluxo de caixa, os três relatórios e o jeito da casa. Agora tudo isso vai servir junto."
+  short_screens:
+    - id: empresa-d06-c1
+      text: "Lucro é a conta do contrato inteiro. Caixa é a conta de cada mês."
+items:
+  - slot: 1
+    source: authored
+    id: empresa.d06.mes_do_buraco
+    activity_kind: knowledge
+    item_type: choice
+    competency: gestao.fluxo_de_caixa
+    prompt: "A empresa começa com R$ 100.000 no caixa. No mês 1 e no mês 2, paga R$ 80.000 por mês e ainda não recebe nada do hospital. Em que mês o caixa fica negativo pela primeira vez?"
+    options:
+      - "No mês 1."
+      - "No mês 2."
+      - "No mês 3."
+    answer: 1
+    explanation: "Mês 1: R$ 100.000 − R$ 80.000 = R$ 20.000. Mês 2: R$ 20.000 − R$ 80.000 = −R$ 60.000. Os R$ 80.000 incluem o pró-labore da Camila, porque o trabalho da dona é custo. O caixa fica negativo antes do primeiro pagamento do hospital. Caixa negativo, na prática, é o banco cobrindo a conta pelo cheque especial, um dos créditos mais caros que há."
+    option_feedback:
+      - "No mês 1 sobram R$ 20.000: é pouco, mas ainda é positivo."
+      - "Isso. Mês 1: sobram R$ 20.000. Mês 2: R$ 20.000 − R$ 80.000 = −R$ 60.000."
+      - "O primeiro pagamento só entra no mês 3. O caixa já tinha ficado negativo antes, no mês 2."
+  - slot: 2
+    source: authored
+    id: empresa.d06.meses_no_vermelho
+    activity_kind: knowledge
+    item_type: choice
+    competency: gestao.fluxo_de_caixa
+    prompt: "O mês 2 terminou em −R$ 60.000. No mês 3, entra a primeira parcela, R$ 100.000, e saem R$ 80.000. No mês 4, o trabalho já acabou: entra a segunda parcela, R$ 100.000, e não sai nada. Em quais meses o caixa fica negativo?"
+    options:
+      - "Só no mês 2."
+      - "Nos meses 2 e 3."
+      - "Nos meses 2, 3 e 4."
+    answer: 1
+    explanation: "Mês 3: −R$ 60.000 + R$ 100.000 − R$ 80.000 = −R$ 40.000, ainda negativo. Mês 4: −R$ 40.000 + R$ 100.000 = R$ 60.000, positivo. O caixa fica no vermelho nos meses 2 e 3. O maior buraco é o do mês 2, R$ 60.000: é quanto a empresa precisa achar."
+    option_feedback:
+      - "A primeira parcela entra no mês 3, mas sai o custo do mesmo mês. Faça a conta: −60.000 + 100.000 − 80.000."
+      - "Isso. A primeira parcela não fecha o buraco do mês 3; só a segunda, no mês 4, põe o caixa no azul."
+      - "No mês 4 não há custo e entra a segunda parcela: −40.000 + 100.000 = 60.000, positivo."
+  - slot: 3
+    source: authored
+    id: empresa.d06.mes_da_venda_na_dre
+    activity_kind: knowledge
+    item_type: choice
+    competency: gestao.relatorios
+    prompt: "A primeira entrega é feita no mês 1, e o hospital paga R$ 100.000 por ela no mês 3. Em que mês essa venda aparece na DRE?"
+    options:
+      - "No mês 1, quando a entrega foi feita."
+      - "No mês 3, quando o dinheiro entra."
+      - "Só no fim do contrato."
+    answer: 0
+    explanation: "A DRE conta a venda no mês da entrega: mês 1. O caixa só vê o dinheiro no mês 3. É por isso que a DRE pode mostrar lucro enquanto falta dinheiro na conta."
+    option_feedback:
+      - "Isso. A venda está na DRE do mês 1; o dinheiro, no caixa do mês 3."
+      - "Esse é o mês do caixa, não o da DRE. A DRE conta a venda quando ela acontece."
+      - "A DRE é do mês. Cada entrega entra no mês em que foi feita."
+  - slot: 4
+    source: authored
+    id: empresa.d06.lucro_nao_e_caixa
+    activity_kind: knowledge
+    item_type: true_false_reason
+    competency: gestao.relatorios
+    prompt: "O contrato dá lucro: R$ 300.000 de receita menos R$ 240.000 de custo são R$ 60.000. Então não falta dinheiro em mês nenhum. Isso está certo?"
+    answer: false
+    reasons:
+      - "Porque o lucro é a conta do contrato inteiro, e o caixa é a conta de cada mês. O dinheiro sai antes de entrar."
+      - "Porque o contrato só dá lucro no último mês."
+      - "Porque o imposto vai levar todo o lucro do contrato."
+    reason_answer: 0
+    explanation: "É o caso que derruba a frase da faixa. O contrato dá R$ 60.000 de lucro e, mesmo assim, o caixa fica negativo nos meses 2 e 3."
+  - slot: 5
+    source: authored
+    id: empresa.d06.prazo_de_trinta
+    activity_kind: knowledge
+    item_type: true_false_reason
+    competency: gestao.ciclo_operacional
+    prompt: "Se o hospital aceitar pagar cada entrega em 30 dias, e não em 60, o caixa deixa de ficar negativo. Isso está certo?"
+    answer: true
+    reasons:
+      - "Porque, com 30 dias, o primeiro pagamento entra no mês 2. Mês 2: R$ 20.000 + R$ 100.000 − R$ 80.000 = R$ 40.000. O caixa não fica negativo."
+      - "Porque, com 30 dias, o hospital paga as três entregas de uma vez."
+      - "Porque, com 30 dias, o custo de cada mês fica menor."
+    reason_answer: 0
+    explanation: "Encurtar o prazo de receber encurta o ciclo financeiro e fecha o buraco sem vender nada a mais. Por isso negociar prazo é a primeira saída a tentar."
+  - slot: 6
+    source: authored
+    id: empresa.d06.escolher_a_saida
+    activity_kind: discernment
+    item_type: choice
+    prompt: "O hospital não aceita pagar antes. Faltam R$ 60.000 no mês 2. Qual saída você escolhe?"
+    options:
+      - "Antecipar o recebível: o banco paga hoje a parcela que o hospital vai pagar depois, com um desconto."
+      - "Tomar um crédito de capital de giro e pagar com o dinheiro do contrato."
+      - "Os donos põem R$ 60.000 na empresa e recebem de volta quando o hospital pagar."
+    positions:
+      - text: "Antecipar o recebível: o banco paga hoje a parcela que o hospital vai pagar depois, com um desconto."
+        reasons: "O dinheiro do próprio contrato cobre o buraco, e a conta fecha quando o hospital paga."
+        consequences: "O desconto é o preço: compare o custo total em reais antes de assinar. Leia se a operação é com coobrigação: se o hospital não pagar, o banco cobra de você. A antecipação da maquininha de cartão é o mesmo produto, com o mesmo cuidado."
+      - text: "Tomar um crédito de capital de giro e pagar com o dinheiro do contrato."
+        reasons: "Dá folga para os dois meses apertados, se as parcelas cabem no caixa dos meses 4 e 5."
+        consequences: "Juros e prazo precisam caber no fluxo de caixa. Leia o custo efetivo total (CET)."
+      - text: "Os donos põem R$ 60.000 na empresa e recebem de volta quando o hospital pagar."
+        reasons: "Não paga juros a banco, e o dinheiro volta nos meses 4 e 5."
+        consequences: "Combine por escrito quando e como o dinheiro volta. Dinheiro de dono ou de família sem acordo vira briga depois. E não tire da casa o dinheiro que faz falta nela."
+short_slots: [1, 4]
+mission: d06.empresa_painel_do_dono
+boss_frame:
+  title: "Contrato assinado é dinheiro no bolso?"
+  screens:
+    - id: empresa-d06-g1
+      text: "Na parede do escritório da Camila, uma faixa enorme diz: \"CONTRATO ASSINADO É DINHEIRO NO BOLSO!\" Parece verdade. O contrato com o hospital é de R$ 300 mil. Mas ninguém montou o caixa."
+    - id: empresa-d06-g2
+      text: "Este é o Guardião deste trecho: uma frase. Não é uma pessoa e não é um monstro. É uma frase que precisa ser examinada."
+    - id: empresa-d06-g3
+      text: "São 3 entregas, uma por mês. Cada mês de trabalho custa R$ 80 mil em equipe, fornecedores e pró-labore, pagos no próprio mês. O hospital paga cada entrega 60 dias depois. Monte o caixa mês a mês. Pode pedir pista e pode tocar em \"Não sei\". Ao concluir, você guarda: Painel do dono."
+  starts_at_slot: 1
+  hints:
+    - slot: 1
+      steps:
+        - "Faça um mês de cada vez. Quanto sobra no fim do mês 1?"
+        - "Mês 1: R$ 100.000 − R$ 80.000. Agora tire do que sobrou os R$ 80.000 do mês 2. Ficou abaixo de zero?"
+        - "Mês 1: R$ 20.000. Mês 2: R$ 20.000 − R$ 80.000 = −R$ 60.000. O caixa fica negativo no mês 2."
+    - slot: 2
+      steps:
+        - "Comece pelo fim do mês 2: −R$ 60.000. O que entra e o que sai no mês 3?"
+        - "Mês 3: −R$ 60.000 + R$ 100.000 − R$ 80.000. Ficou acima ou abaixo de zero? Depois faça o mês 4, que não tem custo."
+        - "Mês 3: −R$ 40.000. Mês 4: −R$ 40.000 + R$ 100.000 = R$ 60.000. Negativo só nos meses 2 e 3."
+    - slot: 3
+      steps:
+        - "Lembre do Dia 4: a DRE conta a venda quando ela acontece ou quando o dinheiro entra?"
+        - "Releia o enunciado: em que mês foi feita a entrega? Em que mês o dinheiro entra? Qual dos dois a DRE usa?"
+        - "Mês 1. O dinheiro chega no mês 3, mas a venda já está na DRE do mês 1."
+    - slot: 4
+      steps:
+        - "O lucro de R$ 60.000 é a conta de qual período: de um mês ou do contrato inteiro?"
+        - "Olhe o mês 2: o caixa ficou positivo ou negativo, mesmo com o contrato dando lucro?"
+        - "Ficou negativo. O lucro existe no total, mas o dinheiro sai antes de entrar. A frase está errada."
+    - slot: 5
+      steps:
+        - "Com prazo de 30 dias, a primeira entrega é paga em que mês?"
+        - "No mês 2. Some ao que sobrou do mês 1 e tire o custo do mês 2."
+        - "R$ 20.000 + R$ 100.000 − R$ 80.000 = R$ 40.000. O caixa não fica negativo. A afirmação está certa."
+discovery:
+  id: empresa-d06-faixa-dobrada
+  caption: "A faixa da parede, agora dobrada numa gaveta. No lugar dela, uma folha simples com sete números escritos à mão."

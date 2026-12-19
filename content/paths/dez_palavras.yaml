@@ -1,0 +1,40 @@
+# Licença: TBD (F-11).
+# Revisado em 19/12/2026 com os pareceres d2, t, hb, q, p, r, h da rodada 2026-12-19-regioes-novas (Trecho 1).
+# Pendências [F] da rodada: leitor católico antes de sair de draft (d2 T6); rabino real sobre o escopo e sobre fonte
+# judaica dentro da Palavra do Mestre (t); botão "Vou obedecer" (d2 T5); moldura de citação do Mestre (d2 T1).
+# Região "As Dez Palavras" (proposta 15, 19/12/2026): os mandamentos, a liberdade e a vida juntos. RASCUNHO sem assinatura.
+# Decisões do fundador de 19/12/2026: (1) esqueleto da Trilha e conteúdo completo só do Trecho 1; (2) no máximo 21 Dias,
+# com o corte da própria proposta (§9, decisão 2): o Trecho 1 fica com os Dias 1, 2 e 5, sem Guardião; o Trecho 4 fica
+# com os Dias 20, 21, 23 e 25; (3) a parte sobre Deus vai na Palavra do Mestre (F-20, content/words/dez_palavras/NN.yaml),
+# com a passagem pelo deserto; a Lição é estudo, confessional: false (proposta §3.1).
+# ATENÇÃO À CONTA [F]: a proposta diz "19 Dias", mas o corte que ela lista dá 20 (3 + 6 + 7 + 4). Aqui ficam os 20 do
+# corte listado, dentro do teto de 21. Para chegar a 19, falta escolher mais um Dia para sair (sugestão: o 11 original,
+# "Contar até dez", que pode virar tela do Dia 8 novo).
+# Numeração (Dia da proposta → Dia novo):
+#   Trecho 1  1→1, 2→2, 5→3                (3, 4 e 6 saem; sem Guardião e sem Tesouro)
+#   Trecho 2  7→4, 8→5, 9→6, 10→7, 11→8, 12→9 (Guardião "A agenda")
+#   Trecho 3  13→10, 14→11, 15→12, 16→13, 17→14, 18→15, 19→16 (Guardião "A rua sem confiança")
+#   Trecho 4  20→17, 21→18, 23→19, 25→20   (22 e 24 saem; Guardião "O caso difícil")
+# Guardiões só em Dia techne, sem fé e sem sensitive_flags (RN-115, I39): moldura de caso prático, nunca pessoa nem pecado.
+# Os Dias dos Trechos 2 a 4 ainda não existem: o Mapa mostra "Em breve". Os Tesouros estão em content/treasures/, em draft.
+# Trecho 4 (Talmud e interpretação): não sai de draft sem ouvir um rabino real sobre o escopo (proposta §9, decisão 7).
+# Símbolo de partida: `lamparina`, do catálogo (RN-138). Pedido à sessão de design: um símbolo próprio (duas tábuas lisas,
+# sem letra hebraica e sem símbolo judaico como enfeite; proposta §3 item 8). Cor de partida #5a3d8a [V c].
+code: dez_palavras
+title: "As Dez Palavras"
+subject: etica # content/subjects.yaml chega em J9.
+audience: [adult]
+difficulty: 2 # Trecho 4 é o mais difícil [F].
+symbol: lamparina
+color: "#5a3d8a"
+day_count: 20
+segments:
+  # Nomes da proposta §4 (place, arc) em rascunho [F] [V plain_language]. Nenhum nome de livro, tradição ou figura (RN-178).
+  - { id: livres-para-que, arc: "Livres para quê", days: [1, 3] }
+  - { id: primeira-tabua, place: "A primeira tábua", arc: "O que fica no centro", days: [4, 9] } # Guardião no Dia 9, Tesouro "minha-semana-com-centro": entram quando o Trecho for escrito (DF-20; padrão de renovar-a-mente).
+  - { id: segunda-tabua, place: "A segunda tábua", arc: "Viver junto", days: [10, 16] } # Guardião no Dia 16, Tesouro "as-seis-regras-da-rua": entram quando o Trecho for escrito (DF-20; padrão de renovar-a-mente).
+  - { id: ler-como-os-sabios, arc: "Ler como os sábios", days: [17, 20] } # Guardião no Dia 20, Tesouro "como-eu-leio-uma-regra": entram quando o Trecho for escrito (DF-20; padrão de renovar-a-mente).
+# Bloco world (RN-165): destino da Região como capacidade na vida (RN-161), rascunho [V].
+world:
+  kind: como_eu_penso
+  destination: "Entender as regras que protegem a liberdade"

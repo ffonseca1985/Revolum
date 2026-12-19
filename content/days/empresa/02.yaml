@@ -1,0 +1,124 @@
+# Licença: TBD (F-11).
+# Revisado em 19/12/2026 com os pareceres d2, t, hb, q, p, r, h da rodada 2026-12-19-regioes-novas.
+# Região Empresa, Dia 2 (proposta 14, Trecho 1): "Começar do jeito certo". RASCUNHO sem assinatura.
+# Como começar: CNPJ, porte (MEI, ME, EPP), regime de impostos (Simples Nacional, Lucro Presumido, Lucro Real), conta da
+# empresa, pessoa física × jurídica, pró-labore, começar pequeno e testar. Nada de "pejotizar" nem de "sem pagar
+# imposto": planejar dentro da lei é profissional, esconder receita não é (proposta 14, seção 2).
+# Dois andares (h §2): a Rosana abre um MEI para fazer unhas em casa, sozinha (andar de quem começa); a Camila de
+# Negócios, no começo da empresa dela, abre uma ME (andar de chegada). Conflito de pareceres sobre o nome: h EM-4 pedia
+# "Camila" no lugar de "Carla"; p E-09 pedia "Rosana" com um salão; q E-13 pedia um caso próprio da Região. Escolha:
+# os dois andares, com nomes que não colidem com a Carla de Conexões. Contador não é obrigatório para o MEI (h EM-5).
+# Valores de lei [V FIN e business_law, 19/12/2026; LC 123/2006 e resoluções do CGSN]: MEI até R$ 81 mil de faturamento
+# por ano e no máximo 1 empregado, abertura gratuita e sem contador obrigatório; ME até R$ 360 mil; EPP até R$ 4,8
+# milhões. Conferir se o limite do MEI mudou antes de publicar. Nenhuma alíquota neste Dia: no slot 3, o imposto sobre a
+# venda (6% de R$ 20.000 = R$ 1.200) é um número de exemplo, plausível no Simples [V FIN] (q E-3). A porcentagem
+# põe o slot 3 em N2 (p §5: um passo a mais em cada Dia com eixo M).
+# Inglês: um termo, MVP, depois do nome em português (h §4). Eric Ries [V LS] (q E-11).
+# Revisor `business_law` pendente (decisão 6 da proposta) [F]: até lá, finance e plain_language.
+# Palavra do Mestre: content/words/empresa/02.yaml (F-20). Sem guide_lines (nenhum fact_ref existente cabe aqui).
+id: empresa-d02
+path: empresa
+day_number: 2
+kind: lesson
+status: draft
+title: "Começar do jeito certo"
+regime: techne
+axes: [$, D, M]
+confessional: false
+tradition: evolum
+layer: metodo
+references: []
+review_domains: [business_law, finance, math_education, plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+promise_disclaimer: false
+topics: [dinheiro]
+purpose: "Abrir a empresa em ordem e separar o seu dinheiro do dinheiro dela mostra se o negócio dá lucro de verdade."
+microlesson:
+  screens:
+    - id: empresa-d02-s1
+      text: "Volte ao começo da Camila. Antes de vender o primeiro serviço, ela precisou de um CNPJ, o número da empresa na Receita Federal. Com ele, emite nota fiscal e abre uma conta só da empresa."
+    - id: empresa-d02-s2
+      text: "O porte diz o tamanho pelo faturamento do ano. O MEI (microempreendedor individual) fatura até R$ 81 mil por ano e pode ter só 1 empregado. A ME (microempresa) vai até R$ 360 mil. A EPP (empresa de pequeno porte), até R$ 4,8 milhões. A Rosana faz unhas em casa e trabalha sozinha: abriu um MEI. A Camila tinha técnicos e vendia mais: abriu uma ME."
+      alt_text: "Faturamento é tudo o que a empresa vende no ano, antes de tirar qualquer custo. Quanto mais a empresa vende, maior o porte."
+    - id: empresa-d02-s3
+      text: "O regime tributário é o jeito de calcular o imposto: Simples Nacional, Lucro Presumido ou Lucro Real. O mesmo faturamento pode pagar valores bem diferentes em cada um. O MEI já tem o regime pronto e abre de graça, sem contador. Para ME e EPP, escolha com um contador antes de abrir. O Sebrae orienta de graça."
+    - id: empresa-d02-s4
+      text: "Você é uma pessoa (pessoa física, CPF). A empresa é outra (pessoa jurídica, CNPJ). O dinheiro da empresa não é seu. Você recebe de dois jeitos: o pró-labore, um valor fixo por mês pelo seu trabalho, e o lucro, quando sobra."
+      alt_text: "Se a conta da empresa paga o mercado da sua casa, você não sabe mais se a empresa dá lucro."
+    - id: empresa-d02-s5
+      text: "Comece pequeno. Teste se as pessoas compram antes de alugar ponto, comprar máquina cara ou contratar. Isso tem nome: teste de mercado, ou MVP (produto mínimo viável), ideia popularizada por Eric Ries. Errar pequeno custa pouco; errar grande pode custar a empresa."
+    - { id: empresa-d02-itens, kind: items }
+  short_screens:
+    - id: empresa-d02-c1
+      text: "Pessoa física (CPF) e pessoa jurídica (CNPJ) são diferentes. O dono recebe pró-labore todo mês e lucro quando sobra. O imposto e o pró-labore são custos da empresa."
+    - { id: empresa-d02-c-itens, kind: items }
+items:
+  - slot: 1
+    source: authored
+    id: empresa.d02.conta_misturada
+    activity_kind: knowledge
+    item_type: choice
+    competency: gestao.formalizar
+    prompt: "Camila pagou o mercado da casa e a escola do filho com a conta da empresa. Qual é o maior problema disso?"
+    options:
+      - "Nenhum: a empresa é dela."
+      - "Ela não consegue mais saber se a empresa dá lucro, e pode ter problema com o imposto."
+      - "O banco cobra uma taxa a mais."
+    answer: 1
+    explanation: "Misturar as contas apaga a conta da empresa. Ela não sabe mais quanto a empresa ganhou, e despesa da casa paga pela empresa pode dar problema com a Receita."
+  - slot: 2
+    source: authored
+    id: empresa.d02.pro_labore
+    activity_kind: knowledge
+    item_type: choice
+    competency: gestao.formalizar
+    prompt: "O que é pró-labore?"
+    options:
+      - "O pagamento por mês, com valor combinado, que o dono recebe pelo trabalho que faz na empresa."
+      - "Todo o dinheiro que sobra na conta no fim do mês."
+      - "Um empréstimo que o banco dá para quem abre empresa."
+    answer: 0
+    explanation: "Pró-labore é o \"salário\" do dono, com valor fixo e registrado. O lucro é outra coisa: é o que sobra depois de pagar tudo, inclusive o pró-labore."
+  - slot: 3
+    source: authored
+    id: empresa.d02.sobra_depois_do_pro_labore
+    activity_kind: knowledge
+    item_type: numeric
+    competency: gestao.formalizar
+    prompt: "No mês, a empresa da Camila vendeu R$ 20.000. Pagou 6% de imposto sobre a venda e gastou R$ 12.800 com peças, técnicos e aluguel. Ela tira R$ 4.000 de pró-labore. Quanto sobra de lucro para a empresa, em reais?"
+    answer: 2000
+    explanation: "O imposto é 6% de R$ 20.000 = R$ 1.200. Depois: R$ 20.000 − R$ 1.200 − R$ 12.800 − R$ 4.000 = R$ 2.000. O imposto e o trabalho dela são custos da empresa. Sem contar os dois, o lucro pareceria maior do que é."
+  - slot: 4
+    source: authored
+    id: empresa.d02.regime_com_contador
+    activity_kind: knowledge
+    item_type: true_false_reason
+    competency: gestao.formalizar
+    prompt: "Quem vai abrir uma ME ou uma EPP faz bem em escolher o regime tributário com um contador antes de abrir. Isso está certo?"
+    answer: true
+    reasons:
+      - "Porque cada regime calcula o imposto de um jeito, e o mesmo faturamento pode pagar valores diferentes. Escolher bem, dentro da lei, é trabalho de profissional."
+      - "Porque, depois de escolhido, o regime nunca mais pode ser trocado."
+      - "Porque o contador escolhe sozinho, e o dono não precisa entender o regime."
+    reason_answer: 0
+    explanation: "Planejar o imposto dentro da lei é profissional. O regime pode mudar depois, em datas certas, e o dono precisa entender a escolha, porque é ele quem paga. Esconder venda é sonegação, e o prejuízo vem depois, com multa."
+  - slot: 5
+    source: authored
+    id: empresa.d02.testar_pequeno
+    activity_kind: knowledge
+    item_type: choice
+    competency: gestao.formalizar
+    prompt: "A Rosana quer alugar uma sala de R$ 2.500 por mês para atender antes de ter clientes fixas. O que é mais prudente?"
+    options:
+      - "Alugar logo, porque sala bonita atrai cliente."
+      - "Atender alguns meses em casa ou na casa das clientes e ver se elas voltam."
+      - "Pegar um empréstimo grande para não faltar nada."
+    answer: 1
+    explanation: "Testar pequeno mostra se há cliente antes do custo grande. Se der certo, a sala vem depois, paga pelo próprio negócio."
+short_slots: [1, 3]
+mission: d02.empresa_em_ordem
+discovery:
+  id: empresa-d02-duas-pastas
+  caption: "Na mesa, duas pastas com etiqueta: \"Casa\" e \"Empresa\". Cada nota fiscal tem o seu lugar."

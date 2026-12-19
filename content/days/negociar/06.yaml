@@ -1,0 +1,159 @@
+# Licença: TBD (F-11).
+# Negócios, Dia 6: Guardião do Trecho 1 "Preparar" (proposta 12, §3; RN-115, RN-145). RASCUNHO sem assinatura.
+# O Guardião é uma FRASE a examinar, não pessoa nem criatura (I39, FJ-22): no grupo de mensagens dos técnicos, alguém
+# escreve "Reunião boa é no improviso". Quem joga a desmonta com o que viu nos Dias 1 a 5: o valor do problema (Dia 1),
+# a margem (Dia 2), quem decide (Dia 3), a página (Dia 4) e o ensaio (Dia 5).
+# Regras do Dia do Guardião (RN-115, I39): regime techne, confessional false, sem sensitive_flags nem content_warning.
+# Sem vida, tempo, pontuação nem derrota. O Tesouro é guardado por conclusão, também só com "Não sei" (I40). A Palavra
+# do Mestre do Dia fica fora da moldura e dos Itens (I7, I44).
+# Sem Aquecimento: a Trilha não tem Template nem slot pre/post, então a moldura começa no slot 1 (RN-145).
+# Revisado em 19/12/2026 com os pareceres d2, t, hb, q, p, r, h da rodada 2026-12-19-regioes-novas.
+# Números de partida [V FIN, MAT]: central 3 dias × R$ 6 mil = R$ 18 mil (Dia 1) + outras 3 clínicas × 2 dias × R$ 4 mil
+# = R$ 24 mil; perda da rede R$ 42 mil por ano (p N-02; q N-3 pedia "em média", mas p mantém a conta do Dia 1 e sobe o
+# slot 1 para N2). "Perda" = o que a clínica deixa de ganhar, já sem as remarcadas (q N-1). Plano de R$ 32 mil por ano
+# para a rede (R$ 8 mil por clínica, contra R$ 9 mil no Dia 1: uma rota só, q N-3, p N-07); custo variável de R$ 14 mil
+# (peças, gás, combustível e imposto da nota; sem horas dos técnicos, que são custo fixo: q N-4, p N-03); margem de
+# contribuição de R$ 18 mil. O preço fica entre o custo e o valor (Dia 1): se o plano evitar os dias fechados, a rede
+# fica R$ 10 mil à frente.
+# O Guardião cobra só o que os Dias 1 a 5 ensinaram: valor do problema (1), margem de contribuição (2), quem decide (3),
+# a página (4) e o ensaio (5). O pré-mortem (Dia 5) vai para a Ficha (o Tesouro), não para a moldura.
+# Templates futuros (proposta 12, §7): preco_por_valor e ponto_de_equilibrio; com eles, os slots 1 e 2 passam a gerados e
+# ganham Aquecimento.
+id: negociar-d06
+path: negociar
+day_number: 6
+kind: lesson
+status: draft
+title: "A reunião de amanhã"
+regime: techne
+axes: [$, M, E]
+confessional: false
+tradition: evolum
+layer: metodo
+references: []
+review_domains: [business_law, finance, math_education, plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+promise_disclaimer: false
+topics: [dinheiro]
+purpose: "Preparar a reunião com número, pessoas, página e ensaio ajuda a entrar na sala sabendo o que propor e o que pedir."
+microlesson:
+  screens:
+    - id: negociar-d06-s1
+      text: "Neste trecho, você viu o preparo de quem negocia: quanto vale o problema, os números do negócio, quem decide, a página e o ensaio. Agora tudo isso vai servir junto, para uma reunião de verdade."
+  short_screens:
+    - id: negociar-d06-c1
+      text: "Reunião boa se prepara: o número certo, quem decide, a página e o ensaio."
+items:
+  - slot: 1
+    source: authored
+    id: negociar.d06.perda_da_rede
+    activity_kind: knowledge
+    item_type: numeric
+    competency: negocio.preco_por_valor
+    prompt: "A rede tem 4 clínicas. No ano passado, a clínica central ficou 3 dias fechada por ar quebrado e, em cada dia, deixou de ganhar R$ 6 mil, como no Dia 1. As outras 3 clínicas são menores: cada uma ficou 2 dias fechada e, em cada dia, deixou de ganhar R$ 4 mil. Quanto o problema custou à rede no ano, em reais?"
+    answer: 42000
+    explanation: "Central: 3 × R$ 6 mil = R$ 18 mil. Cada uma das outras: 2 × R$ 4 mil = R$ 8 mil; as três: 3 × R$ 8 mil = R$ 24 mil. Rede: R$ 18 mil + R$ 24 mil = R$ 42 mil. Esse é o valor do problema para a rede."
+  - slot: 2
+    source: authored
+    id: negociar.d06.margem_do_contrato
+    activity_kind: knowledge
+    item_type: numeric
+    competency: negocio.margem_e_equilibrio
+    prompt: "Camila vai propor o plano para as 4 clínicas por R$ 32 mil por ano. Cumprir o plano custa à empresa R$ 14 mil por ano de custo variável: peças, gás, combustível e o imposto das notas. Quanto o contrato deixa de margem de contribuição, em reais?"
+    answer: 18000
+    explanation: "R$ 32 mil − R$ 14 mil = R$ 18 mil de margem de contribuição: o que o contrato deixa para pagar o custo fixo da empresa. Se o plano evitar os dias fechados, a rede, que perdia R$ 42 mil, paga R$ 32 mil e fica R$ 10 mil à frente. São R$ 8 mil por clínica, menos que os R$ 9 mil do Dia 1: atender 4 clínicas numa rota só custa menos por clínica."
+  - slot: 3
+    source: authored
+    id: negociar.d06.paulo_leva
+    activity_kind: knowledge
+    item_type: choice
+    competency: preparar.quem_decide
+    prompt: "Amanhã, Camila encontra Paulo. Quem assina é a Dra. Helena, que não vai à reunião. Na sexta, Paulo leva as propostas aos sócios. O que Camila precisa garantir?"
+    options:
+      - "Que Paulo goste dela; o resto se resolve depois"
+      - "Que Paulo saia com uma página simples para levar aos sócios: a conta, o pedido e o prazo"
+      - "Que a proposta chegue à Dra. Helena por fora, sem passar por Paulo"
+    answer: 1
+    explanation: "Quem decide não estará na sala. Paulo é quem leva a proposta. Uma página com a conta, o pedido e o prazo deixa ele explicar sozinho, sem Camila do lado."
+    option_feedback:
+      - "Simpatia ajuda, mas Paulo vai estar sozinho com os sócios. Sem a conta na mão, ele não tem o que explicar."
+      - "Isso. Paulo leva a proposta e precisa explicá-la sozinho: a página faz isso por ele."
+      - "Passar por cima de quem leva a proposta transforma um aliado em obstáculo. Paulo influencia a decisão (Dia 3)."
+  - slot: 4
+    source: authored
+    id: negociar.d06.primeira_linha
+    activity_kind: knowledge
+    item_type: choice
+    competency: preparar.conclusao_primeiro
+    prompt: "Qual frase abre a página que Paulo vai levar aos sócios?"
+    options:
+      - "Proponho um plano anual de R$ 32 mil para as 4 clínicas, feito para evitar cerca de R$ 42 mil por ano de perda com dias fechados."
+      - "Minha empresa tem três técnicos com certificado e atende desde 2019."
+      - "O verão está chegando, e o calor vai ser forte este ano."
+    answer: 0
+    explanation: "A primeira linha diz o que Camila propõe e o resultado para a rede, com número. Quem para de ler ali já sabe o essencial."
+    option_feedback:
+      - "Isso. A conclusão vem primeiro: o que se propõe e o resultado, com número."
+      - "A história da empresa pode vir depois, se couber. Ela não diz o que Camila propõe."
+      - "É um bom gancho de conversa, mas não diz o que se propõe nem quanto vale."
+  - slot: 5
+    source: authored
+    id: negociar.d06.vinte_minutos
+    activity_kind: knowledge
+    item_type: choice
+    competency: preparar.ensaio_e_revisao
+    prompt: "Hoje à noite, Camila tem 20 minutos livres. O que rende mais para a reunião de amanhã?"
+    options:
+      - "Trocar as cores da apresentação"
+      - "Ler a proposta inteira mais uma vez, em silêncio"
+      - "Ensaiar em voz alta os 2 primeiros minutos e a resposta para a pergunta mais difícil: \"Por que não pagar só quando quebrar?\""
+    answer: 2
+    explanation: "O ensaio em voz alta, com a pergunta difícil, prepara o que vai acontecer na sala. Cor e leitura em silêncio não treinam a conversa."
+    option_feedback:
+      - "A aparência conta pouco perto da conversa. Ninguém fecha contrato por causa da cor."
+      - "Ler em silêncio não treina a voz nem a resposta à pergunta difícil."
+      - "Isso. Ensaio de verdade é em voz alta, no tempo certo e com a pergunta difícil."
+short_slots: [1, 4]
+mission: d06.negociar_ficha_de_preparo
+boss_frame:
+  title: "Reunião boa é no improviso?"
+  screens:
+    - id: negociar-d06-g1
+      text: "Amanhã, às 10h, Camila apresenta o plano de manutenção para a rede de quatro clínicas. No grupo de mensagens dos técnicos, alguém escreve: \"Relaxa. Reunião boa é no improviso. Quem sabe, sabe.\""
+    - id: negociar-d06-g2
+      text: "Este é o Guardião deste trecho: uma frase. Não é uma pessoa. É uma frase que soa confiante, mas que ninguém conferiu."
+    - id: negociar-d06-g3
+      text: "Desmonte a frase com o preparo de quem negocia: o número certo, quem decide, a página e o ensaio. Pode pedir pista e pode tocar em \"Não sei\". Ao concluir, você guarda: Ficha de preparo de reunião."
+  starts_at_slot: 1
+  hints:
+    - slot: 1
+      steps:
+        - "Separe a clínica central das outras três. A conta da central você já fez no Dia 1."
+        - "Central: 3 × R$ 6 mil = R$ 18 mil. Agora cada uma das outras três: 2 dias × R$ 4 mil."
+        - "Outras três: 3 × R$ 8 mil = R$ 24 mil. Rede: R$ 18 mil + R$ 24 mil = R$ 42 mil."
+    - slot: 2
+      steps:
+        - "Margem de contribuição é o que entra menos o custo variável de entregar."
+        - "Entra: R$ 32 mil por ano. Custo variável: R$ 14 mil por ano."
+        - "R$ 32 mil − R$ 14 mil = R$ 18 mil."
+    - slot: 3
+      steps:
+        - "Quem decide não estará na sala. Então quem leva a proposta até ela?"
+        - "Paulo vai explicar a proposta sem a Camila do lado. O que ajuda ele a fazer isso?"
+        - "Uma página simples, com a conta, o pedido e o prazo, que Paulo leva aos sócios."
+    - slot: 4
+      steps:
+        - "Quem lê com pressa precisa saber logo o que está sendo proposto."
+        - "Procure a frase que diz o que Camila propõe e o resultado para a rede, com número."
+        - "\"Proponho um plano anual de R$ 32 mil...\" traz a conclusão primeiro."
+    - slot: 5
+      steps:
+        - "Qual escolha treina o que vai acontecer na sala de reunião?"
+        - "Lembre do Dia 5: ensaio é em voz alta, com relógio e com a pergunta difícil."
+        - "Ensaiar em voz alta o começo e a resposta para a pergunta mais difícil."
+# Descoberta (RN-117): detalhe fixo do cenário, não o resumo da lição. [V LS]
+discovery:
+  id: negociar-d06-folha-dobrada
+  caption: "Na mochila da Camila, uma folha dobrada ao meio, preenchida à mão. No alto, a data de amanhã e um horário: 10h."

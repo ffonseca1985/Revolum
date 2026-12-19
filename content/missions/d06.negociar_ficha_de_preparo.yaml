@@ -1,0 +1,28 @@
+# Licença: TBD (F-11).
+# Missão do Dia 6 da Trilha Negócios, Guardião do Trecho 1, e ação fora da tela do Tesouro "Ficha de preparo de
+# reunião" (RN-116: em Trilha adulta, main.text é igual a outside_action do Tesouro). Texto de partida em draft (FIN,
+# LS). Código estável (RN-39). Variante sem custo obrigatória (I21).
+# Revisado em 19/12/2026 com os pareceres d2, t, hb, q, p, r, h da rodada 2026-12-19-regioes-novas.
+# "Pergunta de abertura" saiu: o Trecho não a ensina. Entrou o pré-mortem, que o Dia 5 ensina (q N-9).
+code: d06.negociar_ficha_de_preparo
+day_number: 6
+status: draft
+review_domains: [finance, plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+topics: [dinheiro]
+when: "Antes da sua próxima reunião"
+duration_minutes: 15
+main:
+  text: "Antes da sua próxima reunião, entrevista ou conversa de negócio, preencha a ficha numa folha: o número, quem decide, o que essa pessoa ganha ou arrisca, a página, o pré-mortem e, depois, a revisão."
+  costs_money: false
+  leaves_home: false
+  requires_contact: false
+variants:
+  no_cost:
+    text: "Se não tem reunião marcada, preencha a ficha para a reunião da Camila com as clínicas, num papel ou no bloco de notas do celular."
+    costs_money: false
+    leaves_home: false
+    requires_contact: false
+religious_component: none

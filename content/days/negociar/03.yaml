@@ -1,0 +1,124 @@
+# Licença: TBD (F-11).
+# Negócios, Dia 3: "Conheça o outro lado" (proposta 12, §3, Trecho 1 "Preparar"). Conteúdo de PARTIDA em DRAFT, sem
+# assinatura de Revisor: o build de produção não o publica. Revisor: LS. `business_law` [F].
+# Revisado em 19/12/2026 com os pareceres d2, t, hb, q, p, r, h da rodada 2026-12-19-regioes-novas.
+# Nome de verdade: mapa de stakeholders (partes interessadas), explicado na tela 2; em vendas para empresas, o grupo
+# se chama centro de compra (buying center, Webster e Wind, 1972 [V LS]; q N-11). Um só termo em inglês no Dia (h §4).
+# Pessoas de ficção do lado da rede de clínicas: Paulo (gerente administrativo, recebe Camila e leva a proposta aos
+# sócios), Dra. Helena (sócia, decide e assina) e Sueli (recepção, sente o problema). Sem rótulo de pessoa (I24).
+# Itens: 4 autorais knowledge + 1 discernment. Distratores plausíveis (q N-11, P-1). No discernimento, "Depende" virou
+# uma ação concreta e duas posições têm `consequences` (q P-2).
+# Guia: a proposta pede o Protagonista neste Dia (E-27, sem nome ainda); sem guide_lines até J7 dar a ficha.
+id: negociar-d03
+path: negociar
+day_number: 3
+kind: lesson
+status: draft
+title: "Conheça o outro lado"
+regime: techne
+axes: [E]
+confessional: false
+tradition: evolum
+layer: metodo
+references: []
+review_domains: [plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+promise_disclaimer: false
+topics: []
+purpose: "Saber quem decide e o que cada pessoa ganha ou arrisca ajuda a preparar uma proposta que o outro lado consegue aprovar."
+microlesson:
+  screens:
+    - id: negociar-d03-s1
+      text: "Quem vai receber Camila na rede de clínicas é Paulo, o gerente administrativo. Mas não é ele quem assina o contrato. Quem assina é a Dra. Helena, sócia da rede."
+    - id: negociar-d03-s2
+      text: "Antes de uma reunião, profissionais desenham o mapa das partes interessadas do outro lado: quem decide, quem influencia, quem usa e quem paga. Em inglês, stakeholders. Em vendas para empresas, esse grupo se chama centro de compra."
+    - id: negociar-d03-s3
+      text: "Para cada pessoa, duas perguntas: o que ela ganha se der certo, e o que ela arrisca se der errado? Paulo arrisca levar aos sócios uma proposta que não se paga. Ele precisa de uma conta que consiga explicar sozinho."
+      alt_text: "Paulo vai estar na sala de reunião dos sócios sem a Camila ao lado. Tudo o que ele levar tem que caber na cabeça dele e numa folha."
+    - id: negociar-d03-s4
+      text: "Quem sente o problema também conta. Sueli, da recepção, é quem liga para remarcar os pacientes quando o ar quebra. Ela sabe quantos dias foram perdidos. Ouvir quem sente o problema dá o número certo."
+  short_screens:
+    - id: negociar-d03-c1
+      text: "Antes da reunião, pergunte: quem decide, quem influencia e o que cada um ganha ou arrisca?"
+items:
+  - slot: 1
+    source: authored
+    id: negociar.d03.quem_assina
+    activity_kind: knowledge
+    item_type: choice
+    competency: preparar.quem_decide
+    prompt: "Na rede de clínicas, quem decide e assina o contrato?"
+    options:
+      - "Paulo, o gerente administrativo"
+      - "Sueli, da recepção"
+      - "A Dra. Helena, sócia da rede"
+    answer: 2
+    explanation: "Quem assina é a Dra. Helena. Paulo recebe a proposta e influencia a decisão; Sueli sente o problema no dia a dia."
+  - slot: 2
+    source: authored
+    id: negociar.d03.o_que_paulo_leva
+    activity_kind: knowledge
+    item_type: choice
+    competency: preparar.quem_decide
+    prompt: "Paulo vai levar a proposta aos sócios sem Camila na sala. O que ele mais precisa ter na mão?"
+    options:
+      - "Uma conta simples: quanto o plano custa e quanto a clínica deixa de perder"
+      - "Um catálogo com todos os serviços da empresa"
+      - "A lista de todos os clientes antigos da Camila"
+    answer: 0
+    explanation: "Paulo arrisca levar aos sócios algo que não se paga. Uma conta curta, que ele consegue explicar sozinho, diminui esse risco e ajuda quem decide."
+  - slot: 3
+    source: authored
+    id: negociar.d03.quem_sente
+    activity_kind: knowledge
+    item_type: choice
+    competency: preparar.quem_decide
+    prompt: "Quem pode contar a Camila quantos dias a clínica ficou fechada por causa do ar quebrado?"
+    options:
+      - "A Dra. Helena, que assina os contratos"
+      - "Sueli, que remarca os pacientes"
+      - "O site da rede, na página de contato"
+    answer: 1
+    explanation: "Sueli remarca os pacientes quando a sala fecha. Ela tem o número na agenda. A Dra. Helena decide, mas não vive o dia a dia da recepção; o site não guarda esse número. Quem sente o problema costuma saber quanto ele custa."
+  - slot: 4
+    source: authored
+    id: negociar.d03.quem_influencia
+    activity_kind: knowledge
+    item_type: true_false_reason
+    competency: preparar.quem_decide
+    prompt: "Paulo não assina o contrato. Então Camila pode deixar de prepará-lo para a reunião. Isso está certo?"
+    answer: false
+    reasons:
+      - "Paulo leva a proposta aos sócios: se ele não entender a conta, a proposta chega mal contada a quem decide."
+      - "Paulo vai decidir sozinho, sem falar com os sócios."
+      - "Basta mandar a proposta por escrito à Dra. Helena."
+    reason_answer: 0
+    explanation: "Não está certo. Paulo não decide sozinho, mas é ele quem leva a proposta aos sócios. E um papel mandado por fora, sem ninguém para explicar, chega frio a quem decide. Quem influencia carrega a proposta: preparar Paulo é preparar a decisão."
+  - slot: 5
+    source: authored
+    id: negociar.d03.falar_com_quem_decide
+    activity_kind: discernment
+    item_type: choice
+    prompt: "Camila pede para falar também com a Dra. Helena. Paulo responde que ela não participa dessas reuniões. O que Camila faz?"
+    options:
+      - "Aceita e prepara Paulo para levar a proposta"
+      - "Pede, com educação, 15 minutos com a Dra. Helena no fim"
+      - "Pergunta a Paulo como a rede costuma decidir e escolhe depois"
+    positions:
+      - text: "Aceita e prepara Paulo para levar a proposta"
+        reasons: "Respeita o jeito de a rede trabalhar e faz de Paulo um aliado. Mas a proposta passa a depender de como ele a conta."
+        consequences: "Paulo vira o porta-voz. Por isso a página que ele leva precisa se explicar sozinha (Dia 4)."
+      - text: "Pede, com educação, 15 minutos com a Dra. Helena no fim"
+        reasons: "Quem decide ouve a proposta direto de quem a fez. Mas Paulo pode sentir que foi passado para trás, se o pedido não for feito com cuidado."
+        consequences: "Se a Dra. Helena aceitar, Camila responde as dúvidas na hora. Se Paulo se sentir passado para trás, perde-se um aliado."
+      - text: "Pergunta a Paulo como a rede costuma decidir e escolhe depois"
+        reasons: "A pergunta \"como vocês costumam decidir uma contratação assim?\" mostra o caminho da decisão sem passar por cima de ninguém. Mas adia a escolha, e a reunião tem hora para acabar."
+        consequences: "Camila escolhe com o que Paulo contou, e Paulo se sente ouvido."
+short_slots: [1, 2]
+mission: d03.negociar_quem_decide
+# Descoberta (RN-117): detalhe fixo do cenário, não o resumo da lição. [V LS]
+discovery:
+  id: negociar-d03-quadro-do-corredor
+  caption: "No corredor da clínica, um quadro de avisos tem a escala da recepção. Ao lado do nome da Sueli, um adesivo: \"ramal 12, remarcações\"."

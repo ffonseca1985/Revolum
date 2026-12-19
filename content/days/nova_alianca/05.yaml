@@ -1,0 +1,151 @@
+# Licença: TBD (F-11).
+# Revisado em 19/12/2026 com os pareceres d2, t, hb, q, p, r, h da rodada 2026-12-19-regioes-novas.
+# A Nova Aliança, Dia 5: "Nicodemos voltou" (proposta 17, §6). RASCUNHO sem assinatura.
+# Fé como caminho, com pergunta. Nicodemos aparece três vezes: pergunta (Jo 3, onde ouve João 3:16), defende um
+# julgamento justo pela Lei (Jo 7:50-51), enterra Jesus com mirra e aloés (Jo 19:39). Mc 9:24: "ajuda a minha falta de fé".
+# Guia: a proposta põe Sócrates neste Dia (perguntas). Não há fact_ref registrado para esta ligação e a Trilha de
+# adultos não tem fala imaginada (P1-8): guide_lines fica de fora até o Revisor `history` registrar um fato [V].
+# [V d2] Jo 19:39 fala em cerca de cem libras romanas (por volta de 30 kg): a tela diz só "muita mirra".
+# s3: "como era costume entre os judeus" é a frase de Jo 19:40 e não soa como rótulo (t T-28).
+# s5: diz na tela que muita gente ora com fé e não é curada, e que isso não é falta de fé (r NA-2). O
+# `promise_disclaimer` da Lição ainda não aparece no player (r NA-4, [V o]); até lá, a tela resolve o Dia.
+# [F] Uma flag `doenca` com bloco de proteção ("Muita gente ora e não é curada. Isso não é falta de fé.") é proposta
+# de r (NA-5) para o fundador e n; não existe e não foi criada.
+# `jewish` em review_domains: o Dia descreve um líder judeu, a Lei e o costume judeu de enterrar (t T-21, RN-189).
+# [F] "fariseu" (I29, F-R3): ver o cabeçalho do Dia 1 (Jo 3:1; 7:48-50). O texto não usa a palavra.
+# Item 4: razões erradas plausíveis, não espantalhos (q P-1). Item 5: o enunciado não supõe que a pessoa tem uma
+# pergunta de fé (d2 N14); consequências em todas as posições (q P-2).
+# Fontes: Jo 3:1-15; Jo 7:45-52; Jo 19:38-42; Mc 9:14-27.
+# Versículos em redação própria, marcados "(adaptado)" (RN-53).
+id: nova_alianca-d05
+path: nova_alianca
+day_number: 5
+kind: lesson
+status: draft
+title: "Nicodemos voltou"
+regime: ethos
+axes: [E]
+confessional: false
+tradition: biblia
+layer: texto
+references:
+  - { book: JHN, chapter: 3, verse_start: 1, verse_end: 15 }
+  - { book: JHN, chapter: 7, verse_start: 45, verse_end: 52 }
+  - { book: JHN, chapter: 19, verse_start: 38, verse_end: 42 }
+  - { book: MRK, chapter: 9, verse_start: 14, verse_end: 27 }
+review_domains: [biblical_evangelical, jewish, mental_health, plain_language]
+reviews: []
+review_due_at: 2027-12-01
+# Revisão 3.2.4 (19/12/2026, fundador; r NA-5): flag `doenca` (Marcos 9). RN-117 tira a Descoberta "três marcos".
+sensitive_flags: [doenca]
+promise_disclaimer: true # RN-50: Mc 9 narra uma cura; a marca evita ler como promessa para quem lê.
+topics: [milagre_cura]
+purpose: "Ver que perguntar faz parte da fé ajuda a estudar sem medo e a respeitar quem ainda está procurando."
+microlesson:
+  screens:
+    - id: nova_alianca-d05-s1
+      text: "No Dia 1, você viu onde João 3:16 foi dito: numa conversa à noite entre Jesus e Nicodemos. O texto não diz o que Nicodemos decidiu naquela noite. Mas ele volta a aparecer, duas vezes."
+    - id: nova_alianca-d05-s2
+      text: "Segunda vez, em João 7. Os líderes querem condenar Jesus sem ouvi-lo. Nicodemos, que é um deles, diz: \"A nossa lei condena alguém antes de ouvi-lo e saber o que ele fez?\" (Jo 7:51, adaptado). Ele usa a própria Lei para pedir um julgamento justo."
+    - id: nova_alianca-d05-s3
+      text: "Terceira vez, em João 19. Jesus morreu na cruz. Nicodemos e José de Arimateia pedem o corpo, levam muita mirra e aloés e enterram Jesus com cuidado, como era costume entre os judeus (Jo 19:39-40)."
+    - id: nova_alianca-d05-s4
+      text: "De uma noite de perguntas a um enterro em plena luz do dia. O texto mostra um caminho, não um momento só. Nicodemos não precisou ter todas as respostas para continuar andando."
+    - id: nova_alianca-d05-s5
+      text: "Em Marcos 9, um pai pede a Jesus que cure o filho e diz: \"Eu creio! Ajuda a minha falta de fé\" (Mc 9:24, adaptado). Jesus não o manda embora por ter dúvida. O texto conta uma cura. Não promete que toda doença será curada. Muita gente ora com fé e não é curada, e isso não é falta de fé."
+    - id: nova_alianca-d05-s6
+      text: "Pergunta não é falta de fé. Pergunta é parte do estudo. Quem pergunta com honestidade, e escuta a resposta, já está no caminho."
+  short_screens:
+    - id: nova_alianca-d05-c1
+      text: "Nicodemos aparece três vezes: pergunta de noite (Jo 3), pede julgamento justo pela Lei (Jo 7) e enterra Jesus (Jo 19)."
+    - id: nova_alianca-d05-c2
+      text: "Fé é caminho, com pergunta. O pai de Marcos 9 diz: \"Eu creio! Ajuda a minha falta de fé\", e Jesus não o manda embora. O texto não promete cura a todos; quem não foi curado não teve falta de fé."
+items:
+  - slot: 1
+    source: authored
+    id: nova_alianca.d05.tres_vezes
+    activity_kind: knowledge
+    item_type: sequence
+    competency: nova_alianca.pergunta_e_caminho
+    prompt: "Ponha na ordem as três vezes em que Nicodemos aparece no livro de João."
+    steps:
+      - "Vai de noite e faz perguntas a Jesus (Jo 3)."
+      - "Pede que ninguém seja condenado sem ser ouvido (Jo 7)."
+      - "Ajuda a enterrar Jesus, com mirra e aloés (Jo 19)."
+    explanation: "Primeiro a pergunta, depois a defesa de um julgamento justo, por fim o cuidado com o corpo de Jesus. O texto mostra um caminho."
+  - slot: 2
+    source: authored
+    id: nova_alianca.d05.julgamento_justo
+    activity_kind: knowledge
+    item_type: choice
+    competency: nova_alianca.pergunta_e_caminho
+    prompt: "Em João 7, o que Nicodemos pede aos outros líderes?"
+    options:
+      - "Que prendessem Jesus logo, antes da festa."
+      - "Que ninguém fosse condenado antes de ser ouvido."
+      - "Que deixassem a decisão para os romanos."
+    answer: 1
+    explanation: "Jo 7:51: Nicodemos lembra que a própria Lei manda ouvir a pessoa antes de condenar."
+  - slot: 3
+    source: authored
+    id: nova_alianca.d05.pai_que_duvida
+    activity_kind: knowledge
+    item_type: choice
+    competency: nova_alianca.pergunta_e_caminho
+    prompt: "Em Marcos 9, o pai diz: \"Eu creio! Ajuda a minha falta de fé.\" O que Jesus faz?"
+    options:
+      - "Manda o pai voltar quando tiver mais fé."
+      - "Diz que a dúvida estragou tudo."
+      - "Atende o pai e cuida do filho."
+    answer: 2
+    explanation: "Jesus não manda embora quem confessa dúvida. O texto conta que ele cuidou do menino (Mc 9:25-27). É uma história, não uma promessa de que toda doença será curada."
+  - slot: 4
+    source: authored
+    id: nova_alianca.d05.pergunta_e_fe
+    activity_kind: knowledge
+    item_type: true_false_reason
+    competency: nova_alianca.pergunta_e_caminho
+    prompt: "Fazer pergunta sobre fé é sinal de que a pessoa não tem fé. Isso está certo?"
+    answer: false
+    reasons:
+      - "Nicodemos perguntou e continuou no caminho, e o pai de Marcos 9 confessou dúvida e foi atendido."
+      - "Pergunta é bem-vinda, mas só depois que a pessoa já tem certeza."
+      - "Pergunta só vale quando a resposta vem logo."
+    reason_answer: 0
+    explanation: "Os textos mostram pessoas que perguntam e duvidam no meio do caminho, antes de ter certeza, e continuam andando. Nem sempre a resposta vem logo: o texto nem diz o que Nicodemos decidiu naquela noite. Pergunta faz parte do estudo."
+  - slot: 5
+    source: authored
+    id: nova_alianca.d05.pergunta_guardada
+    activity_kind: discernment
+    item_type: choice
+    assessment_role: none
+    prompt: "Se você tivesse uma pergunta sobre fé que nunca fez a ninguém, o que faria com ela?"
+    options:
+      - "Levaria a alguém de confiança ou ao grupo."
+      - "Procuraria estudar sozinho primeiro."
+      - "Guardaria por enquanto."
+    positions:
+      - text: "Levaria a alguém de confiança ou ao grupo."
+        reasons: "Nicodemos foi perguntar a quem podia responder. Uma boa conversa ajuda a pensar."
+        consequences: "Vale escolher bem a pessoa: nem toda resposta rápida ajuda."
+      - text: "Procuraria estudar sozinho primeiro."
+        reasons: "Ler o texto inteiro, com calma, já responde parte das perguntas e prepara uma conversa melhor."
+        consequences: "Algumas perguntas ficam mais claras só quando outra pessoa ajuda a ler."
+      - text: "Guardaria por enquanto."
+        reasons: "Nem toda pergunta tem hora certa. Guardar com honestidade também é um jeito de seguir o caminho."
+        consequences: "A pergunta continua sua, e pode ser feita quando você quiser."
+short_slots: [2, 3]
+mission: d05.nova_alianca_pergunta_de_fe
+editorial_checklist:
+  respectful_to_poorest:
+    answer: sim
+    justification: "Trata a dúvida como parte normal do estudo, sem envergonhar quem não sabe ou não tem certeza."
+  acknowledges_limits:
+    answer: sim
+    justification: "Diz que o texto não conta o que Nicodemos decidiu naquela noite e que a cura de Marcos 9 não é promessa para todos."
+  collective_path:
+    answer: sim
+    justification: "Oferece o grupo e a pessoa de confiança como caminho, sem obrigar a revelar a pergunta a ninguém."
+  flour_and_torah:
+    answer: sim
+    justification: "Não pede decisão de fé nem conta quem crê; a Missão fica só no papel, se a pessoa preferir."

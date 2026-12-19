@@ -1,0 +1,33 @@
+# Licença: TBD (F-11).
+# Revisado em 19/12/2026 com os pareceres d2, t, hb, q, p, r, h da rodada 2026-12-19-regioes-novas.
+# Missão do Dia 3 de A Nova Aliança: uma memória que se repete à mesa (Êx 12:14; Êx 13:8), sem nada de religioso
+# obrigatório e sem imitar rito (nada de "Sêder cristão"; t T-25).
+# Não supõe família por perto nem lembrança boa de família: vale alguém de casa, amigos, o grupo ou quem cuidou de
+# você (r NA-8, h NA-3; texto de r, que cobre também as variantes).
+code: d03.nova_alianca_memoria_da_mesa
+day_number: 3
+status: draft
+review_domains: [plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+topics: []
+when: "Na próxima refeição com alguém"
+duration_minutes: 5
+main:
+  text: "Na próxima refeição com alguém, da família, de amigos ou do grupo, conte uma lembrança que se repete: uma data, uma receita ou uma história de quem veio antes."
+  costs_money: false
+  leaves_home: false
+  requires_contact: true
+variants:
+  no_cost:
+    text: "Escolha uma lembrança que volta numa data ou numa receita, da sua família ou de quem cuidou de você, e escreva no papel por que ela é guardada."
+    costs_money: false
+    leaves_home: false
+    requires_contact: false
+  solo:
+    text: "Escolha uma lembrança que volta numa data ou numa receita, da sua família ou de quem cuidou de você, e escreva no papel por que ela é guardada."
+    costs_money: false
+    leaves_home: false
+    requires_contact: false
+religious_component: none

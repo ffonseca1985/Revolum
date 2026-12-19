@@ -1,0 +1,147 @@
+# Licença: TBD (F-11).
+# Revisado em 19/12/2026 com os pareceres d2, t, hb, q, p, r, h da rodada 2026-12-19-regioes-novas.
+# Conexões, Dia 3: "Dar primeiro" (proposta 13, §4, Trecho 1). RASCUNHO sem assinatura: o build de produção não o
+# publica. Texto de partida do assistente, a conferir por LS e por q.
+# Nomes de verdade: reciprocidade; tomadores, compensadores e doadores (Adam Grant, "Dar e receber", 2013) [V LS, h:
+# conferir o achado "os doadores aparecem embaixo e no topo; no topo ficam os que dão e também cuidam do próprio tempo";
+# [V LS] q X-11: a edição brasileira traduz "matcher" por "compensador"? Conferir e usar o termo publicado].
+# A defesa (q X-1, ponto central de q): a reciprocidade é também a alavanca mais usada para fazer alguém dizer sim sem
+# pensar (Robert Cialdini, "As armas da persuasão", 1984): brinde, amostra, favor não pedido, "mentoria grátis" antes do
+# curso pago. Tela s3 e Item 5, competência rede.diligencia.
+# Cuidado (proposta §1 item 2): dar primeiro não é usar amigo nem dar para cobrar depois. O `purpose` não põe o retorno
+# como motivo (q X-2). Nada de "dê e você recebe em dobro" (D2, sem teologia da prosperidade): a Palavra do Mestre manda
+# dar (Hb 13:16, no lugar de Pv 11:25, d2 C1) e não promete retorno.
+# O Item 2 não pergunta pelo autor (h CX-6): mede a ideia, não se a pessoa guardou o nome de Grant.
+id: conexoes-d03
+path: conexoes
+day_number: 3
+kind: lesson
+status: draft
+title: "Dar primeiro"
+regime: techne
+axes: [E]
+confessional: false
+tradition: evolum
+layer: metodo
+references: []
+review_domains: [plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+promise_disclaimer: false
+topics: []
+purpose: "Ajudar sem cobrar constrói confiança, e é com confiança que uma rede se forma. Saber quando o presente é isca protege você."
+microlesson:
+  screens:
+    - id: conexoes-d03-s1
+      text: "Quem tem uma rede boa raramente começou pedindo. Começou dando: mandou uma vaga para um colega, apresentou duas pessoas que precisavam se conhecer, ensinou o que sabia."
+    - id: conexoes-d03-s2
+      text: "Isso tem nome: reciprocidade. Quem recebe uma ajuda sincera tende a lembrar e a querer ajudar de volta um dia. Não é troca com prazo. É confiança que vai se juntando."
+    - id: conexoes-d03-s3
+      text: "A reciprocidade também é usada contra você. Brinde, amostra grátis, \"mentoria grátis\" antes do curso pago, um favor que você não pediu: às vezes eles vêm para criar uma dívida e fazer você dizer sim. Ajuda sincera não cobra depois. Se cobra, era venda. Quem estudou isso a fundo foi o psicólogo Robert Cialdini."
+      alt_text: "Recebeu um presente e logo depois um pedido, com pressa? Agradeça o presente. Você pode dizer não ao pedido."
+    - id: conexoes-d03-s4
+      text: "O psicólogo Adam Grant estudou três jeitos de agir no trabalho: o tomador só pega, o compensador dá na mesma medida do que recebe, o doador ajuda sem cobrar. Os doadores aparecem no fim da fila e também no topo."
+    - id: conexoes-d03-s5
+      text: "A diferença está no jeito de dar. Quem fica no fim da fila dá tudo a todos e se esgota. Quem chega ao topo escolhe o que oferecer, cuida do próprio trabalho e sabe dizer não."
+      alt_text: "Pense num copo de água. Quem dá o copo inteiro a cada pessoa que passa fica com sede no meio da tarde. Quem enche o copo de novo antes de dar consegue ajudar o dia todo."
+    - id: conexoes-d03-s6
+      text: "Dar não precisa custar dinheiro. Uma indicação, uma apresentação, 20 minutos ensinando o que você sabe. Pergunte: o que eu sei fazer que alguém perto de mim precisa?"
+  short_screens:
+    - id: conexoes-d03-c1
+      text: "Quem tem uma rede boa começou dando: uma indicação, uma apresentação, um saber. Isso é reciprocidade. Ajuda sincera não cobra depois."
+    - id: conexoes-d03-c2
+      text: "Dar bem é escolher o que oferecer e cuidar do próprio tempo. Quem dá tudo a todos se esgota."
+items:
+  - slot: 1
+    source: authored
+    id: conexoes.d03.o_que_e_dar_primeiro
+    activity_kind: knowledge
+    item_type: choice
+    competency: rede.dar_primeiro
+    prompt: "Qual destas atitudes é dar primeiro?"
+    options:
+      - "Mandar uma vaga que você viu para um colega que procura emprego."
+      - "Ajudar alguém só depois que ele te ajudar."
+      - "Pedir uma indicação a alguém que você acabou de conhecer."
+    answer: 0
+    explanation: "Dar primeiro é ajudar sem ter sido ajudado antes e sem cobrar. Ajudar só depois é troca; pedir logo no começo é tomar antes de conhecer."
+  - slot: 2
+    source: authored
+    id: conexoes.d03.quem_chega_ao_topo
+    activity_kind: knowledge
+    item_type: choice
+    competency: rede.dar_primeiro
+    prompt: "Entre as pessoas que ajudam os outros no trabalho, quem costuma chegar mais alto?"
+    options:
+      - "Quem ajuda todo mundo em tudo, na hora que pedirem."
+      - "Quem ajuda, mas escolhe o que oferecer e cuida do próprio tempo."
+      - "Quem ajuda só quem pode ajudar de volta."
+    answer: 1
+    explanation: "Quem dá tudo a todos se esgota e fica no fim da fila. Quem só ajuda quem pode retribuir é compensador, não doador. No topo ficam os que dão com critério."
+  - slot: 3
+    source: authored
+    id: conexoes.d03.dar_tudo
+    activity_kind: knowledge
+    item_type: true_false_reason
+    competency: rede.dar_primeiro
+    prompt: "\"Dar primeiro quer dizer ajudar todo mundo em tudo, até não sobrar tempo para o próprio trabalho.\" Isso está certo?"
+    answer: false
+    reasons:
+      - "Quem dá sem limite se esgota e deixa o próprio trabalho cair. Dar bem é escolher o que oferecer."
+      - "Só se deve ajudar quem pode ajudar de volta."
+      - "Ajudar os outros atrapalha a carreira."
+    reason_answer: 0
+    explanation: "Dar com critério dura mais. Dizer \"agora não consigo, mas te passo o contato de quem sabe\" também é ajudar."
+  - slot: 4
+    source: authored
+    id: conexoes.d03.dar_sem_dinheiro
+    activity_kind: knowledge
+    item_type: choice
+    competency: rede.dar_primeiro
+    prompt: "Você sabe montar planilhas. Uma colega precisa organizar os pedidos da loja dela. O que você pode oferecer sem gastar dinheiro?"
+    options:
+      - "Ensinar a ela, em 20 minutos, a fórmula de que ela precisa."
+      - "Emprestar dinheiro para ela contratar alguém."
+      - "Indicar a ela um curso pago de planilhas."
+    answer: 0
+    explanation: "Saber também se dá. Vinte minutos ensinando o que você sabe valem muito para quem precisa, e não custam um real a ninguém."
+  - slot: 5
+    source: authored
+    id: conexoes.d03.livro_e_renda_extra
+    activity_kind: knowledge
+    item_type: choice
+    competency: rede.diligencia
+    prompt: "Num evento, alguém te dá um livro de presente. No fim da conversa, pede que você entre no grupo de \"renda extra\" dele ainda hoje. O que está acontecendo?"
+    options:
+      - "Ele deu primeiro, então você deve aceitar."
+      - "O presente foi usado para criar uma dívida e apressar o seu sim."
+      - "É só simpatia; recusar seria falta de educação."
+    answer: 1
+    explanation: "Dar primeiro de verdade não cobra. Quando o presente vem junto com um pedido e com pressa, é técnica de venda. Você pode agradecer o livro e dizer não."
+  - slot: 6
+    source: authored
+    id: conexoes.d03.indicar_sem_conhecer
+    activity_kind: discernment
+    item_type: choice
+    prompt: "Um conhecido pede para você indicar o nome dele para uma vaga onde você trabalha. Você nunca viu o trabalho dele. O que você faz?"
+    options:
+      - "Indico"
+      - "Não indico"
+      - "Entrego o currículo e digo, com honestidade, que nunca vi o trabalho dele"
+    positions:
+      - text: "Indico"
+        reasons: "Uma porta aberta pode mudar a vida de alguém, e o resto ele mostra na entrevista."
+        consequences: "Se ele for bem, você ajudou alguém a entrar. Se for mal, o seu nome vai junto."
+      - text: "Não indico"
+        reasons: "Indicar é emprestar o próprio nome. Sem conhecer o trabalho, o risco é seu e da empresa."
+        consequences: "Seu nome fica protegido, e ele perde uma porta. Dá para explicar com respeito e mandar outras vagas."
+      - text: "Entrego o currículo e digo, com honestidade, que nunca vi o trabalho dele"
+        reasons: "Dá para ajudar sem mentir: \"Posso entregar seu currículo e dizer que te conheço, mas que nunca vi seu trabalho\"."
+        consequences: "A porta abre um pouco, e quem decide sabe o que você conhece e o que não conhece."
+short_slots: [1, 4]
+mission: d03.conexoes_favor_sem_pedir
+# Descoberta (RN-117). [V LS]
+discovery:
+  id: conexoes-d03-cartao-dobrado
+  caption: "Repare no cartão de visita preso no quadro de avisos, com um canto dobrado. Alguém deixou o contato de um eletricista para quem precisasse. Ninguém pediu nada em troca."

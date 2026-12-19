@@ -49,3 +49,52 @@ competencies:
   - { code: dinheiro.desejo_necessidade, axis: $, label: "Quero ou preciso?" }
   - { code: dinheiro.guardar, axis: $, label: "Guardar um pouco" }
   - { code: conviver.razao_e_grito, axis: E, label: "Razão não é volume" }
+  # A Aliança (proposta 16, 19/12/2026). Rótulos de partida.
+  # Eixos [H]: E (relações e compromisso) e D (acordos e direitos). Confirmar com a revisão de linguagem simples.
+  - { code: alianca.o_que_e, axis: E, label: "O que é uma aliança" }
+  - { code: alianca.contrato_ou_alianca, axis: D, label: "Contrato ou aliança?" }
+  - { code: alianca.partes_do_acordo, axis: D, label: "As partes de um acordo" }
+  # Empresa (proposta 14, 19/12/2026). Rótulos de partida.
+  # Trecho 1 "Casa em ordem", só Itens autorais: com menos de 6 Itens por Competência, ficam fora da Revisão espaçada
+  # e sem Folha (RN-29, E-13), até os Templates da proposta (fluxo_de_caixa_buraco e outros) existirem. Confirmar com FIN e LS.
+  - { code: gestao.ciclo_operacional, axis: $, label: "Prazo de receber e prazo de pagar" }
+  - { code: gestao.formalizar, axis: D, label: "Empresa em ordem desde o começo" }
+  - { code: gestao.fluxo_de_caixa, axis: $, label: "Fluxo de caixa" }
+  - { code: gestao.relatorios, axis: $, label: "DRE, balanço e caixa" }
+  - { code: gestao.processos, axis: $, label: "Processo escrito" }
+  # Conexões (proposta 13, 19/12/2026). Rótulos de partida.
+  # Trecho 1, "Construir a rede". Eixo E (comunicação) [H]. Com 2 a 5 Itens autorais cada, ficam fora da Revisão espaçada
+  # e sem Folha (RN-29, E-13) até alguém escrever os 6 Itens por Competência. Rótulos: confirmar com LS e q.
+  - { code: rede.capital_social, axis: E, label: "Rede é capital" }
+  - { code: rede.lacos_fortes_fracos, axis: E, label: "Laços fortes e laços fracos" }
+  - { code: rede.dar_primeiro, axis: E, label: "Dar primeiro" }
+  - { code: rede.chegar_e_apresentar, axis: E, label: "Chegar num lugar novo e se apresentar" }
+  - { code: rede.mentor_padrinho, axis: E, label: "Mentor, conselheiro e padrinho" }
+  - { code: rede.manter_contato, axis: E, label: "Manter contato depois" }
+  # Negócios (proposta 12, 19/12/2026). Rótulos de partida.
+  # Trilha negociar, Trecho 1 (Preparar). Só Itens autorais, menos de 6 por Competência: ficam fora da Revisão e sem
+  # Folha até alguém escrever os 6 Itens ou os Templates (ponto_de_equilibrio, preco_por_valor) [V FIN, MAT, LS].
+  - { code: negocio.preco_por_valor, axis: $, label: "Quanto vale o problema que você resolve" }
+  - { code: negocio.margem_e_equilibrio, axis: $, label: "Margem e ponto de equilíbrio" }
+  - { code: preparar.quem_decide, axis: E, label: "Quem decide do outro lado" }
+  - { code: preparar.conclusao_primeiro, axis: E, label: "A conclusão primeiro" }
+  - { code: preparar.ensaio_e_revisao, axis: E, label: "Ensaiar antes, revisar depois" }
+  # As Dez Palavras (proposta 15, 19/12/2026). Rótulos de partida.
+  # Eixo E [H]. Com 2 a 3 Itens autorais cada, ficam fora da Revisão espaçada até haver 6 Itens por Competência (RN-29).
+  - { code: liberdade.saida_antes_da_lei, axis: E, label: "Primeiro a saída, depois a lei" }
+  - { code: liberdade.duas_tabuas, axis: E, label: "As duas partes das Dez Palavras" }
+  - { code: liberdade.de_e_para, axis: E, label: "Liberdade de e liberdade para" }
+  - { code: liberdade.pre_compromisso, axis: E, label: "Decidir antes da hora difícil" }
+  - { code: liberdade.motivacao, axis: E, label: "Por medo, por prêmio ou por amor" }
+  - { code: liberdade.desvios_da_lei, axis: E, label: "Quando a regra vira prisão" }
+  # A Nova Aliança (proposta 17, 19/12/2026). Rótulos de partida.
+  # Trecho 1 (Dias 1 a 6). Eixos E e D [H]; confirmar com plain_language e biblical_evangelical. Com poucos Itens
+  # autorais cada, ficam fora da Revisão espaçada até alguém escrever os 6 Itens por Competência (RN-29).
+  - { code: nova_alianca.contexto_do_versiculo, axis: E, label: "Ler o versículo na conversa em que ele está" }
+  - { code: nova_alianca.calendario_judaico, axis: E, label: "A ceia e Pentecostes no calendário judaico" }
+  - { code: nova_alianca.novo_no_antigo, axis: E, label: "O novo que nasce dentro do antigo" }
+  - { code: nova_alianca.pergunta_e_caminho, axis: E, label: "Pergunta faz parte do caminho" }
+  - { code: nova_alianca.ata_da_reuniao, axis: D, label: "Escrever a ata de uma reunião" }
+  - { code: nova_alianca.tarefa_com_dono, axis: D, label: "Toda decisão com dono e prazo" }
+  # Conexões (revisão de 19/12/2026, parecer h CX-1 e q X-1): diligência antes de confiar em "rede", "mentor" e presente.
+  - { code: rede.diligencia, axis: E, label: "Conferir antes de confiar" }

@@ -1,0 +1,115 @@
+# Licença: TBD (F-11).
+# Região Empresa, Dia 4 (proposta 14, Trecho 1): "Os três relatórios". RASCUNHO sem assinatura.
+# Gerenciar o resultado: DRE (vendeu, gastou, sobrou), balanço (o que a empresa tem e o que deve) e fluxo de caixa. Por
+# que lucro e caixa são diferentes. Os 7 números que o dono olha toda semana (base do Tesouro "Painel do dono").
+# Revisado em 19/12/2026 com os pareceres d2, t, hb, q, p, r, h da rodada 2026-12-19-regioes-novas.
+# A DRE aqui é simplificada: receita, imposto sobre a venda, custo do que foi vendido (CMV), despesas, lucro (q E-3).
+# O imposto sobre o lucro (IRPJ e CSLL fora do Simples) e o regime de competência em detalhe ficam para o contador
+# [V FIN]. O balanço traz o patrimônio líquido, a parte dos donos (q E-5).
+# "Margem" sempre com sobrenome: "margem de lucro" (lucro ÷ venda, em %), para não colidir com a "margem de
+# contribuição" de Negócios (p E-02; q E-4 propunha "margem líquida": ficou o nome de p, mais claro para quem lê pouco,
+# e o mesmo do Tesouro e da Missão do Dia 6). Inglês: um termo, KPI, depois do nome em português (h §4).
+# Nível (p §5): o slot 2 (porcentagem) é N2. Erros a nomear quando virar Template `margem_percentual` (p E-03):
+# esqueceu_x100, inverteu_divisao, usou_margem_bruta, usou_lucro_em_reais. [V] o campo numérico recusa "16%" com
+# mensagem clara.
+# Guia: a proposta põe Pitágoras; nenhum fact_ref existente serve, então sem guide_lines.
+# Palavra do Mestre: content/words/empresa/04.yaml (F-20).
+id: empresa-d04
+path: empresa
+day_number: 4
+kind: lesson
+status: draft
+title: "Os três relatórios"
+regime: techne
+axes: [$, M]
+confessional: false
+tradition: evolum
+layer: metodo
+references: []
+review_domains: [business_law, finance, math_education, plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+promise_disclaimer: false
+topics: [dinheiro]
+purpose: "Ler os três relatórios da empresa mostra se ela ganha dinheiro, quanto deve e se aguenta o mês."
+microlesson:
+  screens:
+    - id: empresa-d04-s1
+      text: "A DRE (Demonstração do Resultado do Exercício) responde: a empresa ganhou ou perdeu no mês? Começa pela venda, tira o imposto sobre a venda, o custo do que foi vendido e as despesas. O que sobra é o lucro. Conta a venda no mês em que ela aconteceu, mesmo que o cliente pague depois."
+    - id: empresa-d04-s2
+      text: "O balanço é uma foto de um dia. De um lado, o que a empresa tem: dinheiro, máquinas, o que os clientes devem a ela. Do outro, o que ela deve: fornecedores, impostos, empréstimos. A diferença é o patrimônio líquido: a parte que é dos donos."
+    - id: empresa-d04-s3
+      text: "O fluxo de caixa mostra o dinheiro que de fato entrou e saiu da conta. Por isso a DRE pode mostrar lucro enquanto a conta do banco cai: a venda foi feita, mas o dinheiro ainda não chegou."
+    - id: empresa-d04-s4
+      text: "Dono olha poucos números toda semana. Os que mais importam se chamam indicadores-chave, ou KPI, a sigla em inglês. Sete bastam: o saldo de hoje, o que entra e o que sai nas próximas 4 semanas, as vendas da semana, as contas a receber, a margem de lucro do mês e os meses de reserva."
+      alt_text: "Margem de lucro é quanto sobra de lucro de cada R$ 100 vendidos. Se vendeu R$ 100 e sobraram R$ 16, a margem de lucro é de 16%."
+    - { id: empresa-d04-itens, kind: items }
+  short_screens:
+    - id: empresa-d04-c1
+      text: "DRE: ganhou ou perdeu no mês. Balanço: o que tem, o que deve e o que é dos donos. Fluxo de caixa: o dinheiro que entrou e saiu de fato."
+    - { id: empresa-d04-c-itens, kind: items }
+items:
+  - slot: 1
+    source: authored
+    id: empresa.d04.lucro_do_mes
+    activity_kind: knowledge
+    item_type: numeric
+    competency: gestao.relatorios
+    prompt: "No mês, a empresa vendeu R$ 50.000, já tirado o imposto sobre a venda. O custo do que ela vendeu (o CMV, custo da mercadoria ou do serviço vendido) foi R$ 30.000. As despesas fixas foram R$ 12.000. Qual foi o lucro do mês, em reais?"
+    answer: 8000
+    explanation: "R$ 50.000 − R$ 30.000 − R$ 12.000 = R$ 8.000. Essa é a última linha da DRE."
+  - slot: 2
+    source: authored
+    id: empresa.d04.margem
+    activity_kind: knowledge
+    item_type: numeric
+    competency: gestao.relatorios
+    prompt: "A empresa vendeu R$ 50.000 e teve lucro de R$ 8.000. Qual é a margem de lucro, em porcentagem? Responda só o número, sem o sinal de %."
+    answer: 16
+    explanation: "R$ 8.000 ÷ R$ 50.000 = 0,16, ou 16%. De cada R$ 100 vendidos, sobram R$ 16 de lucro."
+  - slot: 3
+    source: authored
+    id: empresa.d04.lucro_e_conta_caindo
+    activity_kind: knowledge
+    item_type: true_false_reason
+    competency: gestao.relatorios
+    prompt: "A DRE do mês mostrou lucro de R$ 8.000, mas o saldo do banco caiu. Isso pode acontecer?"
+    answer: true
+    reasons:
+      - "Porque a DRE conta a venda no mês em que ela foi feita. Se o cliente paga em 60 dias, o lucro aparece antes de o dinheiro chegar."
+      - "Porque a DRE só conta o dinheiro que já entrou na conta."
+      - "Porque o saldo do banco só muda quando o contador fecha o mês."
+    reason_answer: 0
+    explanation: "Lucro e caixa medem coisas diferentes. Por isso o dono olha os dois relatórios, e não só um."
+  - slot: 4
+    source: authored
+    id: empresa.d04.qual_relatorio
+    activity_kind: knowledge
+    item_type: choice
+    competency: gestao.relatorios
+    prompt: "Você quer saber quanto a empresa deve a fornecedores e ao banco hoje. Qual relatório mostra isso?"
+    options:
+      - "A DRE."
+      - "O balanço."
+      - "A nota fiscal do mês."
+    answer: 1
+    explanation: "O balanço é a foto de um dia: o que a empresa tem, o que ela deve e, na diferença, o que é dos donos. A DRE mostra o resultado de um período."
+  - slot: 5
+    source: authored
+    id: empresa.d04.contas_a_receber
+    activity_kind: knowledge
+    item_type: choice
+    competency: gestao.relatorios
+    prompt: "No painel do dono, o que são as \"contas a receber\"?"
+    options:
+      - "O dinheiro que os clientes ainda devem à empresa por vendas já feitas."
+      - "As contas de luz e de água que vão chegar."
+      - "O dinheiro que a empresa deve ao banco."
+    answer: 0
+    explanation: "Contas a receber é venda feita e ainda não paga. É dinheiro da empresa, mas ainda não está na conta."
+short_slots: [1, 3]
+mission: d04.empresa_dre_de_uma_folha
+discovery:
+  id: empresa-d04-tres-folhas
+  caption: "Três folhas lado a lado na mesa do dono: uma com uma conta de menos, uma com duas colunas e uma com setas para dentro e para fora. Em cima delas, um lápis bem apontado."

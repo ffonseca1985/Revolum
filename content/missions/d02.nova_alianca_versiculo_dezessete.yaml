@@ -1,0 +1,26 @@
+# Licença: TBD (F-11).
+# Revisado em 19/12/2026 com os pareceres d2, t, hb, q, p, r, h da rodada 2026-12-19-regioes-novas.
+# Sem achado nos pareceres (d2 N13 a deixa como está). A Lição agora também mostra os versículos 18 a 21.
+# Missão do Dia 2 de A Nova Aliança (proposta 17, §2). Nunca "compartilhe com três pessoas" (§11 item 19).
+code: d02.nova_alianca_versiculo_dezessete
+day_number: 2
+status: draft
+review_domains: [plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+topics: []
+when: "Hoje ou amanhã"
+duration_minutes: 5
+main:
+  text: "Leia João 3:16 e, logo depois, os versículos 17 a 21. Repare no que muda quando o 16 vem junto com o resto."
+  costs_money: false
+  leaves_home: false
+  requires_contact: false
+variants:
+  no_cost:
+    text: "Pense numa notícia que você leu só pela manchete. O que o resto da notícia poderia mudar no que você entendeu?"
+    costs_money: false
+    leaves_home: false
+    requires_contact: false
+religious_component: optional

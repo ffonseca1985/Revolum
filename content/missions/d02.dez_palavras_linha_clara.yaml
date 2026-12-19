@@ -1,0 +1,28 @@
+# Licença: TBD (F-11).
+# Revisado em 19/12/2026 com os pareceres d2, t, hb, q, p, r, h da rodada 2026-12-19-regioes-novas (sem achado).
+# Missão do Dia 2 de As Dez Palavras (proposta 15, §7, Missão do Dia 4 original "Linha clara", que entrou no Dia 2 com
+# o corte de 19/12/2026). RASCUNHO sem assinatura. Código estável (RN-39). Escolha de lista fechada (proposta §7);
+# nenhum campo de texto livre (RN-63): a escolha fica na cabeça ou num papel da pessoa, nada sai do aparelho (I11).
+# "Não apostar" saiu da lista: pede sensitive_flags e Revisor mental_health (Dia 3 da proposta, cortado) [V].
+code: d02.dez_palavras_linha_clara
+day_number: 2
+status: draft
+review_domains: [plain_language, finance]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+topics: [dinheiro]
+when: "Hoje, para valer até o fim da semana"
+duration_minutes: 2
+main:
+  text: "Escolha uma linha clara para esta semana: não comprar parcelado sem fazer a conta, celular fora do quarto à noite ou não repassar mensagem sem checar."
+  costs_money: false
+  leaves_home: false
+  requires_contact: false
+variants:
+  no_cost:
+    text: "Escolha uma das três linhas claras e diga a regra em voz alta para você mesmo, uma vez por dia."
+    costs_money: false
+    leaves_home: false
+    requires_contact: false
+religious_component: none

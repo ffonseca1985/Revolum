@@ -1,0 +1,26 @@
+# Licença: TBD (F-11).
+# Revisado em 19/12/2026 com os pareceres d2, t, hb, q, p, r, h da rodada 2026-12-19-regioes-novas.
+# Missão do Dia 2 de A Aliança (proposta 16). A proposta não traz Missão para os Dias 1 a 3; esta é de partida [V LS].
+# Sem contato e sem custo (I21). A lista fica no papel da pessoa; nada vai para o app (I11, I12).
+code: d02.alianca_contrato_ou_alianca
+day_number: 2
+status: draft
+review_domains: [plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+topics: []
+when: "Hoje, num momento calmo"
+duration_minutes: 10
+main:
+  text: "Num papel, escreva três compromissos da sua vida, como o aluguel, o trabalho, uma amizade ou a família. Ao lado de cada um, marque: contrato, aliança ou os dois."
+  costs_money: false
+  leaves_home: false
+  requires_contact: false
+variants:
+  no_cost:
+    text: "Pense em três compromissos da sua vida e diga, para você mesmo, se cada um é contrato, aliança ou os dois."
+    costs_money: false
+    leaves_home: false
+    requires_contact: false
+religious_component: none

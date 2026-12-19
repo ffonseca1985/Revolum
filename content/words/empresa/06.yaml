@@ -1,0 +1,48 @@
+# Licença: TBD (F-11).
+# Revisado em 19/12/2026 com os pareceres d2, t, hb, q, p, r, h da rodada 2026-12-19-regioes-novas.
+# Mudanças da revisão: Pv 21:5 é provérbio de observação, não ordem (d2 T2, F-20). O primeiro mandamento passa a
+# ser Tg 4:15, que casa com o "não garantia de lucro" do why; Pv 21:5 fica como segundo, na redação que não promete
+# (d2 T3). Pessoa: "com cuidado" não está em 1Cr 22:5; o texto diz "em grande quantidade, antes de morrer" (hb E-06).
+# Deserto: Lc 5:16 repetia Mc 1:35 (hb E-02, E-06); entrou Êx 36:5-7, o povo que trouxe mais do que o necessário e o
+# líder que mandou parar: mordomia, não acúmulo.
+# Palavra do Mestre (F-20; decisão do fundador de 19/12/2026 para a Região Empresa: a Palavra fica no modelo atual,
+# com a passagem pelo deserto antes da lição, decisão de 13/12/2026). Rascunho do assistente: versículos em redação
+# própria, fiéis ao sentido e marcados "(adaptado)" (RN-53). Lente da Região: mordomia. Sem teologia da prosperidade
+# (D2): a fé não garante venda e a riqueza não prova bênção. Fora dos Itens, da correção e da moldura (I7, I44).
+# Referências de partida da proposta 14 (seção 4); o Revisor confirma cada uma [V biblical_evangelical].
+# Dia do Guardião: a Palavra é do Dia, nunca da moldura (I39, I44). O player a põe fora do jogo, como em todo Dia.
+id: palavra-empresa-06
+status: draft
+regime: estudo_fe
+confessional: true
+tradition: biblia
+layer: texto
+references:
+  - { book: EXO, chapter: 36, verse_start: 5, verse_end: 7 }
+  - { book: JAS, chapter: 4, verse_start: 15 }
+  - { book: PRO, chapter: 21, verse_start: 5 }
+  - { book: 1CH, chapter: 22, verse_start: 5 }
+review_domains: [biblical_evangelical, plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+promise_disclaimer: false
+topics: []
+path: empresa
+day_number: 6
+commands:
+  - reference: { book: JAS, chapter: 4, verse_start: 15 }
+    text: "Digam: \"Se o Senhor quiser, vamos viver e fazer isto ou aquilo.\""
+    adapted: true
+  - reference: { book: PRO, chapter: 21, verse_start: 5 }
+    text: "Os planos de quem trabalha com cuidado tendem ao proveito; a pressa leva à falta."
+    adapted: true
+person:
+  name: "Davi, antes do templo"
+  reference: { book: 1CH, chapter: 22, verse_start: 5 }
+  text: "Sabia que a obra seria grande e que o filho ainda era jovem e sem experiência. Então, antes de morrer, deixou pronto em grande quantidade o material que seria preciso."
+why: "Por isso você monta o fluxo de caixa antes de o dinheiro faltar, sabendo que o amanhã não está na sua mão: planejar com cuidado é mordomia, e não garantia de lucro. O plano serve para agir a tempo."
+desert:
+  reference: { book: EXO, chapter: 36, verse_start: 5, verse_end: 7 }
+  text: "No deserto, disseram a Moisés: o povo está trazendo muito mais do que é preciso para a obra. Moisés mandou avisar no acampamento: ninguém traga mais nada. O que já tinham era suficiente."
+  adapted: true

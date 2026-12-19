@@ -1,0 +1,127 @@
+# Licença: TBD (F-11).
+# Revisado em 19/12/2026 com os pareceres d2, t, hb, q, p, r, h da rodada 2026-12-19-regioes-novas.
+# Conexões, Dia 4: "Chegar num lugar novo" (proposta 13, §4, Trecho 1). RASCUNHO sem assinatura: o build de produção não
+# o publica. Texto de partida do assistente, a conferir por LS e por q.
+# Nomes de verdade: apresentação de elevador, "elevator pitch" (o único termo em inglês do Dia, depois do nome em
+# português, h §4); escuta ativa (Carl Rogers e Richard Farson, "Active Listening", 1957) [V LS, q]. Paráfrase, não
+# espelhamento de gesto ou de voz (mito de PNL, q X-13): a razão errada do Item 3 nomeia o espelhamento.
+# Dois andares (h CX-4): o encontro do setor de Carla é o andar de chegada; a tela s1 põe ao lado o curso gratuito, a
+# associação do bairro e a igreja nova numa cidade nova. O método é o mesmo.
+# Saída honrosa para quem tem ansiedade social (r CX-8): uma conversa já vale; pode ir embora cedo. q P-4 pedia uma s1
+# mais seca ("sentiu vontade de voltar"); vale r, mais protetor, e a frase fica.
+# A humildade de Lc 14:7-11 fica só na Palavra do Mestre (content/words/conexoes/04.yaml); os Itens não citam a Bíblia.
+id: conexoes-d04
+path: conexoes
+day_number: 4
+kind: lesson
+status: draft
+title: "Chegar num lugar novo"
+regime: techne
+axes: [E]
+confessional: false
+tradition: evolum
+layer: metodo
+references: []
+review_domains: [plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+promise_disclaimer: false
+topics: []
+purpose: "Saber se apresentar em duas frases e ouvir de verdade ajuda a chegar num evento, num curso ou numa igreja nova sem travar."
+microlesson:
+  screens:
+    - id: conexoes-d04-s1
+      text: "Carla, 33 anos, foi ao primeiro encontro de profissionais de compras da cidade dela. Na porta, sentiu vontade de voltar. Ninguém ali conhecia o nome dela. Ainda. Pode ser um encontro do setor, um curso gratuito, a associação do bairro ou o primeiro domingo numa igreja nova: chegar num lugar novo é igual em todos."
+    - id: conexoes-d04-s2
+      text: "Quem vai a muitos eventos tem uma apresentação pronta, curta, que cabe numa subida de elevador. Por isso se chama apresentação de elevador; em inglês, elevator pitch. São duas frases: quem você é e o que faz ou procura. Depois, uma pergunta sobre a outra pessoa."
+      alt_text: "Exemplo: \"Sou a Carla, trabalho com compras numa rede de farmácias e estou estudando negociação. E você, o que te trouxe aqui?\""
+    - id: conexoes-d04-s3
+      text: "Depois de se apresentar, pergunte mais do que fala. Escuta ativa é ouvir para entender, não para responder. Um jeito simples: repetir com suas palavras o que a pessoa disse. \"Então você cuida das compras da loja toda?\""
+    - id: conexoes-d04-s4
+      text: "Para lembrar nomes, repita o nome na hora: \"Prazer, Jorge\". Ao sair, anote o nome e um detalhe da conversa. É esse detalhe que vai abrir a próxima conversa. Uma conversa boa já vale o evento. Se cansar, pode ir embora: voltar outro dia também é método."
+  short_screens:
+    - id: conexoes-d04-c1
+      text: "Apresente-se em duas frases: quem você é e o que faz ou procura. Depois, faça uma pergunta sobre a outra pessoa."
+    - id: conexoes-d04-c2
+      text: "Pergunte mais do que fala. Repita o nome na hora e, ao sair, anote o nome e um detalhe da conversa. Uma conversa boa já vale."
+items:
+  - slot: 1
+    source: authored
+    id: conexoes.d04.melhor_apresentacao
+    activity_kind: knowledge
+    item_type: choice
+    competency: rede.chegar_e_apresentar
+    prompt: "Num encontro do setor, qual destas é uma boa apresentação?"
+    options:
+      - "\"Sou a Carla, trabalho com compras numa rede de farmácias e estou estudando negociação. E você, o que te trouxe aqui?\""
+      - "\"Oi. Tem vaga aí na sua empresa?\""
+      - "\"Bom, eu nasci no interior, depois mudei para a capital, trabalhei em três lugares, e aí...\""
+    answer: 0
+    explanation: "A primeira diz quem ela é, o que faz e devolve a palavra com uma pergunta. Pedir vaga logo de cara é pedir antes de conhecer; a história longa cansa quem ouve."
+  - slot: 2
+    source: authored
+    id: conexoes.d04.ordem_da_chegada
+    activity_kind: knowledge
+    item_type: sequence
+    competency: rede.chegar_e_apresentar
+    prompt: "Ponha na ordem os passos de uma boa chegada num lugar novo."
+    steps:
+      - "Chegar e observar o lugar por um minuto."
+      - "Apresentar-se em duas frases, dizendo o nome com calma."
+      - "Perguntar sobre a outra pessoa e ouvir."
+      - "Ao sair, anotar o nome e um detalhe da conversa."
+    explanation: "Olhar antes mostra com quem falar. Ouvir vem depois da apresentação, porque a sua pergunta abre a conversa. E só dá para anotar um detalhe da conversa depois de ter ouvido."
+  - slot: 3
+    source: authored
+    id: conexoes.d04.repetir_com_suas_palavras
+    activity_kind: knowledge
+    item_type: true_false_reason
+    competency: rede.chegar_e_apresentar
+    prompt: "\"Repetir com suas palavras o que a pessoa disse mostra que você ouviu.\" Isso está certo?"
+    answer: true
+    reasons:
+      - "A pessoa percebe que foi entendida e, se você entendeu errado, ela corrige na hora."
+      - "Copiar o gesto e o tom de voz da pessoa faz ela confiar em você sem perceber."
+      - "Enquanto repete, você ganha tempo para pensar no que vai dizer."
+    reason_answer: 0
+    explanation: "Isso é escuta ativa: ouvir para entender e mostrar que entendeu. Não é imitar a pessoa nem pensar na sua resposta enquanto ela fala."
+  - slot: 4
+    source: authored
+    id: conexoes.d04.lembrar_nome
+    activity_kind: knowledge
+    item_type: choice
+    competency: rede.chegar_e_apresentar
+    prompt: "Você acabou de ouvir: \"Meu nome é Jorge\". O que ajuda a lembrar o nome dele depois?"
+    options:
+      - "Repetir na hora: \"Prazer, Jorge\", e anotar o nome ao sair."
+      - "Não falar o nome, para não correr o risco de errar."
+      - "Pedir o telefone dele e deixar para guardar o nome depois."
+    answer: 0
+    explanation: "Dizer o nome em voz alta ajuda a guardar, e a anotação segura o que a memória perde. Errar um nome e pedir desculpa é melhor do que nunca usá-lo."
+  - slot: 5
+    source: authored
+    id: conexoes.d04.diretora_no_cafe
+    activity_kind: discernment
+    item_type: choice
+    prompt: "No evento, você vê a diretora de uma empresa que você admira sozinha, pegando café. O que você faz?"
+    options:
+      - "Vou até ela agora com a minha apresentação de duas frases"
+      - "Peço a um conhecido que me apresente mais tarde"
+      - "Só digo bom dia e deixo ela tomar o café"
+    positions:
+      - text: "Vou até ela agora com a minha apresentação de duas frases"
+        reasons: "Um café é um bom momento. Duas frases e uma pergunta respeitam o tempo dela, e talvez não haja outra chance."
+        consequences: "Você pode ganhar uma conversa ou encontrar alguém com pressa. Nos dois casos, saiu com um nome."
+      - text: "Peço a um conhecido que me apresente mais tarde"
+        reasons: "Chegar apresentado por alguém que ela conhece traz confiança junto."
+        consequences: "A conversa começa melhor, mas pode não acontecer hoje."
+      - text: "Só digo bom dia e deixo ela tomar o café"
+        reasons: "Se ela parece com pressa, um cumprimento curto já deixa a porta aberta para depois."
+        consequences: "Não há conversa agora, mas ela já viu o seu rosto, e o próximo passo fica mais fácil."
+short_slots: [1, 4]
+mission: d04.conexoes_duas_frases
+# Descoberta (RN-117). [V LS]
+discovery:
+  id: conexoes-d04-cracha-ao-contrario
+  caption: "Repare no crachá virado ao contrário no peito de alguém na fila do café. Quase todo mundo chega a um evento sem conhecer ninguém. A maioria só disfarça melhor."

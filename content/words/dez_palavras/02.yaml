@@ -1,0 +1,60 @@
+# Licença: TBD (F-11).
+# Revisado em 19/12/2026 com os pareceres d2, t, hb, q, p, r, h da rodada 2026-12-19-regioes-novas.
+# Aplicados: d2 D1 e t T-03 (Gl 5:1, "jugo", saiu: ao lado de Avot 6:2 dava a leitura "Torá = escravidão"; entram
+# Gl 5:13-14, a lei cumprida no amor, e Sl 119:45); t T-02 (Avot 6:2 com o autor, Rabi Yehoshua ben Levi, o rótulo
+# "baraita" e o "não leia… leia" explicado como jogo de palavras); hb D-02 (Daniel e o teste de dez dias, Dn 1:12).
+# Ordem dos commands: d2 e t põem Sl 119:45 primeiro; aqui Gl 5:13-14 vem primeiro porque é a ordem (F-20: o texto
+# que de fato ordena); Sl 119:45 é a voz de quem obedece e vem depois [V biblical_evangelical].
+# t T-04: o `why` não responde, não corrige e não completa o `sages`.
+# Palavra do Mestre do Dia 2 de As Dez Palavras (F-20). Rascunho do assistente: versículos em redação própria, fiéis ao
+# sentido e marcados "(adaptado)" (RN-53). Aguarda o Revisor evangélico e o Revisor judeu (Veto, RN-89), por causa de
+# `sages`. Não pontua, não abre nada e não conta nada (I7, I44).
+# sages: Rabi Yehoshua ben Levi lê Êx 32:16 em Pirkei Avot 6:2 (charut, "gravado"; cherut, "liberdade"). O capítulo 6
+# de Avot (Kinyan Torá) é uma baraita, acrescentada depois à Mishná [V jewish: texto-fonte, tradução e rótulo].
+# A fonte judaica fala por si, sem frase final cristã (parecer t, §6.4; proposta §3 item 7).
+# Daniel (Dn 1:8) entra como pessoa porque o Dia 4 da proposta ("Linha clara") foi cortado e o pré-compromisso veio
+# para este Dia. Deserto: Dt 8:3, o maná e "toda palavra que sai da boca do Senhor" [V biblical_evangelical].
+id: palavra-dez-palavras-02
+status: draft
+regime: estudo_fe
+confessional: true
+tradition: biblia
+layer: texto
+references:
+  - { book: DEU, chapter: 8, verse_start: 3 }
+  - { book: GAL, chapter: 5, verse_start: 13, verse_end: 14 }
+  - { book: PSA, chapter: 119, verse_start: 45 }
+  - { book: DAN, chapter: 1, verse_start: 1, verse_end: 16 }
+  - { book: DAN, chapter: 1, verse_start: 8 }
+  - { book: EXO, chapter: 32, verse_start: 16 }
+review_domains: [biblical_evangelical, plain_language, jewish]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+promise_disclaimer: false
+topics: []
+path: dez_palavras
+day_number: 2
+commands:
+  - reference: { book: GAL, chapter: 5, verse_start: 13, verse_end: 14 }
+    text: "Vocês foram chamados para a liberdade. Mas não usem a liberdade como desculpa para viver só para si; sirvam uns aos outros com amor. Pois toda a lei se resume num só mandamento: ame o seu próximo como a si mesmo."
+    adapted: true
+  - reference: { book: PSA, chapter: 119, verse_start: 45 }
+    text: "Andarei em liberdade, porque busquei os teus preceitos."
+    adapted: true
+person:
+  name: "Daniel"
+  reference: { book: DAN, chapter: 1, verse_start: 1, verse_end: 16 }
+  text: "Daniel foi levado como prisioneiro para a Babilônia e posto para servir no palácio do rei. Antes de a comida do rei chegar à mesa, ele já tinha decidido no coração o que não ia comer. Pediu com respeito um teste de dez dias, só com legumes e água, e ficou firme."
+  verse:
+    reference: { book: DAN, chapter: 1, verse_start: 8 }
+    text: "Daniel decidiu no coração não se contaminar com a comida e o vinho do rei."
+    adapted: true
+sages:
+  text: "Rabi Yehoshua ben Levi ensinava: está escrito que a escrita de Deus estava gravada nas tábuas. Não leia \"gravada\" (charut), leia \"liberdade\" (cherut), num jogo de palavras do hebraico, porque ninguém é livre senão quem se ocupa do estudo da Torá."
+  source: "Pirkei Avot 6:2, ensino de Rabi Yehoshua ben Levi. O capítulo 6 (Kinyan Torá) é uma baraita, acrescentada depois à Mishná. Lê Êxodo 32:16."
+why: "Por isso você escolhe os seus trilhos antes da hora difícil, como Daniel. A liberdade que Deus dá não é para fazer o que der na telha: é para servir com amor."
+desert:
+  reference: { book: DEU, chapter: 8, verse_start: 3 }
+  text: "No deserto, ele deixou você passar fome e depois o alimentou com o maná, para você saber que a pessoa não vive só de pão, mas de toda palavra que sai da boca do Senhor."
+  adapted: true

@@ -1,0 +1,26 @@
+# Licença: TBD (F-11).
+# Missão do Dia 5 da Trilha Negócios (proposta 12, §3 e §4: "ensaiar o pitch em voz alta por um minuto"; "revisar uma
+# conversa do dia"). Texto de partida em draft (LS). Código estável (RN-39). Variante sem custo obrigatória (I21).
+# A gravação, se houver, fica no celular da pessoa; o app não recebe nada.
+code: d05.negociar_ensaio
+day_number: 5
+status: draft
+review_domains: [plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+topics: []
+when: "Hoje à noite"
+duration_minutes: 5
+main:
+  text: "Ensaie em voz alta, por 1 minuto, o começo de uma conversa importante. Se quiser, grave no seu celular e ouça uma vez. Depois anote: o que funcionou e o que você vai mudar."
+  costs_money: false
+  leaves_home: false
+  requires_contact: false
+variants:
+  no_cost:
+    text: "Sem gravar: pense numa conversa que você teve hoje e responda em duas linhas: o que funcionou e o que você faria diferente."
+    costs_money: false
+    leaves_home: false
+    requires_contact: false
+religious_component: none

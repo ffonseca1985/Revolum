@@ -1,0 +1,29 @@
+# Licença: TBD (F-11).
+# Revisado em 19/12/2026 com os pareceres d2, t, hb, q, p, r, h da rodada 2026-12-19-regioes-novas.
+# A DRE da casa quase sempre bate com o extrato (a casa vive no caixa) e não ensinava nada; saiu (q E-14).
+# Missão da Região Empresa (proposta 14, seção 6). Texto de partida em draft (FIN, LS). Código estável (RN-39).
+# Variante sem custo, sem sair de casa e sem contato obrigatória (I21, RN-35). Os números da pessoa ficam no papel
+# ou no aparelho dela; a Missão não tem campo de texto livre (RN-63, I11). Proposta 14 pede campos locais no Espaço
+# pessoal para estes números [V com o engenheiro (o)]: fica fora até a lista de RN-63 mudar.
+code: d04.empresa_dre_de_uma_folha
+day_number: 4
+status: draft
+review_domains: [finance, plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+topics: [dinheiro]
+when: "Esta semana, em 15 minutos"
+duration_minutes: 15
+main:
+  text: "Faça a DRE de uma folha do último mês da sua empresa: quanto vendeu, quanto gastou e quanto sobrou. Depois compare com o extrato: o que sobrou na conta é igual? Se não for, procure as vendas que ainda não foram pagas. Sem empresa? Use os números do caso do app."
+  costs_money: false
+  leaves_home: false
+  requires_contact: false
+variants:
+  no_cost:
+    text: "Faça a DRE com os números do caso do app: vendeu R$ 50 mil, já tirado o imposto sobre a venda; custo do que vendeu R$ 30 mil; despesas fixas R$ 12 mil. Depois calcule a margem de lucro."
+    costs_money: false
+    leaves_home: false
+    requires_contact: false
+religious_component: none

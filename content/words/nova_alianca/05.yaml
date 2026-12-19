@@ -1,0 +1,53 @@
+# Licença: TBD (F-11).
+# Revisado em 19/12/2026 com os pareceres d2, t, hb, q, p, r, h da rodada 2026-12-19-regioes-novas.
+# Palavra do Mestre (F-20, decisão do fundador de 12/12/2026) de A Nova Aliança (proposta 17). Rascunho do assistente:
+# versículos em redação própria, fiéis ao sentido e marcados "(adaptado)" (RN-53). Aguarda o Revisor evangélico.
+# A Palavra fica fora do jogo: não pontua, não abre nada e não gera fato do Mapa (I7, I44). Passagem pelo deserto
+# (fundador, 13/12/2026) no campo desert.
+# Deserto: Dt 8:2, quarenta anos para saber o que havia no coração (proposta §6, Dia 5).
+# commands: Mt 7:7-8 SAIU (r NA-1, bloqueio). Ao lado de uma cura, "quem pede recebe" diz a quem orou por um filho que
+# não sarou: "faltou pedir, faltou fé". d2 (N12) propunha Mt 7:7 com 7:11; hb (NA-05) propunha 7:11 ou Dt 4:29; r
+# propunha Sl 62:8. Ficou Sl 62:8, o mais protetor: manda abrir o coração diante de Deus, não promete resultado, e
+# casa com o Dia (levar a pergunta). [V d2] na redação. Numeração (d2 T4): Sl 62:8 é Sl 62:9 no hebraico e em várias
+# Bíblias católicas.
+# person: o pai de Mc 9 SAIU e entrou Tomé (hb NA-05, sugestão). A mesma cena estava na Lição do mesmo Dia, e tirar a
+# cura da Palavra também tira a briga entre a promessa e o aviso de RN-50 (r NA-1). Tomé diz a dúvida em voz alta, e
+# Jesus vem ao encontro dele sem o mandar embora. Sem cura narrada: promise_disclaimer false e topics vazio.
+# `why`: diz com todas as letras que pedir com fé e não receber não é falta de fé (r NA-2, no espírito).
+# `mental_health` em review_domains (r NA-3).
+id: palavra-nova_alianca-05
+status: draft
+regime: estudo_fe
+confessional: true
+tradition: biblia
+layer: texto
+references:
+  - { book: DEU, chapter: 8, verse_start: 2 }
+  - { book: PSA, chapter: 62, verse_start: 8 }
+  - { book: JHN, chapter: 20, verse_start: 24, verse_end: 29 }
+  - { book: JHN, chapter: 20, verse_start: 28 }
+review_domains: [biblical_evangelical, mental_health, plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: [doenca]
+promise_disclaimer: false
+topics: []
+path: nova_alianca
+day_number: 5
+commands:
+  - reference: { book: PSA, chapter: 62, verse_start: 8 }
+    text: "Confiem nele em todo tempo, ó povo; abram diante dele o coração. Deus é o nosso refúgio."
+    adapted: true
+person:
+  name: "Tomé"
+  reference: { book: JHN, chapter: 20, verse_start: 24, verse_end: 29 }
+  text: "Ele não estava com os outros quando Jesus apareceu e disse a dúvida em voz alta: só creria vendo. Uma semana depois, Jesus voltou e foi ao encontro dele, sem o mandar embora."
+  verse:
+    reference: { book: JHN, chapter: 20, verse_start: 28 }
+    text: "Tomé respondeu: \"Meu Senhor e meu Deus!\""
+    adapted: true
+why: "Por isso você leva a sua pergunta a Deus e a quem pode ajudar, sem fingir certeza: a Bíblia manda abrir o coração diante dele em todo tempo, também com dúvida. Muita gente pede com fé e não recebe o que pediu, e isso não é falta de fé."
+desert:
+  reference: { book: DEU, chapter: 8, verse_start: 2 }
+  text: "Lembre-se de todo o caminho pelo qual o Senhor, o seu Deus, o guiou no deserto estes quarenta anos, para saber o que havia no seu coração."
+  adapted: true

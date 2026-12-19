@@ -1,0 +1,134 @@
+# Licença: TBD (F-11).
+# Revisado em 19/12/2026 com os pareceres d2, t, hb, q, p, r, h da rodada 2026-12-19-regioes-novas.
+# Região Empresa, Dia 1 (proposta 14, Trecho 1 "Casa em ordem"): "O dia seguinte ao sim". RASCUNHO sem assinatura.
+# O que o dono vai enfrentar: entregar o que prometeu, receber em 60 dias e pagar em 30, imposto, imprevisto e a
+# solidão de decidir. Nomes de verdade: ciclo operacional (da compra até o cliente pagar) e ciclo financeiro, ou ciclo
+# de caixa (o pedaço em que a empresa já pagou e ainda não recebeu) (q E-1). Nada disso é sinal de fracasso. Sem "seja
+# seu próprio patrão" e sem promessa de renda (proposta 14, seção 2; lint empreender-sem-promessa).
+# Dois andares (h §2, EM-2, EM-3): o caso de chegada é a Camila da Região Negócios, dois anos depois, com um contrato de
+# R$ 300 mil com um hospital; o caso de quem começa é o MEI que trabalha sozinho (alt_text de s2; a Rosana do Dia 2).
+# O método e os nomes são os mesmos nos dois andares.
+# O id de competência `gestao.ciclo_operacional` fica (não aparece na tela); renomear para `gestao.ciclo_de_caixa` é
+# decisão de n [V n] (q E-1).
+# Dado de sobrevivência na tela d01-s3 [V FIN, BLOQUEIA a saída de draft (h EM-1)]: IBGE, "Demografia das Empresas e
+# Estatísticas de Empreendedorismo" (edição a conferir; o Revisor põe "de <ano>" depois de "IBGE" na frase) dá cerca de
+# 6 em cada 10 empresas fechadas em até 5 anos. As causas vêm do Sebrae ("A sobrevivência das empresas no Brasil",
+# edição a conferir), que pergunta a quem fechou: falta de capital de giro e de planejamento entre as mais citadas
+# [V FIN]. A frase antiga "Muitas fecham vendendo bem" saiu: era causa sem fonte (q E-2, h EM-1).
+# Fechar empresa não é fracasso pessoal (h EM-1, r EM-1): muitas vezes é voltar à carteira assinada ou abrir outra.
+# Nível (p §5): slot 3 é N2 (estoque + prazo do cliente − prazo do fornecedor); slot 1 fica N1 como exemplo resolvido.
+# Inglês: nenhum termo neste Dia (h §4).
+# Palavra do Mestre do Dia: content/words/empresa/01.yaml (F-20), fora dos Itens (I44).
+# Guia: a proposta põe o Protagonista; não há fact_ref em content/guides/ para este Dia, então sem guide_lines.
+# Template pedido (p §4, packages/items, com MAT, depois): `ciclo_operacional` v1 (N2) para os slots 1 e 3.
+# Revisor `business_law` pendente (decisão 6 da proposta) [F].
+id: empresa-d01
+path: empresa
+day_number: 1
+kind: lesson
+status: draft
+title: "O dia seguinte ao sim"
+regime: techne
+axes: [$, M]
+confessional: false
+tradition: evolum
+layer: metodo
+references: []
+review_domains: [business_law, finance, math_education, plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+promise_disclaimer: false
+topics: [dinheiro]
+purpose: "Saber o que vem depois do contrato assinado ajuda a não confundir o aperto normal do dono com fracasso."
+microlesson:
+  screens:
+    - id: empresa-d01-s1
+      text: "Camila fechou o plano com a rede de clínicas. Dois anos depois, assina o maior contrato da empresa: R$ 300 mil com um hospital. Agora começa outro trabalho: entregar o que prometeu, no prazo e com qualidade. A venda abre a porta; a entrega mantém a porta aberta."
+    - id: empresa-d01-s2
+      text: "Quase sempre, o dinheiro sai antes de entrar. Você compra material e paga a equipe hoje. O cliente paga daqui a 30, 60 ou 90 dias. Do dia em que você compra até o dia em que o cliente paga, é o ciclo operacional. O pedaço desse tempo em que você já pagou e ainda não recebeu se chama ciclo financeiro, ou ciclo de caixa."
+      alt_text: "Exemplo: você paga o fornecedor em 30 dias e o cliente paga você em 60. Durante 30 dias, a empresa banca a conta com o dinheiro dela. Esses 30 dias são o ciclo financeiro. Se você é MEI e trabalha sozinho, é igual: você compra a peça hoje, e o cliente paga no mês que vem."
+    - id: empresa-d01-s3
+      text: "Abrir empresa é difícil, e é bom dizer isso com honestidade. Pelos dados do IBGE, de cada 10 empresas que abrem, cerca de 6 fecham em até cinco anos. Nas pesquisas do Sebrae com quem fechou, falta de capital de giro e falta de planejamento aparecem entre as causas mais citadas. Fechar uma empresa não é fracassar como pessoa: muita gente fecha uma e abre outra melhor."
+    - { id: empresa-d01-itens, kind: items }
+    - id: empresa-d01-s4
+      text: "O imposto chega todo mês. O imprevisto também: um cliente atrasa, uma máquina quebra. E muitas decisões são só suas. Nada disso quer dizer que você errou. É o trabalho do dono: ver antes e agir a tempo."
+  short_screens:
+    - id: empresa-d01-c1
+      text: "O dinheiro quase sempre sai antes de entrar. O tempo em que a empresa já pagou e ainda não recebeu é o ciclo financeiro."
+    - { id: empresa-d01-c-itens, kind: items }
+items:
+  - slot: 1
+    source: authored
+    id: empresa.d01.dias_bancando
+    activity_kind: knowledge
+    item_type: numeric
+    competency: gestao.ciclo_operacional
+    prompt: "Você paga o fornecedor em 30 dias. O cliente paga você em 60 dias. Por quantos dias a empresa banca a conta com o dinheiro dela?"
+    answer: 30
+    explanation: "60 − 30 = 30 dias. Esse é o ciclo financeiro: o fornecedor já foi pago e o cliente ainda não pagou. Quem cobre o buraco é o caixa da empresa."
+  - slot: 2
+    source: authored
+    id: empresa.d01.quando_entra
+    activity_kind: knowledge
+    item_type: choice
+    competency: gestao.ciclo_operacional
+    prompt: "Você entregou o serviço e emitiu a nota no dia 10 de março. O cliente paga em 60 dias. Em que mês o dinheiro deve entrar na conta?"
+    options:
+      - "Em março, no dia da nota."
+      - "Em maio."
+      - "Só no fim do ano."
+    answer: 1
+    explanation: "60 dias depois de 10 de março é 9 de maio. Vender em março não põe dinheiro na conta em março."
+    option_feedback:
+      - "A nota é de março, mas o dinheiro só chega 60 dias depois. Vender não é receber."
+      - "Isso. 10 de março + 60 dias = 9 de maio."
+      - "60 dias são cerca de 2 meses, não o ano inteiro."
+  - slot: 3
+    source: authored
+    id: empresa.d01.ciclo_com_estoque
+    activity_kind: knowledge
+    item_type: numeric
+    competency: gestao.ciclo_operacional
+    prompt: "Para o hospital, Camila compra as peças, e elas ficam 15 dias guardadas até a instalação. O hospital paga 60 dias depois da instalação. O fornecedor das peças recebe 30 dias depois da compra. Por quantos dias a empresa já pagou e ainda não recebeu?"
+    answer: 45
+    explanation: "Da compra até o hospital pagar: 15 + 60 = 75 dias. Esse é o ciclo operacional. O fornecedor espera 30 desses dias: 75 − 30 = 45 dias. Esse é o ciclo financeiro, o tempo que o caixa da Camila banca sozinho."
+  - slot: 4
+    source: authored
+    id: empresa.d01.aperto_nao_e_fracasso
+    activity_kind: knowledge
+    item_type: true_false_reason
+    competency: gestao.ciclo_operacional
+    prompt: "Se a empresa fica com pouco dinheiro num mês, isso prova que o negócio deu errado. Isso está certo?"
+    answer: false
+    reasons:
+      - "Porque aperto de caixa acontece até em empresa que dá lucro: o dinheiro sai antes de entrar. O que conta é ver antes e agir a tempo."
+      - "Porque um mês ruim sempre se compensa sozinho no mês seguinte."
+      - "Porque o saldo da conta não diz nada sobre a empresa."
+    reason_answer: 0
+    explanation: "Um mês apertado não prova fracasso. Prova que o ciclo financeiro precisa de plano: reserva, prazo combinado ou crédito bem escolhido. Mas o saldo importa, e o mês seguinte não se acerta sozinho."
+  - slot: 5
+    source: authored
+    id: empresa.d01.primeiro_passo
+    activity_kind: discernment
+    item_type: choice
+    prompt: "O contrato grande foi assinado hoje. O que fazer primeiro?"
+    options:
+      - "Contratar mais gente logo, para dar conta."
+      - "Montar o calendário de quando o dinheiro entra e quando sai."
+      - "Ligar para o cliente e combinar as datas de entrega."
+    positions:
+      - text: "Contratar mais gente logo, para dar conta."
+        reasons: "Sem gente, a entrega pode atrasar, e atraso custa a confiança do cliente."
+        consequences: "Cada contratação é custo todo mês, antes de o cliente pagar. Vale conferir o caixa antes."
+      - text: "Montar o calendário de quando o dinheiro entra e quando sai."
+        reasons: "Mostra cedo o mês em que pode faltar dinheiro, quando ainda dá tempo de negociar."
+        consequences: "O calendário só fica certo com as datas de entrega combinadas. Sem elas, é chute."
+      - text: "Ligar para o cliente e combinar as datas de entrega."
+        reasons: "Prazo combinado por escrito evita briga depois e ajuda a planejar equipe e caixa."
+        consequences: "As datas combinadas viram as linhas do calendário de caixa."
+short_slots: [1, 4]
+mission: d01.empresa_prazos
+discovery:
+  id: empresa-d01-calendario-na-parede
+  caption: "Na parede da sala nova, um calendário de papel com duas cores de caneta: azul no dia em que o dinheiro entra, vermelho no dia em que sai. Ainda tem mais vermelho do que azul."

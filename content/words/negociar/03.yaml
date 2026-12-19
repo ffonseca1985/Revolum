@@ -1,0 +1,54 @@
+# Licença: TBD (F-11).
+# Palavra do Mestre (F-20, decisão do fundador de 12/12/2026; para a Trilha Negócios, decisão de 19/12/2026: "a palavra de
+# Deus em tudo"). Rascunho do assistente: versículos em redação própria, fiéis ao sentido e marcados "(adaptado)" (RN-53).
+# Aguarda o Revisor evangélico; os Revisores católico e pentecostal que a proposta 12 (§6) pede estão desligados (F-13).
+# Fica fora dos Itens, da correção e da moldura do Guardião; não dá progresso (I7, I44). Sem teologia da prosperidade:
+# a Palavra fala de trabalho justo, preparo e palavra cumprida, nunca de fé como garantia do negócio (D2).
+# Referências da proposta 12, §6: Pv 20:5 e Fp 2:4 (Dia 3).
+# Revisado em 19/12/2026 com os pareceres d2, t, hb, q, p, r, h da rodada 2026-12-19-regioes-novas.
+# Pessoa: Abigail (1Sm 25:18-35), que entendeu o que estava em jogo para cada lado e foi falar com quem decidia [V EVG].
+# O texto aprova Abigail (25:32-33); esse é o versículo da pessoa (d2 G4).
+# Deserto: Nm 20:14-17, o pedido de Moisés ao rei de Edom, que nomeia o interesse do outro lado (hb N-03). Saiu Agar
+# (Gn 16:7-8): ela fugia de maus-tratos, e o v. 9 manda voltar à senhora; tem microlição própria (hb N-03, d2 G3).
+# Nota ao Revisor: Edom recusou (20:18-21) e Israel deu a volta. Preparo bem feito também recebe "não"; não esconder isso
+# se a passagem for lida em grupo (hb §8).
+id: palavra-negociar-03
+status: draft
+regime: estudo_fe
+confessional: true
+tradition: biblia
+layer: texto
+references:
+  - { book: NUM, chapter: 20, verse_start: 14, verse_end: 17 }
+  - { book: PRO, chapter: 20, verse_start: 5 }
+  - { book: PHP, chapter: 2, verse_start: 4 }
+  - { book: 1SA, chapter: 25, verse_start: 18, verse_end: 35 }
+  - { book: 1SA, chapter: 25, verse_start: 32, verse_end: 33 }
+review_domains: [biblical_evangelical, plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+promise_disclaimer: false
+topics: []
+path: negociar
+day_number: 3
+commands:
+  - reference: { book: PHP, chapter: 2, verse_start: 4 }
+    text: "Que cada um não cuide só dos próprios interesses, mas também dos interesses dos outros."
+    adapted: true
+  - reference: { book: PRO, chapter: 20, verse_start: 5 }
+    text: "O propósito no coração de alguém é como água funda, mas quem tem entendimento sabe tirá-la."
+    adapted: true
+person:
+  name: "Abigail"
+  reference: { book: 1SA, chapter: 25, verse_start: 18, verse_end: 35 }
+  text: "Davi vinha com raiva contra a casa de Nabal. Abigail entendeu o que estava em jogo para cada lado: o que Davi precisava, o que ele arriscava e o que poderia lamentar depois. Preparou o que levar, foi falar com quem decidia e evitou uma tragédia."
+  verse:
+    reference: { book: 1SA, chapter: 25, verse_start: 32, verse_end: 33 }
+    text: "Davi disse a Abigail: \"Bendito seja o Senhor, que hoje mandou você ao meu encontro. Bendito seja o seu bom senso.\""
+    adapted: true
+why: "Por isso você procura entender quem decide e o que cada pessoa ganha ou arrisca. Olhar também o interesse do outro é o que a Bíblia manda, e é o começo de um acordo justo."
+desert:
+  reference: { book: NUM, chapter: 20, verse_start: 14, verse_end: 17 }
+  text: "De Cades, no deserto, Moisés mandou dizer ao rei de Edom: você sabe de todo o sofrimento que passamos. Deixe-nos passar pela sua terra. Não vamos entrar nos campos nem nas plantações, nem beber da água dos seus poços. Vamos pela estrada do rei."
+  adapted: true

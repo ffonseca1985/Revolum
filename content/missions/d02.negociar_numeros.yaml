@@ -1,0 +1,29 @@
+# Licença: TBD (F-11).
+# Missão do Dia 2 da Trilha Negócios (proposta 12, §5). Texto de partida em draft (FIN, MAT, LS). Código estável (RN-39).
+# Variante sem custo obrigatória (I21). Os números da pessoa ficam no papel ou no aparelho, nunca no servidor (§11 item
+# 9). Campo no Espaço pessoal: depende da lista de RN-63 [V o]. Template futuro: ponto_de_equilibrio (proposta 12, §7).
+# Revisado em 19/12/2026 com os pareceres d2, t, hb, q, p, r, h da rodada 2026-12-19-regioes-novas.
+# Números do Dia 2 revistos: R$ 18 mil de custo fixo; com R$ 500, a margem de contribuição é R$ 350 e 18.000 ÷ 350 ≈
+# 51,4 → 52 visitas, arredondando para cima (p N-05, N-06).
+code: d02.negociar_numeros
+day_number: 2
+status: draft
+review_domains: [finance, math_education, plain_language]
+reviews: []
+review_due_at: 2027-12-01
+sensitive_flags: []
+topics: [dinheiro]
+when: "Hoje ou amanhã"
+duration_minutes: 15
+main:
+  text: "Monte os números de um negócio seu ou de um que você gostaria de ter: o custo fixo do mês, o preço de uma venda, o custo variável dela (com o imposto da nota), a margem de contribuição e o ponto de equilíbrio."
+  costs_money: false
+  leaves_home: false
+  requires_contact: false
+variants:
+  no_cost:
+    text: "Faça a mesma conta com o caso pronto da Lição: R$ 18 mil de custo fixo, R$ 450 por visita e R$ 150 de custo variável em cada uma. Depois mude o preço para R$ 500 e veja o que acontece com o ponto de equilíbrio. Se a divisão não der exata, arredonde para cima: meia visita não paga conta."
+    costs_money: false
+    leaves_home: false
+    requires_contact: false
+religious_component: none

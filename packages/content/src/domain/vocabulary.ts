@@ -41,6 +41,9 @@ export const REVIEW_DOMAINS = [
   // Revisão 3 (migration 0003_review_domain_history, J7): historian of the Guides and teacher of the early years.
   "history",
   "early_education",
+  // Revisão 3.2.4 (migration 0004_review_domain_business_law, 19/12/2026): advogado de direito empresarial e tributário
+  // das Trilhas de negócio (Negócios, Empresa): contrato, CNPJ/MEI, imposto, coobrigação.
+  "business_law",
 ] as const;
 
 /**
@@ -53,7 +56,7 @@ export const SPEECH_KINDS = ["source", "biographical", "imagined"] as const;
 export type SpeechKind = (typeof SPEECH_KINDS)[number];
 
 /** RN-52: each flag maps to a fixed protection block in content/care/flags.yaml. */
-export const SENSITIVE_FLAGS = ["suicidio", "saude_mental", "abuso_poder", "perdao_violencia", "luto", "infertilidade"] as const;
+export const SENSITIVE_FLAGS = ["suicidio", "saude_mental", "abuso_poder", "perdao_violencia", "luto", "infertilidade", "doenca"] as const;
 
 /** RN-80: closed list. No value for a lateral Sefirah alone, none for keter. */
 export const SEFIROT_NODES = ["chochmah_binah", "daat", "chesed_gevurah", "tiferet", "netzach_hod", "yesod", "malchut"] as const;
