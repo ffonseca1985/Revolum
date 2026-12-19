@@ -16,7 +16,7 @@
 .day-world .lesson-layout > .day-content { width: 100%; }
 .day-world__head { align-self: stretch; display: flex; flex-direction: column; gap: .15rem; align-items: center; text-align: center; }
 .day-world__kicker { font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; font-weight: 700; color: #3b5bdb; }
-.day-world__title { margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: clamp(1.9rem, 3.6vw, 2.6rem); font-weight: 700; letter-spacing: -.03em;
+.day-world__title { margin: 0; font-family: var(--font-display); font-size: clamp(1.9rem, 3.6vw, 2.6rem); font-weight: 700; letter-spacing: -.03em;
   color: #183c32; text-shadow: 0 1px 0 rgb(255 255 255 / .6); }
 
 /* Trilha de pedras no lugar da barra. */
@@ -39,11 +39,11 @@
 .day-world .lesson-voice__face { width: 4rem; height: 4rem; }
 .day-world .lesson-voice__who { color: #1f5f3f; }
 .day-world .lesson-voice__balloon { position: relative; border: 0; border-radius: 2rem; padding: 1.3rem 1.5rem; background: #fff; color: #14203a;
-  font-family: Georgia, "Times New Roman", serif; font-size: 1.3rem; line-height: 1.4; box-shadow: 0 16px 36px rgb(20 32 58 / .18); }
+  font-family: var(--font-display); font-size: 1.3rem; line-height: 1.4; box-shadow: 0 16px 36px rgb(20 32 58 / .18); }
 
 /* Cards e escolhas como objetos. */
 .day-world .lesson-card { border-radius: 1.75rem; padding: 1.5rem; background: rgb(255 255 255 / .94); box-shadow: 0 16px 36px rgb(20 32 58 / .16); }
-.day-world .lesson-card h2 { font-family: Georgia, "Times New Roman", serif; font-size: 1.7rem; }
+.day-world .lesson-card h2 { font-family: var(--font-display); font-size: 1.7rem; }
 .day-world [role="group"]:has(> .lesson-option) { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: .85rem; }
 .day-world .lesson-option { min-height: 4.5rem; border-radius: 1.25rem; border-color: #e3e8f2; background: #fffdf6; font-size: 1.15rem; font-weight: 600;
   box-shadow: 0 8px 20px rgb(20 32 58 / .1); transition: transform var(--ev-dur-fast, 160ms) ease-out, box-shadow var(--ev-dur-fast, 160ms) ease-out; }
@@ -59,7 +59,7 @@
 
 /* Fim do Dia: a parada acende. */
 .day-world .lesson-end { align-items: center; text-align: center; padding: 1.5rem; border-radius: 2rem; background: rgb(255 253 246 / .95); box-shadow: 0 16px 40px rgb(20 32 58 / .18); }
-.day-world .lesson-end h2 { font-family: Georgia, "Times New Roman", serif; font-size: 2rem; }
+.day-world .lesson-end h2 { font-family: var(--font-display); font-size: 2rem; }
 .day-world .lesson-end__light { width: 3.5rem; height: 3.5rem; }
 .day-world .lesson-mission { border-radius: 1.5rem; background: #fffdf6; box-shadow: 0 10px 26px rgb(20 32 58 / .12); }
 

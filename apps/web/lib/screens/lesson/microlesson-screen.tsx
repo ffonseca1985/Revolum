@@ -25,7 +25,7 @@ export function MicrolessonScreen({ screen, narrated, onNext }: { screen: Screen
           </Button>
         ) : null}
       </div>
-      <Button fullWidth onClick={onNext}>
+      <Button fullWidth className="lesson-next" onClick={onNext}>
         Continuar
       </Button>
     </div>

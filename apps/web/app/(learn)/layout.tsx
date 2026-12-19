@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { LearnNav } from "../../lib/navigation/learn-nav";
+import "../../lib/screens/game-ui.css";
 
 /*
  * Learner area (§8.6): a static shell generated at build time and rendered on the client.

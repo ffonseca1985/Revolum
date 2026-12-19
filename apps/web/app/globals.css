@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "../../../packages/ui/src/tokens.css";
+@import "./identity.css";
 @source "../../../packages/ui/src";
 
 /*
@@ -42,7 +43,7 @@ html {
   display: flex;
   align-items: center;
   gap: .45rem;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-display);
   font-size: 1.45rem;
   font-weight: 700;
   line-height: 1;
@@ -122,7 +123,7 @@ html {
 }
 
 .editorial-title {
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-display);
   font-size: clamp(2.1rem, 8vw, 3.5rem);
   font-weight: 600;
   letter-spacing: -.05em;

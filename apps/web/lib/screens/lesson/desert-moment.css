@@ -16,7 +16,7 @@
 .desert-moment__words::before { content: ""; position: absolute; inset: -20% -15%; z-index: -1; background: radial-gradient(closest-side, rgb(40 20 8 / .55), rgb(40 20 8 / .25) 60%, transparent);
   animation: dm-dawn 1.2s ease-out both; }
 .desert-moment__kicker { margin: 0; font-size: .82rem; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; color: #ffd9a0; animation: talk-rise .8s ease-out .5s both; }
-.desert-moment__verse { margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: clamp(1.6rem, 4vw, 2.6rem); line-height: 1.3; font-weight: 600; }
+.desert-moment__verse { margin: 0; font-family: var(--font-display); font-size: clamp(1.6rem, 4vw, 2.6rem); line-height: 1.3; font-weight: 600; }
 .desert-moment__cite { margin: 0; font-weight: 600; color: #ffe6bf; animation: talk-rise .6s ease-out var(--go-at) both; }
 .desert-moment__go { min-height: 56px; padding: 0 1.8rem; border-radius: 999px; background: #fff8ec; color: #3a2412; font-weight: 700; font-size: 1.05rem; cursor: pointer; text-shadow: none;
   box-shadow: 0 10px 30px rgb(30 15 5 / .4); animation: talk-rise .6s ease-out var(--go-at) both; }
@@ -44,3 +44,53 @@
 .desert-moment__person .world-person--walk { animation-iteration-count: 44; }
 .desert-moment__person .world-person--walk .pr-leg, .desert-moment__person .world-person--walk .pr-arm { animation-iteration-count: 22; }
 @media (prefers-reduced-motion: reduce) { .desert-moment__rays, .desert-moment__fore { animation: none; } }
+
+/*
+ * A travessia (19/12/2026, "ele anda de lado; deixe o deserto parecer que o personagem deve passar"). The traveler
+ * walks in profile, legs and arms moving, from the left to an oasis on the right, leaving footprints; the walk lasts
+ * as long as the verse takes to read (--walk). On arrival he turns to face us, the oasis takes its light, and "Seguir"
+ * appears. Only transform and opacity move, each once; reduced motion shows the arrival directly.
+ */
+.desert-moment { place-items: start center; align-content: start; }
+.desert-moment__sand { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.desert-moment__words { margin: calc(var(--site-header-row, 4rem) + .5rem) 0 0; width: min(40rem, calc(100% - 2rem)); }
+.desert-moment__walker { bottom: 9%; height: 9rem; }
+.desert-moment__person { width: auto; height: 7.2rem; filter: drop-shadow(-22px 6px 3px rgb(60 30 10 / .3));
+  animation: dm-cross var(--walk, 8s) cubic-bezier(.3, .1, .4, 1) both; }
+.desert-moment__person svg { width: auto; height: 100%; }
+@keyframes dm-cross { from { left: 5%; } to { left: calc(73% - 2rem); } }
+.desert-moment__steps { left: 7%; bottom: 4px; animation: dm-trail var(--walk, 8s) cubic-bezier(.3, .1, .4, 1) both; }
+@keyframes dm-trail { from { width: 0; } to { width: calc(66% - 2rem); } }
+
+/* Profile while walking, front on arrival. */
+.desert-moment__person .tv-side { animation: dm-off .2s linear var(--walk, 8s) both; }
+.desert-moment__person .tv-front { opacity: 0; animation: dm-on .3s ease-out var(--walk, 8s) both; }
+@keyframes dm-off { from { opacity: 1; } to { opacity: 0; } }
+@keyframes dm-on { from { opacity: 0; } to { opacity: 1; } }
+.desert-moment__person .tv-bob { animation: tv-bob .29s ease-in-out alternate; animation-iteration-count: calc(var(--strides, 14) * 2); }
+.desert-moment__person .tv-thigh, .desert-moment__person .tv-shin { animation: tv-thigh .58s linear; animation-iteration-count: var(--strides, 14); }
+.desert-moment__person .tv-shin { animation-name: tv-shin; }
+.desert-moment__person .tv-arm { animation: tv-arm .58s ease-in-out; animation-iteration-count: var(--strides, 14); }
+.desert-moment__person .tv-leg-b, .desert-moment__person .tv-leg-b .tv-shin, .desert-moment__person .tv-arm-b { animation-delay: -.29s; }
+.desert-moment__person .tv-bob, .desert-moment__person .tv-thigh, .desert-moment__person .tv-shin, .desert-moment__person .tv-arm, .desert-moment__person .tv-fore { transform-box: view-box; }
+
+/* The oasis: water, two palms, and a light that rises when he gets there. */
+.desert-moment__oasis { position: absolute; right: 4%; bottom: -8px; width: clamp(12rem, 22vw, 18rem); }
+.desert-moment__oasis svg { position: relative; display: block; width: 100%; height: auto; }
+.desert-moment__oasis-glow { position: absolute; left: 50%; bottom: 0; width: 170%; aspect-ratio: 2 / 1; translate: -50% 25%; border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(255 214 120 / .7), rgb(255 214 120 / .25) 55%, transparent); opacity: .2;
+  animation: dm-on 1.4s ease-out var(--walk, 8s) both; }
+@keyframes dm-glow-rest { to { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .desert-moment__person { left: calc(73% - 2rem); animation: none; }
+  .desert-moment__steps { width: calc(66% - 2rem); animation: none; }
+  .desert-moment__person .tv-side { display: none; }
+  .desert-moment__person .tv-front, .desert-moment__oasis-glow { opacity: 1; animation: none; }
+}
+@media (max-width: 47.99rem) {
+  .desert-moment__person { height: 5rem; }
+  .desert-moment__oasis { width: 9rem; right: 2%; }
+  @keyframes dm-cross { from { left: 4%; } to { left: 52%; } }
+}
+.desert-moment__person .tv-backhair, .desert-moment__person .tv-pack { display: none; }

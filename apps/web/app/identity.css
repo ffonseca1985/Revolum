@@ -1,0 +1,102 @@
+/*
+ * Identidade do Evolum, "Seiva e Luz" (19/12/2026, pedido do fundador: uma tipografia, botões e cores que façam o
+ * Evolum ser reconhecido de longe). Three ideas, used everywhere:
+ *
+ * 1. Duas vozes. The Mestre and the story speak in Fraunces, a soft serif with round ends (SOFT 100): warm, old, alive.
+ *    The person and the interface speak in Atkinson Hyperlegible Next, drawn by the Braille Institute for people who
+ *    read with difficulty: every letter different from the next (I l 1, O 0). Serif is wisdom; sans is you.
+ * 2. A folha. Buttons, answers, plaques and cards have leaf corners: two round corners crossed by two tight ones
+ *    (top left and bottom right round). No other app has this shape; it is the Árvore in every tap.
+ * 3. Seiva e Luz. Deep night ink for text, sap teal for what you press, light gold for what is lit and stays lit,
+ *    "você" in blue. Teal sits far from the red band reserved for help (RN-138: hue 0–40°).
+ *
+ * Fonts are served from this domain (public/fonts, OFL 1.1, see public/fonts/LICENSE.md): nothing from another
+ * server. font-display: swap, so text shows at once in the system font while the file arrives.
+ */
+@font-face {
+  font-family: "Evolum Display";
+  src: url("/fonts/fraunces-soft.woff2") format("woff2-variations"), url("/fonts/fraunces-soft.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Evolum Texto";
+  src: url("/fonts/atkinson-hyperlegible-next.woff2") format("woff2-variations"), url("/fonts/atkinson-hyperlegible-next.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Evolum Texto";
+  src: url("/fonts/atkinson-hyperlegible-next-italic.woff2") format("woff2-variations"), url("/fonts/atkinson-hyperlegible-next-italic.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: italic;
+  font-display: swap;
+}
+
+:root {
+  /* Seiva e Luz. */
+  --ev-noite: #1a1a3d;
+  --ev-noite-suave: #4b4f6e;
+  --ev-seiva: #0b7a6e;
+  --ev-seiva-topo: #12927f;
+  --ev-seiva-forte: #086358;
+  --ev-seiva-borda: #054a42;
+  --ev-seiva-clara: #def3ee;
+  --ev-luz: #ffcc4d;
+  --ev-luz-borda: #d9a320;
+  --ev-luz-suave: #fff4d2;
+  --ev-voce: #3b5bdb;
+  --ev-pergaminho: #fffaf1;
+  --ev-nevoa: #eef1f8;
+
+  /* A folha: round, tight, round, tight. */
+  --ev-folha: 1.15em 0.38em 1.15em 0.38em;
+  --ev-folha-card: 1.6rem 0.6rem 1.6rem 0.6rem;
+
+  /* Duas vozes. */
+  --font-sans: "Evolum Texto", ui-rounded, "SF Pro Rounded", "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, Roboto, "Noto Sans", Arial, sans-serif;
+  --font-display: "Evolum Display", Georgia, "Times New Roman", serif;
+
+  /* The app's tokens take the new colors. Help keeps its own (I10, RN-138). */
+  --color-ink: var(--ev-noite);
+  --color-primary: var(--ev-seiva);
+  --color-primary-strong: var(--ev-seiva-forte);
+  --color-primary-soft: var(--ev-seiva-clara);
+  --color-focus: var(--ev-voce);
+  --color-sun: var(--ev-luz);
+  --color-sun-soft: var(--ev-luz-suave);
+}
+
+html {
+  /* Fraunces has a SOFT axis; Atkinson ignores it. Round ends on every serif letter of the app. */
+  font-variation-settings: "SOFT" 100;
+  font-synthesis: none;
+}
+body {
+  font-family: var(--font-sans);
+  color: var(--color-ink);
+  letter-spacing: 0.005em;
+}
+
+/* Titles speak in the Mestre's voice. */
+h1,
+h2,
+.brand-name {
+  font-family: var(--font-display);
+  font-weight: 640;
+  letter-spacing: -0.015em;
+}
+.brand-name {
+  font-weight: 720;
+  letter-spacing: -0.02em;
+}
+
+/* Buttons and choices of the shared kit take the leaf, everywhere in the app. The help button keeps its plain shape. */
+:is(button, a).bg-primary,
+:is(button, a).border-primary:not(.bg-help) {
+  border-radius: var(--ev-folha);
+  font-weight: 800;
+  letter-spacing: 0.01em;
+}

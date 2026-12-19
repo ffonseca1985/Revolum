@@ -13,10 +13,10 @@
 .region__content { position: absolute; inset: 0; overflow-y: auto; display: flex; flex-direction: column; align-items: center; gap: 1rem;
   padding: calc(var(--site-header-row) + 1rem) clamp(.75rem, 2vw, 1.75rem) 2rem; }
 .region__head { width: min(46rem, 100%); gap: .4rem; }
-.region__title { margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: clamp(1.6rem, 3.2vw, 2.3rem); line-height: 1.15; }
+.region__title { margin: 0; font-family: var(--font-display); font-size: clamp(1.6rem, 3.2vw, 2.3rem); line-height: 1.15; }
 .region__left { margin: 0; font-weight: 600; }
 .region__phase { width: min(46rem, 100%); gap: .75rem; }
-.region__phase-title { margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: 1.3rem; display: flex; flex-direction: column; gap: .15rem; }
+.region__phase-title { margin: 0; font-family: var(--font-display); font-size: 1.3rem; display: flex; flex-direction: column; gap: .15rem; }
 .region__stops { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: .5rem; }
 .region__stop-btn { width: 100%; min-height: 56px; display: flex; align-items: center; gap: .7rem; padding: .55rem .75rem; border-radius: 1rem; background: #fff;
   border: 2px solid #e3e8f2; text-align: left; cursor: pointer; color: inherit; }

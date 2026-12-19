@@ -27,7 +27,7 @@ main:has(.map-root, .map-empty) {
 .map-title,
 .map-index h2,
 .map-region-header h2 {
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-display);
   font-weight: 600;
   letter-spacing: -.045em;
 }

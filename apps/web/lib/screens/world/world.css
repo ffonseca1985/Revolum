@@ -64,7 +64,7 @@ html[data-world] .learn-main ~ nav { display: none; }
 .world-kicker--violet { color: #7a5a9a; }
 .world-kicker--teal { color: #0f7a7a; }
 .world-journey { gap: .5rem; width: min(21rem, 100%); }
-.world-journey__title { font-family: Georgia, "Times New Roman", serif; font-size: 1.15rem; line-height: 1.25; }
+.world-journey__title { font-family: var(--font-display); font-size: 1.15rem; line-height: 1.25; }
 .world-journey__steps { display: flex; gap: 4px; }
 .world-journey__steps > span { flex: 1; height: 8px; border-radius: 999px; background: #dde3ee; }
 .world-journey__steps > span[data-state="done"] { background: #3b5bdb; }

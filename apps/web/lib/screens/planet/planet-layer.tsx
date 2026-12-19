@@ -406,7 +406,7 @@ export function PlanetLayer({ regions, garden, figures, profileId, journey, jour
                 <RegionArt symbol={m.symbol} color={m.color} />
               </span>
             </span>
-            <button type="button" className="planet__label" data-near={near?.id === m.path || undefined} onClick={() => goTo(m.pos)}>
+            <button type="button" className="planet__label planet__label--region" style={{ ["--c" as string]: m.color }} data-near={near?.id === m.path || undefined} onClick={() => goTo(m.pos)}>
               {m.title}
             </button>
           </div>

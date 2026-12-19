@@ -1,0 +1,1117 @@
+/*
+ * Pele de jogo (19/12/2026, pedido do fundador: "mais cara de jogo"). One layer over the world screens (Mapa, Região,
+ * Dia): buttons with a pressed-down edge, labels as signposts, answers as keys with a letter, panels like a game HUD.
+ * Only the look and the layout change: no new movement except the press of a button (transform, 120 ms), which the
+ * global Modo calmo rule stops. Text stays on solid surfaces (RNF-18 item 8). Every rule starts with `html` so it wins
+ * over the screen files loaded after it. The help pill (.site-help, bg-help) is never touched.
+ */
+
+/* ---------- Botões com relevo ---------- */
+html :is(.world, .region, .planet) {
+  --g-green: var(--ev-seiva, #0b7a6e);
+  --g-green-top: var(--ev-seiva-topo, #12927f);
+  --g-green-edge: var(--ev-seiva-borda, #054a42);
+  --g-paper: #ffffff;
+  --g-paper-edge: #c8d2e4;
+  --g-ink: #14203a;
+}
+html :is(.world, .region) :is(button, a).bg-primary,
+html .region__go,
+html .region__enter,
+html .planet__enter,
+html .planet__home-link {
+  border-radius: 999px;
+  background: linear-gradient(180deg, var(--g-green-top), var(--g-green));
+  color: #fff;
+  text-shadow: 0 1px 0 rgb(0 0 0 / 0.25);
+  box-shadow:
+    inset 0 2px 0 rgb(255 255 255 / 0.22),
+    0 5px 0 var(--g-green-edge),
+    0 10px 18px -6px rgb(5 74 66 / 0.5);
+  transition:
+    transform 120ms ease-out,
+    box-shadow 120ms ease-out;
+}
+html :is(.world, .region) :is(button, a).bg-primary:hover:not(:disabled),
+html .region__go:hover,
+html .region__enter:hover,
+html .planet__enter:hover {
+  background: linear-gradient(180deg, #17a08b, #0d8576);
+}
+html :is(.world, .region) :is(button, a).bg-primary:active:not(:disabled),
+html .region__go:active,
+html .region__enter:active,
+html .planet__enter:active,
+html .planet__home-link:active {
+  transform: translateY(4px);
+  box-shadow:
+    inset 0 2px 0 rgb(255 255 255 / 0.22),
+    0 1px 0 var(--g-green-edge),
+    0 4px 8px -4px rgb(19 74 47 / 0.5);
+}
+html :is(.world, .region) button.bg-primary:disabled {
+  background: #a7c2bd;
+  box-shadow: 0 4px 0 #86a39e;
+  text-shadow: none;
+  opacity: 1;
+}
+
+html :is(.world, .region) :is(button, a).border-primary:not(.lesson-option),
+html .region__home,
+html .region__way,
+html .planet__link,
+html .day-world__back,
+html .desert-moment__go {
+  border-radius: 999px;
+  background: var(--g-paper);
+  color: var(--g-ink);
+  box-shadow:
+    0 4px 0 var(--g-paper-edge),
+    0 8px 16px -6px rgb(20 32 58 / 0.3);
+  transition:
+    transform 120ms ease-out,
+    box-shadow 120ms ease-out;
+}
+html :is(.world, .region) :is(button, a).border-primary:not(.lesson-option) {
+  border-color: #bfe0d9;
+  color: var(--ev-seiva-forte, #086358);
+}
+html :is(.world, .region) :is(button, a).border-primary:not(.lesson-option):active,
+html .region__home:active,
+html .region__way:active,
+html .planet__link:active,
+html .day-world__back:active,
+html .desert-moment__go:active {
+  transform: translateY(3px);
+  box-shadow:
+    0 1px 0 var(--g-paper-edge),
+    0 4px 8px -4px rgb(20 32 58 / 0.3);
+}
+
+/* Setas do Mapa: teclas de controle. */
+html .planet__pad button {
+  border-radius: 14px;
+  background: linear-gradient(180deg, #fff, #eef2f9);
+  box-shadow:
+    0 5px 0 var(--g-paper-edge),
+    0 10px 18px -6px rgb(20 32 58 / 0.35);
+  transition: transform 120ms ease-out, box-shadow 120ms ease-out;
+}
+html .planet__pad button:active {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 var(--g-paper-edge), 0 4px 8px -4px rgb(20 32 58 / 0.3);
+}
+
+/* ---------- Mapa: placas, HUD e nada tapando nada ---------- */
+
+/* Placas das Regiões: a stripe of the Região's color, a pressed edge and a little post pointing at the door. */
+html .planet__label {
+  min-height: 2.6rem;
+  padding: 0 1rem;
+  border: 2px solid #fff;
+  border-radius: 0.9rem;
+  background: linear-gradient(180deg, #ffffff, #f1f4fa);
+  color: var(--g-ink);
+  font-weight: 800;
+  font-size: 0.92rem;
+  letter-spacing: 0.01em;
+  box-shadow:
+    0 4px 0 var(--g-paper-edge),
+    0 10px 18px -8px rgb(20 32 58 / 0.45);
+}
+html .planet__label::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 4px);
+  width: 4px;
+  height: 0.55rem;
+  translate: -50% 0;
+  border-radius: 2px;
+  background: #8a6a45;
+}
+html .planet__label--region {
+  padding-left: 1.6rem;
+  background:
+    linear-gradient(90deg, var(--c, #3b5bdb) 0 0.5rem, transparent 0.5rem),
+    linear-gradient(180deg, #ffffff, #f1f4fa);
+}
+html .planet__label[data-near] {
+  box-shadow:
+    0 0 0 3px #ffb547,
+    0 4px 0 #d48a1c,
+    0 10px 22px -6px rgb(255 181 71 / 0.7);
+}
+html .planet__label--small {
+  min-height: 2.1rem;
+  padding: 0 0.8rem;
+  border: 2px solid rgb(255 255 255 / 0.5);
+  background: #14203a;
+  color: #fff;
+  font-weight: 600;
+  box-shadow: 0 3px 0 #070d1d, 0 8px 14px -6px rgb(20 32 58 / 0.5);
+}
+html .planet__label--small::after {
+  display: none;
+}
+
+/* Ilhas do céu: placa igual, legenda em pílula escura (o branco sobre a nuvem não se lia). */
+html .sky__label {
+  min-height: 2.6rem;
+  padding: 0 1.1rem;
+  border: 2px solid #fff;
+  border-radius: 0.9rem;
+  background: linear-gradient(180deg, #ffffff, #f1f4fa);
+  font-weight: 800;
+  box-shadow:
+    0 4px 0 var(--g-paper-edge),
+    0 10px 18px -8px rgb(20 32 58 / 0.45);
+}
+html .sky__hint {
+  padding: 0.1rem 0.55rem;
+  border-radius: 999px;
+  background: rgb(20 32 58 / 0.62);
+  color: #fff;
+  text-shadow: none;
+  font-weight: 600;
+}
+
+/* The islands start after the status card, so "Hoje" is never under it. */
+@media (min-width: 48rem) {
+  html .planet .sky__islands {
+    padding-left: max(23.5rem, 14vw);
+  }
+}
+
+/* HUD: status and journey as game panels, solid, with a light top edge. */
+html .planet__status,
+html .planet__journey,
+html .planet__home-note {
+  border: 2px solid rgb(255 255 255 / 0.95);
+  background: linear-gradient(180deg, #ffffff, #f4f7fc);
+  box-shadow:
+    0 5px 0 rgb(200 210 228 / 0.9),
+    0 16px 30px -10px rgb(20 32 58 / 0.4);
+}
+html .planet__journey {
+  width: min(19rem, calc(100% - 13.5rem));
+  padding: 0.8rem 1rem;
+  gap: 0.4rem;
+}
+html .planet__journey .world-journey__steps > span {
+  height: 10px;
+  box-shadow: inset 0 1px 2px rgb(20 32 58 / 0.15);
+}
+html .planet__journey .world-journey__steps > span[data-state="next"] {
+  box-shadow: 0 0 8px #ffcf6b;
+}
+
+/* The note about the Árvore goes low on the right, above the controls, clear of the "Eu" island. */
+@media (min-width: 641px) {
+  html .planet__home-note {
+    top: auto;
+    bottom: 12.5rem;
+    translate: none;
+    right: clamp(0.75rem, 2vw, 1.75rem);
+    width: min(19rem, calc(100% - 2rem));
+  }
+}
+
+html .quest__toggle {
+  box-shadow:
+    0 4px 0 #070d1d,
+    0 10px 18px -6px rgb(20 32 58 / 0.5);
+}
+
+/* ---------- Região ---------- */
+html .region .world-card {
+  background: rgb(255 255 255 / 0.97);
+  border: 2px solid #fff;
+  box-shadow:
+    0 5px 0 rgb(200 210 228 / 0.85),
+    0 18px 34px -12px rgb(20 32 58 / 0.35);
+}
+html .region__square {
+  background: linear-gradient(#fffdf6, #fff3d6);
+}
+/* The traveler already stands in the street: no second, tiny one in the card. */
+html .region__here {
+  display: none;
+}
+
+html .region__stop-btn {
+  border: 2px solid #e1e7f2;
+  background: linear-gradient(180deg, #ffffff, #f7f9fd);
+  box-shadow: 0 4px 0 #d5ddeb;
+  transition: transform 120ms ease-out, box-shadow 120ms ease-out;
+}
+html .region__stop-btn:hover {
+  border-color: #3b5bdb;
+}
+html .region__stop:not([data-soon]) .region__stop-btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #d5ddeb;
+}
+html .region__stone {
+  box-shadow: inset 0 -3px 0 rgb(20 32 58 / 0.12);
+}
+
+/* Doors still being built. When a whole phase is still being built: a row of small closed stones with one caption,
+   not a wall of "Em breve / em breve". Among open doors: a dashed tile with its title only. */
+html .region__stops:not(:has(.region__stop:not([data-soon]))) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+html .region__stops:not(:has(.region__stop:not([data-soon]))) .region__stop-btn {
+  width: auto;
+  min-height: 0;
+  padding: 0.3rem;
+  border-style: dashed;
+  border-radius: 999px;
+  background: rgb(242 245 251 / 0.9);
+  box-shadow: none;
+  opacity: 1;
+}
+html .region__stop[data-soon] .region__stone {
+  background: #e6ebf4;
+  color: #7a8399;
+}
+html .region__stops:not(:has(.region__stop:not([data-soon]))) .region__stone {
+  width: 2.1rem;
+  height: 2.1rem;
+}
+html .region__stops:not(:has(.region__stop:not([data-soon]))) .region__stop-text {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+html .region__stops:not(:has(.region__stop:not([data-soon])))::after {
+  content: "Estas portas estão sendo preparadas";
+  margin-left: 0.4rem;
+  font-size: 0.85rem;
+  color: #5a6580;
+}
+html .region__stops:has(.region__stop:not([data-soon])) .region__stop[data-soon] .region__stop-btn {
+  border-style: dashed;
+  background: rgb(246 248 252 / 0.9);
+  box-shadow: none;
+  color: #5a6580;
+}
+html .region__stops:has(.region__stop:not([data-soon])) .region__stop[data-soon] .region__stop-state {
+  display: none;
+}
+
+/* Continue alone on top, the two quiet ways side by side under it. */
+html .region__actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.9rem 0.75rem;
+  padding-bottom: 0.5rem;
+}
+html .region__go {
+  grid-column: 1 / -1;
+  justify-self: center;
+  justify-content: center;
+  width: min(30rem, 100%);
+}
+html .region__home {
+  justify-self: start;
+}
+html .region__go + .region__home,
+html .region__actions > .region__home:first-child {
+  justify-self: end;
+}
+
+/* ---------- Dia: fala do Mestre e lição ---------- */
+
+/* The title of the Day on a plaque: dark green on the blue sky did not read. */
+html .day-world__head {
+  width: auto;
+  align-self: center;
+  max-width: 46rem;
+  padding: 0.8rem 1.6rem 1rem;
+  border: 2px solid #fff;
+  border-radius: 1.4rem;
+  background: linear-gradient(180deg, #fffdf6, #fff4dc);
+  box-shadow:
+    0 5px 0 #e3cf9f,
+    0 16px 30px -12px rgb(20 32 58 / 0.4);
+}
+html .day-world__kicker {
+  color: #8a5a00;
+}
+html .day-world__title {
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  text-shadow: none;
+}
+
+/* Room for the trail and its traveler under the PREVIEW seal and the header. */
+html .day-world__column {
+  padding-top: 4.75rem;
+}
+html .day-world .lesson-phases > p {
+  background: rgb(255 255 255 / 0.92);
+  font-weight: 600;
+}
+html .day-world .lesson-trail::before {
+  height: 10px;
+}
+html .lesson-trail__stone {
+  width: 18px;
+  height: 18px;
+  border: 2px solid #fff;
+}
+
+/* Continuar never leaves the screen: it waits at the bottom while the text is read. */
+html .day-world .lesson-next {
+  position: sticky;
+  bottom: 1rem;
+  z-index: 5;
+  align-self: center;
+  max-width: 24rem;
+  min-height: 3.5rem;
+}
+
+/* The narrator beside the balloon, like a game dialogue: the figure stays in sight however long the text is. */
+@media (min-width: 48rem) {
+  html .day-world .talk-voice {
+    display: flex;
+    flex-direction: row-reverse;
+    align-items: flex-start;
+    gap: 1.1rem;
+    max-width: none;
+  }
+  html .day-world .talk-voice .talk__balloon {
+    flex: 1;
+    margin-top: 1.25rem;
+  }
+  html .day-world .talk-voice .talk__figure {
+    flex: none;
+    width: 8.5rem;
+  }
+  html .talk-voice .talk__balloon--sage::after {
+    left: -1.3rem;
+    top: 1.6rem;
+    bottom: auto;
+    width: 1.6rem;
+    height: 1.8rem;
+    clip-path: polygon(100% 25%, 0 0, 100% 100%);
+  }
+}
+
+/* Name tags as small plaques. */
+html .talk__name {
+  border: 2px solid #fff;
+  border-radius: 0.6rem;
+  box-shadow: 0 3px 0 #070d1d;
+  letter-spacing: 0.02em;
+}
+html .talk__name--you {
+  box-shadow: 0 3px 0 #1d2d70;
+}
+
+/* In the question, both figures smaller, so they fit next to the balloons on a laptop screen. */
+html .day-world .talk__figure {
+  width: clamp(5.5rem, 15vh, 8rem);
+}
+
+/* Answers as keys: a letter A, B, C in its own badge, a pressed edge, lifted when chosen. */
+html .day-world [role="group"]:has(> .lesson-option),
+html .talk [role="group"]:has(> .lesson-option) {
+  counter-reset: g-opt;
+}
+html .day-world .lesson-option {
+  counter-increment: g-opt;
+  border: 2px solid #e1e7f2;
+  background: linear-gradient(180deg, #ffffff, #fbfaf4);
+  box-shadow: 0 5px 0 #d8dfec, 0 10px 18px -10px rgb(20 32 58 / 0.3);
+}
+html .day-world .lesson-option > span:first-child {
+  width: 2.1rem;
+  height: 2.1rem;
+  border: 0;
+  border-radius: 0.65rem;
+  background: #eef2fa;
+  color: #3b4a6b;
+  font-size: 0;
+  box-shadow: inset 0 -3px 0 rgb(20 32 58 / 0.1);
+}
+html .day-world .lesson-option > span:first-child::before {
+  content: counter(g-opt, upper-alpha);
+  font-size: 1rem;
+  font-weight: 800;
+}
+html .day-world .lesson-option:hover:not(:disabled) {
+  border-color: #b9c7ea;
+}
+html .day-world .lesson-option:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 #d8dfec;
+}
+html .day-world .lesson-option[aria-pressed="true"] {
+  border-color: #3b5bdb;
+  background: #f5f7ff;
+  transform: translateY(-3px);
+  box-shadow:
+    0 0 0 3px rgb(59 91 219 / 0.35),
+    0 6px 0 #2f45a3,
+    0 14px 26px -10px rgb(47 69 163 / 0.45);
+}
+html .day-world .lesson-option[aria-pressed="true"] > span:first-child {
+  background: #3b5bdb;
+  color: #fff;
+}
+html .day-world .lesson-option[data-choice="missed"] > span:first-child::after {
+  display: none;
+}
+html .day-world .lesson-option[data-choice="missed"] {
+  border-style: dashed;
+}
+
+/* The Mestre's opening lines: tighter, so the replies come into view sooner. */
+html .mestre__lines {
+  gap: 0.55rem;
+}
+html .mestre__line {
+  padding: 0.85rem 1.15rem;
+}
+
+/* ---------- A lembrança do deserto ---------- */
+html .desert-moment__words {
+  gap: 0.7rem;
+  padding: 1.6rem 1.8rem 1.8rem;
+  border-radius: 1.75rem;
+  background: rgb(36 20 10 / 0.5);
+  box-shadow: inset 0 0 0 1px rgb(255 230 190 / 0.18);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+}
+html .desert-moment__words::before {
+  display: none;
+}
+html .desert-moment__verse {
+  font-size: clamp(1.35rem, 2.8vw, 2rem);
+  line-height: 1.35;
+}
+html .desert-moment__go {
+  background: #fff8ec;
+  color: #3a2412;
+  box-shadow:
+    0 4px 0 #c99a62,
+    0 12px 26px -8px rgb(30 15 5 / 0.6);
+}
+html .desert-moment__go:active {
+  box-shadow: 0 1px 0 #c99a62;
+}
+
+/* "Sugerida" as a ribbon on the corner of the door, so the title keeps its width. */
+html .region__stop-btn {
+  position: relative;
+}
+html .region__sug {
+  position: absolute;
+  top: -0.7rem;
+  right: 0.7rem;
+  margin: 0;
+  padding: 0.2rem 0.6rem;
+  border: 2px solid #fff;
+  box-shadow: 0 2px 0 #d48a1c;
+}
+
+/* While the steps run, the title plaque shrinks to one line, so the question and its answers fit on the screen. */
+html .day-world .lesson-layout:has(.lesson-phases) > .day-world__head {
+  flex-direction: row;
+  align-items: baseline;
+  gap: 0.6rem;
+  padding: 0.45rem 1.2rem 0.55rem;
+  border-radius: 1rem;
+}
+html .day-world .lesson-layout:has(.lesson-phases) .day-world__title {
+  font-size: clamp(1.1rem, 1.8vw, 1.35rem);
+  letter-spacing: -0.01em;
+}
+html .day-world .lesson-layout:has(.lesson-phases) {
+  gap: 0.6rem;
+}
+html .day-world__column:has(.lesson-phases) {
+  padding-top: 3.6rem;
+}
+html .day-world .lesson-phases {
+  gap: 0;
+}
+
+/* Question and answers start side by side at the top; the figures stand under them. */
+@media (min-width: 48rem) {
+  html .day-world .talk {
+    align-items: start;
+  }
+  html .day-world .talk__side--sage {
+    flex-direction: row-reverse;
+    align-items: flex-end;
+    gap: 0.9rem;
+  }
+  html .day-world .talk__side--sage .talk__balloon {
+    flex: 1;
+    min-width: 0;
+    margin-bottom: 3rem;
+  }
+  html .day-world .talk__side--sage .talk__balloon::after {
+    left: -1.3rem;
+    bottom: 1.4rem;
+    width: 1.6rem;
+    height: 1.8rem;
+    clip-path: polygon(100% 0, 0 100%, 100% 72%);
+  }
+  html .day-world .talk__side--sage .talk__figure {
+    flex: none;
+  }
+}
+
+/* The wrong pick keeps "this was your choice" in shape and words: a dark badge and a dashed edge, never red. */
+html .day-world .lesson-option[data-choice="missed"] > span:first-child {
+  background: #5a6580;
+  color: #fff;
+}
+/* Answers a little tighter, so "Seguir" shows without scrolling on a laptop. */
+html .day-world .talk .lesson-option {
+  min-height: 3.6rem;
+  padding-block: 0.6rem;
+}
+html .day-world .talk__balloon {
+  gap: 0.75rem;
+}
+
+/* Text that scrolls up fades out under the floating header, instead of running under the PREVIEW seal and the logo. */
+html .day-world__content,
+html .region__content {
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, transparent calc(var(--site-header-row) - 1.25rem), #000 calc(var(--site-header-row) + 1rem));
+  mask-image: linear-gradient(180deg, transparent 0, transparent calc(var(--site-header-row) - 1.25rem), #000 calc(var(--site-header-row) + 1rem));
+}
+html .day-world__back {
+  z-index: 41;
+}
+
+/* The Mestre's first balloon points at him; the others follow under it, like one speech. */
+@media (min-width: 40.01rem) {
+  html .mestre__line:first-child::before {
+    content: "";
+    position: absolute;
+    left: -1.1rem;
+    bottom: 0.9rem;
+    width: 1.3rem;
+    height: 1.5rem;
+    background: inherit;
+    background-color: #fff;
+    clip-path: polygon(100% 0, 0 100%, 100% 75%);
+  }
+}
+
+/* The person's reply box points at the traveler beside it. */
+@media (min-width: 40.01rem) {
+  html .mestre__replies::after {
+    content: "";
+    position: absolute;
+    right: -1.15rem;
+    bottom: 1.2rem;
+    width: 1.2rem;
+    height: 1.4rem;
+    background: #3b5bdb;
+    clip-path: polygon(0 0, 100% 100%, 0 75%);
+  }
+}
+
+/* End of the Day: a card the size of a reading column, buttons that do not stretch across the whole screen. */
+html .day-world .lesson-end {
+  background: #fffdf6;
+  width: min(40rem, 100%);
+  margin-inline: auto;
+  border: 2px solid #fff;
+  box-shadow:
+    0 5px 0 #e3cf9f,
+    0 18px 40px -14px rgb(20 32 58 / 0.4);
+}
+html .day-world .lesson-end :is(button, a)[class*="w-full"] {
+  width: min(24rem, 100%);
+  align-self: center;
+}
+html .day-world .lesson-mission {
+  border: 2px solid #ffcf6b;
+  box-shadow: 0 4px 0 #f0c46a, 0 12px 24px -12px rgb(20 32 58 / 0.3);
+}
+
+/* The traveler beside the reply balloon, on the right, so it is never cut by the bottom of the screen. */
+@media (min-width: 48rem) {
+  html .day-world .talk__side--you {
+    flex-direction: row;
+    align-items: flex-end;
+    gap: 0.9rem;
+  }
+  html .day-world .talk__side--you .talk__balloon {
+    flex: 1;
+    min-width: 0;
+    margin-bottom: 2.5rem;
+  }
+  html .day-world .talk__side--you .talk__figure {
+    flex: none;
+    width: clamp(4.5rem, 11vh, 6rem);
+  }
+  html .day-world .talk__balloon--you::after {
+    right: -1.45rem;
+    left: auto;
+    bottom: 1.4rem;
+    width: 1.5rem;
+    height: 1.7rem;
+    clip-path: polygon(0 0, 100% 100%, 0 72%);
+  }
+  html .day-world .talk__balloon--you::before {
+    right: -0.95rem;
+    bottom: 1.75rem;
+    width: 1.05rem;
+    height: 1.15rem;
+    clip-path: polygon(0 0, 100% 100%, 0 72%);
+  }
+}
+
+/* Number pad: shorter keys with a pressed edge, so "Responder" comes closer. */
+html .day-world .talk__pad {
+  gap: 0.45rem;
+}
+html .day-world .talk__key {
+  min-height: 2.9rem;
+  border: 2px solid #e6ebf4;
+  box-shadow: 0 4px 0 #cfd8e8;
+}
+html .day-world .talk__key:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #cfd8e8;
+}
+
+/* =====================================================================================================================
+ * Limpeza (19/12/2026, "tamanho das letras, disposição, poluição visual: algo limpo"). One type scale for the world
+ * screens, fewer things on screen at once, and smaller secondary buttons. What is hidden is either repeated elsewhere
+ * on the same screen or kept for screen readers (visually hidden, never removed).
+ *   kicker .7rem · body .95–1.05rem · card title 1.1rem · screen title 1.5–1.8rem
+ * =================================================================================================================== */
+html :is(.planet, .region, .day-world) :is(.planet__kicker, .world-kicker, .talk__kicker, .day-world__kicker) {
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+}
+
+/* --- Mapa --- */
+/* The island names say enough: their second line ("o que fazer hoje", "seu perfil") goes. */
+html .planet .sky__hint {
+  display: none;
+}
+html .planet .sky__label {
+  min-height: 2.4rem;
+  font-size: 0.9rem;
+}
+/* Status: one small panel, kicker over the place. */
+html .planet__status {
+  min-width: 0;
+  padding: 0.6rem 0.9rem;
+  border-radius: 1rem;
+}
+html .planet__status-text strong {
+  font-size: 1rem;
+}
+/* Journey: the name and the steps; "A próxima parada está acesa" repeats what the map already shows. */
+html .planet__journey .world-journey__text {
+  display: none;
+}
+html .planet__journey .world-journey__title {
+  font-size: 1.05rem;
+}
+html .planet__journey {
+  width: min(17rem, calc(100% - 13.5rem));
+  padding: 0.7rem 0.9rem;
+}
+/* At Casa: the note keeps the title, the line about the ten lights and the way in. "Voltar para casa" hides there. */
+html .planet__home-note {
+  width: min(17rem, calc(100% - 2rem));
+  gap: 0.5rem;
+  padding: 0.85rem 1rem;
+}
+html .planet__home-note p {
+  font-size: 0.88rem;
+  color: #4a5570;
+}
+html .planet__home-note p:first-of-type {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+html .planet__home-link {
+  min-height: 2.75rem;
+  font-size: 0.9rem;
+}
+html .planet:has(.planet__home-note) .planet__links {
+  display: none;
+}
+/* Smaller controls in the corner. */
+html .planet__pad {
+  grid-template-columns: repeat(3, 46px);
+  grid-template-rows: 46px 46px;
+}
+html .planet__link {
+  min-height: 2.75rem;
+  font-size: 0.85rem;
+}
+html .quest__toggle {
+  min-height: 2.75rem;
+  padding: 0 0.95rem;
+  font-size: 0.92rem;
+}
+html .planet__label {
+  font-size: 0.88rem;
+}
+
+/* --- Região --- */
+html .region__title {
+  font-size: clamp(1.4rem, 2.4vw, 1.8rem);
+}
+html .region__left {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #4a5570;
+}
+html .region .world-card {
+  padding: 0.9rem 1.1rem;
+}
+html .region__head {
+  gap: 0.25rem;
+}
+html .region__back {
+  min-height: 2.5rem;
+  font-size: 0.9rem;
+}
+/* The square card in one line: where you are, and the suggestion if there is one. */
+html .region__square {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem 0.9rem;
+}
+html .region__plaza {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #4a5570;
+}
+html .region__suggest {
+  font-size: 0.95rem;
+}
+html .region__arrow {
+  width: 1.6rem;
+  height: 1.6rem;
+  font-size: 0.85rem;
+}
+html .region__phase-title {
+  font-size: 1.1rem;
+}
+/* "nova" on every door said nothing: the empty circle already says it. Done and in progress keep their words. */
+html .region__stop[data-state="new"] .region__stop-state {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+html .region__stop-btn {
+  min-height: 3.25rem;
+}
+html .region__stop-title {
+  font-size: 0.92rem;
+}
+html .region__treasure {
+  font-size: 0.9rem;
+}
+
+/* --- Dia --- */
+/* Title plaque: quieter, no pressed edge. */
+html .day-world__head {
+  padding: 0.6rem 1.3rem 0.75rem;
+  box-shadow: 0 10px 24px -14px rgb(20 32 58 / 0.4);
+}
+html .day-world__title {
+  font-size: clamp(1.45rem, 2.4vw, 1.85rem);
+}
+html .day-world .lesson-phases > p {
+  padding: 0.15rem 0.6rem;
+  font-size: 0.78rem;
+}
+/* Reading sizes: one size for what the Mestre says, a calmer size for the question. */
+html .talk__prompt {
+  font-size: clamp(1.2rem, 1.7vw, 1.45rem);
+  line-height: 1.35;
+}
+html .talk-voice .talk__balloon,
+html .day-world .lesson-voice__balloon {
+  font-size: 1.15rem;
+}
+html .mestre__text {
+  font-size: 1.05rem;
+}
+html .day-world .lesson-option {
+  min-height: 3.4rem;
+  font-size: 1.02rem;
+}
+html .day-world .lesson-feedback {
+  font-size: 1rem;
+}
+/* Secondary actions (Ouvir, Não sei, Explicar de outro jeito, Tentar de novo) as small pills. */
+html .day-world .talk__who :is(button, a),
+html .day-world .talk__asks > *,
+html .day-world .day-content .flex-wrap > :is(button, a),
+html .day-world .mestre__listen :is(button, a) {
+  min-height: 2.75rem;
+  padding: 0.35rem 0.95rem;
+  font-size: 0.95rem;
+}
+html .day-world .talk__balloon {
+  padding: 1.15rem 1.3rem;
+}
+html .day-world .lesson-next {
+  min-height: 3.25rem;
+  max-width: 20rem;
+}
+/* Calmer cards: a soft shadow, no pressed edge (the edge stays on things you press). */
+html .region .world-card,
+html .planet__status,
+html .planet__journey,
+html .planet__home-note {
+  box-shadow: 0 14px 30px -14px rgb(20 32 58 / 0.4);
+}
+html .desert-moment__verse {
+  font-size: clamp(1.3rem, 2.4vw, 1.75rem);
+  font-weight: 500;
+}
+html .desert-moment__kicker {
+  font-size: 0.72rem;
+}
+/* Shorter reading lines in the narrator's balloon; "Ouvir" lines up under the balloon, not under the Mestre. */
+@media (min-width: 48rem) {
+  html .day-world .talk-voice .talk__balloon {
+    max-width: 42rem;
+  }
+  html .day-world .talk-voice + .flex-wrap {
+    padding-left: 9.6rem;
+    margin-top: -0.5rem;
+  }
+}
+html .day-world .lesson-card .talk__prompt,
+html .day-world .lesson-card h2.talk__prompt {
+  font-size: clamp(1.2rem, 1.7vw, 1.45rem);
+  line-height: 1.35;
+}
+html .day-world .lesson-card .talk__prompt {
+  font-weight: 500;
+}
+html .day-world .talk__display {
+  font-size: 1.45rem;
+  font-weight: 600;
+}
+
+/* =====================================================================================================================
+ * Tela baixa (19/12/2026, "minha tela é pequena, fica muita coisa"): laptops with ~800 px of height or less. Everything
+ * stays, smaller and closer; nothing new is hidden that is not repeated elsewhere on the screen.
+ * =================================================================================================================== */
+@media (max-height: 860px) and (min-width: 48rem) {
+  /* Mapa: smaller islands, map and controls; the corners hold less. */
+  html .planet .sky__rock { width: 92px; height: 80px; }
+  html .planet .sky__rock::after { width: 92px; height: 32px; }
+  html .planet .sky__art { bottom: 28px; scale: 0.78; transform-origin: 50% 100%; }
+  html .planet .sky__label { min-height: 2.2rem; padding: 0 0.8rem; font-size: 0.85rem; }
+  html .planet__minimap { --mr: 62px; }
+  html .planet__mini { width: 18px; height: 18px; margin: -9px 0 0 -9px; }
+  html .planet__pad { grid-template-columns: repeat(3, 40px); grid-template-rows: 40px 40px; gap: 5px; }
+  html .planet__pad svg { width: 18px; height: 18px; }
+  html .planet__status { padding: 0.5rem 0.8rem; }
+  html .planet__status-text strong { font-size: 0.95rem; }
+  html .planet__journey { width: 15rem; padding: 0.55rem 0.8rem; gap: 0.3rem; }
+  html .planet__journey .world-journey__title { font-size: 0.95rem; }
+  html .planet__journey .world-journey__steps > span { height: 7px; }
+  html .quest { bottom: 7.5rem; }
+  html .quest__toggle { min-height: 2.5rem; font-size: 0.85rem; }
+  html .planet__home-note { bottom: 9.5rem; width: 15.5rem; padding: 0.7rem 0.85rem; }
+  html .planet__label { min-height: 2.25rem; padding: 0 0.8rem; font-size: 0.82rem; }
+  html .planet__label--region { padding-left: 1.35rem; }
+
+  /* Dia: the title plaque, the step pill and the trail on less height; smaller figures. */
+  html .day-world__column,
+  html .day-world__column:has(.lesson-phases) { padding-top: 3rem; padding-bottom: 1rem; }
+  html .day-world .lesson-layout,
+  html .day-world .lesson-layout:has(.lesson-phases) { gap: 0.45rem; }
+  html .day-world__head { padding: 0.45rem 1.1rem 0.55rem; }
+  html .day-world__title { font-size: clamp(1.25rem, 2vw, 1.55rem); }
+  html .day-world .lesson-layout:has(.lesson-phases) .day-world__title { font-size: 1.1rem; }
+  html .day-world .lesson-trail { height: 3rem; padding-top: 1.2rem; }
+  html .day-world .lesson-trail::before { top: calc(1.2rem + 50%); height: 8px; }
+  html .lesson-trail__stone { width: 14px; height: 14px; }
+  html .lesson-trail__stone > svg { width: 20px; height: 31px; bottom: 8px; }
+  html .day-world .talk__figure { width: clamp(4.5rem, 12vh, 6.5rem); }
+  html .day-world .talk-voice .talk__figure { width: 7rem; }
+  html .day-world .talk-voice + .flex-wrap { padding-left: 8.1rem; }
+  html .day-world .talk__balloon { padding: 0.95rem 1.15rem; gap: 0.6rem; }
+  html .day-world .talk__balloon--you { margin-bottom: 2rem; }
+  html .day-world .lesson-card .talk__prompt { font-size: clamp(1.1rem, 1.5vw, 1.3rem); }
+  html .talk-voice .talk__balloon { font-size: 1.08rem; }
+  html .day-world .lesson-option,
+  html .day-world .talk .lesson-option { min-height: 3rem; padding-block: 0.45rem; font-size: 0.98rem; }
+  html .day-world .lesson-option > span:first-child { width: 1.85rem; height: 1.85rem; }
+  html .day-world .talk__key { min-height: 2.55rem; font-size: 1.15rem; }
+  html .day-world .talk__display { font-size: 1.25rem; }
+  html .day-world .lesson-next { min-height: 3rem; }
+  html .mestre { grid-template-columns: 7rem minmax(0, 1fr); }
+  html .mestre__line { padding: 0.7rem 1rem; }
+  html .mestre__you-figure { width: 4.5rem; }
+  html .day-world .lesson-end { padding: 1.1rem; gap: 0.6rem; }
+  html .day-world .lesson-end h2 { font-size: 1.6rem; }
+
+  /* Região: shorter cards. */
+  html .region__content { gap: 0.7rem; padding-top: calc(var(--site-header-row) + 0.5rem); }
+  html .region .world-card { padding: 0.75rem 1rem; }
+  html .region__title { font-size: clamp(1.25rem, 2vw, 1.55rem); }
+  html .region__stop-btn { min-height: 2.9rem; padding: 0.4rem 0.65rem; }
+  html .region__stone { width: 2rem; height: 2rem; font-size: 1rem; }
+  html .region__go, html .region__home { min-height: 3rem; }
+
+  /* Deserto. */
+  html .desert-moment__words { padding: 1.2rem 1.5rem 1.4rem; margin-bottom: 18vh; }
+  html .desert-moment__verse { font-size: clamp(1.2rem, 2vw, 1.5rem); }
+  html .desert-moment__go { min-height: 3rem; }
+}
+
+/* =====================================================================================================================
+ * Identidade "Seiva e Luz" nos mundos (19/12/2026). The leaf corner on everything you press or read on a card, the
+ * Mestre's serif on titles and speech, the interface's sans on labels and answers. See app/identity.css.
+ * =================================================================================================================== */
+html :is(.world, .region, .planet) :is(button, a).bg-primary,
+html :is(.world, .region, .planet) :is(button, a).border-primary:not(.lesson-option),
+html .region__go,
+html .region__home,
+html .region__way,
+html .region__enter,
+html .planet__enter,
+html .planet__home-link,
+html .planet__link,
+html .day-world__back,
+html .desert-moment__go,
+html .quest__toggle {
+  border-radius: var(--ev-folha);
+  font-family: var(--font-sans);
+  font-weight: 800;
+  letter-spacing: 0.01em;
+}
+html .day-world .lesson-option,
+html .region__stop:not([data-soon]) .region__stop-btn,
+html .planet__label,
+html .sky__label,
+html .talk__key {
+  border-radius: var(--ev-folha);
+}
+html .day-world .lesson-option > span:first-child {
+  border-radius: 0.7em 0.25em 0.7em 0.25em;
+}
+html .region .world-card,
+html .planet__status,
+html .planet__journey,
+html .planet__home-note,
+html .day-world__head,
+html .day-world .lesson-end,
+html .day-world .lesson-mission,
+html .day-world .lesson-feedback,
+html .mestre__replies,
+html .desert-moment__words {
+  border-radius: var(--ev-folha-card);
+}
+
+/* Labels and answers: the interface's voice, firm. */
+html .planet__label,
+html .sky__label,
+html .day-world .lesson-option,
+html .region__stop-title {
+  font-family: var(--font-sans);
+  font-weight: 700;
+}
+
+/* The Mestre's voice: his balloons, the question, the verse, titles. */
+html :is(.talk__prompt, .talk-voice .talk__balloon, .mestre__text, .desert-moment__verse, .day-world__title, .region__title,
+  .region__phase-title, .world-journey__title, .planet__status-text strong, .planet__home-note strong) {
+  font-family: var(--font-display);
+}
+html .mestre__text,
+html .talk-voice .talk__balloon {
+  font-weight: 420;
+  line-height: 1.5;
+}
+html .planet__status-text strong,
+html .planet__home-note strong {
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+/* Kickers: small caps of the interface with a leaf of light in front. */
+html :is(.planet__kicker, .world-kicker, .talk__kicker, .day-world__kicker, .quest__kicker, .quest__sub) {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  font-family: var(--font-sans);
+  font-weight: 800;
+}
+html :is(.planet__kicker, .world-kicker, .talk__kicker, .day-world__kicker)::before {
+  content: "";
+  flex: none;
+  width: 0.62em;
+  height: 0.62em;
+  border-radius: 0.62em 0 0.62em 0;
+  background: var(--ev-luz, #ffcc4d);
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.12);
+}
+html :is(.planet__kicker, .world-kicker, .talk__kicker:not(.talk__kicker--you)) {
+  color: var(--ev-seiva-forte, #086358);
+}
+
+/* Lit things in Luz gold: stones on the trail, the next step of the journey, the near plaque. */
+html .lesson-trail__stone[data-state="lit"],
+html .world-journey__steps > span[data-state="next"] {
+  background: var(--ev-luz, #ffcc4d);
+}
+html .day-world__head {
+  background: linear-gradient(180deg, #ffffff, var(--ev-pergaminho, #fffaf1));
+}
+html .day-world__kicker {
+  color: var(--ev-noite-suave, #4b4f6e);
+}
+html .day-world__title,
+html .region__title {
+  color: var(--ev-noite, #1a1a3d);
+}
+
+/* Right answer: the light stays in the identity's gold and sap, not a third green. */
+html .day-world .lesson-feedback[data-kind="correct"] {
+  border-color: var(--ev-seiva, #0b7a6e);
+  background: var(--ev-seiva-clara, #def3ee);
+  box-shadow: 0 0 0 1px var(--ev-seiva, #0b7a6e), 0 0 30px rgb(11 122 110 / 0.22);
+}
+html .day-world .lesson-feedback[data-kind="correct"] .lesson-feedback__icon {
+  background: var(--ev-luz, #ffcc4d);
+  color: var(--ev-noite, #1a1a3d);
+}
+html .talk__name,
+html[data-world] .site-brand,
+html .day-world .lesson-phases > p {
+  border-radius: 0.75em 0.25em 0.75em 0.25em;
+}
+html .talk__name {
+  font-family: var(--font-sans);
+  font-weight: 800;
+}

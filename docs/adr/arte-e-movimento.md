@@ -7,7 +7,7 @@ A direção visual A2, “Futuro de papel e luz, animada”, está registrada co
 ## Decisão
 
 - O Mapa identifica cada Região por símbolo, nome e cor. O catálogo de símbolos fica em `packages/content/src/domain/path-look.ts`. O Mapa usa o mesmo conjunto para os desenhos em SVG.
-- O tema claro A2 usa a cor de cada Trilha para o nome da Região sobre papel e desenha o símbolo em branco sobre essa cor na ilha. No fundo noturno, a luz da Região usa um tom mais claro. A fonte segue a pilha local definida em `packages/ui/src/tokens.css`.
+- O tema claro A2 usa a cor de cada Trilha para o nome da Região sobre papel e desenha o símbolo em branco sobre essa cor na ilha. No fundo noturno, a luz da Região usa um tom mais claro. A identidade "Seiva e Luz" (19/12/2026) fica em `apps/web/app/identity.css`: duas vozes (Fraunces com eixo SOFT para o Mestre, a história e os títulos; Atkinson Hyperlegible Next para a interface e as respostas), o canto de folha em botões, respostas, placas e cartões, e a paleta noite `#1a1a3d`, seiva `#0b7a6e`, luz `#ffcc4d`, você `#3b5bdb`. As fontes são servidas do próprio domínio, em `apps/web/public/fonts`, sob a OFL 1.1.
 - Os retratos dos Guias são SVGs originais em `content/art/guides/`. A compilação inclui no manifesto apenas os arquivos de arte referenciados pelos Guias do artefato. O manifesto aponta para o hash do arquivo. O app baixa a arte sem credenciais e a guarda para uso offline. A inicial identifica o Guia quando o retrato está indisponível.
 
 ## Regras e invariantes

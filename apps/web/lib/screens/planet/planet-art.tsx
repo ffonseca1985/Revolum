@@ -436,6 +436,20 @@ function SideView() {
  * adds the profile drawing; which one shows, and whether the limbs move, comes from `data-face` and `data-walk` on the
  * parent (planet.css), set by the planet layer only while the traveler walks.
  */
+/**
+ * The traveler crossing the desert (19/12/2026: "ele anda de lado"): the side view walks, the front view shows on
+ * arrival. Which one shows, and the stride, are set by desert-moment.css; with reduced motion only the front shows.
+ */
+export function CrossingArt() {
+  return (
+    <svg className="tv tv--crossing" viewBox="0 0 40 64" style={{ overflow: "visible" }} aria-hidden="true" focusable="false">
+      <ellipse cx="20" cy="62" rx="10" ry="2.6" fill="#000" opacity=".18" />
+      <FrontView back={false} />
+      <SideView />
+    </svg>
+  );
+}
+
 export function TravelerArt({ walker = false }: { walker?: boolean }) {
   return (
     <svg className="tv" width={walker ? 34 : 27} height={walker ? 54 : 42} viewBox="0 0 40 64" style={{ overflow: "visible" }}>
