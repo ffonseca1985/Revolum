@@ -47,3 +47,75 @@
 @keyframes pr-swing { from { transform: rotate(16deg); } to { transform: rotate(-16deg); } }
 @keyframes pr-bob { from { transform: translateY(0); } to { transform: translateY(-2.5px); } }
 @media (prefers-reduced-motion: reduce) { .world-person--walk, .world-person--walk .pr-leg, .world-person--walk .pr-arm { animation: none; } }
+
+/*
+ * O céu acompanha a hora (19/12/2026). sky-time.ts gives the phase (manha, dia, tarde, noite) and the arc; SkyReal turns
+ * the arc into --sx/--sy, where the sun or the moon stands. Phases change colors only; the positions are set once and
+ * every five minutes, never animated. Clouds drift slowly in three speeds; four birds cross the day sky. Modo calmo and
+ * reduced motion stop every movement (tokens.css): the sky still shows the hour, still.
+ */
+.sky-real__halo { left: calc(var(--sx, 78%) - 260px); top: calc(var(--sy, 26%) - 260px); }
+.sky-real__rays { left: calc(var(--sx, 78%) - 700px); top: calc(var(--sy, 26%) - 700px); }
+.sky-real__sun { left: calc(var(--sx, 78%) - 34px); top: calc(var(--sy, 26%) - 34px); }
+.sky-real__moon, .sky-real__stars { display: none; }
+
+.sky-real[data-phase="manha"] {
+  background: linear-gradient(180deg, #5b8fd0 0%, #8fb8e4 calc(var(--horizon) * .55), #f7d9b8 calc(var(--horizon) - 6%), #ffd39c var(--horizon), #f6c48d 100%); }
+.sky-real[data-phase="manha"] .sky-real__sun { background: radial-gradient(#fffaf0, #ffe0a0 60%, #ffc56b); box-shadow: 0 0 70px 26px rgb(255 214 150 / .75); }
+.sky-real[data-phase="manha"] .world-cloud { filter: blur(1.2px) sepia(.18) saturate(1.3); }
+
+.sky-real[data-phase="tarde"] {
+  background: linear-gradient(180deg, #3a4f8f 0%, #7a6fae calc(var(--horizon) * .5), #e8a184 calc(var(--horizon) - 8%), #ffc27a var(--horizon), #f2a86a 100%); }
+.sky-real[data-phase="tarde"] .sky-real__sun { width: 78px; height: 78px; background: radial-gradient(#fff4dc, #ffc078 60%, #ff9e4f);
+  box-shadow: 0 0 80px 30px rgb(255 170 100 / .6); }
+.sky-real[data-phase="tarde"] .sky-real__halo { opacity: .8; }
+.sky-real[data-phase="tarde"] .world-cloud { filter: blur(1.2px) sepia(.45) hue-rotate(-18deg) saturate(1.4) brightness(.95); }
+.sky-real[data-phase="tarde"] .sky-real__hills path:first-child { fill: #8a7fa6; }
+.sky-real[data-phase="tarde"] .sky-real__hills path:last-child { fill: #6f8a72; }
+
+.sky-real[data-phase="noite"] {
+  background: linear-gradient(180deg, #0e1633 0%, #1d2a57 calc(var(--horizon) * .6), #3a3f72 calc(var(--horizon) - 6%), #5a5486 var(--horizon), #3a3559 100%); }
+.sky-real[data-phase="noite"] :is(.sky-real__sun, .sky-real__rays, .sky-real__halo) { display: none; }
+.sky-real[data-phase="noite"] .sky-real__moon { display: block; position: absolute; left: calc(var(--sx) - 30px); top: calc(var(--sy) - 30px); width: 60px; height: 60px;
+  border-radius: 50%; background: radial-gradient(circle at 38% 36%, #fffbea, #f3e6bd 60%, #d9c896);
+  box-shadow: 0 0 40px 12px rgb(255 246 210 / .35), 0 0 140px 40px rgb(200 210 255 / .18); }
+.sky-real[data-phase="noite"] .sky-real__moon::after { content: ""; position: absolute; inset: 0; border-radius: 50%;
+  background: radial-gradient(circle at 64% 60%, rgb(180 168 128 / .45) 0 9%, transparent 10%), radial-gradient(circle at 40% 70%, rgb(180 168 128 / .35) 0 6%, transparent 7%),
+    radial-gradient(circle at 58% 30%, rgb(180 168 128 / .3) 0 5%, transparent 6%); }
+.sky-real[data-phase="noite"] .sky-real__stars { display: block; position: absolute; inset: 0 0 calc(100% - var(--horizon)) 0;
+  background:
+    radial-gradient(1.6px 1.6px at 8% 12%, #fff 99%, transparent), radial-gradient(1.2px 1.2px at 17% 30%, #fff 99%, transparent),
+    radial-gradient(2px 2px at 26% 9%, #fff 99%, transparent), radial-gradient(1.2px 1.2px at 34% 22%, #fff 99%, transparent),
+    radial-gradient(1.6px 1.6px at 44% 6%, #fff 99%, transparent), radial-gradient(1.2px 1.2px at 52% 18%, #fff 99%, transparent),
+    radial-gradient(2px 2px at 61% 11%, #fff 99%, transparent), radial-gradient(1.2px 1.2px at 69% 27%, #fff 99%, transparent),
+    radial-gradient(1.6px 1.6px at 77% 8%, #fff 99%, transparent), radial-gradient(1.2px 1.2px at 86% 20%, #fff 99%, transparent),
+    radial-gradient(2px 2px at 93% 13%, #fff 99%, transparent), radial-gradient(1.2px 1.2px at 12% 44%, #fff 99%, transparent),
+    radial-gradient(1.2px 1.2px at 39% 40%, #fff 99%, transparent), radial-gradient(1.6px 1.6px at 72% 42%, #fff 99%, transparent),
+    radial-gradient(1.2px 1.2px at 90% 38%, #fff 99%, transparent); opacity: .85; }
+.sky-real[data-phase="noite"] .world-cloud { filter: blur(1.4px) brightness(.42) saturate(.6); opacity: .7; }
+.sky-real[data-phase="noite"] .sky-real__hills path:first-child { fill: #3f4a78; }
+.sky-real[data-phase="noite"] .sky-real__hills path:last-child { fill: #2f4a45; }
+
+/* Clouds drift across, slowly, at three speeds (depth). */
+.sky-real__cloud { animation: world-cross 80s ease-in-out infinite alternate; }
+.sky-real__cloud:nth-of-type(2n) { animation-duration: 110s; animation-direction: alternate-reverse; }
+.sky-real__cloud:nth-of-type(3n) { animation-duration: 140s; }
+@keyframes world-cross { from { transform: translateX(-9vw); } to { transform: translateX(9vw); } }
+
+/* Birds: a loose V crossing from left to right, wings beating; then the sky rests before the next pass. */
+.sky-real__birds { position: absolute; left: 0; top: calc(var(--horizon) * .2); width: 100%; height: 120px; }
+.sky-real__bird { position: absolute; left: -6%; color: #2b3354; animation: sky-fly 46s linear infinite; }
+.sky-real__bird svg { display: block; overflow: visible; }
+.sky-real__wing { fill: currentColor; opacity: .7; transform-box: fill-box; transform-origin: 50% 70%; animation: sky-flap .5s ease-in-out infinite alternate; }
+.sky-real__bird:nth-child(1) { top: 30px; }
+.sky-real__bird:nth-child(2) { top: 12px; animation-delay: -1.2s; }
+.sky-real__bird:nth-child(3) { top: 46px; animation-delay: -1.9s; scale: .85; }
+.sky-real__bird:nth-child(4) { top: 22px; animation-delay: -3.1s; scale: .7; }
+.sky-real__bird:nth-child(2) .sky-real__wing { animation-delay: -.2s; }
+.sky-real__bird:nth-child(3) .sky-real__wing { animation-delay: -.35s; }
+.sky-real__bird:nth-child(4) .sky-real__wing { animation-delay: -.1s; }
+@keyframes sky-fly { 0% { transform: translate(0, 0); } 55% { transform: translate(112vw, -40px); } 100% { transform: translate(112vw, -40px); } }
+@keyframes sky-flap { from { transform: scaleY(1); } to { transform: scaleY(-.35); } }
+.sky-real[data-phase="tarde"] .sky-real__bird { color: #3a2a3f; }
+@media (prefers-reduced-motion: reduce) { .sky-real__birds { display: none; } }
+html[data-calm="true"] .sky-real__birds { display: none; }

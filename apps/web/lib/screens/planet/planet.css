@@ -180,3 +180,12 @@
 }
 /* Mobile: the tall tree pushes its name up into the islands; "Voltar para casa" already does what that label does. */
 @media (max-width: 640px) { .planet__sprite--home .planet__label { display: none; } }
+
+/*
+ * Os filósofos andam pelo planeta (19/12/2026): planet-layer moves them across the sphere; here only their step (a
+ * light bob) and the side they face (data-dir, from their movement on screen). The name plate does not bob. The
+ * whole walk never runs with Modo calmo or reduced motion (no loop starts, and tokens.css stops the bob).
+ */
+.planet__sprite--figure .planet__art > svg { transform-box: fill-box; transform-origin: 50% 100%; animation: fig-step .42s ease-in-out infinite alternate; }
+.planet__sprite--figure[data-dir="left"] .planet__art > svg { scale: -1 1; }
+@keyframes fig-step { from { translate: 0 0; rotate: -2deg; } to { translate: 0 -3px; rotate: 2deg; } }

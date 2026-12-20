@@ -38,10 +38,10 @@ export function StoryView({ story, onDone }: { story: StoryBlock; onDone: () => 
   const current = items[question];
 
   return (
-    <article className="flex flex-col gap-5">
-      <p className="text-base font-semibold uppercase tracking-wide text-muted">Opcional · Gente que voltou</p>
-      <h2 className="text-2xl font-semibold leading-snug">{story.title}</h2>
-      <div className="grid grid-cols-2 gap-3">
+    <article className="story-read flex flex-col gap-5">
+      <p className="story-read__kicker world-kicker">Opcional · Gente que voltou</p>
+      <h2 className="story-read__title">{story.title}</h2>
+      <div className="story-read__choose grid grid-cols-2 gap-3">
         <Button variant="secondary" onClick={onDone}>
           Pular
         </Button>
@@ -50,33 +50,33 @@ export function StoryView({ story, onDone }: { story: StoryBlock; onDone: () => 
         </Button>
       </div>
 
-      <p className="text-xl leading-relaxed">{story.context}</p>
-      <section id="story-text" className="flex flex-col gap-3">
-        <h3 className="text-xl font-semibold">O texto</h3>
-        <p className="text-xl leading-relaxed whitespace-pre-line">{story.retold_text.trim()}</p>
-        <blockquote className="border-l-4 border-primary pl-4 text-xl leading-relaxed">
+      <p className="story-read__lead">{story.context}</p>
+      <section id="story-text" className="story-read__part flex flex-col gap-3">
+        <h3 className="story-read__head">O texto</h3>
+        <p className="story-read__body whitespace-pre-line">{story.retold_text.trim()}</p>
+        <blockquote className="story-read__verse">
           “{story.key_verse.text}”
-          <footer className="mt-1 text-lg text-muted">
+          <footer className="story-read__cite">
             {story.key_verse.reference.display}
             {story.key_verse.adapted ? " (adaptado)" : ""}
           </footer>
         </blockquote>
-        <Button variant="quiet" onClick={() => setBible(!bible)} aria-expanded={bible}>
+        <Button variant="quiet" className="story-read__bible" onClick={() => setBible(!bible)} aria-expanded={bible}>
           Ler na sua Bíblia
         </Button>
         {bible ? (
-          <ul className="flex flex-col gap-1 text-2xl font-semibold">
+          <ul className="story-read__refs flex flex-col gap-1">
             {story.references.map((reference) => (
               <li key={reference.display}>{reference.display}</li>
             ))}
           </ul>
         ) : null}
-        {story.promise_disclaimer ? <p className="text-lg italic">O texto narra o que aconteceu. Não é promessa de resultado.</p> : null}
+        {story.promise_disclaimer ? <p className="story-read__note">O texto narra o que aconteceu. Não é promessa de resultado.</p> : null}
       </section>
 
-      <section className="flex flex-col gap-3">
-        <h3 className="text-xl font-semibold">A virada</h3>
-        <p className="text-xl leading-relaxed">{story.turn}</p>
+      <section className="story-read__part flex flex-col gap-3">
+        <h3 className="story-read__head">A virada</h3>
+        <p className="story-read__body">{story.turn}</p>
       </section>
 
       {current && current.kind !== "discernment" ? (
@@ -87,11 +87,11 @@ export function StoryView({ story, onDone }: { story: StoryBlock; onDone: () => 
 
       {story.reflection ? (
         <Card title="Para pensar" headingLevel={3}>
-          <p className="text-xl">{story.reflection.question}</p>
+          <p className="story-read__body">{story.reflection.question}</p>
         </Card>
       ) : null}
-      {story.bridge ? <p className="text-xl leading-relaxed">{story.bridge}</p> : null}
-      <Button variant="secondary" fullWidth onClick={onDone}>
+      {story.bridge ? <p className="story-read__lead">{story.bridge}</p> : null}
+      <Button fullWidth className="story-read__end" onClick={onDone}>
         Continuar
       </Button>
     </article>

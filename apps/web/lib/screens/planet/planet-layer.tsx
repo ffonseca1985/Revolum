@@ -88,6 +88,14 @@ const PACE = 0.03;
 const FIGURE_GAP = 3.5;
 type Face = "away" | "toward" | "left" | "right";
 const HOME: Vec3 = fromLatLon(63, 0);
+/**
+ * Os filósofos andam pelo planeta (fundador, 19/12/2026: "podem andar pelo planeta, mais veloz"). Each one walks east
+ * or west along its own circle, drifting a little north and south, in degrees per second. A figure stops while the
+ * traveler is near it, while its balloon is open, while the pointer is on its name and while the traveler walks to it.
+ */
+const STROLL_SPEED = 8;
+const STROLL_DRIFT = 7;
+const calmMode = () => typeof document !== "undefined" && document.documentElement.dataset.calm === "true";
 const reducedMotion = () => typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 interface Sprite {
@@ -133,7 +141,10 @@ export function PlanetLayer({ regions, garden, figures, profileId, journey, jour
     () => regions.map((region, i) => ({ ...region, pos: fromLatLon(i % 2 ? 44 : 30, 38 + (i * 360) / Math.max(1, regions.length)) })),
     [regions],
   );
-  const placed = useMemo(() => figures.slice(0, 8).map((figure, i) => ({ figure, pos: fromLatLon(i % 2 ? 52 : 72, 24 + i * 137) })), [figures]);
+  const placed = useMemo(
+    () => figures.slice(0, 8).map((figure, i) => ({ figure, lat: i % 2 ? 52 : 66, lon: 24 + i * 137, pos: fromLatLon(i % 2 ? 52 : 66, 24 + i * 137) })),
+    [figures],
+  );
   const lines = useMemo(() => streetLines(), []);
   const scene = useMemo(() => scenery([HOME, ...marks.map((m) => m.pos), ...placed.map((p) => p.pos)]), [marks, placed]);
   const sprites: Sprite[] = useMemo(
@@ -158,6 +169,11 @@ export function PlanetLayer({ regions, garden, figures, profileId, journey, jour
       el.style.zIndex = String(Math.round(10 + p.depth * 100));
       el.style.opacity = Math.min(1, 0.25 + p.depth * 2.2).toFixed(2);
       el.style.setProperty("--s", s.toFixed(3));
+      if (el.dataset.sprite?.startsWith("f:")) {
+        const was = Number(el.dataset.x ?? p.x);
+        if (Math.abs(p.x - was) > 0.4) el.dataset.dir = p.x < was ? "left" : "right";
+        el.dataset.x = p.x.toFixed(1);
+      }
       const art = el.querySelector<HTMLElement>(".planet__art");
       if (art) art.style.transform = `rotate(${(el.dataset.upright ? p.tilt * 0.25 : p.tilt).toFixed(1)}deg) scale(${(s * f).toFixed(3)})`;
     }
@@ -178,13 +194,14 @@ export function PlanetLayer({ regions, garden, figures, profileId, journey, jour
     const saying = figure.sayings[n % figure.sayings.length];
     if (!saying) return;
     turn.current.set(figure.id, n + 1);
+    held.current = null;
     setOpen({ figure, saying });
   }, []);
 
   /** After a movement ends: who is near, and a philosopher greets when the traveler stops (RN-169). */
   const settle = useCallback(() => {
     const m = matrix.current;
-    const fig = placed.map((p) => ({ p, d: distanceDeg(m, p.pos) })).filter((x) => x.d < NEAR_FIGURE).sort((a, b) => a.d - b.d)[0];
+    const fig = placed.map((p) => ({ p, d: distanceDeg(m, positions.get(`f:${p.figure.id}`) ?? p.pos) })).filter((x) => x.d < NEAR_FIGURE).sort((a, b) => a.d - b.d)[0];
     const mark = marks.map((r) => ({ r, d: distanceDeg(m, r.pos) })).filter((x) => x.d < NEAR_MARK).sort((a, b) => a.d - b.d)[0];
     const home = distanceDeg(m, HOME) < NEAR_MARK;
     setNear(fig ? { kind: "figure", id: fig.p.figure.id } : mark ? { kind: "region", id: mark.r.path } : home ? { kind: "home", id: "home" } : null);
@@ -204,9 +221,10 @@ export function PlanetLayer({ regions, garden, figures, profileId, journey, jour
         speak(figure);
       }, 500);
     }
-  }, [placed, marks, speak, onEnter]);
+  }, [placed, marks, speak, onEnter, positions]);
 
   const quiet = () => {
+    held.current = null;
     if (greet.current) clearTimeout(greet.current);
     if (doorway.current) clearTimeout(doorway.current);
     setEntering(null);
@@ -225,6 +243,54 @@ export function PlanetLayer({ regions, garden, figures, profileId, journey, jour
       if (resting.current) clearTimeout(resting.current);
     };
   }, [paint]);
+
+  /** Who stands still now: near the traveler, talking, under the pointer, or being walked to. */
+  const nearRef = useRef(near);
+  nearRef.current = near;
+  const openRef = useRef(open);
+  openRef.current = open;
+  const held = useRef<string | null>(null);
+  const hovered = useRef<string | null>(null);
+  const stroll = useRef(new Map<string, number>());
+
+  /** The one loop of the screen besides a walk: it moves the philosophers, and pauses with the tab hidden. */
+  useEffect(() => {
+    if (placed.length === 0 || reducedMotion() || calmMode()) return;
+    let id = 0;
+    let last = performance.now();
+    const tick = (now: number) => {
+      const dt = Math.min(0.1, (now - last) / 1000);
+      last = now;
+      for (const [i, { figure, lat, lon }] of placed.entries()) {
+        // A figure waits only while the traveler walks to it, while they talk and under the pointer; then it walks on.
+        const still = held.current === figure.id || hovered.current === figure.id || openRef.current?.figure.id === figure.id;
+        const t = (stroll.current.get(figure.id) ?? 0) + (still ? 0 : dt);
+        stroll.current.set(figure.id, t);
+        const way = i % 2 ? -1 : 1;
+        const speed = STROLL_SPEED * (0.8 + (i % 3) * 0.2);
+        positions.set(`f:${figure.id}`, fromLatLon(lat + STROLL_DRIFT * Math.sin(t * 0.25 + i), lon + way * speed * t));
+      }
+      // When the figure the traveler stood by has walked away, "está aqui" goes too.
+      const by = nearRef.current;
+      if (by?.kind === "figure" && !openRef.current) {
+        const there = positions.get(`f:${by.id}`);
+        if (there && distanceDeg(matrix.current, there) > NEAR_FIGURE) setNear(null);
+      }
+      paint();
+      id = requestAnimationFrame(tick);
+    };
+    const start = () => {
+      cancelAnimationFrame(id);
+      last = performance.now();
+      if (document.visibilityState === "visible") id = requestAnimationFrame(tick);
+    };
+    start();
+    document.addEventListener("visibilitychange", start);
+    return () => {
+      cancelAnimationFrame(id);
+      document.removeEventListener("visibilitychange", start);
+    };
+  }, [placed, positions, paint]);
 
   /** Arms and legs move only while the traveler walks; the drawing turns to where it goes. */
   const stride = (face: Face) => {
@@ -417,7 +483,18 @@ export function PlanetLayer({ regions, garden, figures, profileId, journey, jour
             <span className="planet__art planet__art--figure" aria-hidden="true">
               <FigureArt id={figure.id} tradition={figure.tradition} />
             </span>
-            <button type="button" className="planet__label planet__label--small" onClick={() => goTo(pos, () => speak(figure), FIGURE_GAP)}>
+            <button
+              type="button"
+              className="planet__label planet__label--small"
+              onPointerEnter={() => (hovered.current = figure.id)}
+              onPointerLeave={() => (hovered.current = null)}
+              onFocus={() => (hovered.current = figure.id)}
+              onBlur={() => (hovered.current = null)}
+              onClick={() => {
+                goTo(positions.get(`f:${figure.id}`) ?? pos, () => speak(figure), FIGURE_GAP);
+                held.current = figure.id;
+              }}
+            >
               {figure.name}
             </button>
           </div>
@@ -462,7 +539,10 @@ export function PlanetLayer({ regions, garden, figures, profileId, journey, jour
           <button key={m.path} type="button" data-mini={`r:${m.path}`} className="planet__mini planet__mini--region" style={{ ["--c" as string]: m.color }} aria-label={`Ir até ${m.title}`} title={m.title} onClick={() => goTo(m.pos)} />
         ))}
         {placed.map(({ figure, pos }) => (
-          <button key={figure.id} type="button" data-mini={`f:${figure.id}`} className="planet__mini planet__mini--figure" style={{ ["--c" as string]: figureColor(figure.id) }} aria-label={`Ir até ${figure.name}`} title={figure.name} onClick={() => goTo(pos, () => speak(figure), FIGURE_GAP)}>
+          <button key={figure.id} type="button" data-mini={`f:${figure.id}`} className="planet__mini planet__mini--figure" style={{ ["--c" as string]: figureColor(figure.id) }} aria-label={`Ir até ${figure.name}`} title={figure.name} onClick={() => {
+            goTo(positions.get(`f:${figure.id}`) ?? pos, () => speak(figure), FIGURE_GAP);
+            held.current = figure.id;
+          }}>
             <span aria-hidden="true">{figure.name.slice(0, 1)}</span>
           </button>
         ))}

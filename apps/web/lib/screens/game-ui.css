@@ -1115,3 +1115,168 @@ html .talk__name {
   font-family: var(--font-sans);
   font-weight: 800;
 }
+
+/* O céu pela hora (19/12/2026): titles written straight on the sky stay readable by day and by night; the ground and
+   the houses take the evening and the night light (static filters, set once with the phase). */
+html .world:is([data-phase="manha"], [data-phase="dia"]) :is(.me-world__head, .tree-world__head) {
+  color: var(--ev-noite, #1a1a3d);
+  text-shadow: 0 1px 0 rgb(255 255 255 / 0.6);
+}
+html .world:is([data-phase="tarde"], [data-phase="noite"]) :is(.me-world__head, .tree-world__head) {
+  color: #fff;
+  text-shadow: 0 1px 3px rgb(0 0 0 / 0.35);
+}
+html :is(.planet, .world):has(.sky-real[data-phase="noite"]) :is(.planet__globe, .planet__art, .planet__streets, .planet-backdrop) {
+  filter: brightness(0.72) saturate(0.85);
+}
+html :is(.planet, .world):has(.sky-real[data-phase="tarde"]) :is(.planet__globe, .planet__art, .planet__streets, .planet-backdrop) {
+  filter: sepia(0.15) saturate(1.1) brightness(0.95);
+}
+html :is(.planet, .world):has(.sky-real[data-phase="noite"]) .sky__label {
+  box-shadow: 0 4px 0 #8c97b8, 0 0 18px rgb(255 230 170 / 0.35);
+}
+/* At night the "Hoje" island holds a small moon instead of the sun, and the clouds are lighter shadows. */
+html :is(.planet, .world):has(.sky-real[data-phase="noite"]) .sky__sun {
+  background: radial-gradient(circle at 38% 36%, #fffbea, #efe2b8 60%, #d6c48f);
+  box-shadow: 0 0 30px rgb(255 246 210 / 0.45);
+}
+html .sky-real[data-phase="noite"] .world-cloud {
+  opacity: 0.45;
+}
+
+/* =====================================================================================================================
+ * A leitura de "Gente que voltou" (19/12/2026: "essa parte da leitura não ficou boa"). The story reads like a page of a
+ * book laid over the world: one solid parchment card, a reading column of ~38em, the Mestre's serif for the title, the
+ * section heads and the verse, the interface's sans for the story itself. "Pular" and "Continuar" stay side by side
+ * with the same weight (F-05), smaller. Day or night, the text sits on the card, never on the sky.
+ * =================================================================================================================== */
+html .day-world .story-read {
+  width: min(44rem, 100%);
+  margin-inline: auto;
+  gap: 1.15rem;
+  padding: clamp(1.25rem, 3vw, 2.25rem) clamp(1.25rem, 3.5vw, 2.75rem);
+  border: 2px solid #fff;
+  border-radius: var(--ev-folha-card, 1.6rem 0.6rem 1.6rem 0.6rem);
+  background: linear-gradient(180deg, #ffffff, var(--ev-pergaminho, #fffaf1) 18%);
+  color: var(--ev-noite, #1a1a3d);
+  box-shadow: 0 5px 0 #e3cf9f, 0 22px 44px -16px rgb(10 14 40 / 0.5);
+}
+html .story-read__title {
+  margin: -0.4rem 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 2.6vw, 2.05rem);
+  font-weight: 640;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+html .story-read__choose {
+  max-width: 24rem;
+  gap: 0.6rem;
+}
+html .story-read__choose > button {
+  min-height: 2.9rem;
+  font-size: 0.98rem;
+}
+html .story-read__lead {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 420;
+  line-height: 1.6;
+  color: var(--ev-noite-suave, #4b4f6e);
+}
+html .story-read__part {
+  gap: 0.7rem;
+  padding-top: 1.15rem;
+  border-top: 1px solid #ecdfc3;
+}
+html .story-read__head {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 640;
+  letter-spacing: -0.01em;
+}
+html .story-read__body {
+  margin: 0;
+  max-width: 38em;
+  font-size: 1.08rem;
+  line-height: 1.7;
+}
+html .story-read__verse {
+  position: relative;
+  margin: 0.4rem 0;
+  padding: 1rem 1.25rem 1rem 1.4rem;
+  border-radius: var(--ev-folha-card, 1.6rem 0.6rem 1.6rem 0.6rem);
+  background: var(--ev-luz-suave, #fff4d2);
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1.5;
+  box-shadow: inset 4px 0 0 var(--ev-luz, #ffcc4d);
+}
+html .story-read__cite {
+  margin-top: 0.45rem;
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #7a5a1a;
+}
+html .story-read__bible {
+  align-self: flex-start;
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border-radius: var(--ev-folha, 1.15em 0.38em 1.15em 0.38em);
+  background: var(--ev-seiva-clara, #def3ee);
+  color: var(--ev-seiva-forte, #086358);
+  font-size: 0.95rem;
+  font-weight: 800;
+  text-decoration: none;
+}
+html .story-read__refs {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+html .story-read__note {
+  margin: 0;
+  font-size: 0.9rem;
+  font-style: italic;
+  color: var(--ev-noite-suave, #4b4f6e);
+}
+html .story-read .rounded-xl.border:has(> h3),
+html .story-read section:has(> h3):not(.story-read__part) {
+  border-radius: var(--ev-folha-card, 1.6rem 0.6rem 1.6rem 0.6rem);
+}
+html .story-read__end {
+  align-self: center;
+  max-width: 20rem;
+  margin-top: 0.4rem;
+}
+@media (max-width: 47.99rem) {
+  html .day-world .story-read { padding: 1.1rem; }
+  html .story-read__body { font-size: 1.02rem; }
+}
+/* The comprehension question inside the story: one column (Mestre and his balloon, then your balloon and you), so
+   nothing is squeezed in the reading width. */
+html .day-world .story-read .talk {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+}
+html .day-world .story-read .talk__figure {
+  width: 5rem;
+}
+html .day-world .story-read .talk__side--you .talk__balloon {
+  margin-bottom: 1.5rem;
+}
+html .day-world .story-read .lesson-card .talk__prompt {
+  font-size: 1.2rem;
+}
+/* Full-width buttons in a Day (e.g. "Ver a missão", "Fazer de novo") stop at a comfortable width, centred. */
+html .day-world .day-content :is(button, a).w-full:not(.lesson-option) {
+  max-width: 26rem;
+  align-self: center;
+  margin-inline: auto;
+}

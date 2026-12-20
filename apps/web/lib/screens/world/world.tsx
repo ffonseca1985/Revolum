@@ -2,6 +2,7 @@
 
 import { useEffect, type ReactNode } from "react";
 import { SkyReal } from "./art/sky-real";
+import { useSkyTime } from "./sky-time";
 import "./art/art.css";
 import { SkyIslands, type IslandHref } from "./sky-islands";
 import "./world.css";
@@ -23,12 +24,17 @@ export function useWorldScreen() {
   }, []);
 }
 
+/**
+ * `sky` is the look the screen was drawn for; since 19/12/2026 the sky itself follows the hour on every screen
+ * (sky-time.ts), and `data-phase` lets a screen keep its text readable over a day or a night sky.
+ */
 export function WorldScene({ sky, current, backdrop, children }: { sky: WorldSky; current: IslandHref; backdrop?: ReactNode; children: ReactNode }) {
   useWorldScreen();
+  const { phase } = useSkyTime();
   return (
-    <div className={`world world--${sky}`}>
+    <div className={`world world--${sky}`} data-phase={phase}>
       <div className="world__sky" aria-hidden="true">
-        {sky === "dawn" ? <SkyReal horizon={0.58} /> : <span className="world__orb" />}
+        <SkyReal horizon={0.58} />
       </div>
       {backdrop ? <div className="world__backdrop" aria-hidden="true">{backdrop}</div> : null}
       <div className="world__content">
