@@ -1,0 +1,24 @@
+{
+  "name": "@evolum/worlds",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Worlds bounded context (Muitos Mundos): ethics, visits, gifts and affinity. Pure rules only; no persistence yet.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./domain": "./src/domain/index.ts"
+  },
+  "scripts": {
+    "lint": "eslint . --max-warnings 0",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@evolum/eslint-config": "workspace:*",
+    "@evolum/typescript-config": "workspace:*",
+    "eslint": "catalog:tooling",
+    "fast-check": "4.11.0",
+    "typescript": "catalog:tooling",
+    "vitest": "catalog:test"
+  }
+}

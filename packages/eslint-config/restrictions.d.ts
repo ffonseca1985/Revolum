@@ -8,3 +8,6 @@ export declare const SESSION_MODULE_PATTERNS: string[];
 export declare const DOMAIN_PACKAGES: string[];
 export declare const FORBIDDEN_PACKAGES: string[];
 export declare function isForbiddenPackage(name: string): boolean;
+export declare const STREET_3D_PACKAGE: string;
+export declare const STREET_3D_FILE: string;
+export declare const STREET_3D_MANIFEST: string;

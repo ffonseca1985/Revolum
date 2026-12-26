@@ -25,7 +25,8 @@
     "react": "catalog:react",
     "react-dom": "catalog:react",
     "server-only": "0.0.1",
-    "serwist": "9.6.0"
+    "serwist": "9.6.0",
+    "three": "0.187.0"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
@@ -37,6 +38,7 @@
     "@types/node": "catalog:tooling",
     "@types/react": "catalog:react",
     "@types/react-dom": "catalog:react",
+    "@types/three": "0.187.0",
     "eslint": "catalog:tooling",
     "tailwindcss": "4.3.5",
     "typescript": "catalog:tooling",

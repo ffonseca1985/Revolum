@@ -1,7 +1,7 @@
 import { spawnSync } from "node:child_process";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { ANIMATION_ENGINE_PACKAGES, isForbiddenPackage } from "@evolum/eslint-config/restrictions";
+import { ANIMATION_ENGINE_PACKAGES, STREET_3D_MANIFEST, STREET_3D_PACKAGE, isForbiddenPackage } from "@evolum/eslint-config/restrictions";
 import { listFiles, read } from "./scan.ts";
 
 const REPO_ROOT = path.resolve(import.meta.dirname, "../..");
@@ -26,7 +26,10 @@ describe("forbidden dependencies", () => {
     const violations = manifests.flatMap((file) => {
       const pkg = JSON.parse(read(file)) as Record<string, Record<string, string> | undefined>;
       const deps = ["dependencies", "devDependencies", "peerDependencies", "optionalDependencies"].flatMap((key) => Object.keys(pkg[key] ?? {}));
-      return deps.filter((dep) => isForbiddenPackage(dep)).map((dep) => `${file}: ${dep}`);
+      return deps
+        .filter((dep) => isForbiddenPackage(dep))
+        .filter((dep) => !(file === STREET_3D_MANIFEST && dep === STREET_3D_PACKAGE))
+        .map((dep) => `${file}: ${dep}`);
     });
     expect(violations).toEqual([]);
   });

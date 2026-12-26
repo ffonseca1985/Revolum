@@ -39,6 +39,15 @@ export const EXCLUDED_PACKAGES = [
 /** RNF-18 and §9.1 rule 14 (Revisão 3): no game engine nor animation library; motion is CSS, WAAPI and View Transitions. */
 export const ANIMATION_ENGINE_PACKAGES = ["lottie-web", "@lottiefiles/*", "@rive-app/*", "pixi.js", "three", "phaser", "gsap"];
 
+/**
+ * Exceção aprovada pelo fundador em 24/12/2026 (rua 3D, docs/adr/arte-e-movimento.md): `three` stays forbidden
+ * everywhere except this one file, and only apps/web may declare it. Everything else in ANIMATION_ENGINE_PACKAGES,
+ * and `three` anywhere else, is still rejected.
+ */
+export const STREET_3D_PACKAGE = "three";
+export const STREET_3D_FILE = "apps/web/lib/screens/street/gl.ts";
+export const STREET_3D_MANIFEST = "apps/web/package.json";
+
 /** §8.9 item 3: Sentry session replay is forbidden. */
 export const SENTRY_REPLAY_PACKAGES = ["@sentry-internal/replay", "@sentry-internal/replay-canvas", "@sentry/replay"];
 export const SENTRY_PACKAGES = ["@sentry/nextjs", "@sentry/browser", "@sentry/react", "@sentry/node", "@sentry/core"];
@@ -66,6 +75,7 @@ export const DOMAIN_PACKAGES = [
   "@evolum/learning",
   "@evolum/economy",
   "@evolum/insights",
+  "@evolum/worlds",
 ];
 
 /** Every package forbidden anywhere in the repository. */

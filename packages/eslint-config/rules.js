@@ -38,8 +38,9 @@ const GLOBAL_PATHS = SENTRY_PACKAGES.map((name) => ({
 }));
 
 /** `no-restricted-imports` with the global bans plus the scope's own patterns. */
-export function restrictedImports(extraPatterns = []) {
-  return ["error", { paths: GLOBAL_PATHS, patterns: [...GLOBAL_PATTERNS, ...extraPatterns] }];
+export function restrictedImports(extraPatterns = [], allowed = []) {
+  const patterns = GLOBAL_PATTERNS.filter((p) => !allowed.includes(p.group[0]));
+  return ["error", { paths: GLOBAL_PATHS, patterns: [...patterns, ...extraPatterns] }];
 }
 
 export const SESSION_IMPORT_PATTERNS = [

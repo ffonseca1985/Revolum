@@ -10,6 +10,7 @@ import {
   restrictedImports,
   restrictedSyntax,
 } from "./rules.js";
+import { STREET_3D_FILE, STREET_3D_PACKAGE } from "./restrictions.js";
 
 /** §8.5 rule 9: the only module that sends the session cookie. */
 const AUTHED_CLIENT = "lib/api/authed.ts";
@@ -81,6 +82,13 @@ export const nextJsConfig = [
     rules: {
       "no-restricted-imports": restrictedImports(SEFIROT_MAP_IMPORTS),
       "no-restricted-syntax": restrictedSyntax([...FETCH_WITHOUT_OMIT_SYNTAX, ...SESSION_SYNTAX]),
+    },
+  },
+  {
+    // Exceção aprovada pelo fundador em 24/12/2026 (rua 3D): the only file that may import `three`.
+    files: [STREET_3D_FILE.replace(/^apps\/web\//, "")],
+    rules: {
+      "no-restricted-imports": restrictedImports([], [STREET_3D_PACKAGE]),
     },
   },
 ];

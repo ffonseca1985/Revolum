@@ -109,7 +109,7 @@ Não construa nada desta lista, mesmo que pareça fácil. Se precisar, abra ADR 
 8. Escalas clínicas, check-in com escala numérica, detecção de risco em texto livre.
 9. Diário ou qualquer texto livre no servidor.
 10. Notificações push, SMS, WhatsApp API, login por telefone.
-11. Comunidade digital, chat, fórum, comentários, Floresta, benefícios reais.
+11. Comunidade digital, chat, fórum, comentários, Floresta, benefícios reais. Exceção do fundador (23/12/2026), também ao item 19: só o que está em `docs/adr/muitos-mundos.md`.
 12. Menores de 18 anos no produto público e em Conta. Menores só no teste familiar, pelo Modo família, só no aparelho, e **só depois de FJ-01 assinada**.
 13. `next-intl`, app nativo, TWA, contador de passos, câmera, geolocalização.
 14. Trilhas completas de corpo e comida.
@@ -147,6 +147,7 @@ Não construa nada desta lista, mesmo que pareça fácil. Se precisar, abra ADR 
 | `@evolum/learning` | `learning` | Tentativa, resposta, Domínio, Revisão espaçada |
 | `@evolum/economy` | `economy` | Projeções puras da Árvore (`tree.ts`) e do Mapa (`map.ts`); regras de XP, gates e ledger **congelados** (I48) |
 | `@evolum/insights` | `insights` | Eventos e consultas agregadas |
+| `@evolum/worlds` | `worlds` (ainda sem tabelas) | Muitos Mundos: ética, visita, presente e afinidade. Só regras puras; nenhum app usa (`docs/adr/muitos-mundos.md`) |
 | `@evolum/items` | — | Motor de Itens puro (PRNG, templates, correção) |
 | `@evolum/db` | — | Só infraestrutura: conexão, runner de migrations, `roles.sql`, docker-compose. Sem tabelas |
 | `@evolum/ui`, `@evolum/eslint-config`, `@evolum/typescript-config` | — | UI e configs compartilhadas |

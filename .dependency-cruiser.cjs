@@ -3,7 +3,7 @@
  * layers (founder's decision). Rules also cover paths that do not exist yet; they apply as soon as they do.
  * Paths are real paths: pnpm links workspace packages by symlink and the cruiser resolves them.
  */
-const DOMAINS = "(identity|content|learning|economy|insights)";
+const DOMAINS = "(identity|content|learning|economy|insights|worlds)";
 const NODE_MODULE = (names) => [`node_modules/(${names})/`, `^(${names})(/|$)`];
 const INFRA_MODULES = NODE_MODULE("next|drizzle-orm|drizzle-kit|pg|@neondatabase/serverless");
 const SESSION_MODULES = ["^next/headers$", ...NODE_MODULE("better-auth"), "^apps/web/lib/(auth|session)(/|\\.|$)"];
@@ -36,7 +36,6 @@ const FORBIDDEN_PACKAGES = NODE_MODULE(
     "@lottiefiles/[^/]+",
     "@rive-app/[^/]+",
     "pixi\\.js",
-    "three",
     "phaser",
     "gsap",
     "@sentry-internal/replay",
@@ -44,6 +43,8 @@ const FORBIDDEN_PACKAGES = NODE_MODULE(
     "@sentry/replay",
   ].join("|"),
 );
+/** Exceção aprovada pelo fundador em 24/12/2026 (rua 3D, docs/adr/arte-e-movimento.md): `three` only from this file. */
+const STREET_3D_FILE = "^apps/web/lib/screens/street/gl\\.ts$";
 /** §8.5 rule 12 (I43): screens that never import a Guia component. The folders that do not exist yet apply when they do. */
 const GUIDE_FREE_SCREENS = [
   "^apps/web/lib/screens/help/",
@@ -68,6 +69,13 @@ module.exports = {
       severity: "error",
       from: {},
       to: { path: FORBIDDEN_PACKAGES },
+    },
+    {
+      name: "forbidden-package",
+      comment: "§9.1 rule 14 and RNF-18: `three` is forbidden everywhere except the street's single entry file (founder's exception, 24/12/2026).",
+      severity: "error",
+      from: { pathNot: STREET_3D_FILE },
+      to: { path: NODE_MODULE("three") },
     },
     {
       name: "domain-layer-is-pure",

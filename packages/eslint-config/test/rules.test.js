@@ -158,3 +158,15 @@ describe("apps/web", () => {
     expect(await ruleIds(nextJsConfig, "lib/api/authed.ts", withCookie)).toEqual([]);
   });
 });
+
+/** Exceção aprovada pelo fundador em 24/12/2026 (rua 3D): `three` only in apps/web/lib/screens/street/gl.ts. */
+describe("street 3D exception", () => {
+  it("allows three in the street entry file", async () => {
+    expect(await ruleIds(nextJsConfig, "lib/screens/street/gl.ts", 'export * from "three";')).not.toContain("no-restricted-imports");
+  });
+  it("still rejects three anywhere else, other engines in the entry file too", async () => {
+    expect(await ruleIds(nextJsConfig, "lib/screens/street/world.ts", 'import * as THREE from "three";')).toContain("no-restricted-imports");
+    expect(await ruleIds(nextJsConfig, "lib/screens/planet/x.ts", 'import * as THREE from "three";')).toContain("no-restricted-imports");
+    expect(await ruleIds(nextJsConfig, "lib/screens/street/gl.ts", 'import Phaser from "phaser";')).toContain("no-restricted-imports");
+  });
+});
