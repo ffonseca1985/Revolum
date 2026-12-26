@@ -19,3 +19,32 @@
   .today-live__line { font-size: 1.02rem; padding: .85rem 1rem; }
   .today-live__traveler { width: 3.6rem; }
 }
+
+/* Compacto (fundador, 23/12/2026: "os tamanhos de tudo está muito grande"): the talk, the replies and the islands fit a
+   short laptop window. data-ev-size (Ajustes) scales the text. */
+html { --td-k: 1; }
+html[data-ev-size="medio"] { --td-k: 1.1; }
+html[data-ev-size="grande"] { --td-k: 1.22; }
+html .today-live { width: min(60rem, 100%); grid-template-columns: 5.5rem minmax(0, 1fr) minmax(15rem, 19rem); grid-template-areas: "sage talk you";
+  gap: .6rem 1rem; align-items: end; margin-top: auto; padding-bottom: .5rem; }
+html .today-live__sage .talk-art { width: 5.5rem; height: auto; }
+html .today-live__sage .talk__name { font-size: .68rem; }
+html .today-live__talk { gap: .45rem; }
+html .today-live__line { max-width: 32rem; padding: .55rem .85rem; border-radius: 1.1rem 1.1rem 1.1rem .3rem; font-size: calc(.92rem * var(--td-k)); line-height: 1.42;
+  box-shadow: 0 8px 18px rgb(20 32 58 / .18); gap: .5rem; }
+html .today-live__hello { font-size: calc(1.3rem * var(--td-k)); line-height: 1.15; }
+html .today-live__place { width: 28px; height: 28px; border-radius: 9px; }
+html .today-live__place svg { width: 18px; height: 18px; }
+html .today-live__you { flex-direction: column; align-items: stretch; gap: .35rem; }
+html .today-live__replies { width: 100%; gap: .4rem; padding: .6rem .7rem; border-radius: 1.1rem 1.1rem .3rem 1.1rem; border-width: 2px; box-shadow: 0 8px 18px rgb(20 32 58 / .18); }
+html .today-live__replies .talk__kicker { font-size: .66rem; }
+html .today-live__replies a { min-height: 2.6rem; padding: .35rem .9rem; font-size: calc(.86rem * var(--td-k)); line-height: 1.2; border-radius: var(--ev-folha, .8rem); }
+html .today-live__traveler { display: none; }
+html:has(.today-live) .sky__island { scale: .62; transform-origin: 50% 0; margin-bottom: -4.5rem; }
+@media (pointer: coarse) { html .today-live__replies a { min-height: 3rem; } }
+@media (max-width: 47.99rem) {
+  html .today-live { grid-template-columns: 3.6rem minmax(0, 1fr); grid-template-areas: "sage talk" "you you"; }
+  html .today-live__sage .talk-art { width: 3.6rem; }
+  html .today-live__you { align-items: flex-end; }
+  html .today-live__replies { width: min(22rem, 100%); }
+}

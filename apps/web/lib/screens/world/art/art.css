@@ -37,15 +37,16 @@
 
 /* Quem anda mexe as pernas (fundador, 13/12/2026): legs swing from the hip, arms swing the other way, the body bobs. */
 .world-person .pr-leg, .world-person .pr-arm { transform-box: view-box; }
-.world-person .pr-leg--l { transform-origin: 29px 98px; }
-.world-person .pr-leg--r { transform-origin: 40px 98px; }
-.world-person .pr-arm--l { transform-origin: 20px 46px; }
-.world-person .pr-arm--r { transform-origin: 50px 46px; }
+.world-person .pr-leg--l { transform-origin: 17.6px 32px; }
+.world-person .pr-leg--r { transform-origin: 22.4px 32px; }
+.world-person .pr-arm--l { transform-origin: 14.9px 15.2px; }
+.world-person .pr-arm--r { transform-origin: 25.1px 15.2px; }
 .world-person--walk { animation: pr-bob .32s ease-in-out infinite alternate; }
 .world-person--walk .pr-leg--l, .world-person--walk .pr-arm--r { animation: pr-swing .64s ease-in-out infinite alternate; }
 .world-person--walk .pr-leg--r, .world-person--walk .pr-arm--l { animation: pr-swing .64s ease-in-out infinite alternate-reverse; }
-@keyframes pr-swing { from { transform: rotate(16deg); } to { transform: rotate(-16deg); } }
-@keyframes pr-bob { from { transform: translateY(0); } to { transform: translateY(-2.5px); } }
+/* Joints in the 40 × 64 box of the shared body (planet-art.tsx); seen from the front, a step is a small lift, not a kick. */
+@keyframes pr-swing { from { transform: rotate(5deg) scaleY(.95); } to { transform: rotate(-5deg) scaleY(1); } }
+@keyframes pr-bob { from { transform: translateY(0); } to { transform: translateY(-1.5px); } }
 @media (prefers-reduced-motion: reduce) { .world-person--walk, .world-person--walk .pr-leg, .world-person--walk .pr-arm { animation: none; } }
 
 /*

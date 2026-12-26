@@ -1,0 +1,38 @@
+/*
+ * Ajustes (23/12/2026). A small gear in the bottom-left corner of the Mapa and one sheet on solid pergaminho. The sheet
+ * starts below the header row, so "Ajuda" stays visible and pressable (I10). No movement besides a button's press.
+ */
+.ajustes__gear { position: fixed; z-index: 41; left: clamp(.6rem, 1.6vw, 1.25rem); bottom: clamp(.6rem, 1.6vw, 1.25rem); display: grid; place-items: center;
+  width: 2.5rem; height: 2.5rem; padding: 0; border: 2px solid #fff; border-radius: var(--ev-folha, 1.15em .38em 1.15em .38em); cursor: pointer;
+  background: var(--ev-noite, #1a1a3d); color: #fff; box-shadow: 0 3px 0 #070d1d, 0 8px 16px -8px rgb(20 32 58 / .55); transition: transform 120ms ease-out, box-shadow 120ms ease-out; }
+.ajustes__gear:active { transform: translateY(2px); box-shadow: 0 1px 0 #070d1d; }
+.ajustes__gear[aria-expanded="true"] { background: #fff; color: var(--ev-noite, #1a1a3d); }
+.ajustes__gear:focus-visible, .ajustes__close:focus-visible { outline: 3px solid var(--color-focus, #3b5bdb); outline-offset: 2px; }
+
+.ajustes { position: fixed; z-index: 45; inset: var(--site-header-row, 60px) 0 0 0; display: grid; place-items: center; padding: .6rem; overflow-y: auto;
+  background: rgb(26 26 61 / .38); }
+.ajustes__sheet { width: min(23rem, 100%); max-height: 100%; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: .2rem;
+  padding: .85rem 1rem 1rem; border: 2px solid #fff; border-radius: var(--ev-folha-card, 1.6rem .6rem 1.6rem .6rem); background: var(--ev-pergaminho, #fffaf1);
+  color: var(--ev-noite, #1a1a3d); box-shadow: 0 18px 40px -14px rgb(20 32 58 / .55); font-family: var(--font-sans); }
+.ajustes__head { display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding-bottom: .35rem; }
+.ajustes__title { margin: 0; font-family: var(--font-display); font-size: 1.25rem; font-weight: 640; letter-spacing: -.01em; }
+.ajustes__close { min-height: 2.4rem; padding: 0 .9rem; border: 2px solid #e1e7f2; border-radius: var(--ev-folha, 1.15em .38em 1.15em .38em); background: #fff; cursor: pointer;
+  color: var(--ev-noite, #1a1a3d); font: 800 .85rem/1 var(--font-sans); box-shadow: 0 3px 0 #c8d2e4; }
+.ajustes__group { margin: 0; padding: .5rem 0 .45rem; border: 0; min-width: 0; box-shadow: inset 0 1px 0 #ecdfc3; }
+.ajustes__legend { float: left; width: 100%; margin: 0 0 .35rem; padding: 0; font: 800 .82rem/1.3 var(--font-sans); color: var(--ev-noite, #1a1a3d); }
+.ajustes__seg { clear: both; display: flex; gap: .25rem; padding: .2rem; border-radius: .9rem .35rem .9rem .35rem; background: var(--ev-nevoa, #eef1f8); }
+.ajustes__opt { position: relative; flex: 1; min-width: 0; }
+.ajustes__opt input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.ajustes__opt span { display: flex; align-items: center; justify-content: center; min-height: 2.4rem; padding: 0 .4rem; border-radius: .7rem .25rem .7rem .25rem;
+  color: var(--ev-noite-suave, #4b4f6e); font: 800 .84rem/1.1 var(--font-sans); text-align: center; }
+.ajustes__opt input:checked + span { background: #fff; color: var(--ev-noite, #1a1a3d); box-shadow: inset 0 0 0 2px var(--ev-seiva, #0b7a6e), 0 2px 0 #c8d2e4; }
+.ajustes__opt input:focus-visible + span { outline: 3px solid var(--color-focus, #3b5bdb); outline-offset: 1px; }
+.ajustes__hint { margin: .3rem 0 0; font-size: .76rem; line-height: 1.35; color: var(--ev-noite-suave, #4b4f6e); }
+.ajustes__note { margin: .1rem 0 0; font-size: .76rem; line-height: 1.35; color: var(--ev-noite-suave, #4b4f6e); }
+
+/* A short, wide window (a laptop with the browser small): two columns, so the whole sheet fits without scrolling. */
+@media (max-height: 620px) and (min-width: 40rem) {
+  .ajustes__sheet { width: min(40rem, 100%); display: grid; grid-template-columns: 1fr 1fr; column-gap: 1.25rem; row-gap: 0; }
+  .ajustes__head { grid-column: 1 / -1; }
+  .ajustes__opt span { min-height: 2.2rem; }
+}

@@ -1,7 +1,9 @@
 import { useId } from "react";
+import { TownPerson } from "../../planet/planet-art";
 
 /**
- * People of the town with adult proportions (12/12/2026): the traveler with the lamp already lit (RN-142), neighbors
+ * People of the town with adult proportions (12/12/2026; redrawn 23/12/2026 in the shared body of planet-art.tsx, about
+ * 7½ heads tall, shaded with the light from the upper right): the traveler with the lamp already lit (RN-142), neighbors
  * walking, and the sage with robe and staff. Simple and respectful, never a caricature (I59). Decoration only.
  */
 export interface PersonLook {
@@ -12,9 +14,11 @@ export interface PersonLook {
   readonly hairstyle: 0 | 1 | 2;
   readonly lantern?: boolean;
   readonly bag?: boolean;
+  /** Color of the backpack, when there is one. */
+  readonly pack?: string;
 }
 
-export const TRAVELER: PersonLook = { jacket: "#2f45a3", pants: "#2a3446", skin: "#c99a74", hair: "#2a1c14", hairstyle: 0, lantern: true, bag: true };
+export const TRAVELER: PersonLook = { jacket: "#2f45a3", pants: "#2a3446", skin: "#c99a74", hair: "#2a1c14", hairstyle: 0, lantern: true, bag: true, pack: "#1f5f3f" };
 export const NEIGHBORS: readonly PersonLook[] = [
   { jacket: "#a9583e", pants: "#3a3a4a", skin: "#a87454", hair: "#2a1c14", hairstyle: 1 },
   { jacket: "#5a7a5a", pants: "#4a4038", skin: "#e0b894", hair: "#6a4a2a", hairstyle: 2, bag: true },
@@ -22,56 +26,15 @@ export const NEIGHBORS: readonly PersonLook[] = [
 ];
 
 export function PersonReal({ look = TRAVELER, className, walking = false }: { look?: PersonLook; className?: string; walking?: boolean }) {
-  const id = useId().replace(/:/g, "");
-  const { jacket, pants, skin, hair, hairstyle, lantern, bag } = look;
+  const id = `pr${useId().replace(/[^A-Za-z0-9]/g, "")}`;
+  const { jacket, pants, skin, hair, hairstyle, lantern = false, bag = false, pack } = look;
+  // The shared adult body is drawn in a 40 × 64 box; the nested viewport fits it to this 70 × 180 frame (feet at the
+  // bottom, centered), and its moving parts turn around joints given in that box (art.css, .world-person).
   return (
     <svg viewBox="0 0 70 180" className={`world-art world-person${walking ? " world-person--walk" : ""} ${className ?? ""}`} aria-hidden="true" focusable="false">
-      <defs>
-        <linearGradient id={`${id}j`} x1="0" x2="1">
-          <stop offset="0" stopColor={jacket} />
-          <stop offset=".7" stopColor={jacket} />
-          <stop offset="1" stopColor="#000" stopOpacity=".35" />
-        </linearGradient>
-      </defs>
-      <ellipse cx="35" cy="177" rx="22" ry="4" fill="#000" opacity=".2" />
-      {/* Legs and arms are separate groups, so they can swing when the person walks (art.css, .world-person--walk). */}
-      <g className="pr-leg pr-leg--l">
-        <path d="M24 96 L22 168 L31 168 L35 100 Z" fill={pants} />
-        <path d="M19 168h13v6H17q-1-4 2-6Z" fill="#2a1f18" />
-      </g>
-      <g className="pr-leg pr-leg--r">
-        <path d="M34 100 L37 168 L46 168 L45 96 Z" fill={pants} />
-        <path d="M36 104 L37 168 L46 168 L45 96Z" fill="#000" opacity=".15" />
-        <path d="M37 168h13q3 2 2 6H37Z" fill="#2a1f18" />
-      </g>
-      {bag ? <rect x="44" y="44" width="16" height="40" rx="6" fill="#6b4a2b" /> : null}
-      <path d="M20 42Q35 36 50 42L52 100Q35 104 18 100Z" fill={`url(#${id}j)`} />
-      <path d="M35 44V100" stroke="#000" strokeOpacity=".18" strokeWidth="1.4" />
-      <path d="M28 42L35 56L42 42" fill="#e9e4da" />
-      <g className="pr-arm pr-arm--l">
-        <path d="M20 44Q12 60 14 92" stroke={jacket} strokeWidth="10" strokeLinecap="round" fill="none" />
-        <circle cx="14" cy="94" r="4.5" fill={skin} />
-      </g>
-      <g className="pr-arm pr-arm--r">
-        <path d="M50 44Q58 58 58 80" stroke={jacket} strokeWidth="10" strokeLinecap="round" fill="none" />
-        <circle cx="58" cy="82" r="4.5" fill={skin} />
-        {lantern ? (
-          <g>
-            <path d="M58 84v6" stroke="#3a3a3a" strokeWidth="1.5" />
-            <circle cx="58" cy="100" r="14" fill="#ffcf6b" opacity=".3" />
-            <rect x="52" y="90" width="12" height="16" rx="3" fill="#3a4a5a" />
-            <rect x="54.5" y="92.5" width="7" height="11" rx="2" fill="#ffe3a0" />
-          </g>
-        ) : null}
-      </g>
-      <rect x="31" y="30" width="8" height="10" fill={skin} />
-      <ellipse cx="35" cy="20" rx="11" ry="13" fill={skin} />
-      {hairstyle === 0 ? <path d="M23 20Q22 5 35 5Q48 5 47 19Q44 11 36 11Q28 11 23 20Z" fill={hair} /> : null}
-      {hairstyle === 1 ? <path d="M23 22Q20 4 35 4Q50 4 47 22L48 36Q44 26 44 16Q36 10 26 16Q26 26 22 36Z" fill={hair} /> : null}
-      {hairstyle === 2 ? <path d="M24 16Q26 6 35 6Q45 6 46 16Q40 12 35 12Q29 12 24 16Z" fill={hair} /> : null}
-      <circle cx="31" cy="21" r="1.3" fill="#1a1a1a" />
-      <circle cx="39" cy="21" r="1.3" fill="#1a1a1a" />
-      <path d="M32 27q3 1.6 6 0" stroke="#7a4a3a" strokeWidth="1.2" fill="none" strokeLinecap="round" />
+      <svg x="-21.25" y="0" width="112.5" height="180" viewBox="0 0 40 64" overflow="visible">
+        <TownPerson p={id} jacket={jacket} pants={pants} skin={skin} hair={hair} hairstyle={hairstyle} lantern={lantern} bag={bag} pack={pack} />
+      </svg>
     </svg>
   );
 }

@@ -73,7 +73,7 @@ export function LessonPlayer({ profileId, pack, contentHash, resume: saved, onCo
       { text: "Vamos?" },
     ];
     return (
-      <div className="flex flex-col gap-5">
+      <div className="lesson-opening flex flex-col gap-5">
         <DayGuideLines pack={pack} />
         <MestreTalk lines={opening} label="O Mestre apresenta a lição" startAt={guideLinesTime(pack.guide_lines?.length ?? 0)}>
           <Button fullWidth onClick={() => void start("full")}>

@@ -34,7 +34,7 @@ export function DesertMoment({ desert, seed, onDone, go: label = "Seguir para a 
       <div className="desert-moment__rays" aria-hidden="true" />
       <div className="desert-moment__light" aria-hidden="true" />
       <div className="desert-moment__sand" aria-hidden="true">
-        {Array.from({ length: 18 }, (_, i) => (
+        {Array.from({ length: 10 }, (_, i) => (
           <i key={i} style={{ top: `${55 + ((i * 37) % 40)}%`, animationDelay: `${(i * 0.53) % 6}s`, animationDuration: `${5 + (i % 5)}s` }} />
         ))}
       </div>

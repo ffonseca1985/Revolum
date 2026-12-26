@@ -1,6 +1,7 @@
 "use client";
 
 import type { TreeState } from "@evolum/economy/domain";
+import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import type { EncountersPack } from "@evolum/content/domain";
@@ -12,6 +13,7 @@ import { dayHref } from "../path/days";
 import { MapScreen } from "../screens/map/map-screen";
 import { QuestLog } from "../screens/quest/quest-log";
 import { RegionView } from "../screens/region/region-view";
+import { MapSettings } from "../screens/settings/map-settings";
 import { treeGrowth } from "../screens/world/art/tree-real";
 import { loadPath } from "../packs/pack-client";
 import { NEW_TREE, readTree } from "../tree/read-tree";
@@ -25,6 +27,11 @@ import { readMap, type MapView } from "./read-map";
 const PLANET_LAYER = process.env.NEXT_PUBLIC_PLANET_LAYER === "on";
 const ENCOUNTERS = process.env.NEXT_PUBLIC_ENCOUNTERS === "on";
 const ENCOUNTERS_FAITH = process.env.NEXT_PUBLIC_ENCOUNTERS_FAITH === "on";
+/**
+ * O Mapa é um ambiente só (fundador, 24/12/2026): the round 3D world, zoomed out the planet and zoomed in the street.
+ * It loads only here, after the page is on screen; without WebGL the 2D planet takes over.
+ */
+const World3D = dynamic(() => import("../screens/street/street-view").then((m) => m.World3D), { ssr: false, loading: () => null });
 const REDUCED = "(prefers-reduced-motion: reduce)";
 const reducedMotion = () => typeof matchMedia === "function" && matchMedia(REDUCED).matches;
 const onReducedMotion = (change: () => void) => {
@@ -72,6 +79,8 @@ export function LearnMap() {
   const [encounters, setEncounters] = useState<EncountersPack | null>(null);
   /** The Região open on the screen (RF-61): memory only, never in the URL (RN-111). */
   const [region, setRegion] = useState<{ path: string; destination: string | null } | null>(null);
+  /** The device could not draw the 3D world (no WebGL, context lost): the 2D planet, as before. */
+  const [flat2d, setFlat2d] = useState(false);
   // Server render: still (no planet); the browser answers with the real preference.
   const still = useSyncExternalStore(onReducedMotion, reducedMotion, () => true);
 
@@ -125,17 +134,13 @@ export function LearnMap() {
     void loadPath(path).then((entry) => setRegion((now) => (now?.path === path ? { path, destination: entry?.world?.destination ?? null } : now)));
   };
   const openRegion = region ? view.map.map.regions.find((r) => r.path === region.path) : undefined;
-  if (region && openRegion) {
-    return (
-      <RegionView
-        region={openRegion}
-        labels={view.map.labels}
-        destination={region.destination}
-        onOpenStop={(day) => openStop(region.path, day)}
-        onHome={() => setRegion(null)}
-      />
-    );
-  }
+  const regionView =
+    region && openRegion ? (
+      <RegionView region={openRegion} labels={view.map.labels} destination={region.destination} onOpenStop={(day) => openStop(region.path, day)} onHome={() => setRegion(null)} />
+    ) : null;
+  // The 3D Mapa stays built under the vista da Região (hidden, paused); the 2D and flat Mapas give way as before.
+  const keep3d = PLANET_LAYER && !calm && !still && !flat2d;
+  if (regionView && !keep3d) return regionView;
   const regions: PlanetRegion[] = view.map.map.regions.map((r) => {
     const label = view.map.labels.paths[r.path];
     return { path: r.path, title: label?.title || "Região", color: label?.color || "#1f5f3f", symbol: label?.symbol ?? "" };
@@ -150,10 +155,19 @@ export function LearnMap() {
     <QuestLog regions={view.map.map.regions} labels={view.map.labels} activePath={activePath} onOpenStop={openStop} onOpenRegion={enterRegion} startOpen={fresh && !firstVisit} />
   );
 
+  // Ajustes (23/12/2026): the same gear on the planet and on the flat Mapa, so Modo calmo can always be turned off here.
+  const settings = <MapSettings profileId={profileId} calm={calm} />;
+
   if (planet) {
     return (
       <>
-      {quest}
+      {regionView ?? (
+        <>
+          {settings}
+          {quest}
+        </>
+      )}
+{flat2d ? (
       <PlanetLayer
         regions={regions}
         garden={view.map.map.garden && view.tree.garden !== null}
@@ -167,12 +181,30 @@ export function LearnMap() {
         onEnter={enterRegion}
         tree={growth}
       />
+      ) : (
+      <World3D
+        regions={regions}
+        garden={view.map.map.garden && view.tree.garden !== null}
+        figures={figures}
+        profileId={profileId ?? null}
+        journey={journey}
+        journeys={Object.fromEntries(view.map.map.regions.flatMap((r) => {
+          const j = journeyFor(view.map, r.path);
+          return j ? [[r.path, j] as const] : [];
+        }))}
+        onEnter={enterRegion}
+        tree={growth}
+        hidden={regionView !== null}
+        onFallback={() => setFlat2d(true)}
+      />
+      )}
       </>
     );
   }
 
   return (
     <>
+      {settings}
       {quest}
       <MapScreen map={view.map.map} tree={view.tree} labels={view.map.labels} calm={calm} onOpenStop={openStop} />
     </>

@@ -82,6 +82,11 @@ export function DayScreen({ day }: { day: number }) {
     if (prefs) applyFontSize(prefs.font_size);
   }, [prefs]);
 
+  // Each phase (end, Palavra, Missão, story) starts at its top, not where the last one was scrolled to.
+  useEffect(() => {
+    document.querySelector(".day-world__content")?.scrollTo({ top: 0 });
+  }, [phase]);
+
   useEffect(() => {
     if (activePath === null) return;
     let alive = true;

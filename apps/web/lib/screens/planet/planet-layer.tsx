@@ -4,7 +4,10 @@ import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
 import type { EncounterFigure, EncounterSaying } from "../encounter/encounter-balloon";
 import { artFactor, FigureArt, figureColor, RegionArt, SceneryArt, TravelerArt } from "./planet-art";
-import { bearing, distanceDeg, fromLatLon, IDENTITY, minimapPath, minimapPoint, P0, project, scenery, STEP, streetLines, streetPath, towards, walk, type Mat3, type Vec3 } from "./planet-math";
+import { bearing, distanceDeg, fromLatLon, IDENTITY, minimapPath, minimapPoint, P0, project, scenery, STEP, streetLines, streetPath, towards, travelerPoint, walk, type Mat3, type Vec3 } from "./planet-math";
+import { PersonReal, TRAVELER } from "../world/art/people-real";
+import { PHRASES, useWorldsSession, WORLDS_ON } from "./worlds/worlds-session";
+import { PHRASE_MS, usePhraseClock, WorldsPanel } from "./worlds/worlds-panel";
 import { SkyIslands } from "../world/sky-islands";
 import { ArchReal } from "../world/art/places-real";
 import { SkyReal } from "../world/art/sky-real";
@@ -28,6 +31,9 @@ import "./planet.css";
  * 12/12/2026: a small map in the corner, like a racing game's, shows the whole planet around the traveler (home,
  * Regiões and the figures), and tapping a mark walks there. The traveler walks with jointed arms and legs (CSS on
  * `data-walk`, only while moving; the same loop moves the world). The planet is bigger, so the houses are too.
+ *
+ * 24/12/2026 ("tem que ser um ambiente só"): the Mapa is now the round 3D world (street/street-view.tsx). This 2D
+ * planet stays only as its fallback, when the device cannot draw WebGL.
  */
 export interface PlanetRegion {
   readonly path: string;
@@ -80,6 +86,8 @@ function geometryOf(w: number, h: number): Geometry {
 }
 
 const NEAR_MARK = 10;
+/** Ajustes "Nomes dos lugares: Poucos" (23/12/2026): only the places this close show their name; the others are dots. */
+const CLOSE_MARK = 32;
 const NEAR_FIGURE = 7;
 /** One step lasts this long; walking somewhere far takes longer, at a walking pace (degrees per millisecond). */
 const STEP_MS = 320;
@@ -123,8 +131,18 @@ export function PlanetLayer({ regions, garden, figures, profileId, journey, jour
   const [open, setOpen] = useState<{ figure: PlanetFigure; saying: EncounterSaying } | null>(null);
   /** Entrar sem botão (12/12/2026): stopping at the door of a Região lights the arch and opens the Região, not a Day. */
   const [entering, setEntering] = useState<string | null>(null);
+  /** Ajustes "Cartões: Compactos": the note about the Árvore opens from a small chip. Memory only. */
+  const [noteOpen, setNoteOpen] = useState(false);
   const doorway = useRef<ReturnType<typeof setTimeout> | null>(null);
   const geo = useMemo(() => geometryOf(size.w, size.h), [size]);
+  /** Who stands still now: near the traveler, talking, under the pointer, or being walked to. */
+  const nearRef = useRef(near);
+  const openRef = useRef(open);
+  const held = useRef<string | null>(null);
+  const hovered = useRef<string | null>(null);
+  const stroll = useRef(new Map<string, number>());
+  /** Points that move by themselves (philosophers, other people): live, outside React state. */
+  const live = useRef(new Map<string, Vec3>());
 
   /** The whole screen is the world: the page behind does not scroll and the tab bar gives way to the islands. */
   useWorldScreen();
@@ -159,7 +177,8 @@ export function PlanetLayer({ regions, garden, figures, profileId, journey, jour
     const m = matrix.current;
     const { cx, cy, r, k } = geo;
     for (const el of stage.current?.querySelectorAll<HTMLElement>("[data-sprite]") ?? []) {
-      const pos = positions.get(el.dataset.sprite ?? "");
+      const key = el.dataset.sprite ?? "";
+      const pos = live.current.get(key) ?? positions.get(key);
       if (!pos) continue;
       const p = project(m, pos, cx, cy, r);
       const s = p.scale * k;
@@ -169,6 +188,10 @@ export function PlanetLayer({ regions, garden, figures, profileId, journey, jour
       el.style.zIndex = String(Math.round(10 + p.depth * 100));
       el.style.opacity = Math.min(1, 0.25 + p.depth * 2.2).toFixed(2);
       el.style.setProperty("--s", s.toFixed(3));
+      if (el.dataset.mark !== undefined) {
+        const close = distanceDeg(m, pos) < CLOSE_MARK;
+        if (el.hasAttribute("data-close") !== close) el.toggleAttribute("data-close", close);
+      }
       if (el.dataset.sprite?.startsWith("f:")) {
         const was = Number(el.dataset.x ?? p.x);
         if (Math.abs(p.x - was) > 0.4) el.dataset.dir = p.x < was ? "left" : "right";
@@ -179,7 +202,8 @@ export function PlanetLayer({ regions, garden, figures, profileId, journey, jour
     }
     streets.current?.setAttribute("d", streetPath(m, lines, cx, cy, r));
     for (const el of mini.current?.querySelectorAll<HTMLElement>("[data-mini]") ?? []) {
-      const pos = positions.get(el.dataset.mini ?? "");
+      const key = el.dataset.mini ?? "";
+      const pos = live.current.get(key) ?? positions.get(key);
       if (!pos) continue;
       const q = minimapPoint(m, pos);
       el.style.setProperty("--x", q.x.toFixed(3));
@@ -201,7 +225,7 @@ export function PlanetLayer({ regions, garden, figures, profileId, journey, jour
   /** After a movement ends: who is near, and a philosopher greets when the traveler stops (RN-169). */
   const settle = useCallback(() => {
     const m = matrix.current;
-    const fig = placed.map((p) => ({ p, d: distanceDeg(m, positions.get(`f:${p.figure.id}`) ?? p.pos) })).filter((x) => x.d < NEAR_FIGURE).sort((a, b) => a.d - b.d)[0];
+    const fig = placed.map((p) => ({ p, d: distanceDeg(m, live.current.get(`f:${p.figure.id}`) ?? p.pos) })).filter((x) => x.d < NEAR_FIGURE).sort((a, b) => a.d - b.d)[0];
     const mark = marks.map((r) => ({ r, d: distanceDeg(m, r.pos) })).filter((x) => x.d < NEAR_MARK).sort((a, b) => a.d - b.d)[0];
     const home = distanceDeg(m, HOME) < NEAR_MARK;
     setNear(fig ? { kind: "figure", id: fig.p.figure.id } : mark ? { kind: "region", id: mark.r.path } : home ? { kind: "home", id: "home" } : null);
@@ -221,7 +245,7 @@ export function PlanetLayer({ regions, garden, figures, profileId, journey, jour
         speak(figure);
       }, 500);
     }
-  }, [placed, marks, speak, onEnter, positions]);
+  }, [placed, marks, speak, onEnter]);
 
   const quiet = () => {
     held.current = null;
@@ -244,14 +268,54 @@ export function PlanetLayer({ regions, garden, figures, profileId, journey, jour
     };
   }, [paint]);
 
-  /** Who stands still now: near the traveler, talking, under the pointer, or being walked to. */
-  const nearRef = useRef(near);
-  nearRef.current = near;
-  const openRef = useRef(open);
-  openRef.current = open;
-  const held = useRef<string | null>(null);
-  const hovered = useRef<string | null>(null);
-  const stroll = useRef(new Map<string, number>());
+  /**
+   * Muitos Mundos (proposta 19): the other people of the local test service walk on this same planet. Development only,
+   * behind NEXT_PUBLIC_WORLDS; without the service nothing here draws or sends anything.
+   */
+  const worlds = useWorldsSession(WORLDS_ON);
+  const phraseNow = usePhraseClock(worlds);
+  const meId = worlds.view?.me.id;
+  const guests = useMemo(() => worlds.view?.characters.filter((c) => c.id !== meId) ?? [], [worlds.view, meId]);
+  const mine = worlds.view?.characters.find((c) => c.id === meId);
+  useEffect(() => {
+    for (const c of guests) live.current.set(`c:${c.id}`, c.at);
+    paint();
+  }, [guests, positions, paint]);
+  /** Entering or leaving a world puts the traveler where the service placed them; otherwise the screen leads. */
+  const lastPlace = useRef<string | null>(null);
+  const placeId = worlds.view?.place.worldId ?? null;
+  useEffect(() => {
+    const before = lastPlace.current;
+    lastPlace.current = placeId;
+    if (!placeId || !before || before === placeId || !mine) return;
+    cancelAnimationFrame(frame.current);
+    landing.current = null;
+    matrix.current = towards(matrix.current, mine.at, 1);
+    paint();
+    settle();
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- only a change of place moves the camera
+  }, [placeId]);
+  /** Where I walk goes to the service, at most one position every 80 ms, only when it changed. */
+  const act = worlds.act;
+  const signed = worlds.view !== null;
+  useEffect(() => {
+    if (!signed) return;
+    let sent: Vec3 | null = null;
+    const id = setInterval(() => {
+      const at = travelerPoint(matrix.current);
+      if (sent && Math.hypot(at[0] - sent[0], at[1] - sent[1], at[2] - sent[2]) < 1e-4) return;
+      sent = at;
+      void act({ type: "move", at });
+    }, 80);
+    return () => clearInterval(id);
+  }, [signed, act]);
+
+  useEffect(() => {
+    nearRef.current = near;
+  }, [near]);
+  useEffect(() => {
+    openRef.current = open;
+  }, [open]);
 
   /** The one loop of the screen besides a walk: it moves the philosophers, and pauses with the tab hidden. */
   useEffect(() => {
@@ -268,12 +332,12 @@ export function PlanetLayer({ regions, garden, figures, profileId, journey, jour
         stroll.current.set(figure.id, t);
         const way = i % 2 ? -1 : 1;
         const speed = STROLL_SPEED * (0.8 + (i % 3) * 0.2);
-        positions.set(`f:${figure.id}`, fromLatLon(lat + STROLL_DRIFT * Math.sin(t * 0.25 + i), lon + way * speed * t));
+        live.current.set(`f:${figure.id}`, fromLatLon(lat + STROLL_DRIFT * Math.sin(t * 0.25 + i), lon + way * speed * t));
       }
       // When the figure the traveler stood by has walked away, "está aqui" goes too.
       const by = nearRef.current;
       if (by?.kind === "figure" && !openRef.current) {
-        const there = positions.get(`f:${by.id}`);
+        const there = live.current.get(`f:${by.id}`);
         if (there && distanceDeg(matrix.current, there) > NEAR_FIGURE) setNear(null);
       }
       paint();
@@ -404,12 +468,12 @@ export function PlanetLayer({ regions, garden, figures, profileId, journey, jour
   const nearRegion = near?.kind === "region" ? marks.find((m) => m.path === near.id) : undefined;
   const nearFigure = near?.kind === "figure" ? placed.find((p) => p.figure.id === near.id)?.figure : undefined;
   const status = nearRegion
-    ? { kicker: "Você chegou", title: nearRegion.title }
+    ? { kind: "region", kicker: "Você chegou", title: nearRegion.title }
     : nearFigure
-      ? { kicker: `${nearFigure.name} está aqui`, title: nearFigure.tradition === "filosofia" ? "Pare um instante para ouvir" : "Toque no nome para ouvir" }
+      ? { kind: "figure", kicker: `${nearFigure.name} está aqui`, title: nearFigure.tradition === "filosofia" ? "Pare um instante para ouvir" : "Toque no nome para ouvir" }
       : near?.kind === "home"
-        ? { kicker: "Você está em casa", title: garden ? "Sua Árvore e o Jardim" : "Sua Árvore" }
-        : { kicker: "Caminhando", title: "Toque num lugar para ir até ele" };
+        ? { kind: "home", kicker: "Você está em casa", title: garden ? "Sua Árvore e o Jardim" : "Sua Árvore" }
+        : { kind: "walk", kicker: "Caminhando", title: "Toque num lugar para ir até ele" };
 
   return (
     <section className="planet" aria-labelledby="planet-title" data-testid="planet-layer">
@@ -455,17 +519,17 @@ export function PlanetLayer({ regions, garden, figures, profileId, journey, jour
           </div>
         ))}
 
-        <div data-sprite="home" data-f="2.5" data-upright="" className="planet__sprite planet__sprite--mark planet__sprite--home" style={{ ["--h" as string]: "700px" }}>
+        <div data-sprite="home" data-f="2.5" data-upright="" data-mark="" className="planet__sprite planet__sprite--mark planet__sprite--home" style={{ ["--h" as string]: "700px" }}>
           <span className="planet__art planet__tree" aria-hidden="true">
             <TreeReal growth={tree} />
           </span>
-          <button type="button" className="planet__label" onClick={() => goTo(HOME)}>
-            {garden ? "Casa · Árvore e Jardim" : "Casa · Árvore"}
+          <button type="button" className="planet__label planet__label--home" data-near={near?.kind === "home" || undefined} onClick={() => goTo(HOME)}>
+            Casa<span className="planet__label-more">{garden ? " · Árvore e Jardim" : " · Árvore"}</span>
           </button>
         </div>
 
         {marks.map((m) => (
-          <div key={m.path} data-sprite={`r:${m.path}`} className="planet__sprite planet__sprite--mark" style={{ ["--h" as string]: "158px" }}>
+          <div key={m.path} data-sprite={`r:${m.path}`} data-mark="" className="planet__sprite planet__sprite--mark" style={{ ["--h" as string]: "128px" }}>
             <span className="planet__art planet__door" aria-hidden="true">
               <ArchReal lit={entering === m.path} />
               <span className="planet__door-sign" style={{ background: m.color }}>
@@ -473,13 +537,13 @@ export function PlanetLayer({ regions, garden, figures, profileId, journey, jour
               </span>
             </span>
             <button type="button" className="planet__label planet__label--region" style={{ ["--c" as string]: m.color }} data-near={near?.id === m.path || undefined} onClick={() => goTo(m.pos)}>
-              {m.title}
+              <span className="planet__label-text">{m.title}</span>
             </button>
           </div>
         ))}
 
         {placed.map(({ figure, pos }) => (
-          <div key={figure.id} data-sprite={`f:${figure.id}`} className="planet__sprite planet__sprite--figure" style={{ ["--h" as string]: "82px" }}>
+          <div key={figure.id} data-sprite={`f:${figure.id}`} className="planet__sprite planet__sprite--figure" style={{ ["--h" as string]: "54px" }}>
             <span className="planet__art planet__art--figure" aria-hidden="true">
               <FigureArt id={figure.id} tradition={figure.tradition} />
             </span>
@@ -491,7 +555,7 @@ export function PlanetLayer({ regions, garden, figures, profileId, journey, jour
               onFocus={() => (hovered.current = figure.id)}
               onBlur={() => (hovered.current = null)}
               onClick={() => {
-                goTo(positions.get(`f:${figure.id}`) ?? pos, () => speak(figure), FIGURE_GAP);
+                goTo(live.current.get(`f:${figure.id}`) ?? pos, () => speak(figure), FIGURE_GAP);
                 held.current = figure.id;
               }}
             >
@@ -499,6 +563,25 @@ export function PlanetLayer({ regions, garden, figures, profileId, journey, jour
             </button>
           </div>
         ))}
+
+        {guests.map((c) => (
+          <div key={c.id} data-sprite={`c:${c.id}`} className="planet__sprite planet__sprite--guest" style={{ ["--h" as string]: "62px", ["--c" as string]: c.color }}>
+            <span className="planet__art" aria-hidden="true">
+              <PersonReal look={{ ...TRAVELER, jacket: c.color, lantern: false }} />
+            </span>
+            <span className="planet__guest-name">{c.name}</span>
+            {c.phrase && phraseNow - c.phraseAt < PHRASE_MS ? (
+              <span className="planet__phrase" role="status">
+                {c.name}: {PHRASES[c.phrase] ?? ""}
+              </span>
+            ) : null}
+          </div>
+        ))}
+        {mine?.phrase && phraseNow - mine.phraseAt < PHRASE_MS ? (
+          <span className="planet__phrase planet__phrase--me" style={{ left: geo.cx, top: geo.travelerY - 92 * geo.k - 40 }}>
+            {PHRASES[mine.phrase] ?? ""}
+          </span>
+        ) : null}
 
         <span ref={traveler} className="planet__traveler" data-face="toward" aria-hidden="true" style={{ left: geo.cx, top: geo.travelerY, ["--k" as string]: geo.k.toFixed(3) }}>
           <TravelerArt walker />
@@ -540,7 +623,7 @@ export function PlanetLayer({ regions, garden, figures, profileId, journey, jour
         ))}
         {placed.map(({ figure, pos }) => (
           <button key={figure.id} type="button" data-mini={`f:${figure.id}`} className="planet__mini planet__mini--figure" style={{ ["--c" as string]: figureColor(figure.id) }} aria-label={`Ir até ${figure.name}`} title={figure.name} onClick={() => {
-            goTo(positions.get(`f:${figure.id}`) ?? pos, () => speak(figure), FIGURE_GAP);
+            goTo(live.current.get(`f:${figure.id}`) ?? pos, () => speak(figure), FIGURE_GAP);
             held.current = figure.id;
           }}>
             <span aria-hidden="true">{figure.name.slice(0, 1)}</span>
@@ -549,7 +632,9 @@ export function PlanetLayer({ regions, garden, figures, profileId, journey, jour
         <span className="planet__mini-me" aria-hidden="true" />
       </nav>
 
-      <div className="planet__status" aria-live="polite">
+      {WORLDS_ON ? <WorldsPanel session={worlds} /> : null}
+
+      <div className="planet__status" data-kind={status.kind} aria-live="polite">
         <div className="planet__status-text">
           <span className="planet__kicker">{status.kicker}</span>
           <strong>{status.title}</strong>
@@ -563,7 +648,13 @@ export function PlanetLayer({ regions, garden, figures, profileId, journey, jour
 
       {/* Chegar perto da Árvore (pedido do fundador, 12/12/2026): what it is and how the game grows it. */}
       {near?.kind === "home" ? (
-        <aside className="planet__home-note" aria-label="Sobre a sua Árvore">
+        <button type="button" className="planet__chip planet__home-chip" aria-expanded={noteOpen} aria-controls="planet-home-note" onClick={() => setNoteOpen((o) => !o)}>
+          <span className="planet__chip-leaf" aria-hidden="true" />
+          {noteOpen ? "Fechar" : "Sobre a sua Árvore"}
+        </button>
+      ) : null}
+      {near?.kind === "home" ? (
+        <aside id="planet-home-note" className="planet__home-note" data-open={noteOpen || undefined} aria-label="Sobre a sua Árvore">
           <strong>A sua Árvore da Vida</strong>
           <p>Cada galho é um caminho que você pratica; as raízes são as Missões feitas fora da tela. Nada do que cresce some.</p>
           <p>As dez luzes vêm da tradição judaica e estão inteiras desde o primeiro dia.</p>

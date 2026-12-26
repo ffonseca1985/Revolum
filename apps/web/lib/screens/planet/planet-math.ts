@@ -42,6 +42,11 @@ const transpose = (m: Mat3): Mat3 => [m[0]!, m[3]!, m[6]!, m[1]!, m[4]!, m[7]!, 
 const dot = (a: Vec3, b: Vec3) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 const cross = (a: Vec3, b: Vec3): Vec3 => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
 
+/** Where on the world the traveler stands now: the world point under P0 (Muitos Mundos sends it to the service). */
+export function travelerPoint(m: Mat3): Vec3 {
+  return apply(transpose(m), P0);
+}
+
 /** One step: forward (+1), back (-1), right (+1) or left (-1). Turns the world, never the traveler. */
 export function walk(m: Mat3, forward: number, side: number, angle = STEP): Mat3 {
   let next = m;

@@ -1280,3 +1280,284 @@ html .day-world .day-content :is(button, a).w-full:not(.lesson-option) {
   align-self: center;
   margin-inline: auto;
 }
+
+/* =====================================================================================================================
+ * HUD mínimo (23/12/2026, fundador: "os tamanhos de tudo está muito grande … se eu quiser eu abro umas configurações").
+ * The planet and the people are the hero. By default the map shows small plates, a few names and compact chips that
+ * open on a tap; "Ajustes" (lib/screens/settings) brings back every name, the full cards and bigger text, through
+ * `html[data-ev-labels|data-ev-cards|data-ev-size]`. With no attribute yet (first paint) the minimal look applies.
+ * Names stay in the accessibility tree when they are only dots (visually hidden, never removed). The help pill is never
+ * touched here (I10). This block replaces every earlier size rule for the Mapa's HUD.
+ * =================================================================================================================== */
+html { --ev-hud: 1; --ev-edge: clamp(0.6rem, 1.6vw, 1.25rem); }
+html[data-ev-size="medio"] { --ev-hud: 1.15; }
+html[data-ev-size="grande"] { --ev-hud: 1.32; }
+
+/* --- Placas do planeta: small plates on a post-less pill --- */
+html .planet__label {
+  bottom: calc(var(--h, 84px) * var(--s, 1) + 0.3rem);
+  min-height: 0;
+  padding: 0.24rem 0.55rem;
+  border: 1px solid rgb(255 255 255 / 0.95);
+  border-radius: 0.7em 0.25em 0.7em 0.25em;
+  background: rgb(255 255 255 / 0.95);
+  color: var(--ev-noite, #1a1a3d);
+  font: 700 calc(0.7rem * var(--ev-hud)) / 1.15 var(--font-sans);
+  letter-spacing: 0;
+  box-shadow: 0 2px 0 rgb(20 32 58 / 0.16), 0 4px 10px -4px rgb(20 32 58 / 0.4);
+}
+html .planet__label::after { display: none; }
+/* A finger-sized target around the small plate (WCAG 2.5.8). */
+html .planet__label::before { content: ""; position: absolute; inset: -7px -5px; }
+html .planet__label--region {
+  padding-left: 0.85rem;
+  background:
+    radial-gradient(circle at 0.42rem 50%, var(--c, #3b5bdb) 0.2rem, transparent 0.22rem),
+    rgb(255 255 255 / 0.95);
+}
+html .planet__label[data-near] { box-shadow: 0 0 0 2px var(--ev-luz, #ffcc4d), 0 4px 10px -4px rgb(20 32 58 / 0.4); }
+html .planet__label--small {
+  min-height: 0;
+  padding: 0.18rem 0.45rem;
+  border: 1px solid rgb(255 255 255 / 0.55);
+  background: rgb(26 26 61 / 0.82);
+  color: #fff;
+  font-weight: 600;
+  font-size: calc(0.64rem * var(--ev-hud));
+  box-shadow: 0 2px 6px -2px rgb(20 32 58 / 0.5);
+}
+html .planet__label:focus-visible { outline: 3px solid var(--color-focus, #3b5bdb); outline-offset: 2px; }
+
+/* Poucos: "Casa" alone; a Região far from the traveler is a dot of its color, and its name comes back near, under the
+   pointer or with the keyboard focus. */
+html:not([data-ev-labels="todos"]) .planet__label-more,
+html:not([data-ev-labels="todos"]) .planet__sprite--mark:not([data-close]) .planet__label--region:not([data-near], :hover, :focus-visible) .planet__label-text {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+html:not([data-ev-labels="todos"]) .planet__sprite--mark:not([data-close]) .planet__label--region:not([data-near], :hover, :focus-visible) {
+  width: 0.85rem;
+  height: 0.85rem;
+  padding: 0;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: var(--c, #3b5bdb);
+  box-shadow: 0 1px 4px rgb(20 32 58 / 0.5);
+}
+
+/* --- Ilhas do céu (a navegação): small rocks, small plates --- */
+html .planet .sky__islands { gap: 1rem; }
+@media (min-width: 48rem) {
+  html .planet .sky__islands { padding-left: max(15rem, 14vw); }
+}
+html .planet .sky__island { gap: 0.15rem; }
+html .planet .sky__rock { width: calc(64px * var(--ev-hud)); height: calc(54px * var(--ev-hud)); }
+html .planet .sky__rock::after { width: calc(64px * var(--ev-hud)); height: calc(22px * var(--ev-hud)); }
+html .planet .sky__art { bottom: calc(18px * var(--ev-hud)); scale: calc(0.5 * var(--ev-hud)); transform-origin: 50% 100%; }
+html .planet .sky__label {
+  min-height: 0;
+  padding: 0.24rem 0.55rem;
+  border-width: 1px;
+  border-radius: 0.7em 0.25em 0.7em 0.25em;
+  font: 700 calc(0.7rem * var(--ev-hud)) / 1.15 var(--font-sans);
+  box-shadow: 0 2px 0 rgb(20 32 58 / 0.16), 0 4px 10px -4px rgb(20 32 58 / 0.4);
+}
+html .planet .sky__island { position: relative; }
+html .planet .sky__label::before { content: ""; position: absolute; inset: -7px -3px; }
+
+/* --- Cantos do HUD --- */
+/* Top left: where the traveler is, only when there is something to do there (a door to enter, someone to hear). */
+html .planet__status {
+  top: calc(var(--site-header-row) + 0.35rem);
+  left: var(--ev-edge);
+  right: auto;
+  min-width: 0;
+  max-width: min(19rem, calc(100% - 9rem));
+  gap: 0.5rem;
+  padding: 0.3rem 0.35rem 0.3rem 0.7rem;
+  border: 1.5px solid #fff;
+  border-radius: var(--ev-folha);
+  box-shadow: 0 2px 0 rgb(200 210 228 / 0.9), 0 8px 16px -8px rgb(20 32 58 / 0.4);
+}
+html .planet__status-text strong { font-size: calc(0.82rem * var(--ev-hud)); line-height: 1.2; }
+html .planet .planet__kicker { font-size: calc(0.6rem * var(--ev-hud)); }
+html .planet__enter { min-height: 2.25rem; padding: 0 0.85rem; font-size: calc(0.8rem * var(--ev-hud)); }
+html:not([data-ev-cards="completos"]) .planet__status:is([data-kind="home"], [data-kind="walk"]) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* At Casa: a chip in the same corner opens the note about the Árvore (Compactos); Completos shows the note itself. */
+html .planet__chip {
+  position: absolute;
+  z-index: 120;
+  top: calc(var(--site-header-row) + 0.35rem);
+  left: var(--ev-edge);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.25rem;
+  padding: 0 0.75rem;
+  border: 1.5px solid #fff;
+  border-radius: var(--ev-folha);
+  background: #fff;
+  color: var(--ev-noite, #1a1a3d);
+  font: 800 calc(0.74rem * var(--ev-hud)) / 1 var(--font-sans);
+  box-shadow: 0 2px 0 #c8d2e4, 0 8px 16px -8px rgb(20 32 58 / 0.4);
+  cursor: pointer;
+}
+html .planet__chip[aria-expanded="true"] { box-shadow: 0 0 0 2px var(--ev-luz, #ffcc4d), 0 2px 0 #c8d2e4; }
+html .planet__chip:focus-visible { outline: 3px solid var(--color-focus, #3b5bdb); outline-offset: 2px; }
+html .planet__chip-leaf { flex: none; width: 0.62em; height: 0.62em; border-radius: 0.62em 0 0.62em 0; background: var(--ev-luz, #ffcc4d); box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.12); }
+html[data-ev-cards="completos"] .planet__home-chip { display: none; }
+
+html .planet__home-note {
+  width: min(16rem, calc(100% - 1.5rem));
+  max-width: none;
+  gap: 0.4rem;
+  padding: 0.65rem 0.8rem;
+  border-width: 1.5px;
+  border-radius: var(--ev-folha-card);
+}
+html .planet__home-note strong { font-size: calc(0.9rem * var(--ev-hud)); }
+html .planet__home-note p { font-size: calc(0.78rem * var(--ev-hud)); line-height: 1.35; }
+html .planet__home-link { min-height: 2.25rem; padding: 0 0.8rem; font-size: calc(0.78rem * var(--ev-hud)); }
+html:not([data-ev-cards="completos"]) .planet__home-note:not([data-open]) { display: none; }
+html:not([data-ev-cards="completos"]) .planet__home-note {
+  top: calc(var(--site-header-row) + 0.85rem + 2.25rem * var(--ev-hud));
+  width: min(15rem, calc(100% - 1.5rem));
+  max-height: calc(100dvh - var(--site-header-row) - 1.5rem - 2.25rem * var(--ev-hud) - 3.5rem * var(--ev-hud));
+  overflow-y: auto;
+  bottom: auto;
+  left: var(--ev-edge);
+  right: auto;
+  translate: none;
+  flex-direction: column;
+  align-items: stretch;
+  z-index: 121;
+}
+/* Opened on purpose, the note says all it has. */
+html:not([data-ev-cards="completos"]) .planet__home-note[data-open] p,
+html:not([data-ev-cards="completos"]) .planet__home-note[data-open] p:first-of-type {
+  position: static;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  clip-path: none;
+  white-space: normal;
+  display: block;
+}
+html .planet:has(.planet__home-note) .planet__links { display: flex; }
+html[data-ev-cards="completos"] .planet:has(.planet__home-note) .planet__links { display: none; }
+
+/* Muitos Mundos (only with the test service): a chip under the corner above; open, the panel uses the height left. */
+html .worlds { top: calc(var(--site-header-row) + 0.7rem + 2.25rem * var(--ev-hud)); left: var(--ev-edge); right: auto; bottom: auto; align-items: flex-start;
+  max-height: calc(100dvh - var(--site-header-row) - 6.5rem); }
+html .worlds__toggle { min-height: 2.25rem; padding: 0 0.75rem; border-width: 1.5px; font-size: calc(0.74rem * var(--ev-hud)); box-shadow: 0 2px 0 #070d1d, 0 8px 16px -8px rgb(20 32 58 / 0.5); }
+html .planet:has(.planet__status:is([data-kind="region"], [data-kind="figure"])) .worlds,
+html[data-ev-cards="completos"] .worlds { top: calc(var(--site-header-row) + 3.6rem * var(--ev-hud)); }
+html:not([data-ev-cards="completos"]) .planet:has(.planet__home-note[data-open]) .worlds { visibility: hidden; }
+
+/* Top right: the small map, under the help pill. */
+html .planet__minimap { --mr: calc(38px * var(--ev-hud)); top: calc(var(--site-header-row) + 0.35rem); right: var(--ev-edge); }
+html .planet__mini { width: 14px; height: 14px; margin: -7px 0 0 -7px; border-width: 1.5px; }
+html .planet__mini--region { width: 11px; height: 11px; margin: -5.5px 0 0 -5.5px; }
+html .planet__mini--figure { font-size: 0.5rem; }
+html .planet__mini--home svg { width: 9px; height: 9px; }
+html .planet__mini-me { margin: -6px 0 0 -5px; border-left-width: 5px; border-right-width: 5px; border-bottom-width: 11px; }
+
+/* Bottom left: the gear (Ajustes) and "O que fazer agora" side by side, the journey above them. */
+html .planet__journey {
+  left: var(--ev-edge);
+  bottom: calc(var(--ev-edge) + 2.5rem * var(--ev-hud) + 0.5rem);
+  width: auto;
+  max-width: min(14rem, calc(100% - 10rem));
+  gap: 0.25rem;
+  padding: 0.35rem 0.65rem 0.45rem;
+  border-width: 1.5px;
+  border-radius: var(--ev-folha);
+}
+html .planet__journey .world-journey__title { font-size: calc(0.76rem * var(--ev-hud)); line-height: 1.2; }
+html .planet__journey .world-journey__steps > span { height: 4px; }
+html:not([data-ev-cards="completos"]) .planet__journey .world-kicker {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+html[data-ev-cards="completos"] .planet__journey { width: 14rem; padding: 0.5rem 0.75rem; }
+html[data-ev-cards="completos"] .planet__journey .world-journey__title { font-size: calc(0.88rem * var(--ev-hud)); }
+
+html .ajustes__gear { width: calc(2.5rem * var(--ev-hud)); height: calc(2.5rem * var(--ev-hud)); left: var(--ev-edge); bottom: var(--ev-edge); }
+html .quest { left: calc(var(--ev-edge) + 2.5rem * var(--ev-hud) + 0.4rem); right: auto; top: auto; }
+html[data-world] .quest { bottom: var(--ev-edge); max-height: calc(100dvh - var(--site-header-row) - 1.5rem); }
+/* The flat Mapa (Modo calmo, reduced motion) has a tab bar below: the gear and the compass stay above it. */
+html:not([data-world]) .ajustes__gear { bottom: 10.5rem; }
+@media (max-width: 640px) {
+  html:not([data-world]) .ajustes__gear { bottom: 8.5rem; }
+}
+html .quest__toggle { min-height: calc(2.5rem * var(--ev-hud)); padding: 0 0.8rem; gap: 0.35rem; border: 1.5px solid #fff; font-size: calc(0.76rem * var(--ev-hud));
+  box-shadow: 0 3px 0 #070d1d, 0 8px 16px -8px rgb(20 32 58 / 0.55); }
+html .quest__icon { font-size: 0.95rem; }
+
+/* Bottom right: the arrows and "Voltar para casa". */
+html .planet__controls { right: var(--ev-edge); bottom: var(--ev-edge); gap: 0.4rem; }
+html .planet__pad { grid-template-columns: repeat(3, calc(36px * var(--ev-hud))); grid-template-rows: repeat(2, calc(36px * var(--ev-hud))); gap: 4px; }
+html .planet__pad button { border-radius: 10px; box-shadow: 0 3px 0 var(--g-paper-edge, #c8d2e4), 0 6px 12px -6px rgb(20 32 58 / 0.35); }
+html .planet__pad svg { width: calc(16px * var(--ev-hud)); height: calc(16px * var(--ev-hud)); }
+html .planet__link { min-height: 2.1rem; padding: 0 0.7rem; font-size: calc(0.74rem * var(--ev-hud)); box-shadow: 0 2px 0 var(--g-paper-edge, #c8d2e4), 0 6px 12px -6px rgb(20 32 58 / 0.3); }
+html[data-ev-cards="completos"] .planet__pad { grid-template-columns: repeat(3, calc(44px * var(--ev-hud))); grid-template-rows: repeat(2, calc(44px * var(--ev-hud))); }
+
+/* Completos: the note about the Árvore stands low on the right, above the arrows, as before. */
+html[data-ev-cards="completos"] .planet__home-note {
+  top: auto;
+  bottom: calc(var(--ev-edge) + 2 * 44px * var(--ev-hud) + 3.25rem);
+  right: var(--ev-edge);
+  left: auto;
+  translate: none;
+  max-height: calc(100dvh - var(--site-header-row) - 2 * 44px * var(--ev-hud) - 4rem - 2.16 * 38px * var(--ev-hud));
+  overflow-y: auto;
+}
+
+@media (max-height: 620px), (max-width: 47.99rem) {
+  html[data-ev-cards="completos"] .planet__home-note p {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+/* A phone: the islands take the top under the header, so the corner chips go just below them. */
+@media (max-width: 47.99rem) {
+  html .planet .sky__islands { top: calc(var(--site-header-row) + 0.1rem); padding-inline: 0.25rem; gap: 0.25rem; }
+  html .planet__status, html .planet__chip { top: calc(var(--site-header-row) + 6.2rem * var(--ev-hud)); }
+  html .planet__status { max-width: calc(100% - 7.5rem); }
+  html:not([data-ev-cards="completos"]) .planet__home-note { top: calc(var(--site-header-row) + 9rem * var(--ev-hud)); }
+  html .worlds { top: calc(var(--site-header-row) + 8.85rem * var(--ev-hud)); }
+  html .planet:has(.planet__status:is([data-kind="region"], [data-kind="figure"])) .worlds,
+  html[data-ev-cards="completos"] .worlds { top: calc(var(--site-header-row) + 9.6rem * var(--ev-hud)); }
+  html .planet__minimap { --mr: calc(32px * var(--ev-hud)); top: calc(var(--site-header-row) + 6.2rem * var(--ev-hud)); }
+  html .planet__journey { max-width: calc(100% - 9.5rem); }
+  html .quest { right: auto; }
+  html[data-world] .quest { max-height: calc(100dvh - var(--site-header-row) - 1.5rem); }
+  html .quest[data-open] { top: calc(var(--site-header-row) + 0.5rem); left: var(--ev-edge); right: var(--ev-edge); bottom: var(--ev-edge); }
+  html:has(.quest[data-open]) .ajustes__gear { visibility: hidden; }
+}
+
+/* "Andar na rua" (24/12/2026): a link styled like the chip beside it. */
+html .planet__link--street { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }

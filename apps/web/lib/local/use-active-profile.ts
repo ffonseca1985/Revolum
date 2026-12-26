@@ -9,11 +9,19 @@ export type ActiveProfile =
   | { readonly status: "loading" }
   | { readonly status: "ready"; readonly profile: DeviceProfile | null; readonly prefs: Prefs | null };
 
+/** Sent on `window` after a screen writes the preferences (Ajustes: Modo calmo), so every reader reads them again. */
+export const PREFS_CHANGED = "evolum:prefs";
+
 /** The active device profile and its preferences, read from IndexedDB on the client. */
 export function useActiveProfile(): ActiveProfile & { reload: () => void } {
   const [state, setState] = useState<ActiveProfile>({ status: "loading" });
   const [version, setVersion] = useState(0);
   const reload = useCallback(() => setVersion((v) => v + 1), []);
+
+  useEffect(() => {
+    window.addEventListener(PREFS_CHANGED, reload);
+    return () => window.removeEventListener(PREFS_CHANGED, reload);
+  }, [reload]);
 
   useEffect(() => {
     let alive = true;

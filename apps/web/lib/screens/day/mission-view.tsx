@@ -40,24 +40,26 @@ export function MissionView({
   };
 
   return (
-    <div className="flex flex-col gap-5">
+    <div className="mission-view flex flex-col gap-5">
       <h2 className="text-2xl font-semibold">Missão do Dia</h2>
-      <section className="lesson-mission">
-        <p className="lesson-mission__tag text-lg">
-          <OutsideIcon />
-          Fora da tela
-        </p>
-        <p className="text-xl">{mission.main.text}</p>
-        {details ? <p className="text-lg">{details}</p> : null}
-      </section>
-      <section className="lesson-mission">
-        <p className="lesson-mission__tag text-lg">Sem gastar e sem sair de casa</p>
-        <p className="text-xl">{mission.variants.no_cost.text}</p>
-      </section>
+      <div className="mission-view__ways">
+        <section className="lesson-mission">
+          <p className="lesson-mission__tag text-lg">
+            <OutsideIcon />
+            Fora da tela
+          </p>
+          <p className="text-xl">{mission.main.text}</p>
+          {details ? <p className="text-lg">{details}</p> : null}
+        </section>
+        <section className="lesson-mission">
+          <p className="lesson-mission__tag text-lg">Sem gastar e sem sair de casa</p>
+          <p className="text-xl">{mission.variants.no_cost.text}</p>
+        </section>
+      </div>
       {status ? (
         <Feedback kind="info" title={REPLIES[status]} />
       ) : (
-        <div role="group" aria-label="Como foi a missão?" className="flex flex-col gap-3">
+        <div role="group" aria-label="Como foi a missão?" className="mission-view__marks flex flex-col gap-3">
           <p className="text-lg">Quando fizer, conte aqui. Pode ser depois.</p>
           <Button variant="secondary" fullWidth onClick={() => void mark("fiz")}>
             Fiz

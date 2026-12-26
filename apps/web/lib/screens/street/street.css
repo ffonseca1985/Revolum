@@ -1,0 +1,165 @@
+/*
+ * A rua (23/12/2026). The scene fills the window under the site header (z-index 30), so "Ajuda" stays on top and
+ * still (I10). HUD: small (0.75rem), on solid light surfaces with dark ink (AA), no animation of its own.
+ */
+.street { position: fixed; inset: 0; z-index: 25; overflow: hidden; background: #9fc3e3; color: #14203a; font-size: .75rem; line-height: 1.25; }
+.street[hidden] { display: none; }
+
+.street__canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; touch-action: none; user-select: none; -webkit-user-select: none; cursor: grab; outline: none; }
+.street__canvas:active { cursor: grabbing; }
+
+.street__bar { position: absolute; top: calc(var(--street-top, 60px) + .5rem); left: .5rem; right: .5rem; display: flex; justify-content: space-between; gap: .5rem; pointer-events: none; }
+@media (min-width: 64rem) { .street__bar { left: .75rem; right: .75rem; } }
+
+.street__btn { pointer-events: auto; display: inline-flex; align-items: center; gap: .3rem; min-height: 2.25rem; padding: 0 .8rem; border: 1px solid #d5def0; border-radius: 999px;
+  background: #fffdf8; color: #14203a; font-size: .75rem; font-weight: 650; cursor: pointer; box-shadow: 0 2px 8px rgb(20 32 58 / .18); }
+.street__btn:hover { background: #eef3fa; }
+.street__btn:focus-visible, .street__enter:focus-visible, .street__label:focus-visible { outline: 3px solid var(--color-focus, #3b5bdb); outline-offset: 2px; }
+.street__icon { width: .9rem; height: .9rem; flex: none; }
+
+/* Place names over the overview; the engine moves them (transform) and shows them only from above. */
+.street__labels { position: absolute; inset: 0; pointer-events: none; }
+.street__label { position: absolute; left: 0; top: 0; visibility: hidden; translate: -50% -100%; pointer-events: auto; white-space: nowrap; max-width: 10rem; overflow: hidden; text-overflow: ellipsis; min-height: 2rem;
+  padding: .3rem .65rem; border: 2px solid var(--c, #1f5f3f); border-radius: 999px; background: #fffdf8; color: #14203a; font-size: .8125rem; font-weight: 650; cursor: pointer;
+  box-shadow: 0 3px 10px rgb(20 32 58 / .22); }
+.street__label:hover { background: #eef3fa; }
+.street__label--you { min-height: 0; padding: .15rem .5rem; border-color: #fffdf8; background: #2f45a3; color: #fff; font-size: .72rem; pointer-events: none; }
+
+.street__prompt { position: absolute; left: 50%; bottom: calc(1rem + env(safe-area-inset-bottom)); translate: -50% 0; display: flex; align-items: center; gap: .6rem;
+  max-width: calc(100% - 1.5rem); padding: .3rem .3rem .3rem .85rem; border: 1px solid #d5def0; border-radius: 999px; background: #fffdf8; box-shadow: 0 4px 14px rgb(20 32 58 / .22); }
+.street__prompt-title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 650; }
+.street__prompt-how { flex: none; font-size: .7rem; color: #3d4a5e; padding-right: .4rem; }
+.street__enter { display: inline-flex; flex: none; align-items: center; min-height: 2.25rem; padding: 0 1rem; border-radius: 999px; background: #1f5f3f; color: #fff;
+  font-size: .75rem; font-weight: 700; cursor: pointer; text-decoration: none; }
+.street__enter:hover { background: #16462e; }
+
+.street__hint { position: absolute; left: 50%; bottom: calc(4.4rem + env(safe-area-inset-bottom)); translate: -50% 0; max-width: calc(100% - 1.5rem); padding: .3rem .7rem;
+  border-radius: .5rem; background: rgb(20 32 58 / .86); color: #fff; font-size: .72rem; text-align: center; pointer-events: none; }
+
+.street[data-touch="true"] .street__prompt { bottom: calc(8.6rem + env(safe-area-inset-bottom)); }
+.street[data-touch="true"] .street__hint { bottom: calc(12rem + env(safe-area-inset-bottom)); }
+
+.street__card { position: absolute; display: grid; justify-items: center; gap: .75rem; max-width: min(22rem, calc(100% - 2rem)); padding: .9rem 1.1rem; border-radius: .9rem;
+  background: #fffdf8; color: #14203a; font-size: .85rem; text-align: center; box-shadow: 0 6px 20px rgb(20 32 58 / .25); }
+.street__card--center { left: 50%; top: 50%; translate: -50% -50%; }
+
+.street__stick { position: absolute; left: calc(1rem + env(safe-area-inset-left)); bottom: calc(1rem + env(safe-area-inset-bottom)); width: 6.6rem; height: 6.6rem;
+  border: 2px solid rgb(255 255 255 / .9); border-radius: 50%; background: rgb(20 32 58 / .28); touch-action: none; }
+.street__knob { position: absolute; left: 50%; top: 50%; width: 2.6rem; height: 2.6rem; margin: -1.3rem 0 0 -1.3rem; border-radius: 50%; background: #fffdf8;
+  box-shadow: 0 2px 6px rgb(0 0 0 / .3); pointer-events: none; }
+
+/* Zoom (24/12/2026): the street is the Mapa's planet seen up close; + and − go between the two. */
+.street__zoom { position: absolute; right: calc(.6rem + env(safe-area-inset-right)); bottom: calc(1rem + env(safe-area-inset-bottom)); display: grid; gap: .3rem; }
+.street__zoom-btn { width: 2.25rem; height: 2.25rem; border: 1px solid #d5def0; border-radius: 999px; background: #fffdf8; color: #14203a; font-size: 1.05rem; font-weight: 700;
+  line-height: 1; cursor: pointer; box-shadow: 0 2px 8px rgb(20 32 58 / .18); }
+.street__zoom-btn:hover { background: #eef3fa; }
+.street__zoom-btn:focus-visible { outline: 3px solid var(--color-focus, #3b5bdb); outline-offset: 2px; }
+.street[data-touch="true"] .street__zoom { bottom: calc(8.6rem + env(safe-area-inset-bottom)); }
+
+/* From far away the names look like the Mapa's small pills. */
+.street__label[data-zoom="far"] { min-height: 1.6rem; padding: .15rem .55rem; border-width: 0; background: rgb(20 32 58 / .82); color: #fff; font-size: .72rem; font-weight: 600;
+  box-shadow: inset 0 0 0 2px var(--c, #1f5f3f); }
+
+/* Leaving for the Mapa: a short zoom out (none in Modo calmo or with reduced motion: tokens.css stops transitions). */
+.street { transition: opacity .24s ease, transform .24s ease; }
+.street[data-leaving="true"] { opacity: 0; transform: scale(.92); }
+/* "Você" hangs under the walker, so it never covers the name of the place in front. */
+.street__label--you { translate: -50% 35%; }
+
+/* The Mapa in 3D (24/12/2026): one environment, the same HUD as the 2D planet over the scene. */
+.planet__stage--3d { background: #0b1430; cursor: grab; }
+.planet__stage--3d .street__labels { z-index: 2; }
+.planet--3d .planet__pad-row { display: flex; align-items: flex-end; justify-content: flex-end; gap: .5rem; }
+.street__zoom--inline { position: static; }
+.street__label[data-covered] { opacity: 0; pointer-events: none; }
+.street__label--figure { min-height: 1.6rem; padding: .15rem .55rem; border: 0; background: rgb(20 32 58 / .82); color: #fff; font-size: .72rem; font-weight: 600; }
+.street__label--guest { min-height: 0; padding: .12rem .5rem; border: 2px solid var(--c, #fff); background: #fffdf8; color: #14203a; font-size: .7rem; pointer-events: none; overflow: visible; max-width: none; }
+.street__phrase { position: absolute; left: 50%; bottom: calc(100% + .35rem); translate: -50% 0; padding: .3rem .6rem; border-radius: .7rem; background: #fffdf8; color: #14203a;
+  font-size: .72rem; font-weight: 600; white-space: nowrap; box-shadow: 0 4px 12px rgb(20 32 58 / .22); }
+.street__label--you { overflow: visible; max-width: none; }
+.street__phrase--me { bottom: auto; top: calc(100% + .35rem); }
+.planet--3d[data-talking] .street__labels { display: none; }
+.street__holder { position: absolute; inset: 0; }
+@media (max-width: 640px) {
+  .planet--3d .planet__pad-row { flex-direction: column; align-items: flex-end; }
+  .street__zoom--inline { display: flex; gap: .3rem; }
+}
+
+/* 24/12/2026 (design pass): cursor feedback, joystick on touch, a calm phone layout. */
+.planet--3d[hidden] { display: none; }
+.planet--3d .street__canvas { cursor: crosshair; }
+.planet--3d .street__canvas[data-hover="pick"] { cursor: pointer; }
+.planet--3d .street__canvas[data-hover="drag"] { cursor: grabbing; }
+.planet--3d .street__canvas[data-hover="sky"], .planet--3d .street__canvas[data-hover="far"] { cursor: grab; }
+.street__stick--inline { position: relative; left: auto; bottom: auto; width: 6rem; height: 6rem; }
+.street__hint--3d { bottom: calc(1rem + env(safe-area-inset-bottom)); z-index: 3; }
+/* At night the "Hoje" island holds a small moon, as the sky does. */
+.planet--3d[data-phase="noite"] .sky__sun { background: radial-gradient(circle at 38% 36%, #fffbea, #efe2b8 60%, #d6c48f); box-shadow: 0 0 22px rgb(255 246 210 / .45); }
+
+@media (max-width: 47.99rem) {
+  /* Islands: a small row on the right, just under the header; the planet takes the middle of the screen. */
+  html:has(.planet--3d) .planet .sky__islands { top: calc(var(--site-header-row) + .35rem); left: auto; right: .35rem; width: auto; padding: 0; gap: .3rem; justify-content: flex-end; }
+  html:has(.planet--3d) .planet .sky__island { margin-top: 0; gap: 0; }
+  html:has(.planet--3d) .planet .sky__rock { width: 38px; height: 32px; }
+  html:has(.planet--3d) .planet .sky__rock::after { width: 38px; height: 13px; }
+  html:has(.planet--3d) .planet .sky__art { bottom: 11px; scale: .32; }
+  html:has(.planet--3d) .planet .sky__label { min-height: 1.35rem; padding: 0 .4rem; font-size: .64rem; }
+  /* Bottom right: one narrow column (view, home, zoom, pad or stick). Bottom left: gear, compass and the journey. */
+  html:has(.planet--3d) .planet--3d .planet__controls { right: .35rem; bottom: .45rem; display: flex; flex-direction: column; align-items: flex-end; gap: .3rem; }
+  html:has(.planet--3d) .planet--3d .planet__links { flex-direction: column; align-items: flex-end; gap: .25rem; }
+  html:has(.planet--3d) .planet--3d .planet__link { min-height: 1.9rem; padding: 0 .6rem; font-size: .7rem; }
+  html:has(.planet--3d) .planet--3d .planet__pad-row { flex-direction: row; align-items: flex-end; gap: .3rem; }
+  html:has(.planet--3d) .planet--3d .street__zoom--inline { display: grid; gap: .25rem; }
+  html:has(.planet--3d) .planet--3d .street__zoom-btn { width: 1.9rem; height: 1.9rem; font-size: .9rem; }
+  html:has(.planet--3d) .planet--3d .planet__pad { grid-template-columns: repeat(3, 1.9rem); grid-template-rows: 1.9rem 1.9rem; gap: 3px; }
+  html:has(.planet--3d) .planet--3d .planet__pad button { width: 1.9rem; height: 1.9rem; border-radius: 10px; }
+  html:has(.planet--3d) .planet--3d .street__stick--inline { width: 5rem; height: 5rem; }
+  html:has(.planet--3d) .quest:not([data-open]) .quest__toggle { width: calc(2.5rem * var(--ev-hud)); padding: 0; justify-content: center; font-size: 0; gap: 0; }
+  html:has(.planet--3d) .quest:not([data-open]) .quest__icon { font-size: 1rem; }
+  html:has(.planet--3d) .planet--3d .planet__journey { max-width: calc(100% - 10.5rem); }
+  .street__hint--3d { display: none; }
+}
+.planet--3d .planet__pad[hidden] { display: none; }
+/* Running speed (24/12/2026): a small pill that says it, then goes; on touch, one small button next to the stick. */
+.street__runpill { position: absolute; left: 50%; bottom: calc(4.6rem + env(safe-area-inset-bottom)); translate: -50% 0; padding: .25rem .7rem; border-radius: 999px;
+  background: rgb(20 32 58 / .86); color: #fff; font-size: .72rem; font-weight: 600; pointer-events: none; z-index: 3; animation: street-pill 1.4s ease forwards; }
+@keyframes street-pill { 0%, 70% { opacity: 1; } 100% { opacity: 0; } }
+.street__runbtn { align-self: flex-end; min-width: 2.25rem; height: 2.25rem; padding: 0 .5rem; border-radius: 999px; border: 1px solid #d5def0; background: #fffdf8;
+  color: #14203a; font-size: .95rem; font-weight: 800; letter-spacing: -.1em; cursor: pointer; box-shadow: 0 2px 8px rgb(20 32 58 / .18); }
+.street__runbtn:focus-visible { outline: 3px solid var(--color-focus, #3b5bdb); outline-offset: 2px; }
+
+/* Mapa pequeno (24/12/2026): small, round, solid; above the controls, never over the walker or the prompts. */
+.minimap { position: relative; width: 112px; height: 112px; pointer-events: auto; }
+.minimap__canvas { display: block; width: 100%; height: 100%; border-radius: 50%; cursor: zoom-out; box-shadow: 0 3px 12px rgb(20 32 58 / .3); }
+.minimap__dot { position: absolute; left: 0; top: 0; width: 11px; height: 11px; margin: -5.5px 0 0 -5.5px; padding: 0; border: 2px solid #fff; border-radius: 50%;
+  background: var(--c, #1f5f3f); cursor: pointer; visibility: hidden; }
+.minimap__dot[data-home] { width: 13px; height: 13px; margin: -6.5px 0 0 -6.5px; }
+.minimap__dot[data-edge] { z-index: 1; width: 16px; height: 16px; margin: -8px 0 0 -8px; border: 0; border-radius: 0; background: none; filter: drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff); }
+.minimap__dot[data-edge]::before { content: ""; position: absolute; inset: 1px; background: var(--c, #1f5f3f); clip-path: polygon(50% 0, 100% 100%, 50% 72%, 0 100%); rotate: var(--a, 0rad); }
+.minimap__dot:focus-visible { outline: 2px solid var(--color-focus, #3b5bdb); outline-offset: 1px; }
+.minimap__name { position: absolute; left: 50%; bottom: calc(100% + 4px); translate: -50% 0; padding: .1rem .35rem; border-radius: .35rem; background: #14203a; color: #fff;
+  font-size: .6rem; font-weight: 600; white-space: nowrap; pointer-events: none; opacity: 0; }
+.minimap__dot:hover .minimap__name, .minimap__dot:focus-visible .minimap__name { opacity: 1; }
+.minimap__hide, .minimap__show { display: grid; place-items: center; border: 1px solid #d5def0; border-radius: 999px; background: #fffdf8; color: #14203a; cursor: pointer;
+  box-shadow: 0 2px 6px rgb(20 32 58 / .2); }
+.minimap__hide { z-index: 2; position: absolute; right: -2px; top: -2px; width: 22px; height: 22px; font-size: .8rem; font-weight: 800; line-height: 1; }
+.minimap__show { width: 2.25rem; height: 2.25rem; }
+.minimap__hide:focus-visible, .minimap__show:focus-visible { outline: 3px solid var(--color-focus, #3b5bdb); outline-offset: 2px; }
+.planet--3d .planet__controls { display: flex; flex-direction: column; align-items: flex-end; gap: .5rem; }
+@media (min-width: 120rem) { .minimap { width: 128px; height: 128px; } }
+@media (max-width: 47.99rem) { .minimap { width: 84px; height: 84px; } .minimap__show { width: 1.9rem; height: 1.9rem; } }
+
+/* O cosmos: names far away, the level words by the zoom buttons, the small card of the moon or a planet. */
+.street__label--cosmos { border-left: 3px solid var(--c, #2f45a3); }
+.street__level { display: flex; gap: .35rem; margin: 0; font-size: .62rem; font-weight: 600; color: #fff; text-shadow: 0 1px 2px rgb(10 16 32 / .7); opacity: .72; pointer-events: none; }
+.street__level span[aria-current] { opacity: 1; text-decoration: underline; text-underline-offset: 3px; }
+.street__level span:not([aria-current]) { opacity: .6; }
+.cosmos-card { position: absolute; z-index: 30; left: 50%; bottom: 6.5rem; translate: -50% 0; width: min(17rem, calc(100vw - 2rem)); padding: .75rem .9rem .8rem; border-radius: .9rem;
+  background: rgb(14 20 40 / .9); color: #f3f1ea; box-shadow: 0 8px 28px rgb(0 0 0 / .35); }
+.cosmos-card__title { display: block; font-size: .95rem; }
+.cosmos-card__line { margin: .2rem 0 .5rem; font-size: .8rem; opacity: .9; }
+.cosmos-card__links { display: flex; gap: .4rem; flex-wrap: wrap; }
+.cosmos-card__links a, .cosmos-card__go { padding: .3rem .6rem; border-radius: 999px; border: 1px solid rgb(255 255 255 / .35); background: transparent; color: #fff; font-size: .78rem; font-weight: 600; text-decoration: none; cursor: pointer; }
+.cosmos-card__links a:focus-visible, .cosmos-card__go:focus-visible, .cosmos-card__close:focus-visible { outline: 2px solid #ffd98a; outline-offset: 2px; }
+.cosmos-card__close { position: absolute; right: .35rem; top: .3rem; width: 1.6rem; height: 1.6rem; border: 0; background: none; color: #fff; font-size: 1.1rem; cursor: pointer; }
+.street__label--cosmos[data-small] { font-size: .66rem; padding: .1rem .4rem; opacity: .9; }

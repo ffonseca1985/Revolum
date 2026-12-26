@@ -24,10 +24,11 @@ export function DayWorld({ children, path }: { children: ReactNode; path?: strin
       <div className="world__backdrop day-world__backdrop" aria-hidden="true">
         <PlanetBackdrop />
       </div>
+      {/* Outside the scrolling content, so its fade under the header never hides the way back. */}
+      <Link href="/learn" className="day-world__back">
+        Voltar ao mapa
+      </Link>
       <div className="world__content day-world__content">
-        <Link href="/learn" className="day-world__back">
-          Voltar ao mapa
-        </Link>
         <div className="day-world__column">{children}</div>
       </div>
     </div>

@@ -44,9 +44,9 @@
 .planet__label--small { min-height: 2.25rem; padding: 0 .7rem; font-size: .78rem; font-weight: 500; background: rgb(20 32 58 / .8); color: #fff; }
 .planet__label:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
 
-.planet__traveler { position: absolute; z-index: 68; width: 34px; height: 54px; translate: -50% -100%; transform: scale(calc(var(--k, 1) * 2)); transform-origin: 50% 100%;
+.planet__traveler { position: absolute; z-index: 68; width: 34px; height: 54px; translate: -50% -100%; transform: scale(calc(var(--k, 1) * 1.6)); transform-origin: 50% 100%;
   pointer-events: none; animation: planet-idle 2.4s ease-in-out infinite; }
-@keyframes planet-idle { 50% { translate: -50% calc(-100% - 2px); } }
+@keyframes planet-idle { 50% { translate: -50% calc(-100% - 1px); } }
 
 /*
  * The walking traveler (12/12/2026): a 2D skeleton in SVG, hip → knee and shoulder → elbow, moved by CSS keyframes
@@ -63,13 +63,15 @@
 .planet__traveler[data-walk] { animation: none; }
 
 .tv-bob, .tv-thigh, .tv-shin, .tv-arm, .tv-fore, .tv-fleg, .tv-farm { transform-box: view-box; }
-.tv-thigh { transform-origin: 20px 40.5px; }
-.tv-shin { transform-origin: 20px 50px; }
-.tv-arm { transform-origin: 20px 25px; }
-.tv-fore { transform-origin: 20px 32px; transform: rotate(-14deg); }
-.tv-fleg { transform-origin: 20px 39px; }
-.tv-farm-l { transform-origin: 10px 25px; }
-.tv-farm-r { transform-origin: 30px 25px; }
+/* Joints of the adult body (planet-art.tsx, 40 × 64 box, about 7½ heads): hip, knee, shoulder, elbow. */
+.tv-thigh { transform-origin: 20px 31.5px; }
+.tv-shin { transform-origin: 20px 46.6px; }
+.tv-arm { transform-origin: 20px 15.6px; }
+.tv-fore { transform-origin: 20px 24px; transform: rotate(-12deg); }
+.tv-fleg-l { transform-origin: 17.6px 32px; }
+.tv-fleg-r { transform-origin: 22.4px 32px; }
+.tv-farm-l { transform-origin: 14.9px 15.2px; }
+.tv-farm-r { transform-origin: 25.1px 15.2px; }
 
 .planet__traveler[data-walk] .tv-bob { animation: tv-bob .29s ease-in-out infinite alternate; }
 .planet__traveler[data-walk] .tv-thigh { animation: tv-thigh .58s linear infinite; }
@@ -82,13 +84,14 @@
 .planet__traveler[data-walk] .tv-farm-l { animation-delay: -.29s; }
 
 /* Facing right, a negative turn sends the foot forward. Heel strike → stance → push off → knee bent in the swing. */
-@keyframes tv-thigh { 0%, 100% { transform: rotate(-26deg); } 50% { transform: rotate(24deg); } }
+@keyframes tv-thigh { 0%, 100% { transform: rotate(-24deg); } 50% { transform: rotate(22deg); } }
 @keyframes tv-shin { 0%, 100% { transform: rotate(4deg); } 30% { transform: rotate(8deg); } 55% { transform: rotate(18deg); } 72% { transform: rotate(58deg); } 88% { transform: rotate(24deg); } }
-@keyframes tv-arm { 0%, 100% { transform: rotate(24deg); } 50% { transform: rotate(-26deg); } }
-@keyframes tv-bob { from { transform: translateY(0); } to { transform: translateY(-1.4px); } }
-/* Front and back views (13/12/2026: "as pernas têm que mexer"): each leg lifts, bends and swings in turn, clearly visible. */
-@keyframes tv-step { 0%, 100% { transform: translateY(0) scaleY(1) rotate(0deg); } 25% { transform: translateY(-3.6px) scaleY(.74) rotate(7deg); } 50% { transform: translateY(0) scaleY(1) rotate(0deg); } 75% { transform: translateY(.6px) scaleY(1.04) rotate(-4deg); } }
-@keyframes tv-farm { 0%, 100% { transform: rotate(18deg); } 50% { transform: rotate(-18deg); } }
+@keyframes tv-arm { 0%, 100% { transform: rotate(20deg); } 50% { transform: rotate(-22deg); } }
+@keyframes tv-bob { from { transform: translateY(0); } to { transform: translateY(-.9px); } }
+/* Front and back views (13/12/2026: "as pernas têm que mexer"): each leg lifts toward or away from us in turn (it looks
+   shorter while the knee comes up), and the arms swing forward and back, so they shorten a little and barely move sideways. */
+@keyframes tv-step { 0%, 100% { transform: translateY(0) scaleY(1); } 25% { transform: translateY(-1.2px) scaleY(.86); } 50% { transform: translateY(0) scaleY(1); } 75% { transform: translateY(.2px) scaleY(1.01); } }
+@keyframes tv-farm { 0%, 100% { transform: rotate(5deg) scaleY(.94); } 50% { transform: rotate(-5deg) scaleY(1); } }
 
 /* The small map (12/12/2026): the whole planet around the traveler, ahead always up; the marks are buttons. */
 .planet__minimap { position: absolute; z-index: 110; right: clamp(.75rem, 2vw, 1.75rem); top: calc(var(--site-header-row) + .75rem); --mr: 80px;
@@ -186,6 +189,7 @@
  * light bob) and the side they face (data-dir, from their movement on screen). The name plate does not bob. The
  * whole walk never runs with Modo calmo or reduced motion (no loop starts, and tokens.css stops the bob).
  */
-.planet__sprite--figure .planet__art > svg { transform-box: fill-box; transform-origin: 50% 100%; animation: fig-step .42s ease-in-out infinite alternate; }
+.planet__sprite--figure .planet__art > svg { transform-box: fill-box; transform-origin: 50% 100%; animation: fig-step .5s ease-in-out infinite alternate; }
 .planet__sprite--figure[data-dir="left"] .planet__art > svg { scale: -1 1; }
-@keyframes fig-step { from { translate: 0 0; rotate: -2deg; } to { translate: 0 -3px; rotate: 2deg; } }
+/* A calm step under the robe: the body rises a little and sways less than a degree, no waddle. */
+@keyframes fig-step { from { translate: 0 0; rotate: -.6deg; } to { translate: 0 -1px; rotate: .6deg; } }
